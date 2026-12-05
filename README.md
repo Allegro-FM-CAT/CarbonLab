@@ -80,3 +80,5 @@ Required by HW4, including line numbers. Fill in from the final code before subm
 ## Attribution
 
 Frameworks and libraries are credited by their imports. Code adapted from external sources (e.g. LAMMPS examples) carries a `# Adapted from <URL> — <reason>` comment and is listed in each person's process log.
+
+Li's [individual process-log draft](docs/individual/li/PROCESS_LOG.md) and [working progress record](docs/individual/li/PROGRESS_LOG.md) track completed contributions, AI assistance and verification. Update and personalize the draft before individual submission; Tian submits her own log.

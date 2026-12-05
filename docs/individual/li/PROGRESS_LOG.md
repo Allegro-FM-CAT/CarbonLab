@@ -1,0 +1,92 @@
+# Li Yang - Working Progress Record
+
+**Project:** CarbonLab, CSCI 599 HW4. **Role:** properties/science tools and execution worker.
+
+**Updated:** December 5, 2026, Pacific time. **Branch:** `feature/physics-tools`.
+
+This is Li's ongoing development record. The separate [PROCESS_LOG.md](PROCESS_LOG.md) is the short individual submission draft. Keep long notes here so that draft stays within 200-300 words. Tian prepares her own individual log; these files describe Li's contribution only.
+
+**Markers:** ✅ Done and checked; 🔄 working now; ⬜ to do. A completed implementation or test does not mean Li has personally reviewed every generated line. Actual personal review and learning should be added by Li.
+
+## Assignment requirement
+
+HW4, Section 6, pages 8-9, and Section 7, page 10, require a separate 200-300-word `PROCESS_LOG.md` from each member. It covers AI tools used, development narrative, AI-generated code disclosure, verification and learning. Team deliverables 1-4 are shared. Follow any separate Academic Integrity template supplied by the instructor when preparing the final version.
+
+Source: [local HW4 description](../../../../Assignment_4_Description.pdf). This link works in Li's project folder; the assignment PDF is outside the public repository.
+
+## Completed record
+
+All entries below are dated **December 5, 2026**. No personal working hours are claimed; add actual time if you tracked it.
+
+| Status | Work and decision | Evidence | Assistance / ownership |
+|---|---|---|---|
+| ✅ Done | Prepared the carbon source list, starter evidence and method notes; kept source PDFs local. | Commit `e572fff`; `reference-paper/` | Li supplied the papers and scientific direction; Codex prepared the source pack and notes. |
+| ✅ Done | Selected Lindsay-Broido 2010 optimized Tersoff for the carbon-only scope; saved the unchanged potential, hash, upstream revision and license. | Commit `1db099f`; [potential provenance](../../../potentials/provenance.json) | Li approved the model choice; Codex retrieved and recorded the files. The parameterization is third-party work. |
+| ✅ Done | Synchronized the additive store reads needed to connect to Tian's interface. | Commit `ca2d10c`, based on Tian's `c511dc9`; `src/memory/store.py` | Tian's shared interface contribution, incorporated on Li's branch. `InMemoryStore` remains a test stand-in. |
+| ✅ Done | Added graphene builders, lattice/energy reference calculations, force finite differences and ASE/LAMMPS comparison. | Commit `e69f86e`; `src/science/`; `tests/test_science_foundation.py` | Codex generated code and executed checks under Li's direction. These host calculations are development references. |
+| ✅ Done | Organized the properties implementation schedule and status markers. | Commits `e69f86e`, `78025e0`; [implementation plan](../../PROPERTIES_IMPLEMENTATION_PLAN.md) | AI-assisted planning; estimates are not recorded personal effort. |
+| ✅ Done | Implemented the restricted Docker worker, store-backed job adapter, output validation and artifact records. | Commit `06b5cfc`; `src/worker/`, `src/security/paths.py`, `src/science/validation.py` | Codex generated substantial code/configuration and tests. Shared contracts were unchanged. |
+| ✅ Done | Used Colima's Docker Engine after Docker Desktop's helper warning persisted. Built the Linux ARM64 worker and ran the first actual container relaxation. | Commit `06b5cfc`; [H1 handoff](../../PHASE2_HANDOFF.md); [smoke-check evidence](../../../evals/worker/phase2_smoke.json) | Codex set up the runtime and executed the pilot. macOS protections remained enabled. |
+| ✅ Done | Prepared H1 connection code and Tian's combined-test checklist. | [H1 handoff](../../PHASE2_HANDOFF.md) | Ready for integration; this does not claim that Tian's UI/SQLite workflow has already run with the real tools. |
+
+## Verification recorded so far
+
+| Check | Measured result | What it establishes / limitation |
+|---|---|---|
+| Force finite differences | Maximum component error about `3.87e-9 eV/angstrom` | Development check of energy/force consistency. |
+| Actual container relaxation | 32 atoms; 54 iterations; final maximum force `0.0023427 eV/angstrom`, requested limit `0.01` | The real pristine relaxation converged for this small pilot. |
+| Pilot energy and geometry | `-7.97770183 eV/atom`; lattice constant `2.49205074 angstrom` | Measured Lindsay-Broido results for this setup, not experimental values. |
+| Worker/science validation | All 7 checks passed | Isolation, structured arrays, pristine geometry, fixed vacuum, force, decreasing energy and residual stress. |
+| Native ASE check of the container's final geometry | Energy difference `5.68e-14 eV`; maximum force-component difference `2.32e-13 eV/angstrom` | Independent numerical implementation comparison on the actual final geometry. |
+| Real container input rejection | Unknown `shell` field rejected; exit code 2; calculation did not start | Container input boundary works for this probe; not the required three full-agent injection evaluations. |
+| Automated tests | 36 passed after Phase 2 | Includes authorization, paths, runner lifecycle and numeric validation. Fixtures are not real experimental results. |
+
+Original scientific run: `run-43f20d24b12c47af`. Full outputs are local under ignored `runtime/runs/`; the committed smoke-check record includes metadata, checks and output hashes. The pilot uses `InMemoryStore` for controller testing. Neither a Streamlit approval demonstration nor durable experiment recall is claimed.
+
+## Work still to record
+
+| Status | Next contribution | Evidence to add after completion |
+|---|---|---|
+| ⬜ To do | Phase 3: vacancy/divacancy candidates, relaxation and formation energies; selected larger-cell comparison | Commit, run IDs, compatible reference run, measured results and topology/size limitations |
+| ⬜ To do | Phase 4: small-strain elasticity and plots | Actual strain arrays, boundary conditions, fit checks, 2D modulus and stated 3D thickness convention |
+| ⬜ To do | Phase 5: complete checks, saved-structure reuse and analysis | Real failure/correction data, allowed corrections and artifacts |
+| ⬜ To do | Joint integration with Tian | What Li connected/debugged/reviewed, combined-test commit, real UI/store traces |
+| ⬜ To do | Evaluation and full-system safety cases | Actual task counts, dates, outcomes, failures, latency/tokens/cost and attack traces; distinguish Li's work from Tian's |
+| ⬜ To do | Deliverables and final merge | Li's report/slides/demo sections, tested final commit and contribution review |
+| ⬜ To do | Li's personal code review and learning | Specific functions reviewed, an explanation in Li's own words, a problem diagnosed or a decision changed |
+
+No later phase is marked working until it starts. Update the [main implementation plan](../../PROPERTIES_IMPLEMENTATION_PLAN.md) alongside this record.
+
+## AI and external-source disclosure notes
+
+- **Observed AI assistance:** OpenAI Codex supported planning, source organization, scientific/worker Python code, Docker setup/configuration, tests, debugging, documentation and this draft. Tool execution by Codex should not be rewritten as an unaided personal check.
+- **Other AI tools:** add any tools Li actually uses later. Do not infer a model/version or list tools that were not used.
+- **Third-party asset:** `potentials/BNC.tersoff` is unchanged from the pinned LAMMPS revision. Its exact [upstream source](https://github.com/lammps/lammps/blob/62b35e99e8898cf1c4a4ba4495c89ca9e4e48560/potentials/BNC.tersoff), license and hash are recorded in the repository.
+- **Libraries:** ASE, LAMMPS, NumPy, SciPy, Matplotlib and Pydantic support the implementation. Their use is not a claim that Li authored them.
+- **Code attribution review:** no `Adapted from` markers were found in the current science/worker/security modules when this draft was prepared. This does not prove no adaptation occurred. Before submission, review any code copied or substantially adapted from external examples and add the required source comment and process-log credit where applicable.
+- **Personal reflection:** the short log's learning paragraph is a proposed draft. Li should revise it to describe what she actually understands and learned.
+
+## Add an entry after each work session
+
+Copy and fill this short template; do not invent missing hours or outcomes.
+
+```text
+Date (Pacific):
+Status: Done / Working now / To do
+My task and actual decisions:
+AI assistance or external sources used:
+Files / commit / run IDs:
+Checks executed, by whom, and actual outcomes:
+Problem encountered and response:
+What I personally reviewed or learned:
+Next step:
+Time spent, if tracked:
+```
+
+## Before Li's individual submission
+
+- [ ] Update `PROCESS_LOG.md` to describe the final work actually completed; retain accurate AI disclosure.
+- [ ] Rewrite personal learning and review statements in Li's own words.
+- [ ] Credit externally adapted code where applicable and verify every numerical claim against saved evidence.
+- [ ] Keep the final short log at 200-300 words and follow any instructor template.
+- [ ] Submit Li's own `PROCESS_LOG.md` separately as required; this longer tracker is supporting material, not a substitute. Tian submits her own log.

@@ -146,6 +146,8 @@ Suggested remaining daily allocation: Dec 5 **1-2 h**; Dec 6 **5-6 h**; Dec 7 **
 
 Start methods/deployment notes and the contribution record while coding; fill results on Dec 8. Li's own process log must reflect actual work and verification.
 
+✅ A first [individual process-log draft](individual/li/PROCESS_LOG.md) and [ongoing progress record](individual/li/PROGRESS_LOG.md) are saved. The short draft meets the 200-300-word range now; personal review, later contributions and final submission remain ⬜ to do. Tian prepares her own separate log.
+
 | Li prepares | Tian prepares / joint review |
 |---|---|
 | Scientific methods/results, numerical checks, limitations and attack 2-3 evidence | Agent/search/memory/approval methods, harness and attack 1 evidence |
