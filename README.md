@@ -9,6 +9,8 @@ Working plan: `PLAN_FINAL.md` (kept outside this repository for now).
 
 The selected carbon model is **Lindsay-Broido 2010 optimized Tersoff**, using the pinned carbon entry in [`potentials/BNC.tersoff`](potentials/BNC.tersoff). See [potential provenance and usage](potentials/README.md), [scientific method notes](reference-paper/carbon_method_notes.md), and [Li's properties roadmap](docs/PROPERTIES_ROADMAP.md). Energy/relaxation, formation analysis, stress-relaxed strain series and checked reuse are ready. The isolated integration patch connects Tian’s existing graph, store and UI; MD and optional DV variants 2-3 remain unsupported.
 
+**Phase 6 is working:** 212 combined regression tests pass; independent numerical references, matched-memory evaluation and real-file safety probes are ready. New checks used scripted decisions, so live evaluation is still pending Tian’s provider setup in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2). Use [Phase 6 status and commands](docs/PHASE6_STATUS.md) for the real evaluation driver and remaining work.
+
 The current [properties implementation plan](docs/PROPERTIES_IMPLEMENTATION_PLAN.md) gives hour estimates, file/task ownership and Dec 6/7 handoffs, with combined testing on Dec 8 and a Dec 9 finish target.
 
 ## Layout and owners
@@ -27,7 +29,8 @@ The current [properties implementation plan](docs/PROPERTIES_IMPLEMENTATION_PLAN
 | `src/security/` | Path checks, limit enforcement in the runner | Li |
 | `docker/` | Worker image | Li |
 | `reference-paper/` | Paper list, passages and method notes (PDFs stay local) | Tian (papers), Li (method notes) |
-| `evals/` | Task set, harness, attack traces | Shared |
+| `evals/` | Recorded numerical/integration evidence; Tian’s task/attack records in the combined copy | Shared |
+| `integration/` | Combined checkout preparation, real evaluation driver, science criteria and safety probes | Li’s integration work using Tian’s graph/store/UI |
 | `tests/` | Contract and unit tests | Shared |
 
 Changes to `src/contracts/` go in their own reviewed commit and are applied to both feature branches.
@@ -77,8 +80,8 @@ Required by HW4, including line numbers. Fill in from the final code before subm
 | Scientific tools | Small-strain Young's modulus | `src/science/strain.py:81`, `src/science/strain_validation.py:68`, `src/analysis/elasticity.py:17` | `run_strain_series`, `validate_strain`, `analyze_elasticity` | Free transverse/shear stress; 2D/3D units; eight accepted series and retained failed/corrected trials |
 | Scientific reuse | Saved relaxation checked again before new execution | `src/science/reuse.py:55`, `src/worker/job_tools.py:57` | `prepare_reuse`, `submit_job` | Status, identity, hashes, fresh checks; fixed-name copy into the existing sandbox |
 | Integration handoff | Analysis → report/artifacts → durable notebook | `src/worker/agent_tools.py:10`, `integration/tian-phase5.patch` | `analyze_completed` | Tested against Tian `8b00db7` in an isolated copy; pending Tian review/live-model checks |
-| Adversarial Evals | 3 prompt-injection tests | `evals/attacks/` | TODO | Traces and mitigations |
-| Evaluation Harness | Custom task set, full agent vs. one-pass baseline | `evals/tasks.json`, TODO | TODO | Success rate, reference error, tokens, latency |
+| Adversarial Evals | Attacks 2–3 code probes; live review pending | `integration/safety_phase6.py:105` | `run_attack` | Real log/retrieval inputs and recorded outcomes; scripted probes do not establish live-model resistance. Tian owns attack 1 |
+| Evaluation Harness | Candidate 12-task matched comparison plus science repeats | `integration/evaluate_phase6.py:88`, `integration/evaluation/criteria.py:31`, `integration/evaluation/tasks.json:1` | `run_one`, real correction/reference criteria | Driver/reference regressions passed; 32 live scored workflows remain open. Old plan-only diagnostics stay separate |
 | Deployment / Persistence | Local app + Docker worker + SQLite | TODO | TODO | Survives app restart |
 
 ## Attribution

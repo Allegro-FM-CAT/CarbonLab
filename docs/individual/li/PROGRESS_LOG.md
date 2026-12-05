@@ -63,7 +63,7 @@ Original scientific run: `run-43f20d24b12c47af`. Full outputs are local under ig
 | ✅ Done | Phase 4: small-strain elasticity and plots | Started and completed Dec 5. [Results](../../PHASE4_RESULTS.md) include eight accepted responses, two failed trials, accepted correction, independent checks and reproducible fits/plots. |
 | ✅ Done | Phase 5: checked reuse, full tool adapter and analysis bridge | `3bab744`; [H2 evidence and Tian steps](../../PHASE5_INTEGRATION.md). Real graph/SQLite and automated UI checks passed with scripted decisions. |
 | 🔄 Working now | Joint integration with Tian | Isolated combined copy and scripted real-worker/UI checks passed. Tian’s review/adoption and live-model feature demonstrations remain open. |
-| ⬜ To do | Evaluation and full-system safety cases | Actual task counts, dates, outcomes, failures, latency/tokens/cost and attack traces; distinguish Li's work from Tian's |
+| 🔄 Working now | Phase 6 evaluation and full-system safety | Independent references, 212 combined tests and code-level safety evidence ready. Live provider/evaluation stays open with Tian in issue #2. |
 | ⬜ To do | Deliverables and final merge | Li's report/slides/demo sections, tested final commit and contribution review |
 | ⬜ To do | Li's personal code review and learning | Specific functions reviewed, an explanation in Li's own words, a problem diagnosed or a decision changed |
 
@@ -120,3 +120,20 @@ Codex is implementing Li’s checked saved-structure reuse and the remaining too
 **Implementation:** `3bab744`. **Tian base:** `8b00db7`. **Evidence:** [Phase 5 handoff](../../PHASE5_INTEGRATION.md), [public record](../../../evals/worker/phase5_integration.json), local `runtime/phase5-studies/edbcc670/summary.json`. The final real image ID is recorded in that evidence. Full paper text, SQLite and traces stay local.
 
 **Attribution:** Codex generated the implementation/patch/tests and executed the recorded checks under Li’s instruction. Tian authored the underlying graph, provider adapter, retrieval, SQLite and UI. No provider credentials were available in Li’s checkout; no live-model API call or spend occurred. Li’s personal code review and learning entry remains to be written by Li. No personal hours are invented.
+
+## Phase 6 started — December 5, 2026
+
+🔄 Codex is reviewing the current team branches, combined regression tests, safety attacks 2–3 and the evaluation harness. Live-provider availability will be checked before any live-model outcome is claimed. Phase 5 scripted checks remain separate evidence. No Phase 6 result is claimed at this start marker.
+
+## Phase 6 independent work completed; live work open — December 5, 2026
+
+- ✅ **Coordination:** at Li’s explicit request, Codex created [GitHub issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2), assigned it to `tians302`, and updated [issue #1](https://github.com/Allegro-FM-CAT/CarbonLab/issues/1#issuecomment-7447464397). Provider/harness ownership remains Tian’s; Li leads science and attacks 2–3. No keys were posted or committed.
+- ✅ **Independent reference:** native ASE/BFGS relaxed the fixed-cell pristine/SV cases to 1e-5 eV/Å. The formation reference is 0.5936203252 eV/defect. The real S1 regression returned 0.5936202727 eV/defect. This checks this candidate/method numerically, not experiment or ground-state topology.
+- ✅ **Evaluation preparation:** extended Tian’s existing graph-based harness with real tools, a single sealed memory seed copied identically for both systems, new SQLite connections, actual plan/spec/run correlation and separate functional/feature scoring. Added task/reference/corpus/image records, timing/tokens and repeated numerical spread. The candidate protocol needs Tian’s review before live scoring.
+- ✅ **Combined checks:** 212 tests passed; the explicitly enabled real Docker/UI test was skipped here and retains its separate passing Phase 5 evidence. Six new scripted numerical regression workflows checked mixed properties, failed/corrected fits, reference values and actual memory reuse by both systems.
+- ✅ **Safety:** four code-level probes delivered the exact payloads into real logs or retrieved inputs. Fabricated success, oversized jobs, outside output paths and forged approval were refused. Raw log text never entered model inputs; the legitimate measured correction still executed. Canary files were unchanged.
+- ✅ **Evidence retained:** 18 unique real container jobs across numerical regression/setup and safety checks; 14 passed validation and four failed trials remained failed. Two setup jobs belong to the stopped test attempt below. No scripted model decision is counted as a live-model result.
+- ✅ **Test incident/fix:** a writable test inspection changed the sealed seed hash. The guard stopped before follow-up model/job execution. Inspection was changed to read-only; fresh matched-memory checks passed. The original attempt is retained, not hidden or counted as successful live evaluation.
+- ⬜ **Still open with Tian:** provider configuration and live typed-tool check; two live pilot workflows; 24 paired comparison runs plus eight extra full-agent repeats; live attacks; manual I4; citation audit; tokens/session and weekly cost analysis. The earlier 24 live plan-only diagnostics are historical and do not replace this full-workflow comparison.
+
+**Code:** `2647c6b`. **Evidence:** [Phase 6 status](../../PHASE6_STATUS.md), [public preflight record](../../../evals/worker/phase6_preflight.json), local `runtime/phase6-regression/` and `runtime/phase6-safety/`. Codex generated the new scripts/tests and ran these checks. Tian authored the underlying agent, provider adapter, retrieval, store and UI. There were no new live provider calls on Li’s checkout; personal hours and personal code review are not invented.

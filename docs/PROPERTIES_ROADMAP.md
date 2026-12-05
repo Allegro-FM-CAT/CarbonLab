@@ -11,7 +11,8 @@ Status legend: ✅ **Done** · 🔄 **Working now** · ⬜ **To do**.
 - ✅ **Done:** Phase 3 — SV/two DV candidates, relaxation, formation energies and a 6×6 SV size check. Eight actual container jobs and the then-current 55 tests passed. [Measured results and limitations](PHASE3_RESULTS.md) distinguish local candidates from verified reconstructed defects.
 - ✅ **Done:** Phase 4 — eight accepted directional Young's moduli, two retained failed trials, independent ASE checks and fit/correction plots. All 69 automated tests pass. [Results and handoff](PHASE4_RESULTS.md).
 - ✅ **Done:** Phase 5 — checked structure reuse, five real tool operations, analysis/report bridge and combined real-worker tests. [H2 handoff](PHASE5_INTEGRATION.md). Scripted decisions were used; Tian’s live-model review remains open.
-- ⬜ **To do:** combined agent correction/testing, evaluation, merge and deliverables.
+- 🔄 **Working now:** Phase 6 — 212 combined tests, independent references, real numerical regressions and code-level safety probes are ready. Tian owns provider readiness/live evaluation in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2). [Status and commands](PHASE6_STATUS.md).
+- ⬜ **To do:** final merge and deliverables.
 
 The detailed plan has phase status labels and task checkboxes; update them as implementation progresses.
 
