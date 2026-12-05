@@ -1,8 +1,9 @@
-"""Trusted fixed-template LAMMPS calculations for the Phase 2 pristine pilot."""
+"""Trusted fixed-template LAMMPS energy/relaxation of graphene vacancy candidates."""
 
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import shutil
 import subprocess
 
@@ -15,7 +16,7 @@ from ase.io.lammpsdata import write_lammps_data
 from src.contracts import limits
 from src.contracts.schemas import CalcType, Defect, RULES_VERSION, SimulationSpec
 from src.science.potential import load_carbon_potential
-from src.science.structures import build_pristine_graphene
+from src.science.structures import EQUILIBRIUM_LATTICE_A, build_graphene_candidate
 
 VACUUM_PADDING_A = 10.0
 DISPLACEMENT_STD_A = 0.02
@@ -24,37 +25,52 @@ DISPLACEMENT_STD_A = 0.02
 def check_supported(spec: SimulationSpec) -> None:
     if spec.rules_version != RULES_VERSION:
         raise ValueError("Unsupported scientific rules version")
-    if spec.calc_type not in (CalcType.energy, CalcType.relax) or spec.defect != Defect.none:
-        raise ValueError("Phase 2 supports pristine energy/relaxation only")
+    if spec.calc_type not in (CalcType.energy, CalcType.relax):
+        raise ValueError("Phase 3 supports energy/relaxation only")
+    if spec.defect != Defect.none:
+        count = limits.ATOMS_PER_CELL[spec.cell_shape] * int(np.prod(spec.supercell))
+        if count < 32 or min(spec.supercell) < 3:
+            raise ValueError("Vacancy candidates need at least 32 parent atoms and three repeats per direction")
+        if spec.defect == Defect.divacancy and spec.divacancy_variant not in (0, 1):
+            raise ValueError("Implemented divacancy candidates are variants 0 and 1")
     if spec.input_structure_run_id is not None:
         raise ValueError("Structure reuse awaits the scientific reuse checks")
     if spec.strain is not None or spec.md is not None:
-        raise ValueError("Strain and MD are not implemented in Phase 2")
+        raise ValueError("Strain and MD are not implemented in Phase 3")
     if spec.calc_type == CalcType.energy and spec.relax is not None:
         raise ValueError("Use calc_type=relax to request relaxation")
     if spec.relax and spec.relax.relax_cell and spec.relax.minimizer == "fire":
         raise ValueError("LAMMPS FIRE does not support box relaxation; use cg or sd")
 
 
-def _save_snapshot(directory: Path, name: str, prism: Prism, energy: float, pressure: np.ndarray) -> None:
+def _save_snapshot(directory: Path, name: str, prism: Prism, energy: float, pressure: np.ndarray,
+                   parent_indices: np.ndarray) -> None:
     atoms = read(directory / f"{name}.dump", format="lammps-dump-text", specorder=["C"], prismobj=prism)
     forces = atoms.get_forces()
+    atoms.new_array("parent_index", parent_indices.copy())
     atoms.calc = SinglePointCalculator(atoms, energy=energy, forces=forces)
     np.savez(directory / f"{name}.npz", energy_eV=np.array(energy), forces_eV_per_A=forces,
              positions_A=atoms.positions, cell_A=atoms.cell.array, atomic_numbers=atoms.numbers,
-             pressure_bar=pressure)
+             pressure_bar=pressure, parent_index=parent_indices)
     write(directory / f"{name}.extxyz", atoms)
 
 
-def run_pristine(spec: SimulationSpec, directory: Path) -> dict:
+def run_graphene(spec: SimulationSpec, directory: Path) -> dict:
     """Called by the restricted worker; not an LLM-accessible host-execution API."""
     check_supported(spec)
     potential = load_carbon_potential(spec.potential_id)
     executable = shutil.which("lmp") or shutil.which("lmp_serial")
     if executable is None:
         raise RuntimeError("LAMMPS is missing from the worker")
-    lattice = 2.46 if spec.calc_type == CalcType.relax else 2.492
-    atoms = build_pristine_graphene(spec.cell_shape, spec.supercell, lattice, VACUUM_PADDING_A)
+    variable_cell = bool(spec.relax and spec.relax.relax_cell)
+    lattice = 2.46 if variable_cell else EQUILIBRIUM_LATTICE_A
+    atoms = build_graphene_candidate(spec.cell_shape, spec.supercell, spec.defect,
+                                     spec.divacancy_variant, lattice, VACUUM_PADDING_A)
+    construction = atoms.info["construction"]
+    (directory / "candidate.json").write_text(json.dumps(construction, indent=2) + "\n")
+    cell_policy = "fixed_pristine_lattice"
+    if variable_cell:
+        cell_policy = "isotropic_xy" if spec.defect == Defect.none else "full_xy"
     if spec.calc_type == CalcType.relax:
         rng = np.random.default_rng(spec.seed % 2**32)
         displacements = rng.normal(0.0, DISPLACEMENT_STD_A, (len(atoms), 3))
@@ -62,7 +78,7 @@ def run_pristine(spec: SimulationSpec, directory: Path) -> dict:
         atoms.wrap()
     prism = Prism(atoms.cell.array, pbc=atoms.pbc)
     write_lammps_data(directory / "atoms.data", atoms, specorder=["C"], masses=True,
-                      units="metal", atom_style="atomic", prismobj=prism)
+                      units="metal", atom_style="atomic", prismobj=prism, force_skew=cell_policy == "full_xy")
     shutil.copy2(potential.path, directory / "BNC.tersoff")
     commands = ['''units metal
 atom_style atomic
@@ -83,7 +99,10 @@ write_dump all custom initial.dump id type x y z fx fy fz modify sort id format 
         settings = spec.relax
         assert settings is not None
         if settings.relax_cell:
-            commands.append("fix cell all box/relax x 0.0 y 0.0 couple xy vmax 0.001\n")
+            # Full xy stress relaxation for an anisotropic defect; z and vacuum remain fixed.
+            # Syntax: https://docs.lammps.org/fix_box_relax.html
+            keywords = "x 0.0 y 0.0 couple xy" if cell_policy == "isotropic_xy" else "x 0.0 y 0.0 xy 0.0 couple none"
+            commands.append(f"fix cell all box/relax {keywords} vmax 0.001\n")
         commands.append(f"min_style {settings.minimizer}\nmin_modify dmax 0.1\n")
         commands.append(f"minimize 0.0 {settings.force_tolerance_eV_per_A:.17g} "
                         f"{settings.max_iterations} {settings.max_iterations * 20}\n")
@@ -104,14 +123,16 @@ write_dump all custom final.dump id type x y z fx fy fz modify sort id format fl
     after = np.loadtxt(directory / "final.scalars", ndmin=1)
     if before.shape != (4,) or after.shape != (5,) or not (np.isfinite(before).all() and np.isfinite(after).all()):
         raise ValueError("Missing or non-finite structured LAMMPS output")
-    _save_snapshot(directory, "initial", prism, float(before[0]), before[1:4])
-    _save_snapshot(directory, "final", prism, float(after[0]), after[1:4])
+    _save_snapshot(directory, "initial", prism, float(before[0]), before[1:4], atoms.arrays["parent_index"])
+    _save_snapshot(directory, "final", prism, float(after[0]), after[1:4], atoms.arrays["parent_index"])
     iterations = int(after[4])
     if spec.relax and iterations > spec.relax.max_iterations:
         raise ValueError("LAMMPS exceeded the approved iteration limit")
     version = next((s.strip() for s in (directory / "screen.txt").read_text().splitlines()
                     if s.startswith("LAMMPS (")), "unknown")
-    return {"potential_sha256": potential.sha256, "lammps_version": version,
+    return {"format_version": "phase3.1", "method_version": "graphene-vacancies-v1",
+            "construction": construction, "cell_policy": cell_policy,
+            "potential_sha256": potential.sha256, "lammps_version": version,
             "iterations": iterations, "initial_lattice_constant_A": lattice,
             "initial_displacement_std_A": DISPLACEMENT_STD_A if spec.calc_type == CalcType.relax else 0.0,
             "vacuum_padding_A": VACUUM_PADDING_A}

@@ -13,7 +13,7 @@ from src.contracts.schemas import (
 )
 from src.memory.store import ExperimentStore
 from src.science.relax import check_supported
-from src.science.validation import validate_pristine
+from src.science.validation import validate_graphene
 from src.security.paths import output_file, run_directory
 from src.worker.runner import DockerRunner
 
@@ -70,13 +70,14 @@ class PhysicsJobTools:
             spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
             if spec is None:
                 raise ValueError("Saved plan/spec is unavailable for validation")
-            observation = validate_pristine(run_id, spec, directory)
+            observation = validate_graphene(run_id, spec, directory)
         self.store.save_validation(observation)
         if job.status == "succeeded":
             status = "passed" if observation.passed else "failed"
             for name, kind in [("initial.extxyz", "structure"), ("final.extxyz", "structure"),
                                ("initial.npz", "data"), ("final.npz", "data"), ("result.json", "data"),
-                               ("execution.json", "data"), ("log.lammps", "log"), ("in.lammps", "data")]:
+                               ("execution.json", "data"), ("candidate.json", "data"),
+                               ("log.lammps", "log"), ("in.lammps", "data")]:
                 try:
                     path = output_file(directory, name, required=False)
                 except ValueError:
@@ -89,3 +90,9 @@ class PhysicsJobTools:
                         units={"energy": "eV", "length": "angstrom", "force": "eV/angstrom"},
                     ))
         return observation
+
+    def analyze_result(self, run_ids: list[str]) -> list[Artifact]:
+        """Formation energies and plots from explicitly supplied, checked reference/defect runs."""
+        from src.analysis.energies import analyze_formation_energies
+
+        return analyze_formation_energies(run_ids, self.store, self.runner.runtime_root)

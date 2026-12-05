@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 
 from src.contracts import limits
 from src.contracts.schemas import SimulationSpec
+from src.science.structures import CandidateMetadata
 
 
 class IsolationEvidence(BaseModel):
@@ -31,7 +32,7 @@ class IsolationEvidence(BaseModel):
 
 class WorkerResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    format_version: Literal["phase2.1"] = "phase2.1"
+    format_version: Literal["phase2.1", "phase3.1"] = "phase2.1"
     status: Literal["completed"] = "completed"
     spec: SimulationSpec
     potential_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
@@ -44,3 +45,6 @@ class WorkerResult(BaseModel):
     iterations: int = Field(ge=0, le=limits.MAX_RELAX_ITERATIONS)
     wall_seconds: FiniteFloat = Field(ge=0)
     isolation: IsolationEvidence
+    construction: CandidateMetadata | None = None
+    method_version: Literal["graphene-vacancies-v1"] | None = None
+    cell_policy: Literal["fixed_pristine_lattice", "isotropic_xy", "full_xy"] | None = None
