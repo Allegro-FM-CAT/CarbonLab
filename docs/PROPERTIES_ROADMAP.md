@@ -7,9 +7,10 @@ Working target: finish code and integration by December 8, merge and finish the 
 Status legend: ✅ **Done** · 🔄 **Working now** · ⬜ **To do**.
 
 - ✅ **Done:** potential/source preparation, store-interface sync, geometry builders, pristine reference and numerical checks.
-- ✅ **Done:** Phase 2 — Docker worker and store adapter; the actual restricted 32-atom relaxation passed all seven checks, and 36 automated tests pass. Li uses Colima's Docker Engine while Docker Desktop remains closed after its helper warning.
-- ⬜ **Next:** Phase 3 — defect structures, relaxation and formation energies. Pristine relaxation and its saved numerical outputs are already implemented.
-- ⬜ **To do:** elasticity, full verifier/analysis, combined testing, evaluation, merge and deliverables.
+- ✅ **Done:** Phase 2 — restricted Docker worker and store adapter, with a real pristine pilot. Li uses Colima and standalone CLI plugins; Docker Desktop/helpers were removed.
+- ✅ **Done:** Phase 3 — SV/two DV candidates, relaxation, formation energies and a 6×6 SV size check. Eight actual container jobs and 55 automated tests pass. [Measured results and limitations](PHASE3_RESULTS.md) distinguish local candidates from verified reconstructed defects.
+- ⬜ **Next:** Phase 4 — small-strain elasticity.
+- ⬜ **To do:** remaining verifier/reuse/analysis integration, combined testing, evaluation, merge and deliverables.
 
 The detailed plan has phase status labels and task checkboxes; update them as implementation progresses.
 

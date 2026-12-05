@@ -1,25 +1,28 @@
 # Restricted worker (owner: Li)
 
-Phase 2 supports **pristine graphene energy and relaxation**, including CG/SD in-plane cell relaxation. FIRE is supported for fixed-cell atomic relaxation only. Defects, strain/MD and saved-structure reuse are rejected until their scientific tools/checks are implemented.
+Phase 3 supports **pristine, single-vacancy and two divacancy-candidate energy/relaxation tools**, plus checked formation-energy analysis on the host. DV 0 is an unseeded adjacent missing pair; DV 1 uses the same pair with a local bond-closure seed. Their final ring topologies are not assumed. CG/SD support in-plane cell relaxation; FIRE supports fixed-cell atomic relaxation only. Strain/MD, DV variants 2-3 and saved-structure reuse remain rejected.
 
-**Verification checkpoint (Dec 5):** the Linux ARM64 image built successfully and the actual restricted-container relaxation passed all seven checks. The 32-atom cell converged in 54 iterations to a maximum force of 0.002343 eV/Å, below the requested 0.01 eV/Å. All 36 automated tests pass. An additional real container rejected an unknown `shell` input field before creating LAMMPS input. See the [H1 handoff](../docs/PHASE2_HANDOFF.md) and [recorded smoke-check evidence](../evals/worker/phase2_smoke.json).
+**Current checkpoint (Dec 5):** six formation-study jobs and two separate variable-cell method checks passed in the restricted Linux ARM64 worker. All **55 automated tests** pass. [Phase 3 results](../docs/PHASE3_RESULTS.md) include the measured energies, size sensitivity, JSON/CSV/plot, independent ASE comparison and scientific limitations. Numerical pass status is not experimental-accuracy validation. The [original H1 pilot](../docs/PHASE2_HANDOFF.md) and [Phase 2 smoke evidence](../evals/worker/phase2_smoke.json), including unknown-input rejection, remain historical records.
 
-Li's Mac uses **Colima with Docker Engine**, with context `colima-carbonlab`. Docker Desktop 4.94.0 still triggers a macOS `com.docker.vmnetd` warning and can remain closed. The downloaded app/helper passed signature checks, but no cause for the alert is assumed. No macOS security protection was disabled.
+Li's Mac uses **Colima with Docker Engine**, context `colima-carbonlab`. After a persistent `com.docker.vmnetd` warning, Docker Desktop and its active helpers were removed. The standalone Homebrew CLI, build plugin and keychain helper work independently; Colima data and images were preserved. No macOS security protection was disabled.
 
 ## Build and run
 
 Start your Docker runtime, then from the repository root with the project environment activated:
 
 ```bash
-docker build -f docker/Dockerfile -t carbonlab-worker:phase2 .
-python -m src.worker.pilot
+python -m pip install -r requirements.txt -r requirements-physics.txt
+docker build -f docker/Dockerfile -t carbonlab-worker:phase3 .
+python -m src.worker.defect_study
 ```
+
+The host needs the physics packages too: its validator uses ASE/SciPy and its analysis uses NumPy/Matplotlib. The numerical job itself runs inside the image. The study command runs six bounded fixed-cell jobs: 4×4 pristine/SV/DV 0/DV 1 and 6×6 pristine/SV. It produces formation-energy artifacts only after every selected run passes. `python -m src.worker.pilot` remains available for the one-job pristine regression. Both are explicitly invoked development harnesses using `InMemoryStore`, not UI approval or persistent-memory demonstrations. Their actual numerical files persist under `runtime/runs/`; the study manifest is under `runtime/defect-studies/`.
 
 The worker requires a Linux Docker runtime exposing cgroup v2 CPU/memory limits. The entry point refuses execution if its isolation checks fail. The tested image uses Python 3.12.14, Debian Bookworm LAMMPS (29 Sep 2021, Update 2), and the pinned Python packages in `requirements-physics.txt` and `docker/requirements-worker.txt`. Host LAMMPS is not required for container jobs. The Debian LAMMPS package is not version-pinned; each run records the actual backend version and immutable local image ID. Rebuilding later can produce a different image.
 
 ### Li's Mac: start the Colima runtime
 
-Colima and the Docker CLI are already installed. On another Mac, install them with `brew install colima docker`. From the repository root:
+Colima and the standalone CLI/plugins are already configured on Li's Mac. On another Apple Silicon Mac, install `colima`, `docker`, `docker-buildx` and `docker-credential-helper` with Homebrew. For Homebrew's build plugin, include `/opt/homebrew/lib/docker/cli-plugins` in the existing Docker config's `cliPluginsExtraDirs`; the standalone Mac credential helper is `osxkeychain`. Then, from the repository root:
 
 ```bash
 mkdir -p runtime/runs
@@ -35,7 +38,7 @@ The project VM shares only `runtime/runs`; each calculation container receives o
 
 On a Mac using Docker Desktop instead, its bundled CLI is `/Applications/Docker.app/Contents/Resources/bin/docker`. The runner also checks that location and the user's `.docker/bin/docker` if `docker` is missing from PATH.
 
-The pilot is the one explicitly authorized job requested by Li in Codex: 32 pristine atoms, seed 42, CG with cell relaxation, 500 iterations and a 0.01 eV/Å maximum-force criterion. It prints the approved settings first. This is not a demonstration of the Streamlit approval screen. The pilot uses `InMemoryStore` as its controller stand-in; the numerical files are real and persist under `runtime/runs/`.
+The command-line harnesses print their explicitly requested numerical plans first. The production agent must use its own reviewed plan and user approval; do not copy the harness's test-plan setup into the app's approval flow.
 
 ## Execution restrictions
 
@@ -70,6 +73,6 @@ jobs = PhysicsJobTools(store)
 # On Tian's branch: toolbox = Toolbox(search=paper_index, jobs=jobs)
 ```
 
-The object supplies `submit_job(spec)`, `get_job(run_id)` and `validate_result(run_id)`, and saves its `Job`, validation and artifacts through `ExperimentStore`. Tian's durable SQLite store can replace the test stand-in. Keep fake and real database modes separate when wiring the UI.
+The object supplies `submit_job(spec)`, `get_job(run_id)`, `validate_result(run_id)` and now `analyze_result(run_ids)`. Analysis needs explicit matching pristine references in the supplied run list. It verifies saved-file hashes and compatible calculation conditions before writing per-defect JSON, a comparison JSON/CSV and the plot. All jobs, checks and artifacts go through `ExperimentStore`. Tian's durable SQLite store can replace the test stand-in. Keep fake and real database modes separate when wiring the UI.
 
-The pilot starts relaxation from a recorded 2.46 Å lattice and deterministic 0.02 Å coordinate perturbations. These are explicit implementation defaults, not parameters attributed to the paper. Vacuum padding is fixed at 10 Å on each side. Residual in-plane stress uses the actual cell height to convert LAMMPS pressure to 2D force/length; it does not define a 3D graphene thickness.
+Variable-cell jobs start at the recorded 2.46 Å lattice; fixed-cell jobs use the numerical reference minimum 2.49204894 Å. Relaxation uses deterministic 0.02 Å coordinate perturbations. These are implementation defaults, not parameters attributed to the paper. The 20 Å cell height stays fixed. Residual in-plane stress uses that cell height to convert LAMMPS pressure to 2D force/length; it does not define a 3D graphene thickness. Fixed-cell formation comparisons intentionally retain stress, while requested variable-cell runs must pass the residual-stress check.

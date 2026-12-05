@@ -31,6 +31,7 @@ All entries below are dated **December 5, 2026**. No personal working hours are 
 | ✅ Done | Reviewed Tian's issue #1 fixes; applied her isolated shared `memory` provenance commit and tested both branches separately. | Tian `d71c534` applied as Li `827ed1b`; [review notes](../../ISSUE1_REVIEW.md) | Tian authored the fix. Codex reviewed/synced it and ran 42 Li tests and 137 agent-branch tests. Erratum indexing on Tian's machine and Lee page cleanup remain open. |
 | ✅ Done | Updated the GitHub issue checklist and sent Tian the review/real-worker handoff for follow-up. | [Issue #1 update tagging Tian](https://github.com/Allegro-FM-CAT/CarbonLab/issues/1#issuecomment-7446078941) | At Li's request, Codex posted the verified results and five remaining paper/worker tasks. This records the handoff, not completion of Tian's open tasks. |
 | ✅ Done | Made the Docker CLI independent of Desktop using standalone Homebrew build/keychain plugins; verified Desktop app/helpers were removed and Colima still responded. | Worker Dockerfile build check passed; Colima Engine `29.5.2`; Desktop helper services and active binaries absent | Codex prepared configuration backups and a targeted helper cleanup script. The administrator step required Li's Mac password. Colima data and the worker image were preserved. |
+| ✅ Done | Completed Phase 3: recorded vacancy candidates, extended relaxation/checks, added formation-energy analysis and produced the selected size comparison and plot. | Implementation `dc2c1cb`; [results and run IDs](../../PHASE3_RESULTS.md); [measured evidence](../../../evals/worker/phase3_defects.json) | At Li's request, Codex generated the code/tests and executed six formation-study jobs plus two cell diagnostics. All passed; 55 automated tests passed. Independent ASE checks reproduced all six main final geometries' energies/forces. |
 
 ## Verification recorded so far
 
@@ -44,14 +45,17 @@ All entries below are dated **December 5, 2026**. No personal working hours are 
 | Real container input rejection | Unknown `shell` field rejected; exit code 2; calculation did not start | Container input boundary works for this probe; not the required three full-agent injection evaluations. |
 | Automated tests | 36 passed after Phase 2 | Includes authorization, paths, runner lifecycle and numeric validation. Fixtures are not real experimental results. |
 | Tests after shared-format sync | 42 Li tests and 137 Tian-branch tests passed separately | Compatibility review; not a merged real-worker agent workflow. |
+| Phase 3 formation energies | SV 4×4: `0.593620 eV`; DV 0: `0.885572 eV`; DV 1: `10.886207 eV`; SV 6×6: `0.545223 eV` | eV per defect, matching fixed-cell pristine references. Bare candidates retain dangling bonds. No ring labels or experimental-accuracy claim. |
+| Phase 3 size and implementation checks | SV size change `-0.048397 eV`; maximum native ASE/LAMMPS difference `2.28e-13 eV` and `3.04e-13 eV/angstrom` | One size check is not proof of convergence. Agreement checks the implementations, not physical defect-energy accuracy. |
+| Phase 3 tests and cell diagnostics | 55 automated tests pass; two additional primitive/rectangular variable-cell jobs pass | Includes parent-map, hash-integrity and reference-compatibility tests. The cell diagnostics are excluded from fixed-cell formation energies. |
 
 Original scientific run: `run-43f20d24b12c47af`. Full outputs are local under ignored `runtime/runs/`; the committed smoke-check record includes metadata, checks and output hashes. The pilot uses `InMemoryStore` for controller testing. Neither a Streamlit approval demonstration nor durable experiment recall is claimed.
 
-## Work still to record
+## Phase tracker and remaining evidence
 
 | Status | Next contribution | Evidence to add after completion |
 |---|---|---|
-| ⬜ To do | Phase 3: vacancy/divacancy candidates, relaxation and formation energies; selected larger-cell comparison | Commit, run IDs, compatible reference run, measured results and topology/size limitations |
+| ✅ Done | Phase 3: vacancy/divacancy candidates, relaxation and formation energies; selected larger-cell comparison | Started and completed Dec 5. [Results](../../PHASE3_RESULTS.md) include actual run IDs, measured values, reference conditions and topology/model limitations. |
 | ⬜ To do | Phase 4: small-strain elasticity and plots | Actual strain arrays, boundary conditions, fit checks, 2D modulus and stated 3D thickness convention |
 | ⬜ To do | Phase 5: complete checks, saved-structure reuse and analysis | Real failure/correction data, allowed corrections and artifacts |
 | ⬜ To do | Joint integration with Tian | What Li connected/debugged/reviewed, combined-test commit, real UI/store traces |

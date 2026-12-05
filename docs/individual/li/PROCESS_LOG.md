@@ -6,7 +6,7 @@
 
 ## Contribution and development
 
-I am responsible for CarbonLab's scientific tools, restricted simulation worker, result checks and analysis. So far, my branch contains carbon-paper method notes, the Lindsay-Broido 2010 potential with recorded provenance, graphene builders, numerical reference checks and a real pristine-relaxation tool. I also coordinated the store interface and prepared connection instructions for Tian's agent workflow.
+I am responsible for CarbonLab's scientific tools, restricted worker, result checks and analysis. My branch contains carbon-paper method notes, the pinned Lindsay-Broido potential, pristine/vacancy builders, relaxation tools and formation-energy analysis. I coordinated shared interfaces and prepared Tian's tool-connection instructions.
 
 ## AI tools and attribution
 
@@ -14,6 +14,6 @@ I used OpenAI Codex to help review requirements, organize implementation, genera
 
 ## Verification and learning
 
-Checks executed in my development environment include force finite differences, native ASE versus LAMMPS comparisons, 42 automated tests and an actual restricted-container relaxation. The 32-atom pilot converged in 54 iterations to 0.00234 eV/angstrom maximum force, passing all seven scientific/isolation checks. A separate container rejected an unsupported command field before calculation. Docker Desktop's helper warning led to using Colima's Docker Engine with macOS protections enabled.
+Checks executed in my environment include force finite differences, ASE/LAMMPS comparisons, 55 automated tests and eight real restricted-container Phase 3 jobs. Six jobs produced pristine, single-vacancy and two divacancy-candidate results, including a larger-cell comparison; two checked variable-cell relaxation. All passed their numerical/isolation checks. Formation energies retain reference run IDs and file hashes. Independent ASE reproduced the six final energies/forces to approximately 3e-13 in their respective units. Bare candidates retained dangling bonds, so I do not claim verified ground-state reconstructions or experimental accuracy. Docker Desktop's warning led to Colima with macOS protections enabled.
 
-A central lesson illustrated by this work is that a consistent software environment, restricted execution and scientifically valid results require separate checks. Literature agreement also differs from numerical correctness. I still need to review the generated code personally, complete defects and elasticity, participate in combined testing, and update this account with my own learning and final evaluation evidence.
+A central lesson illustrated here is that software consistency, restricted execution and numerical correctness require separate checks; they do not establish physical accuracy. I still need to review the generated code personally, complete elasticity, participate in combined testing, and update this account with my own learning and final evaluation evidence.

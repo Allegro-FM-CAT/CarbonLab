@@ -1,6 +1,6 @@
 # Carbon paper method notes - Li
 
-Updated December 5, 2026. Li and Tian's project uses **Lindsay-Broido 2010 optimized Tersoff** for all core carbon calculations. The source summaries below report literature values. CarbonLab's measured Phase 2 results are recorded separately in the linked handoff. Page references use the locally saved PDF edition.
+Updated December 5, 2026. Li and Tian's project uses **Lindsay-Broido 2010 optimized Tersoff** for all core carbon calculations. The source summaries below report literature values. CarbonLab's measured Phase 2/3 results are recorded separately in the handoff/results links. Page references use the locally saved PDF edition.
 
 ## Selected potential
 
@@ -15,7 +15,7 @@ Updated December 5, 2026. Li and Tian's project uses **Lindsay-Broido 2010 optim
 | Units | LAMMPS `metal`: energy eV, length Å, time ps |
 | Provenance | Exact upstream revision and SHA-256 in [`../potentials/provenance.json`](../potentials/provenance.json) |
 
-The Phase 2 worker loads this file and records its hash, backend version and image ID for each run. Pristine energy/relaxation is implemented; defect and strain tools remain next. See [the properties roadmap](../docs/PROPERTIES_ROADMAP.md).
+The worker loads this file and records its hash, backend version and image ID for each run. Pristine/SV/two-DV energy and relaxation plus formation analysis are implemented; strain tools remain next. See [the properties roadmap](../docs/PROPERTIES_ROADMAP.md).
 
 ## What each source supports
 
@@ -72,4 +72,6 @@ Tian can use `carbon_evidence.json` immediately as starter source evidence and e
 
 Phase 2 is complete: the actual restricted worker relaxed 32 pristine atoms in 54 iterations, with a final maximum force of 0.002343 eV/Å against a requested 0.01 eV/Å. The measured lattice constant is 2.49205074 Å and energy is -7.97770183 eV/atom. These are CarbonLab results, not paper values. Native ASE independently reproduced the container geometry's energy/forces to within 3e-13 in the corresponding units. Full settings, versions and checks are in [the H1 handoff](../docs/PHASE2_HANDOFF.md).
 
-The pilot starts at lattice constant 2.46 Å with seeded 0.02 Å coordinate perturbations and fixed 20 Å cell height. These are implementation defaults, not settings attributed to a paper. Its residual-stress criterion is a provisional 0.05 N/m. Review/freeze the numerical tolerances before evaluation. Next, extend the same worker to defect energetics and strain calculations; Tian can connect the pristine job tools in parallel. The detailed order and responsibilities are in [the roadmap](../docs/PROPERTIES_ROADMAP.md).
+The pilot starts at lattice constant 2.46 Å with seeded 0.02 Å coordinate perturbations and fixed 20 Å cell height. These are implementation defaults, not settings attributed to a paper. Its residual-stress criterion is a provisional 0.05 N/m. Review/freeze the numerical tolerances before evaluation. The detailed order and responsibilities are in [the roadmap](../docs/PROPERTIES_ROADMAP.md).
+
+**Phase 3 update:** the [vacancy study](../docs/PHASE3_RESULTS.md) is complete. Fixed-cell comparisons use the recorded numerical lattice minimum 2.49204894 Å and compatible pristine references. SV formation energies are 0.593620 eV (4×4) and 0.545223 eV (6×6). The two DV starting candidates give 0.885572 and 10.886207 eV. The unseeded candidates retain three/four two-coordinate atoms; no reconstructed ring labels are assigned. These are measured local candidate states, not replacements for Banhart's reconstructed-defect values. Independent ASE reproduces the actual LAMMPS final energies/forces, but physical defect-energy accuracy remains unestablished. Do not adjust the potential or numerical criteria to force agreement with the review ranges. Elasticity is next.
