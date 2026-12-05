@@ -25,8 +25,8 @@ DISPLACEMENT_STD_A = 0.02
 def check_supported(spec: SimulationSpec) -> None:
     if spec.rules_version != RULES_VERSION:
         raise ValueError("Unsupported scientific rules version")
-    if spec.calc_type not in (CalcType.energy, CalcType.relax):
-        raise ValueError("Phase 3 supports energy/relaxation only")
+    if spec.calc_type not in (CalcType.energy, CalcType.relax, CalcType.strain_energy):
+        raise ValueError("Supported calculations are energy, relaxation and strain energy")
     if spec.defect != Defect.none:
         count = limits.ATOMS_PER_CELL[spec.cell_shape] * int(np.prod(spec.supercell))
         if count < 32 or min(spec.supercell) < 3:
@@ -35,8 +35,11 @@ def check_supported(spec: SimulationSpec) -> None:
             raise ValueError("Implemented divacancy candidates are variants 0 and 1")
     if spec.input_structure_run_id is not None:
         raise ValueError("Structure reuse awaits the scientific reuse checks")
-    if spec.strain is not None or spec.md is not None:
-        raise ValueError("Strain and MD are not implemented in Phase 3")
+    if spec.md is not None or (spec.strain is not None and spec.calc_type != CalcType.strain_energy):
+        raise ValueError("MD is unsupported; strain settings are only valid for strain_energy")
+    if spec.calc_type == CalcType.strain_energy:
+        if spec.cell_shape != "rectangular" or not spec.relax or not spec.relax.relax_cell:
+            raise ValueError("Young's modulus requires a rectangular parent and relaxed reference/lateral stress")
     if spec.calc_type == CalcType.energy and spec.relax is not None:
         raise ValueError("Use calc_type=relax to request relaxation")
     if spec.relax and spec.relax.relax_cell and spec.relax.minimizer == "fire":
@@ -58,6 +61,8 @@ def _save_snapshot(directory: Path, name: str, prism: Prism, energy: float, pres
 def run_graphene(spec: SimulationSpec, directory: Path) -> dict:
     """Called by the restricted worker; not an LLM-accessible host-execution API."""
     check_supported(spec)
+    if spec.calc_type == CalcType.strain_energy:
+        raise ValueError("Strain energy uses the dedicated bounded strain-series worker")
     potential = load_carbon_potential(spec.potential_id)
     executable = shutil.which("lmp") or shutil.which("lmp_serial")
     if executable is None:

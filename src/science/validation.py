@@ -71,16 +71,21 @@ def validate_graphene(run_id: str, spec: SimulationSpec, directory: Path) -> Val
             raise ValueError("Worker result does not match the approved calculation")
         if meta.potential_sha256 != load_carbon_potential(spec.potential_id).sha256:
             raise ValueError("Worker used a different potential file")
+        if spec.relax and meta.iterations > spec.relax.max_iterations:
+            raise ValueError("Reference exceeded the approved iteration limit")
+        if (meta.format_version == "phase4.1") != (spec.calc_type == CalcType.strain_energy):
+            raise ValueError("Result format does not match the calculation type")
         parent_count = limits.ATOMS_PER_CELL[spec.cell_shape] * int(np.prod(spec.supercell))
         removed_count = {"none": 0, "single_vacancy": 1, "divacancy": 2}[spec.defect.value]
         count = parent_count - removed_count
         before = load_snapshot(directory, "initial", count)
         after = load_snapshot(directory, "final", count)
-        if meta.format_version == "phase3.1":
+        if meta.format_version in ("phase3.1", "phase4.1"):
             expected_atoms = build_graphene_candidate(spec.cell_shape, spec.supercell, spec.defect,
                                                       spec.divacancy_variant, meta.initial_lattice_constant_A,
                                                       meta.vacuum_padding_A)
-            if (meta.construction is None or meta.method_version != "graphene-vacancies-v1"
+            expected_method = "graphene-strain-v1" if spec.calc_type == CalcType.strain_energy else "graphene-vacancies-v1"
+            if (meta.construction is None or meta.method_version != expected_method
                     or meta.construction.model_dump(mode="json") != expected_atoms.info["construction"]):
                 raise ValueError("Candidate metadata does not match the requested vacancy construction")
             for snapshot in (before, after):
@@ -91,10 +96,12 @@ def validate_graphene(run_id: str, spec: SimulationSpec, directory: Path) -> Val
             expected_policy = "fixed_pristine_lattice"
             if spec.relax and spec.relax.relax_cell:
                 expected_policy = "isotropic_xy" if not removed_count else "full_xy"
+            if spec.calc_type == CalcType.strain_energy:
+                expected_policy = "full_xy"
             if meta.cell_policy != expected_policy:
                 raise ValueError("Worker cell policy differs from the requested boundary condition")
-        elif removed_count:
-            raise ValueError("Legacy pristine metadata cannot validate vacancy results")
+        elif removed_count or spec.calc_type == CalcType.strain_energy:
+            raise ValueError("Legacy pristine metadata cannot validate vacancy/strain results")
     except (ValueError, OSError, zipfile.BadZipFile, KeyError) as error:
         check("structured_output", False, failure=FailureClass.model_limitation, message=str(error))
         return ValidationObservation(run_id=run_id, checks=checks)
@@ -127,7 +134,7 @@ def validate_graphene(run_id: str, spec: SimulationSpec, directory: Path) -> Val
         check("fixed_cell", np.allclose(after["cell_A"], before["cell_A"], atol=1e-8, rtol=0),
               failure=FailureClass.model_limitation, message="Atomic relaxation at fixed pristine lattice")
     stress_2d = float(np.abs(after["pressure_bar"]).max() * vacuum_height * 1e-5)
-    if spec.calc_type == CalcType.relax:
+    if spec.calc_type in (CalcType.relax, CalcType.strain_energy):
         assert spec.relax is not None
         check("max_force", force <= spec.relax.force_tolerance_eV_per_A, measured=force,
               unit="eV/angstrom", tolerance=spec.relax.force_tolerance_eV_per_A)

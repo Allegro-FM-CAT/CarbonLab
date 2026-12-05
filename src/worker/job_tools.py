@@ -9,7 +9,7 @@ import time
 from uuid import uuid4
 
 from src.contracts.schemas import (
-    Artifact, CheckResult, FailureClass, Job, SimulationSpec, ValidationObservation,
+    Artifact, CalcType, CheckResult, FailureClass, Job, SimulationSpec, ValidationObservation,
 )
 from src.memory.store import ExperimentStore
 from src.science.relax import check_supported
@@ -70,14 +70,23 @@ class PhysicsJobTools:
             spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
             if spec is None:
                 raise ValueError("Saved plan/spec is unavailable for validation")
-            observation = validate_graphene(run_id, spec, directory)
+            if spec.calc_type == CalcType.strain_energy:
+                from src.science.strain_validation import validate_strain
+                observation = validate_strain(run_id, spec, directory)
+            else:
+                observation = validate_graphene(run_id, spec, directory)
         self.store.save_validation(observation)
         if job.status == "succeeded":
             status = "passed" if observation.passed else "failed"
-            for name, kind in [("initial.extxyz", "structure"), ("final.extxyz", "structure"),
+            names = [("initial.extxyz", "structure"), ("final.extxyz", "structure"),
                                ("initial.npz", "data"), ("final.npz", "data"), ("result.json", "data"),
                                ("execution.json", "data"), ("candidate.json", "data"),
-                               ("log.lammps", "log"), ("in.lammps", "data")]:
+                               ("log.lammps", "log"), ("in.lammps", "data")]
+            if spec.calc_type == CalcType.strain_energy:
+                names.append(("strain.npz", "data"))
+                for i in range(spec.strain.points):
+                    names.extend([(f"strain_{i:03d}.extxyz", "structure"), (f"strain_{i:03d}.log", "log")])
+            for name, kind in names:
                 try:
                     path = output_file(directory, name, required=False)
                 except ValueError:
@@ -92,7 +101,20 @@ class PhysicsJobTools:
         return observation
 
     def analyze_result(self, run_ids: list[str]) -> list[Artifact]:
-        """Formation energies and plots from explicitly supplied, checked reference/defect runs."""
+        """Analyze a checked formation study or strain-series group; never mix the two."""
+        kinds = set()
+        for run_id in run_ids:
+            job = self.get_job(run_id)
+            plan = self.store.get_plan(job.plan_id)
+            calculation = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
+            if calculation is None:
+                raise ValueError("Saved plan/spec is unavailable for analysis")
+            kinds.add(calculation.calc_type)
+        if kinds == {CalcType.strain_energy}:
+            from src.analysis.elasticity import analyze_elasticity
+            return analyze_elasticity(run_ids, self.store, self.runner.runtime_root)
+        if CalcType.strain_energy in kinds:
+            raise ValueError("Analyze strain series separately from formation-energy reference groups")
         from src.analysis.energies import analyze_formation_energies
 
         return analyze_formation_energies(run_ids, self.store, self.runner.runtime_root)

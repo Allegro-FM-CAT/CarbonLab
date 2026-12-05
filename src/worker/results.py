@@ -32,7 +32,7 @@ class IsolationEvidence(BaseModel):
 
 class WorkerResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    format_version: Literal["phase2.1", "phase3.1"] = "phase2.1"
+    format_version: Literal["phase2.1", "phase3.1", "phase4.1"] = "phase2.1"
     status: Literal["completed"] = "completed"
     spec: SimulationSpec
     potential_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
@@ -46,5 +46,19 @@ class WorkerResult(BaseModel):
     wall_seconds: FiniteFloat = Field(ge=0)
     isolation: IsolationEvidence
     construction: CandidateMetadata | None = None
-    method_version: Literal["graphene-vacancies-v1"] | None = None
+    method_version: Literal["graphene-vacancies-v1", "graphene-strain-v1"] | None = None
     cell_policy: Literal["fixed_pristine_lattice", "isotropic_xy", "full_xy"] | None = None
+    strain_series: "StrainSeriesMetadata | None" = None
+
+
+class StrainSeriesMetadata(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    direction: Literal["zigzag", "armchair"]
+    axial_axis: Literal[0, 1]
+    reference_iterations: int = Field(ge=0, le=limits.MAX_RELAX_ITERATIONS)
+    point_iterations: list[int] = Field(min_length=limits.MIN_STRAIN_POINTS, max_length=limits.MAX_STRAIN_POINTS)
+    lateral_and_shear_relaxed: Literal[True] = True
+    zero_point_reuses_reference: bool
+
+
+WorkerResult.model_rebuild()

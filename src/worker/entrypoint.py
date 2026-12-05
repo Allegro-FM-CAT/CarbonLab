@@ -9,8 +9,9 @@ from pathlib import Path
 import sys
 import time
 
-from src.contracts.schemas import SimulationSpec
+from src.contracts.schemas import CalcType, SimulationSpec
 from src.science.relax import run_graphene
+from src.science.strain import run_strain_series
 from src.worker.results import IsolationEvidence, WorkerResult
 
 
@@ -48,7 +49,7 @@ def main() -> int:
         if spec_path.is_symlink() or spec_path.stat().st_size > 65536:
             raise ValueError("Invalid worker request file")
         spec = SimulationSpec.model_validate_json(spec_path.read_text())
-        details = run_graphene(spec, directory)
+        details = run_strain_series(spec, directory) if spec.calc_type == CalcType.strain_energy else run_graphene(spec, directory)
         result = WorkerResult(spec=spec, isolation=isolation, **details,
                               versions={n: version(n) for n in ["ase", "numpy", "scipy", "pydantic"]},
                               wall_seconds=time.perf_counter() - started)

@@ -16,7 +16,7 @@ from src.contracts import limits
 from src.contracts.schemas import SimulationSpec
 from src.security.paths import run_directory
 
-IMAGE_TAG = "carbonlab-worker:phase3"
+IMAGE_TAG = "carbonlab-worker:phase4"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 

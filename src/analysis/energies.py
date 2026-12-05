@@ -48,7 +48,7 @@ def load_checked_run(run_id: str, store: ExperimentStore, runtime_root: Path) ->
         raise ValueError(f"Run {run_id} has no successful job and passing validation")
     plan = store.get_plan(job.plan_id)
     spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
-    if spec is None or plan.status != "approved" or spec.calc_type != CalcType.relax:
+    if spec is None or plan.status not in {"approved", "superseded"} or spec.calc_type != CalcType.relax:
         raise ValueError("Formation analysis requires an approved relaxation, not an energy-only result")
     artifacts = {a.path: a for a in store.list_artifacts(run_id)}
     for name in ["initial.npz", "final.npz", "result.json", "execution.json", "candidate.json"]:

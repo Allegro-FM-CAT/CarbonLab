@@ -112,6 +112,13 @@ def test_modified_validated_data_is_not_used_for_analysis(tmp_path):
         load_checked_run(directory.name, store, tmp_path)
 
 
+def test_completed_result_survives_plan_supersession_without_reauthorizing_execution(tmp_path):
+    directory, store = fixture_run(tmp_path, spec("single_vacancy"))
+    store.save_plan(store.get_plan('p').model_copy(update={'status':'superseded'}))
+    assert load_checked_run(directory.name, store, tmp_path).count == 31
+    # Submission for superseded plans is independently refused by test_worker.py.
+
+
 def test_wrong_parent_map_and_disconnected_atoms_fail_validation(tmp_path):
     directory, store = fixture_run(tmp_path, spec("single_vacancy"))
     path = directory / "final.npz"
