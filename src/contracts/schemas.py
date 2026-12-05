@@ -169,7 +169,9 @@ class PlanRevision(Strict):
     parent_plan_id: Optional[str] = None
     question: str
     specs: list[SimulationSpec] = Field(min_length=1)
-    settings_provenance: dict[str, Literal["literature", "user", "default"]] = {}
+    # "memory": the value comes from an earlier study (a recalled notebook lesson or a reused checked run).
+    # The label is provenance only: it never replaces reuse checks or the human approval of the plan.
+    settings_provenance: dict[str, Literal["literature", "user", "default", "memory"]] = {}
     evidence_ids: list[str] = []
     estimated_jobs: int = Field(ge=1)
     estimated_minutes: float = Field(gt=0)
