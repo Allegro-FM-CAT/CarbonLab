@@ -26,6 +26,7 @@ PDF_DIR = PAPER_DIR / "pdfs"
 PASSAGE_TARGET_CHARS = 700
 PASSAGE_MAX_CHARS = 1200
 MIN_PASSAGE_CHARS = 80
+OVERLAP_MAX_CHARS = 300
 
 
 class Source(BaseModel):
@@ -58,7 +59,17 @@ def load_sources(path: Path = SOURCES_FILE) -> list[Source]:
     return [Source.model_validate(s) for s in data["sources"]]
 
 
+# Symbol-font glyphs that pypdf cannot map emits as "/Hnnnnn" (seen in the ACS Nano PDF).
+# Checked against the rendered page (banhart2011 PDF p.12, Table 1: "7.3/H110027.5" is 7.3–7.5).
+_GLYPHS = {
+    "/H11002": "–", "/H11546": "–", "/H11015": "≈", "/H11545": "+", "/H11001": "+",
+    "/H11549": "=", "/H11011": "~", "/H9258": "θ",
+}
+_GLYPH_RE = re.compile("|".join(re.escape(k) for k in sorted(_GLYPHS, key=len, reverse=True)))
+
+
 def _clean(text: str) -> str:
+    text = _GLYPH_RE.sub(lambda m: _GLYPHS[m.group(0)], text)
     text = text.replace("­", "")                      # soft hyphen
     text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)           # de-hyphenate line breaks
     text = re.sub(r"[ \t]+", " ", text)
@@ -69,27 +80,26 @@ _SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z(\[])")
 
 
 def split_page(text: str) -> list[str]:
-    """Split one page into passages of about PASSAGE_TARGET_CHARS, on paragraph/sentence breaks."""
+    """Split one page into passages of about PASSAGE_TARGET_CHARS on sentence breaks,
+    with a one-sentence overlap between neighbouring passages."""
     paragraphs = [re.sub(r"\s*\n\s*", " ", p).strip() for p in re.split(r"\n\s*\n", _clean(text))]
     pieces: list[str] = []
     for para in paragraphs:
-        if not para:
-            continue
-        if len(para) <= PASSAGE_MAX_CHARS:
-            pieces.append(para)
-        else:
-            pieces.extend(s.strip() for s in _SENTENCE_END.split(para) if s.strip())
+        pieces.extend(s.strip() for s in _SENTENCE_END.split(para) if s.strip())
 
-    passages, buf = [], ""
+    passages, buf, last = [], "", ""
     for piece in pieces:
         while len(piece) > PASSAGE_MAX_CHARS:           # a single overlong sentence or table row
             passages.append(piece[:PASSAGE_MAX_CHARS])
             piece = piece[PASSAGE_MAX_CHARS:]
         if buf and len(buf) + 1 + len(piece) > PASSAGE_TARGET_CHARS:
             passages.append(buf)
-            buf = piece
+            # Overlap: start the next passage with the previous sentence, so a value and the
+            # sentence that qualifies it (e.g. "340 N/m" and "thickness 0.335 nm") stay together.
+            buf = f"{last} {piece}" if last and len(last) <= OVERLAP_MAX_CHARS else piece
         else:
             buf = f"{buf} {piece}".strip()
+        last = piece
     if buf:
         passages.append(buf)
     # Merge a tiny tail into the previous passage so captions/footers do not stand alone.

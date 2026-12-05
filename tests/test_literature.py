@@ -79,11 +79,19 @@ def test_corpus_roundtrip(tmp_path):
 
 
 def test_split_page_bounds_and_keeps_text():
-    sentence = "The modulus was fitted from the energy against strain curve at small strain. "
-    text = sentence * 60
-    parts = split_page(text)
-    assert len(parts) > 1 and all(len(p) <= PASSAGE_MAX_CHARS + 200 for p in parts)
-    assert tokenize(" ".join(parts)) == tokenize(text)
+    sentences = [f"Sentence {i} reports a modulus fitted from the energy against strain curve." for i in range(60)]
+    parts = split_page(" ".join(sentences))
+    assert len(parts) > 1 and all(len(p) <= PASSAGE_MAX_CHARS + 300 for p in parts)
+    joined = " ".join(parts)
+    assert all(s in joined for s in sentences)  # nothing lost
+    # one-sentence overlap: each passage starts with the last sentence of the previous one
+    for prev, nxt in zip(parts, parts[1:]):
+        assert nxt.split(". ")[0] + "." == prev.split(". ")[-1].rstrip()
+
+
+def test_symbol_glyph_codes_are_mapped():
+    [p] = split_page("single vacancy 5-9 7.3/H110027.5 eV and Ef /H11015 7.5 eV for Stone/H11546Wales.")
+    assert "7.3–7.5" in p and "≈ 7.5" in p and "Stone–Wales" in p
 
 
 def test_search_ranks_and_cites_the_right_page(tmp_path):

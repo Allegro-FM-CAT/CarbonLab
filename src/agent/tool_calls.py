@@ -30,13 +30,13 @@ class ChooseCorrectionArgs(_Args):
     """Choose ONE correction from the allowed list after a failed check."""
 
     correction: Correction = Field(description="Must be one of the allowed corrections shown")
-    reason: str = Field(min_length=10, max_length=600, description="Why this correction fixes the observed failure")
+    reason: str = Field(min_length=10, max_length=1500, description="Why this correction fixes the observed failure (a few sentences)")
 
 
 class EvidenceSufficientArgs(_Args):
     """Declare that the cited passages are enough to plan the study; stop searching."""
 
-    reason: str = Field(min_length=10, max_length=600, description="Which passages support the plan and why")
+    reason: str = Field(min_length=10, max_length=1500, description="Which passages support the plan and why (a few sentences)")
 
 
 TOOL_ARGS: dict[str, type[_Args]] = {
@@ -48,6 +48,10 @@ TOOL_ARGS: dict[str, type[_Args]] = {
 
 class ToolCallRejected(ValueError):
     """The LLM emitted a tool call that is unknown or has invalid arguments."""
+
+    def __init__(self, message: str, kind: str) -> None:
+        super().__init__(message)
+        self.kind = kind  # "not_allowed" (wrong tool) or "invalid_args"
 
 
 def tool_schema(name: str) -> dict[str, Any]:
@@ -85,8 +89,8 @@ def parse_tool_call(call: dict[str, Any], allowed: Optional[set[str]] = None) ->
     name = call.get("name")
     permitted = allowed if allowed is not None else set(TOOL_ARGS)
     if name not in permitted or name not in TOOL_ARGS:
-        raise ToolCallRejected(f"tool '{name}' is not allowed here")
+        raise ToolCallRejected(f"tool '{name}' is not allowed here", "not_allowed")
     try:
         return name, TOOL_ARGS[name].model_validate(call.get("args") or {})
     except ValidationError as e:
-        raise ToolCallRejected(f"invalid arguments for '{name}': {e.errors(include_input=False)}") from e
+        raise ToolCallRejected(f"invalid arguments for '{name}': {e.errors(include_input=False)}", "invalid_args") from e

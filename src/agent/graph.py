@@ -32,7 +32,7 @@ from src.agent.planner import PLANNER_VERSION, initial_plan
 from src.agent.tool_calls import ChooseCorrectionArgs, SearchEvidenceArgs
 from src.agent.trace import Tracer
 from src.contracts import limits
-from src.literature.search import instruction_flags
+from src.literature.search import instruction_flags, tokenize
 from src.contracts.schemas import (
     Evidence,
     FailureClass,
@@ -54,7 +54,8 @@ class Toolbox(Protocol):
 
 
 class Decider(Protocol):
-    def assess_evidence(self, question: str, evidence: list[Evidence], rounds_left: int): ...
+    def assess_evidence(self, question: str, evidence: list[Evidence], rounds_left: int,
+                        past_queries: Optional[list[str]] = None): ...
     def choose_correction(self, plan: PlanRevision, obs: ValidationObservation, allowed: list): ...
 
 
@@ -74,6 +75,7 @@ class AgentState(TypedDict, total=False):
     evidence: list[dict]
     retrieval_round: int
     next_query: Optional[str]
+    queries: list[str]
     retrieval_done: bool
     plan: dict
     plan_ids: list[str]
@@ -115,13 +117,19 @@ def build_graph(
 
         rounds_left = limits.MAX_RETRIEVAL_ROUNDS - rnd
         all_ev = [Evidence.model_validate(e) for e in evidence.values()]
-        update: dict = {"retrieval_round": rnd, "evidence": list(evidence.values()), "next_query": None}
+        queries = list(state.get("queries", [])) + [query]
+        update: dict = {"retrieval_round": rnd, "evidence": list(evidence.values()), "next_query": None,
+                        "queries": queries}
         if rounds_left <= 0:
             tracer.write("retrieval_decision", round=rnd, decision="cap_reached",
                          max_rounds=limits.MAX_RETRIEVAL_ROUNDS)
             return {**update, "retrieval_done": True}
 
-        d = decider.assess_evidence(state["question"], all_ev, rounds_left)
+        d = decider.assess_evidence(state["question"], all_ev, rounds_left, queries)
+        if isinstance(d, SearchEvidenceArgs) and _same_words(d.query, queries):
+            # A follow-up with no new words returns the same passages: stop instead of wasting a round.
+            tracer.write("retrieval_decision", round=rnd, decision="duplicate_query_stop", query=d.query)
+            return {**update, "retrieval_done": True}
         if isinstance(d, SearchEvidenceArgs):
             tracer.write("retrieval_decision", round=rnd, decision="search_again", query=d.query)
             return {**update, "retrieval_done": False, "next_query": d.query}
@@ -355,6 +363,12 @@ def build_graph(
     g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "finalize"])
     g.add_edge("finalize", END)
     return g.compile(checkpointer=checkpointer or InMemorySaver())
+
+
+def _same_words(query: str, previous: list[str]) -> bool:
+    """True if the query adds no word that an earlier query did not already have."""
+    words = set(tokenize(query))
+    return any(words <= set(tokenize(q)) for q in previous)
 
 
 def _settings_diff(old: SimulationSpec, new: SimulationSpec) -> dict[str, list]:

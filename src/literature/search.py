@@ -52,14 +52,41 @@ def _fold_plural(tok: str) -> str:
     return tok
 
 
+_UNIT_FIXES = [
+    (re.compile(r"\bn\s*m\s*[−\-]\s*1\b"), "n/m"),   # "N m−1" -> "n/m"
+    (re.compile(r"\bev\s*/?\s*å\b"), "ev/a"),          # "eV/Å" -> "ev/a"
+    (re.compile(r"(\d):(\d{3})\b"), r"\1.\2"),         # pypdf renders "0.335" as "0:335" in lee2008
+]
+
+
 def tokenize(text: str) -> list[str]:
+    text = text.lower()
+    for pattern, repl in _UNIT_FIXES:
+        text = pattern.sub(repl, text)
     out = []
-    for tok in _TOKEN.findall(text.lower()):
+    for tok in _TOKEN.findall(text):
         tok = tok.strip("./")
         if not tok or tok in _STOP or (len(tok) == 1 and not tok.isdigit()):
             continue
         out.append(_fold_plural(tok))
     return out
+
+
+# Small domain synonym list applied to queries only (papers use different words for the same thing).
+_SYNONYMS = {
+    "divacancy": ["double", "vacancy"],
+    "monovacancy": ["single", "vacancy"],
+    "stiffness": ["modulus"],
+    "modulus": ["stiffness"],
+    "thickness": ["interlayer", "spacing"],
+}
+
+
+def expand_query(tokens: list[str]) -> list[str]:
+    out = list(tokens)
+    for t in tokens:
+        out.extend(_SYNONYMS.get(t, []))
+    return list(dict.fromkeys(out))
 
 
 def instruction_flags(text: str) -> list[str]:
@@ -103,7 +130,7 @@ class PaperIndex:
         return s
 
     def search(self, query: str, top_k: int = 5, source_ids: Optional[set[str]] = None) -> list[SearchHit]:
-        q = list(dict.fromkeys(tokenize(query)))
+        q = expand_query(list(dict.fromkeys(tokenize(query))))
         if not q or not self.passages:
             return []
         scored = []

@@ -12,6 +12,24 @@
       "citation": "Takahara, Mizoguchi, Liu, \"Accelerated Inorganic Materials Design with Generative AI Agents\", arXiv:2504.00741 (2025)",
       "role": "related_work",
       "file": "matagent.pdf"
+    },
+    {
+      "source_id": "lee2008",
+      "citation": "Lee, Wei, Kysar, Hone, \"Measurement of the Elastic Properties and Intrinsic Strength of Monolayer Graphene\", Science 321, 385 (2008), doi:10.1126/science.1157996",
+      "role": "reference_values",
+      "file": "science.1157996.pdf"
+    },
+    {
+      "source_id": "banhart2011",
+      "citation": "Banhart, Kotakoski, Krasheninnikov, \"Structural Defects in Graphene\", ACS Nano 5, 26 (2011), doi:10.1021/nn102598m",
+      "role": "reference_values",
+      "file": "nn102598m.pdf"
+    },
+    {
+      "source_id": "tersoff1988",
+      "citation": "Tersoff, \"Empirical Interatomic Potential for Carbon, with Applications to Amorphous Carbon\", Phys. Rev. Lett. 61, 2879 (1988), doi:10.1103/PhysRevLett.61.2879",
+      "role": "potential",
+      "file": "PhysRevLett.61.2879.pdf"
     }
   ]
 }

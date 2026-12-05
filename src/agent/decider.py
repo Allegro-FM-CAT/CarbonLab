@@ -15,7 +15,7 @@ import json
 from dataclasses import dataclass
 from typing import Optional, Union
 
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 
 from src.agent.llm import LLMSession
 from src.agent.tool_calls import (
@@ -74,20 +74,32 @@ class LLMDecider:
                 last_error = "model replied with text instead of a tool call"
                 messages = messages + [msg, HumanMessage("Reply ONLY with one of the offered tool calls.")]
                 continue
+            first = msg.tool_calls[0]
             try:
-                return parse_tool_call(msg.tool_calls[0], allowed=allowed)[1]
+                return parse_tool_call(first, allowed=allowed)[1]
             except ToolCallRejected as e:
-                return Rejection(str(e))  # an invalid call is not retried: it is recorded
+                if e.kind != "invalid_args":
+                    return Rejection(str(e))  # a tool that was not offered is recorded, never retried
+                # Right tool, malformed arguments (e.g. too long): show the error and let it fix them.
+                # The retried call goes through the same validation.
+                last_error = str(e)
+                messages = messages + [msg, ToolMessage(content=f"Rejected: {e}. Call the tool again with valid "
+                                                                 "arguments.", tool_call_id=first.get("id") or "call")]
         return Rejection(last_error)
 
-    def assess_evidence(self, question: str, evidence: list[Evidence], rounds_left: int) -> RetrievalDecision:
+    def assess_evidence(
+        self, question: str, evidence: list[Evidence], rounds_left: int, past_queries: Optional[list[str]] = None
+    ) -> RetrievalDecision:
+        past = "\n".join(f"- {q}" for q in (past_queries or [])) or "- (none)"
         prompt = (
             f"Research question: {question}\n\n"
+            f"Searches already run:\n{past}\n\n"
             f"Passages retrieved so far:\n{_evidence_block(evidence)}\n\n"
             "Do these passages give the method settings, units/conventions and reference values "
             "needed to plan small graphene calculations for this question? If something specific "
-            f"is missing, call search_evidence with a targeted query ({rounds_left} searches left). "
-            "Otherwise call evidence_sufficient."
+            f"is missing, call search_evidence with a NEW targeted query for that missing item, using "
+            f"different words from the searches above ({rounds_left} searches left). "
+            "Otherwise call evidence_sufficient with a short reason citing evidence_ids."
         )
         tools = [tool_schema("search_evidence"), tool_schema("evidence_sufficient")]
         return self._ask(prompt, tools, {"search_evidence", "evidence_sufficient"})

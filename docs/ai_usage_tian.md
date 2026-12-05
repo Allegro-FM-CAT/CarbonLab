@@ -112,3 +112,35 @@ what I verified myself. One entry per work item.
 **Verified by me**
 - [ ] Put the PDFs in `reference-paper/pdfs/`, ran `build_paper_index.py`, and checked that a few
       `search_papers.py` results cite the right page against the PDF.
+
+## 2026-12-05 — Real papers indexed (lee2008, banhart2011, tersoff1988)
+
+**Done by AI**
+- Moved the three PDFs from `reference-paper/` into the gitignored `reference-paper/pdfs/`
+  (they had been placed where git would track them; the repo is public).
+- Registered them in `reference-paper/sources.json`. Index: lee2008 59, banhart2011 157,
+  tersoff1988 39 passages. Citations use **PDF page numbers**: lee2008 PDF p.1 begins with the
+  previous article's references, and banhart2011 PDF p.12 is printed p.37.
+- Fixes found by spot-checking real results:
+  - ACS symbol glyphs came out as `/H11002` etc.; mapped after checking the rendered page
+    (banhart2011 PDF p.12 Table 1: single vacancy 7.3–7.5 eV, double vacancy 5-8-5 7.2–7.9 eV).
+  - One-sentence overlap between passages; search tokens treat "N m−1" as N/m and lee2008's
+    "0:335" as 0.335; small synonym list (divacancy → double vacancy, stiffness ↔ modulus).
+  - Known limit: lee2008's "E2D = 340 ± 50 N m−1" sentence crosses PDF pages 3→4 with a figure
+    caption between; the page-3 passage holds the value and the abstract (p.1) repeats it.
+- Fixes found by the first real-model run:
+  - `evidence_sufficient` reason over 600 chars was rejected → limit raised to 1500 and one
+    retry with the validation error (only for malformed args of an offered tool; a tool that was
+    not offered is never retried).
+  - A follow-up search that adds no new words now stops retrieval instead of repeating.
+    The model is shown the searches already run.
+- Real-model run with real search (`run_fake_loop.py --papers`, jobs still FAKE): 1 search →
+  lee2008 pp. 4, 4, 4, 1, 3 → "sufficient" → corrected and passed. 2 LLM calls, 4,020 tokens
+  (was 3 calls / 6,721 before the fixes).
+- Note for the citation audit: the model's reason said the paper "explicitly states" a conversion
+  formula; the paper states the 0.335 nm thickness assumption, not a formula. Claims need auditing.
+
+**AI run results**: `pytest -q` 63 passed.
+
+**Verified by me**
+- [ ] Opened lee2008 PDF p.4 and banhart2011 PDF p.12 and confirmed the cited values.

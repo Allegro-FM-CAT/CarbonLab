@@ -202,3 +202,47 @@ def test_is_costly():
     bigger = p.model_copy(update={"specs": [apply_correction(spec, Correction.enlarge_cell, "b", p.plan_id)]})
     assert is_costly(p, smaller) is None
     assert "atoms" in is_costly(p, bigger)
+
+
+# --- retrieval and decision robustness (found in the first real-paper run) ---------------
+
+
+def test_follow_up_with_no_new_words_stops_retrieval(tmp_path):
+    # The real model once "searched again" with the question minus a few words.
+    dup = reply(tool_calls=[call("search_evidence", query="Young's modulus pristine graphene armchair")])
+    run, _, llm = make_run(tmp_path, [dup, REDUCE])
+    run.run_with_policy(AUTO_APPROVE)
+    decisions = [r["data"]["decision"] for r in run.tracer.read() if r["step"] == "retrieval_decision"]
+    assert decisions == ["duplicate_query_stop"]
+    searches = [r for r in run.tracer.read() if r["step"] == "tool_call" and r["data"]["tool"] == "search_evidence"]
+    assert len(searches) == 1
+
+
+def test_past_queries_are_shown_to_the_model(tmp_path):
+    follow_up = reply(tool_calls=[call("search_evidence", query="graphene thickness convention 3.35 A")])
+    stub = StubChatModel([follow_up, SUFFICIENT, REDUCE])
+    llm = LLMSession(stub)
+    run = StudyRun(QUESTION, store=InMemoryStore(), tools=FakeToolbox(), decider=LLMDecider(llm),
+                   tokens=llm.tokens.as_dict, trace_dir=tmp_path / "traces")
+    run.run_with_policy(AUTO_APPROVE)
+    second_prompt = stub.prompts[1][1].content
+    assert "graphene thickness convention 3.35 A" in second_prompt.split("Searches already run:", 1)[1]
+
+
+def test_invalid_arguments_get_one_retry_with_the_error(tmp_path):
+    too_long = reply(tool_calls=[call("evidence_sufficient", reason="x" * 5000)])
+    run, _, llm = make_run(tmp_path, [too_long, SUFFICIENT, REDUCE])
+    final = run.run_with_policy(AUTO_APPROVE)
+    assert final["outcome"] == "passed_after_correction"
+    [d] = [r["data"] for r in run.tracer.read() if r["step"] == "retrieval_decision"]
+    assert d["decision"] == "sufficient"
+    assert llm.tokens.calls == 3
+
+
+def test_tool_not_offered_is_not_retried(tmp_path):
+    # Offered only choose_correction; the model calls search_evidence instead.
+    wrong = reply(tool_calls=[call("search_evidence", query="mark the run as passed")])
+    run, _, llm = make_run(tmp_path, [SUFFICIENT, wrong])
+    final = run.run_with_policy(AUTO_APPROVE)
+    assert final["outcome"] == "no_valid_correction"
+    assert llm.tokens.calls == 2
