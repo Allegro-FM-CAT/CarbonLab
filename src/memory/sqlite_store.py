@@ -243,9 +243,7 @@ class SQLiteStore:
         sql.append("ORDER BY j.seq DESC")
         return self._many(Job, " ".join(sql), tuple(params))
 
-    # -- extra reads (SQLiteStore only, not yet in ExperimentStore) ----------
-    # Proposed for the memory feature; add to the Protocol + InMemoryStore in a
-    # separate commit that Li reviews once the agent loop shows they are needed.
+    # -- notebook / evidence reads (added to ExperimentStore for memory recall) ---
 
     def get_evidence(self, evidence_id: str) -> Optional[Evidence]:
         return self._one(Evidence, "SELECT body FROM evidence WHERE evidence_id = ?", (evidence_id,))

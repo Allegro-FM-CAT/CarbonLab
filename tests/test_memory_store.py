@@ -191,13 +191,15 @@ def test_data_survives_close_and_reopen(tmp_path):
         assert second.find_experiments() == [job]
 
 
-def test_notebook_entries_newest_first_and_by_study(tmp_path):
-    with SQLiteStore(tmp_path / "db.sqlite") as s:
+def test_notebook_entries_newest_first_and_by_study(store):
+    for s in [store]:
         s.save_notebook_entry(make_entry("nb-old", "study-1", "2026-12-06T09:00:00"))
         s.save_notebook_entry(make_entry("nb-new", "study-1", "2026-12-07T09:00:00"))
         s.save_notebook_entry(make_entry("nb-other", "study-2", "2026-12-08T09:00:00"))
         assert [e.entry_id for e in s.list_notebook_entries("study-1")] == ["nb-new", "nb-old"]
         assert [e.entry_id for e in s.list_notebook_entries()] == ["nb-other", "nb-new", "nb-old"]
+        s.save_evidence(make_evidence())
+        assert s.get_evidence("ev-001") == make_evidence() and s.get_evidence("missing") is None
 
 
 def test_default_path_uses_runtime_dir(tmp_path, monkeypatch):
