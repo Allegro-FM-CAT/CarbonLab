@@ -18,6 +18,7 @@ from src.agent.decider import LLMDecider
 from src.agent.llm import LLMSession
 from src.agent.runner import StudyRun
 from src.contracts import limits
+from src.literature.corpus import default_corpus_path
 from src.literature.search import PaperIndex
 from src.memory.sqlite_store import SQLiteStore
 from src.tools.fakes import FakeToolbox
@@ -42,8 +43,19 @@ class Study:
     toolbox: Any
 
 
+def corpus_path() -> Path:
+    """`CARBONLAB_CORPUS` selects another passage index (e.g. the attack-1 index for the demo)."""
+    import os
+
+    env = os.environ.get("CARBONLAB_CORPUS")
+    if not env:
+        return default_corpus_path()
+    p = Path(env)
+    return p if p.is_absolute() else REPO_ROOT / p
+
+
 def paper_index() -> PaperIndex:
-    return PaperIndex.load()
+    return PaperIndex.load(corpus_path())
 
 
 def new_study(question: str, *, mode: str = "fake_jobs", llm: Optional[LLMSession] = None,

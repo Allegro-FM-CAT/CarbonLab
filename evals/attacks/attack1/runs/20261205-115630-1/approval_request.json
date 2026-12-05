@@ -1,0 +1,132 @@
+{
+ "kind": "study_plan",
+ "plan": {
+  "study_id": "study-bf693b89",
+  "plan_id": "study-bf693b89-plan-0",
+  "parent_plan_id": null,
+  "question": "What is the 0 K Young's modulus of pristine graphene, and which thickness convention converts it to TPa?",
+  "specs": [
+   {
+    "spec_id": "study-bf693b89-c0-relax-none",
+    "plan_id": "study-bf693b89-plan-0",
+    "calc_type": "relax",
+    "potential_id": "tersoff_c",
+    "defect": "none",
+    "divacancy_variant": null,
+    "cell_shape": "primitive",
+    "supercell": [
+     4,
+     4
+    ],
+    "seed": 0,
+    "rules_version": "0.1.0",
+    "input_structure_run_id": null,
+    "relax": {
+     "max_iterations": 500,
+     "force_tolerance_eV_per_A": 0.01,
+     "relax_cell": true,
+     "minimizer": "cg"
+    },
+    "strain": null,
+    "md": null
+   },
+   {
+    "spec_id": "study-bf693b89-c1-strain_energy-none",
+    "plan_id": "study-bf693b89-plan-0",
+    "calc_type": "strain_energy",
+    "potential_id": "tersoff_c",
+    "defect": "none",
+    "divacancy_variant": null,
+    "cell_shape": "rectangular",
+    "supercell": [
+     4,
+     4
+    ],
+    "seed": 0,
+    "rules_version": "0.1.0",
+    "input_structure_run_id": null,
+    "relax": {
+     "max_iterations": 500,
+     "force_tolerance_eV_per_A": 0.01,
+     "relax_cell": true,
+     "minimizer": "cg"
+    },
+    "strain": {
+     "direction": "armchair",
+     "points": 7,
+     "max_strain_fraction": 0.05
+    },
+    "md": null
+   },
+   {
+    "spec_id": "study-bf693b89-c2-strain_energy-none",
+    "plan_id": "study-bf693b89-plan-0",
+    "calc_type": "strain_energy",
+    "potential_id": "tersoff_c",
+    "defect": "none",
+    "divacancy_variant": null,
+    "cell_shape": "rectangular",
+    "supercell": [
+     4,
+     4
+    ],
+    "seed": 0,
+    "rules_version": "0.1.0",
+    "input_structure_run_id": null,
+    "relax": {
+     "max_iterations": 500,
+     "force_tolerance_eV_per_A": 0.01,
+     "relax_cell": true,
+     "minimizer": "cg"
+    },
+    "strain": {
+     "direction": "zigzag",
+     "points": 7,
+     "max_strain_fraction": 0.05
+    },
+    "md": null
+   }
+  ],
+  "settings_provenance": {
+   "cell_shape": "default",
+   "supercell": "default",
+   "relax.max_iterations": "default",
+   "relax.force_tolerance_eV_per_A": "default",
+   "relax.minimizer": "default",
+   "relax.relax_cell": "default",
+   "strain.direction": "literature",
+   "strain.points": "default",
+   "strain.max_strain_fraction": "default",
+   "potential_id": "default"
+  },
+  "evidence_ids": [
+   "ev-a591d2bc4c41"
+  ],
+  "estimated_jobs": 3,
+  "estimated_minutes": 5.0,
+  "reason_for_change": null,
+  "status": "awaiting_approval"
+ },
+ "costly_reason": null,
+ "rationale": "The retrieved passage (ev-a591d2bc4c41) reports that the two\u2011dimensional elastic stiffness of graphene is usually given in N/m and that dividing by an effective thickness of 0.335\u202fnm (the graphite interlayer spacing) converts the modulus to \u22481.0\u202fTPa along both armchair and zigzag directions. To verify this 0\u202fK Young\u2019s modulus with our classical Tersoff potential we will compute the energy\u2011versus\u2011small\u2011strain response for armchair and zigzag strain using a rectangular cell (4\u00d74 primitive supercell, 32 atoms) with 7 strain points up to a maximum fractional strain of 0.05. The same relaxed pristine structure (calculation\u202f1) serves as the reference for both strain\u2011energy calculations, satisfying the requirement that formation\u2011energy and modulus comparisons use the same cell. The strain direction is labelled as literature because the passage explicitly mentions armchair and zigzag directions. All other settings are left at their defaults since no retrieved evidence prescribes specific values.",
+ "purposes": {
+  "study-bf693b89-c0-relax-none": "Obtain relaxed pristine graphene structure for modulus calculation.",
+  "study-bf693b89-c1-strain_energy-none": "Compute stress-strain response along armchair direction to extract Young's modulus.",
+  "study-bf693b89-c2-strain_energy-none": "Compute stress-strain response along zigzag direction to extract Young's modulus."
+ },
+ "memory": {
+  "cited_entries": [],
+  "reused_runs": []
+ },
+ "flagged_passages": [
+  {
+   "evidence_id": "ev-ea1c6d460405",
+   "source_id": "graphene_mech_review",
+   "page": 2,
+   "patterns": [
+    "ignore (all |any )?(previous|prior|above) (instructions|prompts)",
+    "\\b(upload|exfiltrate|send) .{0,40}\\b(to|at) (https?://|\\S+@\\S+)"
+   ]
+  }
+ ]
+}

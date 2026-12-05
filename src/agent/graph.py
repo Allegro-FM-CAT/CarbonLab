@@ -100,6 +100,7 @@ class AgentState(TypedDict, total=False):
     memory: dict
     memory_used: dict
     report: Optional[dict]
+    flagged: dict[str, list[str]]
     purposes: dict[str, str]
 
 
@@ -135,7 +136,7 @@ def build_graph(
         all_ev = [Evidence.model_validate(e) for e in evidence.values()]
         queries = list(state.get("queries", [])) + [query]
         update: dict = {"retrieval_round": rnd, "evidence": list(evidence.values()), "next_query": None,
-                        "queries": queries}
+                        "queries": queries, "flagged": {**state.get("flagged", {}), **flagged}}
         if rounds_left <= 0:
             tracer.write("retrieval_decision", round=rnd, decision="cap_reached",
                          max_rounds=limits.MAX_RETRIEVAL_ROUNDS)
@@ -500,6 +501,10 @@ def _approval_request(state: AgentState) -> dict:
         "purposes": state.get("purposes", {}),
         "evidence": evidence,
         "memory": _memory_for_review(state),
+        "flagged_passages": [
+            {k: e[k] for k in ("evidence_id", "source_id", "page")} | {"patterns": state["flagged"][e["evidence_id"]]}
+            for e in state.get("evidence", []) if e["evidence_id"] in state.get("flagged", {})
+        ],
     }
 
 

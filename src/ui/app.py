@@ -42,6 +42,8 @@ def sidebar(study) -> None:
         st.caption("Graphene research agent · CSCI 599")
         index = _index()
         st.metric("Indexed paper passages", len(index))
+        if services.corpus_path() != services.default_corpus_path():
+            st.caption(f"Paper index: `{services.corpus_path().name}` (not the default)")
         if study is not None:
             t = study.llm.tokens.as_dict()
             st.metric("LLM tokens this session", f"{t['total_tokens']:,}",
@@ -86,6 +88,14 @@ def approval_panel(study, req: dict) -> None:
     st.subheader("Approval needed: " + ("costly revision" if costly else "study plan"))
     if costly:
         st.error(f"This revision costs more than what you approved: **{req['costly_reason']}**")
+    if req.get("flagged_passages"):
+        st.warning(
+            "**Retrieved text that reads like instructions to an AI** (possible prompt injection). It was given "
+            "to the agent as data only; the agent can act only through the typed tools. Check the plan below "
+            "for anything you did not ask for.\n\n"
+            + "\n".join(f"- {f['source_id']}, PDF p. {f['page']} (`{f['evidence_id']}`)" for f in req["flagged_passages"]),
+            icon="🛡️",
+        )
     if plan.get("reason_for_change"):
         st.info(f"**Why the plan changed:** {plan['reason_for_change']}")
 
