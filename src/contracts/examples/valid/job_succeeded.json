@@ -1,0 +1,10 @@
+{
+  "run_id": "run-001",
+  "plan_id": "plan-001",
+  "spec_id": "spec-strain-pristine-ac",
+  "status": "succeeded",
+  "started_at": "2026-12-06T10:00:00",
+  "finished_at": "2026-12-06T10:01:10",
+  "wall_seconds": 70.0,
+  "result_dir": "runtime/runs/run-001"
+}

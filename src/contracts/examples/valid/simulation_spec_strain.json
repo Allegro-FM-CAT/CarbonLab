@@ -1,0 +1,12 @@
+{
+  "spec_id": "spec-strain-pristine-ac",
+  "plan_id": "plan-001",
+  "calc_type": "strain_energy",
+  "potential_id": "tersoff_c",
+  "defect": "none",
+  "cell_shape": "rectangular",
+  "supercell": [4, 4],
+  "seed": 1,
+  "relax": {"max_iterations": 500, "force_tolerance_eV_per_A": 0.01, "relax_cell": true, "minimizer": "cg"},
+  "strain": {"direction": "armchair", "points": 7, "max_strain_fraction": 0.01}
+}

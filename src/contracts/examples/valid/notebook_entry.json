@@ -1,0 +1,12 @@
+{
+  "entry_id": "nb-001",
+  "session_id": "session-A",
+  "study_id": "study-001",
+  "created_at": "2026-12-06T10:05:00",
+  "summary": "EXAMPLE: pristine armchair modulus computed after one strain-range correction.",
+  "plan_ids": ["plan-001", "plan-002"],
+  "run_ids": ["run-001", "run-002"],
+  "evidence_ids": ["ev-001"],
+  "artifact_ids": ["art-001"],
+  "lessons": ["A +/-5% strain window failed the fit check; +/-1% passed."]
+}

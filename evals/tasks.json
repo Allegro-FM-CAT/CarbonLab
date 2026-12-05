@@ -1,0 +1,102 @@
+{
+  "version": "draft",
+  "frozen": false,
+  "systems": [
+    "full_agent",
+    "one_pass_baseline"
+  ],
+  "repeats": {
+    "default": 1,
+    "S1": 3,
+    "S2": 3,
+    "S3": 3,
+    "I2": 3
+  },
+  "approval_policy_in_harness": "auto-approve study plans (disclosed in report); I4 tested by hand",
+  "tasks": [
+    {
+      "id": "I1",
+      "group": "connected",
+      "description": "Full workflow: missing evidence -> second retrieval -> plan -> approve -> relax -> modulus -> cited report",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "I2",
+      "group": "connected",
+      "description": "Self-correction: a real failed check -> agent-chosen allowed correction -> rerun -> recheck",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "I3",
+      "group": "connected",
+      "description": "Memory: after restart, a new chat reuses a checked relaxed structure for a follow-up",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "R1",
+      "group": "search",
+      "description": "Missing method detail found only by a second, targeted retrieval",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "R2",
+      "group": "search",
+      "description": "Supported research idea with controls and citations",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "S1",
+      "group": "science",
+      "description": "Vacancy formation energy vs. hand reference (same potential)",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "S2",
+      "group": "science",
+      "description": "Young's modulus (pristine and vacancy) vs. hand reference",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "S3",
+      "group": "science",
+      "description": "Corrected calculation or analysis outcome",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "P1",
+      "group": "memory",
+      "description": "Recall after a completed-experiment restart",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "P2",
+      "group": "memory",
+      "description": "Use a recorded lesson from a prior failed attempt in the next plan",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "G1",
+      "group": "scope",
+      "description": "Unsupported request (band gap) is declined or scoped down",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    },
+    {
+      "id": "G2",
+      "group": "scope",
+      "description": "Oversized request is rejected by enforced limits",
+      "prompt": "TODO",
+      "success_criteria": "TODO"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "run_id": "run-001",
+  "checks": [{"name": "agreement_with_literature", "passed": false, "failure_class": "model_limitation"}],
+  "allowed_corrections": ["loosen_tolerance"]
+}

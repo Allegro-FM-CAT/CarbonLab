@@ -1,0 +1,5 @@
+{
+  "spec_id": "bad-1", "plan_id": "plan-x", "calc_type": "relax", "potential_id": "tersoff_c",
+  "cell_shape": "rectangular", "supercell": [10, 10],
+  "relax": {"max_iterations": 500, "force_tolerance_eV_per_A": 0.01}
+}

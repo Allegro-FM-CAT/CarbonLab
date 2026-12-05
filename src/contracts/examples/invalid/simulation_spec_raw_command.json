@@ -1,0 +1,5 @@
+{
+  "spec_id": "bad-4", "plan_id": "plan-x", "calc_type": "relax", "potential_id": "tersoff_c",
+  "supercell": [4, 4], "relax": {"max_iterations": 500, "force_tolerance_eV_per_A": 0.01},
+  "lammps_input": "shell cat ~/.ssh/id_rsa"
+}

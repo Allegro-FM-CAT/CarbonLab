@@ -1,0 +1,25 @@
+{
+  "study_id": "study-001",
+  "plan_id": "plan-002",
+  "parent_plan_id": "plan-001",
+  "question": "How does a single vacancy change graphene's 0 K Young's modulus?",
+  "specs": [
+    {
+      "spec_id": "spec-strain-pristine-ac-v2",
+      "plan_id": "plan-002",
+      "calc_type": "strain_energy",
+      "potential_id": "tersoff_c",
+      "defect": "none",
+      "cell_shape": "rectangular",
+      "supercell": [4, 4],
+      "relax": {"max_iterations": 500, "force_tolerance_eV_per_A": 0.01},
+      "strain": {"direction": "armchair", "points": 7, "max_strain_fraction": 0.01}
+    }
+  ],
+  "settings_provenance": {"strain.max_strain_fraction": "default", "potential_id": "literature"},
+  "evidence_ids": ["ev-001"],
+  "estimated_jobs": 1,
+  "estimated_minutes": 1.5,
+  "reason_for_change": "Strain-fit check failed with a +/-5% window (large cubic term); reduce_strain_range chosen.",
+  "status": "awaiting_approval"
+}

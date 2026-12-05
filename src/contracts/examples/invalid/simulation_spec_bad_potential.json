@@ -1,0 +1,4 @@
+{
+  "spec_id": "bad-2", "plan_id": "plan-x", "calc_type": "relax", "potential_id": "custom_tuned_to_match_paper",
+  "supercell": [4, 4], "relax": {"max_iterations": 500, "force_tolerance_eV_per_A": 0.01}
+}

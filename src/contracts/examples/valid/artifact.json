@@ -1,0 +1,8 @@
+{
+  "artifact_id": "art-001",
+  "run_id": "run-002",
+  "path": "energy_strain.csv",
+  "kind": "data",
+  "units": {"strain": "fraction", "energy": "eV"},
+  "check_status": "passed"
+}

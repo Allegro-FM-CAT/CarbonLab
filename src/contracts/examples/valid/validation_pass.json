@@ -1,0 +1,10 @@
+{
+  "run_id": "run-002",
+  "checks": [
+    {"name": "max_force", "passed": true, "measured": 0.003, "unit": "eV/A", "tolerance": 0.01},
+    {"name": "zero_strain_stress", "passed": true, "measured": 0.01, "unit": "GPa", "tolerance": 0.1},
+    {"name": "strain_fit_quality", "passed": true, "measured": 0.9995, "unit": "R2", "tolerance": 0.999}
+  ],
+  "values": {"E_2D": 0.0},
+  "units": {"E_2D": "N/m"}
+}

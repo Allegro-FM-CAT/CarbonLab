@@ -1,0 +1,22 @@
+# Secrets: this repository is PUBLIC
+.env
+*.key
+*.pem
+client_secret*.json
+
+# Runtime data (database, run folders, traces)
+runtime/
+
+# Paper PDFs: keep them local, do not redistribute copyrighted files
+reference-paper/pdfs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

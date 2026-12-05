@@ -1,0 +1,12 @@
+{
+  "run_id": "run-001",
+  "checks": [
+    {"name": "max_force", "passed": true, "measured": 0.004, "unit": "eV/A", "tolerance": 0.01},
+    {"name": "zero_strain_stress", "passed": true, "measured": 0.02, "unit": "GPa", "tolerance": 0.1},
+    {"name": "strain_fit_quality", "passed": false, "measured": 0.962, "unit": "R2", "tolerance": 0.999,
+     "failure_class": "fixable", "message": "EXAMPLE: large cubic term in the +/-5% window"}
+  ],
+  "values": {"E_2D": 0.0},
+  "units": {"E_2D": "N/m"},
+  "allowed_corrections": ["reduce_strain_range", "add_strain_points"]
+}
