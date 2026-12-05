@@ -16,7 +16,7 @@ from src.contracts import limits
 from src.contracts.schemas import SimulationSpec
 from src.security.paths import run_directory
 
-IMAGE_TAG = "carbonlab-worker:phase4"
+IMAGE_TAG = "carbonlab-worker:phase5"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -77,12 +77,16 @@ class DockerRunner:
                 "--user", f"{uid}:{gid}", "--mount", f"type=bind,src={directory},dst=/job",
                 "--workdir", "/job", image_id]
 
-    def run(self, spec: SimulationSpec, run_id: str) -> Path:
+    def run(self, spec: SimulationSpec, run_id: str, *, reuse=None) -> Path:
         with self._single_job():
             directory = run_directory(self.runtime_root, run_id)
             directory.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
             directory.mkdir(mode=0o700, exist_ok=False)
             (directory / "spec.json").write_text(spec.model_dump_json(indent=2) + "\n")
+            if bool(spec.input_structure_run_id) != (reuse is not None):
+                raise ValueError("A requested saved structure requires a checked input bundle")
+            if reuse is not None:
+                reuse.write(directory)
             docker = docker_executable()
             image_id = self.resolve_image(docker)
             command = self.command(docker, image_id, run_id, directory)

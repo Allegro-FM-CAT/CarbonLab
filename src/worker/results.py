@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 from src.contracts import limits
 from src.contracts.schemas import SimulationSpec
 from src.science.structures import CandidateMetadata
+from src.science.reuse import ReuseManifest
 
 
 class IsolationEvidence(BaseModel):
@@ -49,6 +50,7 @@ class WorkerResult(BaseModel):
     method_version: Literal["graphene-vacancies-v1", "graphene-strain-v1"] | None = None
     cell_policy: Literal["fixed_pristine_lattice", "isotropic_xy", "full_xy"] | None = None
     strain_series: "StrainSeriesMetadata | None" = None
+    reused_structure: ReuseManifest | None = None
 
 
 class StrainSeriesMetadata(BaseModel):

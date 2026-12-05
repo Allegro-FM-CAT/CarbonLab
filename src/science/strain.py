@@ -90,11 +90,16 @@ def run_strain_series(spec: SimulationSpec, directory: Path) -> dict:
     shutil.copy2(model.path, directory / "BNC.tersoff")
     atoms = build_graphene_candidate(spec.cell_shape, spec.supercell, spec.defect, spec.divacancy_variant,
                                      EQUILIBRIUM_LATTICE_A, VACUUM_PADDING_A)
+    reused = None
+    if spec.input_structure_run_id:
+        from src.science.reuse import load_reuse
+        atoms, reused = load_reuse(spec, directory)
     construction = atoms.info["construction"]
     (directory / "candidate.json").write_text(json.dumps(construction, indent=2) + "\n")
-    displacements = np.random.default_rng(spec.seed % 2**32).normal(0, DISPLACEMENT_STD_A, (len(atoms), 3))
-    atoms.positions += displacements - displacements.mean(axis=0)
-    atoms.wrap()
+    if reused is None:
+        displacements = np.random.default_rng(spec.seed % 2**32).normal(0, DISPLACEMENT_STD_A, (len(atoms), 3))
+        atoms.positions += displacements - displacements.mean(axis=0)
+        atoms.wrap()
     # x/y/xy targets are independent; the cell height is never a relaxed variable.
     before, reference, reference_iterations, version = _stage(
         spec, atoms, directory, "reference", "x 0.0 y 0.0 xy 0.0", executable, deadline)
@@ -134,8 +139,11 @@ def run_strain_series(spec: SimulationSpec, directory: Path) -> dict:
              iterations=np.array(point_iterations, dtype=int))
     return dict(format_version="phase4.1", method_version="graphene-strain-v1", cell_policy="full_xy",
                 construction=construction, potential_sha256=model.sha256, lammps_version=version,
-                iterations=reference_iterations, initial_lattice_constant_A=EQUILIBRIUM_LATTICE_A,
-                initial_displacement_std_A=DISPLACEMENT_STD_A, vacuum_padding_A=VACUUM_PADDING_A,
+                iterations=reference_iterations,
+                initial_lattice_constant_A=reused.initial_lattice_constant_A if reused else EQUILIBRIUM_LATTICE_A,
+                initial_displacement_std_A=0.0 if reused else DISPLACEMENT_STD_A,
+                vacuum_padding_A=reused.vacuum_padding_A if reused else VACUUM_PADDING_A,
+                reused_structure=reused.model_dump(mode="json") if reused else None,
                 strain_series=dict(direction=spec.strain.direction, axial_axis=axis,
                                    reference_iterations=reference_iterations, point_iterations=point_iterations,
                                    lateral_and_shear_relaxed=True,

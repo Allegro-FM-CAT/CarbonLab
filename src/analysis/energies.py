@@ -35,23 +35,28 @@ class CheckedRun:
     arrays: dict[str, np.ndarray]
     image_id: str
     observed_values: dict[str, float]
+    study_id: str
 
     @property
     def count(self) -> int:
         return len(self.arrays["atomic_numbers"])
 
 
-def load_checked_run(run_id: str, store: ExperimentStore, runtime_root: Path) -> CheckedRun:
+def load_checked_run(run_id: str, store: ExperimentStore, runtime_root: Path, *, allow_energy=False) -> CheckedRun:
     directory = run_directory(runtime_root, run_id)
     job, observation = store.get_job(run_id), store.get_validation(run_id)
     if job is None or job.status != "succeeded" or observation is None or not observation.passed:
         raise ValueError(f"Run {run_id} has no successful job and passing validation")
     plan = store.get_plan(job.plan_id)
     spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
-    if spec is None or plan.status not in {"approved", "superseded"} or spec.calc_type != CalcType.relax:
+    allowed = {CalcType.relax, CalcType.energy} if allow_energy else {CalcType.relax}
+    if spec is None or plan.status not in {"approved", "superseded"} or spec.calc_type not in allowed:
         raise ValueError("Formation analysis requires an approved relaxation, not an energy-only result")
     artifacts = {a.path: a for a in store.list_artifacts(run_id)}
-    for name in ["initial.npz", "final.npz", "result.json", "execution.json", "candidate.json"]:
+    names = ["initial.npz", "final.npz", "result.json", "execution.json", "candidate.json"]
+    if spec.input_structure_run_id:
+        names += ["reuse.json", "reuse_input.npz"]
+    for name in names:
         path = output_file(directory, name)
         artifact = artifacts.get(name)
         if artifact is None or not artifact.sha256 or hashlib.sha256(path.read_bytes()).hexdigest() != artifact.sha256:
@@ -64,16 +69,16 @@ def load_checked_run(run_id: str, store: ExperimentStore, runtime_root: Path) ->
         raise ValueError("Formation analysis needs Phase 3 construction metadata")
     arrays = load_snapshot(directory, "final", len(meta.construction.parent_indices))
     execution = json.loads(output_file(directory, "execution.json").read_text())
-    return CheckedRun(run_id, directory, spec, meta, arrays, execution["image_id"], fresh.values)
+    return CheckedRun(run_id, directory, spec, meta, arrays, execution["image_id"], fresh.values, plan.study_id)
 
 
 def check_comparison(defect: CheckedRun, reference: CheckedRun) -> str:
     if defect.spec.defect == Defect.none or reference.spec.defect != Defect.none:
         raise ValueError("A vacancy run must be compared with a pristine run")
-    if (defect.spec.plan_id != reference.spec.plan_id
+    if (defect.study_id != reference.study_id
             or defect.spec.cell_shape != reference.spec.cell_shape
             or defect.spec.supercell != reference.spec.supercell):
-        raise ValueError("References must be explicitly supplied from the same plan and parent-cell size/shape")
+        raise ValueError("References must be explicitly supplied from the same study and parent-cell size/shape")
     if (defect.image_id != reference.image_id or defect.meta.potential_sha256 != reference.meta.potential_sha256
             or defect.meta.method_version != reference.meta.method_version):
         raise ValueError("References use different worker images, methods or potential parameters")
@@ -96,12 +101,12 @@ def analyze_formation_energies(run_ids: list[str], store: ExperimentStore, runti
     if not run_ids or len(run_ids) != len(set(run_ids)):
         raise ValueError("Supply unique pristine and defect run IDs")
     runs = [load_checked_run(r, store, runtime_root) for r in run_ids]
-    conditions = {(r.spec.plan_id, r.spec.cell_shape, r.spec.relax.relax_cell,
+    conditions = {(r.study_id, r.spec.cell_shape, r.spec.relax.relax_cell,
                    r.spec.relax.force_tolerance_eV_per_A, r.meta.initial_lattice_constant_A,
                    r.meta.vacuum_padding_A, r.meta.potential_sha256, r.meta.method_version, r.image_id)
                   for r in runs}
     if len(conditions) != 1:
-        raise ValueError("A comparison/size study must use one plan, method, image and boundary/convergence convention")
+        raise ValueError("A comparison/size study must use one study, method, image and boundary/convergence convention")
     references = [r for r in runs if r.spec.defect == Defect.none]
     defects = [r for r in runs if r.spec.defect != Defect.none]
     if not references or not defects:
@@ -118,7 +123,7 @@ def analyze_formation_energies(run_ids: list[str], store: ExperimentStore, runti
 
     rows = []
     for defect in defects:
-        candidates = [r for r in references if r.spec.plan_id == defect.spec.plan_id
+        candidates = [r for r in references if r.study_id == defect.study_id
                       and r.spec.cell_shape == defect.spec.cell_shape and r.spec.supercell == defect.spec.supercell]
         if len(candidates) != 1:
             raise ValueError("Each vacancy needs exactly one explicitly supplied matching pristine reference")

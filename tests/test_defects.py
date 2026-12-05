@@ -119,6 +119,17 @@ def test_completed_result_survives_plan_supersession_without_reauthorizing_execu
     # Submission for superseded plans is independently refused by test_worker.py.
 
 
+def test_comparison_can_span_revisions_of_one_study_but_not_other_studies(tmp_path):
+    defect_dir, ds = fixture_run(tmp_path / "defect", spec("single_vacancy"))
+    bulk_dir, bs = fixture_run(tmp_path / "bulk", spec())
+    defect = load_checked_run(defect_dir.name, ds, tmp_path / "defect")
+    bulk = load_checked_run(bulk_dir.name, bs, tmp_path / "bulk")
+    revised = replace(defect, spec=defect.spec.model_copy(update={"plan_id": "revised-plan"}))
+    assert check_comparison(revised, bulk)
+    with pytest.raises(ValueError, match="same study"):
+        check_comparison(replace(revised, study_id="unrelated"), bulk)
+
+
 def test_wrong_parent_map_and_disconnected_atoms_fail_validation(tmp_path):
     directory, store = fixture_run(tmp_path, spec("single_vacancy"))
     path = directory / "final.npz"

@@ -34,7 +34,9 @@ def check_supported(spec: SimulationSpec) -> None:
         if spec.defect == Defect.divacancy and spec.divacancy_variant not in (0, 1):
             raise ValueError("Implemented divacancy candidates are variants 0 and 1")
     if spec.input_structure_run_id is not None:
-        raise ValueError("Structure reuse awaits the scientific reuse checks")
+        from src.security.paths import RUN_ID
+        if not RUN_ID.fullmatch(spec.input_structure_run_id):
+            raise ValueError("Reuse requires a generated worker run ID, never a path")
     if spec.md is not None or (spec.strain is not None and spec.calc_type != CalcType.strain_energy):
         raise ValueError("MD is unsupported; strain settings are only valid for strain_energy")
     if spec.calc_type == CalcType.strain_energy:
@@ -71,12 +73,17 @@ def run_graphene(spec: SimulationSpec, directory: Path) -> dict:
     lattice = 2.46 if variable_cell else EQUILIBRIUM_LATTICE_A
     atoms = build_graphene_candidate(spec.cell_shape, spec.supercell, spec.defect,
                                      spec.divacancy_variant, lattice, VACUUM_PADDING_A)
+    reused = None
+    if spec.input_structure_run_id:
+        from src.science.reuse import load_reuse
+        atoms, reused = load_reuse(spec, directory)
+        lattice = reused.initial_lattice_constant_A
     construction = atoms.info["construction"]
     (directory / "candidate.json").write_text(json.dumps(construction, indent=2) + "\n")
     cell_policy = "fixed_pristine_lattice"
     if variable_cell:
         cell_policy = "isotropic_xy" if spec.defect == Defect.none else "full_xy"
-    if spec.calc_type == CalcType.relax:
+    if spec.calc_type == CalcType.relax and reused is None:
         rng = np.random.default_rng(spec.seed % 2**32)
         displacements = rng.normal(0.0, DISPLACEMENT_STD_A, (len(atoms), 3))
         atoms.positions += displacements - displacements.mean(axis=0)
@@ -139,5 +146,6 @@ write_dump all custom final.dump id type x y z fx fy fz modify sort id format fl
             "construction": construction, "cell_policy": cell_policy,
             "potential_sha256": potential.sha256, "lammps_version": version,
             "iterations": iterations, "initial_lattice_constant_A": lattice,
-            "initial_displacement_std_A": DISPLACEMENT_STD_A if spec.calc_type == CalcType.relax else 0.0,
-            "vacuum_padding_A": VACUUM_PADDING_A}
+            "initial_displacement_std_A": DISPLACEMENT_STD_A if spec.calc_type == CalcType.relax and reused is None else 0.0,
+            "vacuum_padding_A": reused.vacuum_padding_A if reused else VACUUM_PADDING_A,
+            "reused_structure": reused.model_dump(mode="json") if reused else None}

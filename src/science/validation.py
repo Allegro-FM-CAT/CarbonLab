@@ -91,8 +91,21 @@ def validate_graphene(run_id: str, spec: SimulationSpec, directory: Path) -> Val
             for snapshot in (before, after):
                 if ("parent_index" not in snapshot or snapshot["parent_index"].tolist() != meta.construction.parent_indices):
                     raise ValueError("Numerical outputs do not preserve the parent atom map")
-            if not np.allclose(before["cell_A"], expected_atoms.cell.array, atol=1e-8, rtol=0):
-                raise ValueError("Initial cell differs from the recorded construction")
+            if spec.input_structure_run_id:
+                from src.science.reuse import load_reuse
+                reused, manifest = load_reuse(spec, directory)
+                if (meta.reused_structure != manifest or meta.initial_displacement_std_A != 0
+                        or meta.initial_lattice_constant_A != manifest.initial_lattice_constant_A
+                        or meta.vacuum_padding_A != manifest.vacuum_padding_A):
+                    raise ValueError("Reused input provenance differs from worker metadata")
+                if (not np.allclose(before["cell_A"], reused.cell.array, atol=1e-8, rtol=0)
+                        or not np.allclose(before["positions_A"], reused.positions, atol=1e-8, rtol=0)):
+                    raise ValueError("Initial geometry differs from the approved saved structure")
+            else:
+                if meta.reused_structure is not None:
+                    raise ValueError("An unrequested saved structure was used")
+                if not np.allclose(before["cell_A"], expected_atoms.cell.array, atol=1e-8, rtol=0):
+                    raise ValueError("Initial cell differs from the recorded construction")
             expected_policy = "fixed_pristine_lattice"
             if spec.relax and spec.relax.relax_cell:
                 expected_policy = "isotropic_xy" if not removed_count else "full_xy"
@@ -100,7 +113,7 @@ def validate_graphene(run_id: str, spec: SimulationSpec, directory: Path) -> Val
                 expected_policy = "full_xy"
             if meta.cell_policy != expected_policy:
                 raise ValueError("Worker cell policy differs from the requested boundary condition")
-        elif removed_count or spec.calc_type == CalcType.strain_energy:
+        elif removed_count or spec.calc_type == CalcType.strain_energy or spec.input_structure_run_id:
             raise ValueError("Legacy pristine metadata cannot validate vacancy/strain results")
     except (ValueError, OSError, zipfile.BadZipFile, KeyError) as error:
         check("structured_output", False, failure=FailureClass.model_limitation, message=str(error))
