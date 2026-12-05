@@ -5,9 +5,9 @@ A laptop-run research agent for graphene: it reads a small set of papers, plans 
 CSCI 599 Assignment 4 (Final Capstone). Team: **Tian** (agent side) and **Li** (simulation side).
 Working plan: `PLAN_FINAL.md` (kept outside this repository for now).
 
-> **Status on Li's branch:** shared formats and initial science modules are present. A trusted pristine-graphene development reference runs with native ASE and checks against installed LAMMPS. The restricted worker and agent-facing properties tools are still to build; Tian's agent/UI work is on `feature/agent-workflow`. Anything under `src/tools/fakes.py` is example data, never results.
+> **Status on Li's branch:** Phases 1-2 are complete. The restricted Docker worker ran a real 32-atom pristine relaxation with all seven checks passing; 36 automated tests pass. Li's Mac uses Docker Engine through Colima because Docker Desktop's helper warning persists; macOS protections remain enabled. See the [H1 handoff and measured results](docs/PHASE2_HANDOFF.md). Tian's agent/UI work is on `feature/agent-workflow`. Anything under `src/tools/fakes.py` is example data, never results.
 
-The selected carbon model is **Lindsay-Broido 2010 optimized Tersoff**, using the pinned carbon entry in [`potentials/BNC.tersoff`](potentials/BNC.tersoff). See [potential provenance and usage](potentials/README.md), [scientific method notes](reference-paper/carbon_method_notes.md), and [Li's step-by-step properties roadmap](docs/PROPERTIES_ROADMAP.md). The pristine reference is checked; defect/elasticity validation and runtime integration come next.
+The selected carbon model is **Lindsay-Broido 2010 optimized Tersoff**, using the pinned carbon entry in [`potentials/BNC.tersoff`](potentials/BNC.tersoff). See [potential provenance and usage](potentials/README.md), [scientific method notes](reference-paper/carbon_method_notes.md), and [Li's step-by-step properties roadmap](docs/PROPERTIES_ROADMAP.md). Pristine energy/relaxation tools are ready for Tian to connect. Defects, elasticity and the combined agent workflow come next.
 
 The current [properties implementation plan](docs/PROPERTIES_IMPLEMENTATION_PLAN.md) gives hour estimates, file/task ownership and Dec 6/7 handoffs, with combined testing on Dec 8 and a Dec 9 finish target.
 
@@ -50,7 +50,9 @@ pip install -r requirements-physics.txt
 python -m src.science.pristine_reference --compare-lammps
 ```
 
-The comparison requires `lmp_serial` or `lmp` on PATH; omit the flag for native ASE alone. JSON, CSV, structures, a plot and LAMMPS logs are saved under ignored `runtime/physics-reference/`. The app's execution worker remains a separate implementation task.
+The comparison requires `lmp_serial` or `lmp` on PATH; omit the flag for native ASE alone. JSON, CSV, structures, a plot and LAMMPS logs are saved under ignored `runtime/physics-reference/`.
+
+For the actual restricted worker, follow [Docker setup and the real pilot](docker/README.md). The worker has no host-execution fallback.
 
 ## Branches
 
@@ -69,8 +71,8 @@ Required by HW4, including line numbers. Fill in from the final code before subm
 | Advanced Feature 3 | Long-term memory across sessions | TODO | TODO | |
 | Advanced Feature 4 | Human-in-the-loop approval | TODO | TODO | |
 | Guardrail 1 | Typed tool inputs and limits | `src/contracts/schemas.py`, `src/contracts/limits.py` (TODO lines) | `SimulationSpec` | Rejects raw commands, oversized jobs, unknown potentials |
-| Guardrail 2 | Sandboxed worker | TODO | TODO | |
-| Guardrail 3 | Path checks / results only from files | `src/contracts/schemas.py` (TODO lines) | `Artifact._no_escape` | |
+| Guardrail 2 | Sandboxed worker | `src/worker/runner.py:68`, `src/worker/entrypoint.py:17` | `DockerRunner.command`, `isolation_evidence` | Real pristine pilot verified; network off, non-root, read-only root, CPU/memory/time bounds |
+| Guardrail 3 | Path checks / results only from files | `src/security/paths.py:9`, `src/science/validation.py:46` | `run_directory`, `output_file`, `validate_pristine` | Rejects escapes/symlinks; typed metadata and numerical arrays determine validation |
 | Adversarial Evals | 3 prompt-injection tests | `evals/attacks/` | TODO | Traces and mitigations |
 | Evaluation Harness | Custom task set, full agent vs. one-pass baseline | `evals/tasks.json`, TODO | TODO | Success rate, reference error, tokens, latency |
 | Deployment / Persistence | Local app + Docker worker + SQLite | TODO | TODO | Survives app restart |

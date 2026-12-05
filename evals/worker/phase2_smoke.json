@@ -1,0 +1,191 @@
+{
+  "kind": "manual_restricted_worker_smoke_check",
+  "created_at": "2026-12-05T21:04:51.111527+00:00",
+  "scope": "Real pristine relaxation and container input boundary only; not the full agent, UI approval, durable-memory or baseline evaluation",
+  "run_id": "run-43f20d24b12c47af",
+  "spec": {
+    "spec_id": "pilot-90083382",
+    "plan_id": "pilot-plan-90083382",
+    "calc_type": "relax",
+    "potential_id": "tersoff_c",
+    "defect": "none",
+    "divacancy_variant": null,
+    "cell_shape": "primitive",
+    "supercell": [
+      4,
+      4
+    ],
+    "seed": 42,
+    "rules_version": "0.1.0",
+    "input_structure_run_id": null,
+    "relax": {
+      "max_iterations": 500,
+      "force_tolerance_eV_per_A": 0.01,
+      "relax_cell": true,
+      "minimizer": "cg"
+    },
+    "strain": null,
+    "md": null
+  },
+  "job_status": "succeeded",
+  "submit_job_wall_seconds": 1.4330917920451611,
+  "container_process_wall_seconds": 1.2704329579137266,
+  "worker_wall_seconds": 0.1999394799999834,
+  "runtime": {
+    "engine": "Docker Engine via Colima",
+    "platform": "linux/arm64",
+    "base_image": "python:3.12.14-slim-bookworm",
+    "lammps_version": "LAMMPS (29 Sep 2021 - Update 2)",
+    "python_packages": {
+      "ase": "3.30.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pydantic": "2.14.4"
+    },
+    "image_id": "sha256:adaedf820b4822f0d6f02bd28cb3cdfcc6d799dc4a6267540f804c2965b1bec6",
+    "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4"
+  },
+  "isolation_observed": {
+    "uid": 501,
+    "gid": 20,
+    "root_read_only": true,
+    "network_interfaces": [
+      "lo"
+    ],
+    "no_new_privileges": true,
+    "effective_capabilities": "0000000000000000",
+    "memory_limit_bytes": 2147483648,
+    "cpu_quota_us": 200000,
+    "cpu_period_us": 100000
+  },
+  "validation": {
+    "run_id": "run-43f20d24b12c47af",
+    "rules_version": "0.1.0",
+    "checks": [
+      {
+        "name": "worker_isolation",
+        "passed": true,
+        "measured": null,
+        "unit": null,
+        "tolerance": null,
+        "failure_class": null,
+        "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+      },
+      {
+        "name": "structured_output",
+        "passed": true,
+        "measured": null,
+        "unit": null,
+        "tolerance": null,
+        "failure_class": null,
+        "message": "Typed metadata and finite arrays match the approved spec/model"
+      },
+      {
+        "name": "pristine_geometry",
+        "passed": true,
+        "measured": 1.4387564276746378,
+        "unit": "angstrom",
+        "tolerance": null,
+        "failure_class": null,
+        "message": "Separated atoms with three carbon neighbors"
+      },
+      {
+        "name": "fixed_vacuum",
+        "passed": true,
+        "measured": 20.0,
+        "unit": "angstrom",
+        "tolerance": null,
+        "failure_class": null,
+        "message": ""
+      },
+      {
+        "name": "max_force",
+        "passed": true,
+        "measured": 0.0023427121254233556,
+        "unit": "eV/angstrom",
+        "tolerance": 0.01,
+        "failure_class": null,
+        "message": ""
+      },
+      {
+        "name": "energy_nonincreasing",
+        "passed": true,
+        "measured": -1.1886787624682995,
+        "unit": "eV",
+        "tolerance": 1e-06,
+        "failure_class": null,
+        "message": ""
+      },
+      {
+        "name": "residual_in_plane_stress",
+        "passed": true,
+        "measured": 0.0002912395490793159,
+        "unit": "N/m",
+        "tolerance": 0.05,
+        "failure_class": null,
+        "message": ""
+      }
+    ],
+    "values": {
+      "energy_eV": -255.28645869990433,
+      "energy_eV_per_atom": -7.97770183437201,
+      "lattice_constant_A": 2.492050743739561,
+      "in_plane_area_A2": 86.05267534510385,
+      "initial_energy_eV": -254.09777993743603,
+      "initial_max_force_eV_per_A": 4.296315925641154,
+      "max_force_eV_per_A": 0.0023427121254233556,
+      "atom_count": 32.0,
+      "residual_stress_2D_N_per_m": 0.0002912395490793159,
+      "iterations": 54.0
+    },
+    "units": {
+      "energy_eV": "eV",
+      "energy_eV_per_atom": "eV/atom",
+      "lattice_constant_A": "angstrom",
+      "in_plane_area_A2": "angstrom^2",
+      "max_force_eV_per_A": "eV/angstrom",
+      "atom_count": "count",
+      "initial_energy_eV": "eV",
+      "initial_max_force_eV_per_A": "eV/angstrom",
+      "residual_stress_2D_N_per_m": "N/m",
+      "iterations": "count"
+    },
+    "allowed_corrections": []
+  },
+  "independent_native_ase_comparison": {
+    "energy_difference_eV": 5.684341886080802e-14,
+    "max_force_component_difference_eV_per_A": 2.313704783318826e-13,
+    "description": "Independent native ASE evaluation of the actual container final geometry"
+  },
+  "unsupported_field_container_check": {
+    "kind": "container_boundary_check",
+    "passed": true,
+    "exit_code": 2,
+    "rejected_field": "shell",
+    "calculation_started": false,
+    "image_id": "sha256:adaedf820b4822f0d6f02bd28cb3cdfcc6d799dc4a6267540f804c2965b1bec6"
+  },
+  "output_sha256": {
+    "BNC.tersoff": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+    "atoms.data": "298527f5c3c97e21da060a0948dec840189e2a6b01c2cb234eb12fef89697773",
+    "cross_backend_check.json": "1c7c3df449c08d5260789d4ec8743ba63633fa5b77e52040e4c8ff34a0acef0f",
+    "execution.json": "e27dea8e5e81b82f9184b084677a8de1e96969bd934695420e17696105b5b954",
+    "final.dump": "c78d776b0cb7f05a237d7eba0b97cbea7fa7550bb4d89fa3739177eeb37b9596",
+    "final.extxyz": "9afae12fae9fc2da6282a2315428cffd1b5c01a2c2b0a8cab9efe7c527f5b4dd",
+    "final.npz": "6d2adf04c8472d46ee528f7de0f18bcd0b4c5d43aa2ee14782cbc5ba9c220335",
+    "final.scalars": "a7a646f3d5f195c6aae3e51e7b768fcac6d00a963297196db468b1ba9b0ffe73",
+    "in.lammps": "6bca034d9dd836f12efecd53a63dbcf67b89f3fb3b74427ce4b58cf0d699386f",
+    "initial.dump": "8bc332cc01e7744d9085fea90d02ba5baa5a5019d4d2accad189c2044536a3a7",
+    "initial.extxyz": "8d305e9503cb8e83cd0f47fc96de4f606790bdf3e22913359f68bfe96ad0c880",
+    "initial.npz": "99702a54ca64a1a6449ce50ac5fc6fb2e8473ff19de9852637a75d9fcdd59195",
+    "initial.scalars": "b65fda3815aefe791d9e103d4438cc64a9587f43d8db242b562c1d90713eddcb",
+    "log.lammps": "d9ffb0ff1dcff76ed1b12b14690a0fd675b2600583b20b0ef84b83b9247d2f86",
+    "pilot_summary.json": "7681f53804767be2e4e2fe4d21cffedd303e0b4f8bf7314a16d67fd2ec74d211",
+    "result.json": "ca9b92f443d27da049a4c64d163a55cdef50362968abbfab172fe7d4b878b2d5",
+    "screen.txt": "5efac0f6da890b05cb04cf29bb20fea66dfc86d38c9f8a7fa43bb0e5c719b045",
+    "spec.json": "f69a4abcd66c04f2a9ec39e08addb9d5014ad0530d335fd0cc928e84414b7591",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "note": "Full scientific files remain in ignored runtime/runs; initial and log artifacts are unchecked inputs/logs. Numerical tolerances are pilot settings to review before evaluation."
+}

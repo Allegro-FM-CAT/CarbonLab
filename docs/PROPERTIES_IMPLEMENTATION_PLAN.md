@@ -6,7 +6,10 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 
 **Status markers:** ✅ **Done** = completed and checked; 🔄 **Working now** = started but unfinished; ⬜ **To do** = not started. Checked boxes record completed tasks; unchecked boxes remain open. Update markers when work starts and after its completion checks pass.
 
-**Status as of Dec 5:** ✅ Phase 1 is complete. ⬜ **NEXT: Phase 2, restricted worker and first real relaxation tool.** 🔄 **Working now:** no implementation task has started since the completed foundation increment.
+**Status as of Dec 5:** ✅ Phases 1-2 are complete. ⬜ **Next: Phase 3, defects and formation energies.** No later phase is marked working until implementation starts.
+
+**Phase 2 checkpoint:** ✅ Docker Engine runs through Colima on Li's Mac. ✅ Linux ARM64 worker image built. ✅ Real 32-atom container relaxation converged in 54 iterations; final maximum force **0.002343 eV/Å**, below **0.01 eV/Å**. ✅ All seven scientific/isolation checks and 36 automated tests pass. ✅ A separate restricted container rejected an unsupported `shell` input before calculation. ✅ H1 tools and handoff are ready for Tian. Docker Desktop's helper warning remains unresolved; it can stay closed, with macOS protections enabled. See [H1 evidence and connection steps](PHASE2_HANDOFF.md).
+
 
 ## 1. What we are building
 
@@ -29,12 +32,12 @@ The trusted local reference script is a development check. Agent-submitted calcu
 
 ## 2. Time budget and dates
 
-With the foundation increment below completed, allow **20-28 focused hours of remaining work, plus 4-6 hours contingency: 24-34 hours remaining** for Li, including Li's share of integration and deliverables. These are engineering estimates, not guarantees. They assume roughly 6-8 hours on the full working days and Tian developing the controller in parallel. Command runtime is separate from development time; measure the pilot before estimating the evaluation batch.
+With Phases 1-2 completed, allow **17-23 focused hours of remaining work, plus 4-6 hours contingency: 21-29 hours remaining** for Li, including Li's share of integration and deliverables. These are engineering estimates, not guarantees. They assume roughly 5-7 hours on the full working days and Tian developing the controller in parallel. Command runtime is separate from development time; the first container job took about 1.43 seconds, but defect/strain and complete agent-workflow timing must still be measured.
 
 | Status | Phase | Li's estimated effort | Target | Output |
 |---|---|---:|---|---|
 | ✅ Done | 1. Foundation and pristine reference | Completed initial increment; original budget 2-3 h | Dec 5 | Verified potential, geometry builders and numerical reference files |
-| ⬜ To do · **NEXT** | 2. Restricted worker and first real tool | 3-5 h | Dec 6, first half | Approved pristine job returning real `Job`/checks/artifacts; handoff H1 |
+| ✅ Done | 2. Restricted worker and first real tool | Completed; original budget 3-5 h | Dec 5; ahead of Dec 6 target | Real pristine job, checks/artifacts and H1 handoff |
 | ⬜ To do | 3. Relaxation, defects and formation energies | 3-4 h | Dec 6 | Pristine/SV/two-DV results and a selected size check |
 | ⬜ To do | 4. Strain-energy elasticity | 4-5 h | Dec 7 | Reproducible moduli, raw strain arrays and fit plots |
 | ⬜ To do | 5. Verifier, reuse checks and analysis | 3-4 h, built alongside 2-4 | Dec 7 | Real failure/correction pair and completed tool set; handoff H2 |
@@ -42,7 +45,7 @@ With the foundation increment below completed, allow **20-28 focused hours of re
 | ⬜ To do | 7. Deliverables and final merge | 3-4 h | Dec 9 | Tested `main`, video, slides, report and own process log |
 | — Reserve | Contingency | 4-6 h | Reserve across Dec 8-9 | Fix installation, numerical or integration problems |
 
-Suggested remaining daily allocation: Dec 5 **1-3 h**; Dec 6 **6-8 h**; Dec 7 **6-8 h**; Dec 8 **6-8 h**; Dec 9 **5-7 h**. This totals 24-34 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
+Suggested remaining daily allocation: Dec 5 **1-2 h**; Dec 6 **5-6 h**; Dec 7 **5-7 h**; Dec 8 **5-7 h**; Dec 9 **5-7 h**. This totals 21-29 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
 
 ## 3. Current starting point
 
@@ -50,9 +53,9 @@ Suggested remaining daily allocation: Dec 5 **1-3 h**; Dec 6 **6-8 h**; Dec 7 **
 - ✅ **Done — potential and sources:** selected, downloaded and recorded. `tersoff_c` resolves to the saved carbon parameters in `potentials/BNC.tersoff`.
 - ✅ **Done — store interface:** synced with Tian's `c511dc9`; `InMemoryStore` is the test stand-in, not durable app memory.
 - ✅ **Done — host environment checked:** Apple Silicon; installed LAMMPS reports 22 Jul 2025, Update 1, with Tersoff support.
-- ⬜ **To do — Docker setup:** install/start Docker and build/test the worker image.
+- ✅ **Done — Docker setup:** Colima profile `carbonlab` runs Docker Engine; the image and actual restricted pilot are verified on Apple Silicon. Docker Desktop can remain closed. Tian's machine still needs its own architecture/startup check.
 - ✅ **Done — numerical packages:** installed in `.venv`; `requirements-physics.txt` records the tested direct versions separately from Tian's shared dependency file.
-- ✅ **Done — foundation code:** `src/science/potential.py`, `structures.py`, `pristine_reference.py`, and numerical tests. These do not implement the agent-facing worker yet.
+- ✅ **Done — foundation and first tool:** potential/geometry/reference modules, the worker, `PhysicsJobTools`, and numerical/isolation validation. Shared contracts are unchanged.
 - ✅ **Done — development pilot (Dec 5):** 32 pristine atoms, lattice minimum **2.49204894 Å**, energy **-7.97770186 eV/atom**. Force finite-difference error was **3.87e-9 eV/Å**; native ASE versus installed LAMMPS on the same displaced geometry differed by **2.27e-13 eV** in total energy and **2.01e-13 eV/Å** in force components. These are local development checks, not sandbox/agent or defect/elasticity results. LAMMPS used a fixed input and explicit file logs; the ASE subprocess wrapper's stdout handling did not work in this environment.
 - ✅ **Done — Tian handoff issue created:** source/provenance coordination is tracked in [issue #1](https://github.com/Allegro-FM-CAT/CarbonLab/issues/1). It can proceed while Li builds numerical tools.
 
@@ -70,25 +73,25 @@ Suggested remaining daily allocation: Dec 5 **1-3 h**; Dec 6 **6-8 h**; Dec 7 **
 
 **Completion:** reference JSON/CSV/structures and a plot are reproducible from the documented command. This is lattice/reference validation, not a full defect relaxation or a graded agent workflow.
 
-### ⬜ To do · NEXT — Phase 2 - Wrap one calculation in the real worker (3-5 h)
+### ✅ Done — Phase 2 - Wrap one calculation in the real worker (original budget 3-5 h)
 
-- [ ] ⬜ Install/start Docker for Apple Silicon. Build the shared image with recorded/pinned compatible versions, the potential, and Li's trusted calculation entry point. Test the native architecture first; confirm Tian's architecture before combined testing.
-- [ ] ⬜ Write a worker entry point that reads a validated `SimulationSpec` and produces structured result files. The LLM supplies checked settings, never executable source, shell text or LAMMPS commands.
-- [ ] ⬜ Write the host runner: one active run at a time; `docker run --rm --network none`; non-root user; only that run's directory mounted; enforce the existing CPU, memory and wall-time limits. Keep the potential and code inside the image.
-- [ ] ⬜ At the trusted adapter/controller boundary, use the store to confirm the plan is approved and the request matches an approved spec. Recheck scientific/resource limits in the worker. Record a failed `Job` for failed execution; do not produce successful numerical values from missing files.
-- [ ] ⬜ Expose `submit_job(spec)` and `validate_result(run_id)` on a job-tools object compatible with Tian's existing `Toolbox(search=..., jobs=...)`. Add `get_job` and artifact handling as the tools mature. Keep database writes through `ExperimentStore`.
+- [x] ✅ Start Docker Engine through Colima for Apple Silicon; build/test the image with the selected potential, pinned Python packages and recorded backend/image versions. Confirm Tian's architecture as part of the later combined-machine check.
+- [x] ✅ Write a worker entry point that reads a validated `SimulationSpec` and produces structured result files. The LLM supplies checked settings, never executable source, shell text or LAMMPS commands.
+- [x] ✅ Write the host runner: one active run at a time; `docker run --rm --network none`; non-root user; only that run's directory mounted; enforce the existing CPU, memory and wall-time limits. Keep the potential and code inside the image.
+- [x] ✅ At the trusted adapter/controller boundary, use the store to confirm the plan is approved and the request matches an approved spec. Recheck scientific/resource limits in the worker. Record a failed `Job` for failed execution; do not produce successful numerical values from missing files.
+- [x] ✅ Expose `submit_job(spec)`, `get_job(run_id)` and `validate_result(run_id)` on `PhysicsJobTools`, matching Tian's `Toolbox(search=..., jobs=...)`. Save jobs, checks and artifacts through `ExperimentStore`.
 
-**Planned files:** `docker/Dockerfile`, worker dependency/setup files, `src/worker/entrypoint.py`, `src/worker/runner.py`, `src/worker/job_tools.py`, `src/security/paths.py`, and validation code. Names may be adjusted without changing shared signatures.
+**Implemented files:** `docker/Dockerfile`, worker dependency/setup files, `src/worker/entrypoint.py`, `runner.py`, `results.py`, `job_tools.py`, `pilot.py`, `src/security/paths.py`, `src/science/relax.py`, `validation.py`, and worker tests.
 
-**⬜ To do — completion / H1:** one approved pristine relaxation runs in the restricted worker and returns a real `Job`, a `ValidationObservation`, and saved artifacts. Provide Tian the branch commit, example input/output and start command immediately. Tian need not wait for all other calculations.
+**✅ Done — completion / H1 ready:** run `run-43f20d24b12c47af` returned a real successful `Job`, seven passing checks and eight artifact records. The [H1 handoff](PHASE2_HANDOFF.md) includes example input/output and startup/connection steps. The pilot uses `InMemoryStore` only for controller testing; its numerical files are real. Tian's UI approval and durable-memory workflow remain to be connected and tested. Tian need not wait for defect/strain tools.
 
-**If setup takes longer than about two hours:** continue trusted local numerical development while resolving Docker or testing the same image on an available teammate machine. Native ASE can replace the numerical engine if needed; it does not replace execution isolation.
+**Runtime choice:** Colima supplies Docker Engine without using the blocked Docker Desktop helper. The calculation remains in a restricted container. Native ASE is an independent numerical check, with no host-execution fallback in the agent job runner.
 
 ### ⬜ To do — Phase 3 - Implement relaxation and defect energetics (3-4 h)
 
-- [ ] ⬜ Implement atomic relaxation and the supported in-plane cell relaxation. Distinguish reaching the iteration limit from meeting convergence criteria. Keep vacuum/out-of-plane cell height fixed.
+- [ ] ⬜ Extend the completed pristine atomic/in-plane cell relaxation to defect structures. Distinguish reaching the iteration limit from meeting convergence criteria. Keep vacuum/out-of-plane cell height fixed.
 - [ ] ⬜ Add one single vacancy and two agreed divacancy arrangements. Keep removed atom indices and call them candidates until the relaxed topology is checked; a minimizer need not cross reconstruction barriers.
-- [ ] ⬜ Save actual energies, force arrays, cell dimensions, iterations and initial/final structures for each run.
+- [ ] ⬜ Extend the existing saved energies, force arrays, cell dimensions, iterations and initial/final structures to every defect run.
 - [ ] ⬜ Compute `E_form = E_defect - (N_defect / N_pristine) * E_pristine` from compatible saved runs with the same potential and stated cell/stress convention. Retain the pristine reference run ID.
 - [ ] ⬜ Rank equal-atom-count divacancy candidates and perform the planned larger-cell check for one selected case. Report size sensitivity rather than claiming convergence that was not tested.
 
@@ -127,7 +130,7 @@ Suggested remaining daily allocation: Dec 5 **1-3 h**; Dec 6 **6-8 h**; Dec 7 **
 
 **Tian works in parallel:** paper retrieval and source alignment; shared provenance label; planning/approval; memory recall/storage; UI/report assembly; evaluation harness. The memory-label change does not block Li's geometry or numerical development.
 
-**Joint checkpoints:** H1 on Dec 6 (first real tool); H2 on Dec 7 (complete science interface); combined feature/evaluation work on Dec 8. Test in a separate local copy combining the feature branches. Put fixes back on the owning branch; do not merge unfinished work into `main` to test it.
+**Joint checkpoints:** H1 ready on Dec 5 (first real tool; planned Dec 6); H2 on Dec 7 (complete science interface); combined feature/evaluation work on Dec 8. Tian can connect the pristine adapter while Li starts Phase 3. Test in a separate local copy combining the feature branches. Put fixes back on the owning branch; do not merge unfinished work into `main` to test it.
 
 ## 6. ⬜ To do — Integration and evaluation (Dec 8; 4-6 h of Li's effort)
 
@@ -163,9 +166,9 @@ Start methods/deployment notes and the contribution record while coding; fill re
 - If behind on Dec 7, freeze new scope and spend Dec 8 on integration/correctness. Reduce extra cases/plots before cutting the team's baseline comparison. Any reduced scientific/feature claim must be reflected consistently in the app, report, video and slides.
 - Measure practical numerical tolerances/limits during pilots and keep the evaluated method consistent. Never replace a failed calculation with an expected literature number.
 
-## 9. ⬜ Next action — restricted worker
+## 9. ⬜ Next action — Phase 3 defects and formation energies
 
-The initial pristine reference and its checks are complete. Next implement the restricted worker and a real relaxation tool for H1. Install/start [Docker for Mac](https://docs.docker.com/desktop/setup/install/mac-install/) in parallel with numerical development.
+The worker and first real relaxation are complete. Next, add the single-vacancy and two agreed divacancy candidates, extend relaxation/checks to them, and calculate formation energies against compatible pristine runs. Tian can connect `PhysicsJobTools(store)` in parallel using the [H1 handoff](PHASE2_HANDOFF.md). See [worker setup](../docker/README.md) to reproduce the real pilot.
 
 To reproduce the trusted development reference from the repo root:
 

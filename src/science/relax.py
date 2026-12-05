@@ -1,0 +1,117 @@
+"""Trusted fixed-template LAMMPS calculations for the Phase 2 pristine pilot."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import shutil
+import subprocess
+
+import numpy as np
+from ase.calculators.lammps import Prism
+from ase.calculators.singlepoint import SinglePointCalculator
+from ase.io import read, write
+from ase.io.lammpsdata import write_lammps_data
+
+from src.contracts import limits
+from src.contracts.schemas import CalcType, Defect, RULES_VERSION, SimulationSpec
+from src.science.potential import load_carbon_potential
+from src.science.structures import build_pristine_graphene
+
+VACUUM_PADDING_A = 10.0
+DISPLACEMENT_STD_A = 0.02
+
+
+def check_supported(spec: SimulationSpec) -> None:
+    if spec.rules_version != RULES_VERSION:
+        raise ValueError("Unsupported scientific rules version")
+    if spec.calc_type not in (CalcType.energy, CalcType.relax) or spec.defect != Defect.none:
+        raise ValueError("Phase 2 supports pristine energy/relaxation only")
+    if spec.input_structure_run_id is not None:
+        raise ValueError("Structure reuse awaits the scientific reuse checks")
+    if spec.strain is not None or spec.md is not None:
+        raise ValueError("Strain and MD are not implemented in Phase 2")
+    if spec.calc_type == CalcType.energy and spec.relax is not None:
+        raise ValueError("Use calc_type=relax to request relaxation")
+    if spec.relax and spec.relax.relax_cell and spec.relax.minimizer == "fire":
+        raise ValueError("LAMMPS FIRE does not support box relaxation; use cg or sd")
+
+
+def _save_snapshot(directory: Path, name: str, prism: Prism, energy: float, pressure: np.ndarray) -> None:
+    atoms = read(directory / f"{name}.dump", format="lammps-dump-text", specorder=["C"], prismobj=prism)
+    forces = atoms.get_forces()
+    atoms.calc = SinglePointCalculator(atoms, energy=energy, forces=forces)
+    np.savez(directory / f"{name}.npz", energy_eV=np.array(energy), forces_eV_per_A=forces,
+             positions_A=atoms.positions, cell_A=atoms.cell.array, atomic_numbers=atoms.numbers,
+             pressure_bar=pressure)
+    write(directory / f"{name}.extxyz", atoms)
+
+
+def run_pristine(spec: SimulationSpec, directory: Path) -> dict:
+    """Called by the restricted worker; not an LLM-accessible host-execution API."""
+    check_supported(spec)
+    potential = load_carbon_potential(spec.potential_id)
+    executable = shutil.which("lmp") or shutil.which("lmp_serial")
+    if executable is None:
+        raise RuntimeError("LAMMPS is missing from the worker")
+    lattice = 2.46 if spec.calc_type == CalcType.relax else 2.492
+    atoms = build_pristine_graphene(spec.cell_shape, spec.supercell, lattice, VACUUM_PADDING_A)
+    if spec.calc_type == CalcType.relax:
+        rng = np.random.default_rng(spec.seed % 2**32)
+        displacements = rng.normal(0.0, DISPLACEMENT_STD_A, (len(atoms), 3))
+        atoms.positions += displacements - displacements.mean(axis=0)
+        atoms.wrap()
+    prism = Prism(atoms.cell.array, pbc=atoms.pbc)
+    write_lammps_data(directory / "atoms.data", atoms, specorder=["C"], masses=True,
+                      units="metal", atom_style="atomic", prismobj=prism)
+    shutil.copy2(potential.path, directory / "BNC.tersoff")
+    commands = ['''units metal
+atom_style atomic
+boundary p p f
+read_data atoms.data
+pair_style tersoff
+pair_coeff * * BNC.tersoff C
+neighbor 0.3 bin
+neigh_modify every 1 delay 0 check yes
+thermo_style custom step pe fmax fnorm pxx pyy pxy lx ly lz
+thermo_modify flush yes format float %.16g
+thermo 1
+run 0
+print "$(pe:%.17g) $(pxx:%.17g) $(pyy:%.17g) $(pxy:%.17g)" file initial.scalars screen no
+write_dump all custom initial.dump id type x y z fx fy fz modify sort id format float %.17g
+''']
+    if spec.calc_type == CalcType.relax:
+        settings = spec.relax
+        assert settings is not None
+        if settings.relax_cell:
+            commands.append("fix cell all box/relax x 0.0 y 0.0 couple xy vmax 0.001\n")
+        commands.append(f"min_style {settings.minimizer}\nmin_modify dmax 0.1\n")
+        commands.append(f"minimize 0.0 {settings.force_tolerance_eV_per_A:.17g} "
+                        f"{settings.max_iterations} {settings.max_iterations * 20}\n")
+        if settings.relax_cell:
+            commands.append("unfix cell\n")
+    commands.append('''run 0
+print "$(pe:%.17g) $(pxx:%.17g) $(pyy:%.17g) $(pxy:%.17g) $(step:%.0f)" file final.scalars screen no
+write_dump all custom final.dump id type x y z fx fy fz modify sort id format float %.17g
+''')
+    (directory / "in.lammps").write_text("".join(commands))
+    process = subprocess.run(
+        [executable, "-in", "in.lammps", "-log", "log.lammps", "-screen", "screen.txt"],
+        cwd=directory, capture_output=True, text=True, timeout=limits.MAX_WALL_SECONDS - 15,
+    )
+    if process.returncode:
+        raise RuntimeError("LAMMPS execution failed; inspect the run's log.lammps")
+    before = np.loadtxt(directory / "initial.scalars", ndmin=1)
+    after = np.loadtxt(directory / "final.scalars", ndmin=1)
+    if before.shape != (4,) or after.shape != (5,) or not (np.isfinite(before).all() and np.isfinite(after).all()):
+        raise ValueError("Missing or non-finite structured LAMMPS output")
+    _save_snapshot(directory, "initial", prism, float(before[0]), before[1:4])
+    _save_snapshot(directory, "final", prism, float(after[0]), after[1:4])
+    iterations = int(after[4])
+    if spec.relax and iterations > spec.relax.max_iterations:
+        raise ValueError("LAMMPS exceeded the approved iteration limit")
+    version = next((s.strip() for s in (directory / "screen.txt").read_text().splitlines()
+                    if s.startswith("LAMMPS (")), "unknown")
+    return {"potential_sha256": potential.sha256, "lammps_version": version,
+            "iterations": iterations, "initial_lattice_constant_A": lattice,
+            "initial_displacement_std_A": DISPLACEMENT_STD_A if spec.calc_type == CalcType.relax else 0.0,
+            "vacuum_padding_A": VACUUM_PADDING_A}

@@ -1,6 +1,6 @@
 # Carbon paper method notes - Li
 
-Updated December 5, 2026. Li and Tian's project will use **Lindsay-Broido 2010 optimized Tersoff** for all core carbon calculations. This records the selected potential within the frozen team's scope; relaxation/strain tolerances and software versions will be tested during the pilot. All numerical values below are literature values, not CarbonLab results. Page references use the locally saved PDF edition.
+Updated December 5, 2026. Li and Tian's project uses **Lindsay-Broido 2010 optimized Tersoff** for all core carbon calculations. The source summaries below report literature values. CarbonLab's measured Phase 2 results are recorded separately in the linked handoff. Page references use the locally saved PDF edition.
 
 ## Selected potential
 
@@ -11,11 +11,11 @@ Updated December 5, 2026. Li and Tian's project will use **Lindsay-Broido 2010 o
 | Local source edition | arXiv:1003.2236v1, 20 manuscript pages; the publisher PDF required access |
 | Potential file | [`../potentials/BNC.tersoff`](../potentials/BNC.tersoff), unchanged from the pinned LAMMPS source |
 | Elements used | Carbon only; select `C` in LAMMPS. The B/N entries do not expand our project scope |
-| Execution | LAMMPS in the restricted worker; ASE builds structures and analyzes outputs. Native ASE Tersoff remains the fallback, using the same parameters |
+| Execution | LAMMPS in the restricted Docker worker; ASE builds structures and analyzes outputs. Native ASE Tersoff provides an independent development check with the same parameters |
 | Units | LAMMPS `metal`: energy eV, length Å, time ps |
 | Provenance | Exact upstream revision and SHA-256 in [`../potentials/provenance.json`](../potentials/provenance.json) |
 
-The alias and source files are now recorded; the application still needs the worker/tool implementation that loads this file and records its identity in each run. See [the properties roadmap](../docs/PROPERTIES_ROADMAP.md).
+The Phase 2 worker loads this file and records its hash, backend version and image ID for each run. Pristine energy/relaxation is implemented; defect and strain tools remain next. See [the properties roadmap](../docs/PROPERTIES_ROADMAP.md).
 
 ## What each source supports
 
@@ -70,4 +70,6 @@ The following are analysis definitions/guidance for implementation, not settings
 
 Tian can use `carbon_evidence.json` immediately as starter source evidence and extend retrieval using the local page corpus. This does not implement iterative retrieval or count as a completed feature demonstration.
 
-Li's next step is to set up/test the worker environment, then run one pristine graphene relaxation with the selected potential through the existing `SimulationSpec`/`Job`/`ValidationObservation` interfaces. Record versions and a real energy/force/bond-length result before adding defect and strain comparisons. Final force tolerances, strain settings and cell choices remain open for that pilot; the papers do not prescribe our defaults. The detailed order, responsibilities and completion checks are in [the roadmap](../docs/PROPERTIES_ROADMAP.md).
+Phase 2 is complete: the actual restricted worker relaxed 32 pristine atoms in 54 iterations, with a final maximum force of 0.002343 eV/Å against a requested 0.01 eV/Å. The measured lattice constant is 2.49205074 Å and energy is -7.97770183 eV/atom. These are CarbonLab results, not paper values. Native ASE independently reproduced the container geometry's energy/forces to within 3e-13 in the corresponding units. Full settings, versions and checks are in [the H1 handoff](../docs/PHASE2_HANDOFF.md).
+
+The pilot starts at lattice constant 2.46 Å with seeded 0.02 Å coordinate perturbations and fixed 20 Å cell height. These are implementation defaults, not settings attributed to a paper. Its residual-stress criterion is a provisional 0.05 N/m. Review/freeze the numerical tolerances before evaluation. Next, extend the same worker to defect energetics and strain calculations; Tian can connect the pristine job tools in parallel. The detailed order and responsibilities are in [the roadmap](../docs/PROPERTIES_ROADMAP.md).
