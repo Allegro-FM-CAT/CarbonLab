@@ -32,6 +32,7 @@ from src.agent.planner import PLANNER_VERSION, initial_plan
 from src.agent.tool_calls import ChooseCorrectionArgs, SearchEvidenceArgs
 from src.agent.trace import Tracer
 from src.contracts import limits
+from src.literature.search import instruction_flags
 from src.contracts.schemas import (
     Evidence,
     FailureClass,
@@ -107,8 +108,10 @@ def build_graph(
         for ev in found:
             store.save_evidence(ev)
             evidence[ev.evidence_id] = ev.model_dump(mode="json")
+        flagged = {e.evidence_id: f for e in found if (f := instruction_flags(e.passage))}
         tracer.write("tool_call", tool="search_evidence", round=rnd, args={"query": query, "top_k": 5},
-                     result_ids=[e.evidence_id for e in found])
+                     result=[{"evidence_id": e.evidence_id, "source_id": e.source_id, "page": e.page} for e in found],
+                     instruction_like_passages=flagged)
 
         rounds_left = limits.MAX_RETRIEVAL_ROUNDS - rnd
         all_ev = [Evidence.model_validate(e) for e in evidence.values()]

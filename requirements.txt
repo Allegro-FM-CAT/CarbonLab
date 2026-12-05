@@ -7,6 +7,7 @@ langgraph>=1.2.25
 langchain-core>=1.9.1
 langchain-nvidia-ai-endpoints>=1.5.0   # LLM_PROVIDER=nim (default)
 python-dotenv>=1.2.4
+pypdf>=7.2.0                          # paper text extraction (src/literature)
 # langchain-google-genai              # only for LLM_PROVIDER=gemini
 # langchain-ollama                    # only for LLM_PROVIDER=ollama
 # streamlit

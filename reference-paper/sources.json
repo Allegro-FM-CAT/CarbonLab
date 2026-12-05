@@ -1,0 +1,17 @@
+{
+  "_note": "Paper registry for search. Metadata only: PDFs stay in reference-paper/pdfs/ (gitignored). 'file' is relative to reference-paper/pdfs/. Pages in citations are PDF pages (1-based).",
+  "sources": [
+    {
+      "source_id": "paper2agent",
+      "citation": "Miao et al., \"Reimagining research papers as interactive and reliable AI agents\", Nature (2026), doi:10.1038/s41586-026-11044-y",
+      "role": "related_work",
+      "file": "paper2agent.pdf"
+    },
+    {
+      "source_id": "matagent",
+      "citation": "Takahara, Mizoguchi, Liu, \"Accelerated Inorganic Materials Design with Generative AI Agents\", arXiv:2504.00741 (2025)",
+      "role": "related_work",
+      "file": "matagent.pdf"
+    }
+  ]
+}

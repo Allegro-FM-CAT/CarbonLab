@@ -1,9 +1,10 @@
 """Run the whole agent loop on FAKE tools with the REAL LLM from .env (auto-approve policy).
 
-    python scripts/run_fake_loop.py ["question"]
+    python scripts/run_fake_loop.py ["question"] [--papers]
 
-The LLM's decisions (search again or not, which allowed correction) are real; every tool
-result is FAKE example data from src/tools/fakes.py. To keep fake data out of the real
+The LLM's decisions (search again or not, which allowed correction) are real; job and check
+results are FAKE example data from src/tools/fakes.py. With --papers, search_evidence uses the
+real paper index (run scripts/build_paper_index.py first); the run is still labeled FAKE. To keep fake data out of the real
 memory, this writes to a separate database, runtime/fake/carbonlab_FAKE.db, and a trace file
 named runtime/traces/FAKE-<session>.jsonl. Never use these outputs in the demo, eval or report.
 """
@@ -21,17 +22,28 @@ from src.agent.decider import LLMDecider  # noqa: E402
 from src.agent.llm import LLMSession, load_env  # noqa: E402
 from src.agent.runner import AUTO_APPROVE, StudyRun  # noqa: E402
 from src.memory.sqlite_store import SQLiteStore  # noqa: E402
+from src.literature.search import PaperIndex  # noqa: E402
 from src.tools.fakes import FakeToolbox  # noqa: E402
+from src.tools.toolbox import Toolbox  # noqa: E402
 
 DEFAULT_Q = "What is the 0 K Young's modulus of pristine graphene along the armchair direction?"
 
 
 def main() -> int:
     load_env()
-    question = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_Q
+    args = [a for a in sys.argv[1:] if a != "--papers"]
+    question = args[0] if args else DEFAULT_Q
+    fake = FakeToolbox(fail_times=1)
+    tools = fake
+    if "--papers" in sys.argv:
+        index = PaperIndex.load()
+        if not len(index):
+            print("Paper index is empty: run scripts/build_paper_index.py first.")
+            return 1
+        tools = Toolbox(search=index, jobs=fake)
     llm = LLMSession()
     with SQLiteStore(ROOT / "runtime" / "fake" / "carbonlab_FAKE.db") as store:
-        run = StudyRun(question, store=store, tools=FakeToolbox(fail_times=1), decider=LLMDecider(llm),
+        run = StudyRun(question, store=store, tools=tools, decider=LLMDecider(llm),
                        tokens=llm.tokens.as_dict, trace_dir=ROOT / "runtime" / "traces")
         final = run.run_with_policy(AUTO_APPROVE)
 
