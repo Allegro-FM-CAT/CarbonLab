@@ -144,6 +144,13 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
                     f"retrieved; cite one of {sorted(retrieved)} or label it default"
                 )
             cited.append(src.evidence_id)
+        if src.source == "memory":
+            recalled = memory.entry_ids | {r.run_id for r in memory.runs} | {f["failed_run_id"] for f in memory.fixes}
+            if not src.memory_ref or src.memory_ref not in recalled:
+                raise PlanRejected(
+                    f"setting '{src.setting}' is labeled memory but memory_ref '{src.memory_ref}' is not a recalled "
+                    f"notebook entry or run; cite one of {sorted(recalled)} or label it default"
+                )
         provenance[src.setting] = src.source
     used = {"cell_shape", "supercell"}
     if any(s.relax for s in specs):

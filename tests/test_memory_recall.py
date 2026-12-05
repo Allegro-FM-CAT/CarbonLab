@@ -192,3 +192,20 @@ def test_entry_cited_by_study_id_counts():
                                 "created_at": "", "summary": "", "lessons": [], "flags": []}])
     assert entry_ids_in_text("as in entry_id study‑28be7105, use 1%", m) == ["study-28be7105-nb-session-1"]
     assert entry_ids_in_text("no earlier work used", m) == []
+
+
+def test_memory_label_needs_a_recalled_reference(tmp_path):
+    store, memory = _memory_with_relax(tmp_path)
+    entry = memory.entries[0]["entry_id"] if memory.entries else None
+    calc_ok = [calc(purpose="zigzag modulus", calc_type="strain_energy", cell_shape="rectangular",
+                    strain_direction="zigzag", strain_points=7, max_strain_fraction=0.01)]
+    ok = proposal(calc_ok, [{"setting": "strain.max_strain_fraction", "source": "memory", "memory_ref": RELAX_RUN}])
+    plan = build_plan("st", "q", ok, [], memory)
+    assert plan.settings_provenance["strain.max_strain_fraction"] == "memory"
+    for bad_ref in (None, "study-invented-nb-x"):
+        bad = proposal(calc_ok, [{"setting": "strain.max_strain_fraction", "source": "memory", "memory_ref": bad_ref}])
+        with pytest.raises(PlanRejected, match="labeled memory"):
+            build_plan("st", "q", bad, [], memory)
+    if entry:
+        by_entry = proposal(calc_ok, [{"setting": "strain.max_strain_fraction", "source": "memory", "memory_ref": entry}])
+        assert build_plan("st", "q", by_entry, [], memory).settings_provenance["strain.max_strain_fraction"] == "memory"

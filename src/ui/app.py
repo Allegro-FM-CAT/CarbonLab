@@ -112,8 +112,10 @@ def approval_panel(study, req: dict) -> None:
         st.write(req["rationale"])
 
     memory = req.get("memory") or {}
-    if memory.get("cited_entries") or memory.get("reused_runs"):
+    if memory.get("cited_entries") or memory.get("reused_runs") or memory.get("settings"):
         st.markdown("**From earlier studies** (long-term memory)")
+        for setting, ref in (memory.get("settings") or {}).items():
+            st.markdown(f"- `{setting}` labeled **memory**, from `{ref}`")
         for e in memory.get("cited_entries", []):
             with st.expander(f"Notebook entry {e['entry_id']} · {e['created_at'][:16]}"):
                 st.write(e["summary"])

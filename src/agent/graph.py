@@ -215,7 +215,10 @@ def build_graph(
         memory_used = {
             "cited_entries": entry_ids_in_text(result.proposal.rationale, memory),
             "reused_runs": {s.spec_id: s.input_structure_run_id for s in p.specs if s.input_structure_run_id},
+            "settings": {s.setting: s.memory_ref for s in result.proposal.settings_sources if s.source == "memory"},
         }
+        memory_used["cited_entries"] = sorted(set(memory_used["cited_entries"]) |
+                                              (set(memory_used["settings"].values()) & memory.entry_ids))
         store.save_plan(p)
         tracer.write("plan", planner=PLANNER_VERSION, plan=p.model_dump(mode="json"),
                      rationale=result.proposal.rationale,
@@ -536,7 +539,7 @@ def _memory_for_review(state: AgentState) -> dict:
     cited = [e for e in memory.entries if e["entry_id"] in set(used.get("cited_entries", []))]
     reused = [{"spec_id": sid, **memory.run(rid).summary()} for sid, rid in used.get("reused_runs", {}).items()
               if memory.run(rid) is not None]
-    return {"cited_entries": cited, "reused_runs": reused}
+    return {"cited_entries": cited, "reused_runs": reused, "settings": used.get("settings", {})}
 
 
 def _same_words(query: str, previous: list[str]) -> bool:

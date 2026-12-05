@@ -82,11 +82,14 @@ class CalcProposal(_Args):
 
 
 class SettingSource(_Args):
-    """Where one setting value comes from. 'literature' must cite a retrieved evidence_id."""
+    """Where one setting value comes from. 'literature' must cite a retrieved evidence_id; 'memory' must cite
+    a recalled notebook entry_id or run_id in memory_ref."""
 
     setting: Literal[PLAN_SETTING_KEYS]  # type: ignore[valid-type]
-    source: Literal["literature", "default"]
+    source: Literal["literature", "default", "memory"]
     evidence_id: Optional[str] = Field(default=None, max_length=64)
+    memory_ref: Optional[str] = Field(default=None, max_length=160,
+                                      description="For 'memory': the recalled notebook entry_id or run_id")
 
 
 class ProposePlanArgs(_Args):
