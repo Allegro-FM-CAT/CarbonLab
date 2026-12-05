@@ -175,4 +175,5 @@ what I verified myself. One entry per work item.
 
 **Verified by me**
 - [ ] Read a `plan` line in a FAKE trace and checked the 8 calculations make physical sense.
-- [ ] Decided the per-study token budget (20,000 default vs. the ~26,000 measured).
+- [x] Decided the per-study token budget: raised the default to 40,000 (measured ~26,000 for the
+      comparison example). Applied in `src/agent/llm.py` by the AI.

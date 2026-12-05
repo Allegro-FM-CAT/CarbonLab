@@ -41,9 +41,10 @@ DEFAULT_MODELS = {
 # with ~3,300 output tokens (2026-12-05). Thinking off was cheaper but produced 1x1 vacancy cells.
 DEFAULT_MAX_OUTPUT_TOKENS = 8192
 
-# Per-session token cap (PLAN_FINAL.md Section 6.2 suggests 20,000 tokens per study).
+# Per-session token cap. PLAN_FINAL.md 6.2 started at 20,000; raised to 40,000 on 2026-12-05 (Tian's
+# decision) after the plan's comparison example measured 26,195 tokens. Override: LLM_SESSION_TOKEN_BUDGET.
 # Agent-side setting, not a shared contract limit.
-DEFAULT_SESSION_TOKEN_BUDGET = 20_000
+DEFAULT_SESSION_TOKEN_BUDGET = 40_000
 
 
 class TokenBudgetExceeded(RuntimeError):
