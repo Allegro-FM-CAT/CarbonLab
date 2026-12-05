@@ -8,10 +8,11 @@ caller records the rejection instead of acting on it.
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from src.contracts import limits
 from src.contracts.schemas import Correction
 
 
@@ -39,10 +40,60 @@ class EvidenceSufficientArgs(_Args):
     reason: str = Field(min_length=10, max_length=1500, description="Which passages support the plan and why (a few sentences)")
 
 
+# Settings whose source the planner must state. Keys match PlanRevision.settings_provenance.
+PLAN_SETTING_KEYS = (
+    "cell_shape",
+    "supercell",
+    "relax.max_iterations",
+    "relax.force_tolerance_eV_per_A",
+    "relax.minimizer",
+    "relax.relax_cell",
+    "strain.direction",
+    "strain.points",
+    "strain.max_strain_fraction",
+)
+
+
+class CalcProposal(_Args):
+    """One calculation in a proposed study plan (flat fields; code builds the SimulationSpec)."""
+
+    purpose: str = Field(min_length=3, max_length=300, description="What this calculation is for")
+    calc_type: Literal["relax", "energy", "strain_energy"]
+    defect: Literal["none", "single_vacancy", "divacancy"] = "none"
+    divacancy_variant: Optional[int] = Field(default=None, ge=0, le=3, description="Only for divacancy: arrangement 0-3")
+    cell_shape: Literal["primitive", "rectangular"] = Field(description="rectangular is needed for strain along armchair/zigzag")
+    supercell_nx: int = Field(ge=1, le=16)
+    supercell_ny: int = Field(ge=1, le=16)
+    max_iterations: int = Field(default=500, ge=1, le=limits.MAX_RELAX_ITERATIONS)
+    force_tolerance_eV_per_A: float = Field(default=0.01, gt=0, le=1.0)
+    relax_cell: bool = True
+    minimizer: Literal["cg", "fire", "sd"] = "cg"
+    strain_direction: Optional[Literal["armchair", "zigzag"]] = Field(default=None, description="strain_energy only")
+    strain_points: Optional[int] = Field(default=None, ge=limits.MIN_STRAIN_POINTS, le=limits.MAX_STRAIN_POINTS)
+    max_strain_fraction: Optional[float] = Field(default=None, gt=0, le=limits.MAX_STRAIN_FRACTION)
+
+
+class SettingSource(_Args):
+    """Where one setting value comes from. 'literature' must cite a retrieved evidence_id."""
+
+    setting: Literal[PLAN_SETTING_KEYS]  # type: ignore[valid-type]
+    source: Literal["literature", "default"]
+    evidence_id: Optional[str] = Field(default=None, max_length=64)
+
+
+class ProposePlanArgs(_Args):
+    """Propose the study plan: the calculations to run and where each setting comes from."""
+
+    calculations: list[CalcProposal] = Field(min_length=1, max_length=8)
+    settings_sources: list[SettingSource] = Field(default_factory=list, max_length=20)
+    rationale: str = Field(min_length=10, max_length=1500, description="How the evidence shaped this plan (a few sentences)")
+
+
 TOOL_ARGS: dict[str, type[_Args]] = {
     "search_evidence": SearchEvidenceArgs,
     "evidence_sufficient": EvidenceSufficientArgs,
     "choose_correction": ChooseCorrectionArgs,
+    "propose_plan": ProposePlanArgs,
 }
 
 
@@ -54,6 +105,23 @@ class ToolCallRejected(ValueError):
         self.kind = kind  # "not_allowed" (wrong tool) or "invalid_args"
 
 
+def _inline_refs(schema: dict[str, Any]) -> dict[str, Any]:
+    """Replace "$ref": "#/$defs/X" with the definition itself; some providers reject $defs."""
+    defs = schema.pop("$defs", {})
+
+    def walk(node: Any) -> Any:
+        if isinstance(node, dict):
+            ref = node.get("$ref")
+            if isinstance(ref, str) and ref.startswith("#/$defs/"):
+                return walk(dict(defs[ref.split("/")[-1]]))
+            return {k: walk(v) for k, v in node.items()}
+        if isinstance(node, list):
+            return [walk(v) for v in node]
+        return node
+
+    return walk(schema)
+
+
 def tool_schema(name: str) -> dict[str, Any]:
     """OpenAI-style function schema for `bind_tools`, generated from the pydantic model."""
     model = TOOL_ARGS[name]
@@ -62,7 +130,7 @@ def tool_schema(name: str) -> dict[str, Any]:
         "function": {
             "name": name,
             "description": (model.__doc__ or name).strip(),
-            "parameters": model.model_json_schema(),
+            "parameters": _inline_refs(model.model_json_schema()),
         },
     }
 
@@ -80,7 +148,6 @@ def correction_tool_schema(allowed: list[Correction]) -> dict[str, Any]:
         "enum": [c.value for c in allowed],
         "description": "One of the allowed corrections for the failed check",
     }
-    params.pop("$defs", None)
     return schema
 
 

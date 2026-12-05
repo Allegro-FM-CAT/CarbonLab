@@ -40,8 +40,9 @@ def validate_result(run_id: str, fail_first: bool = True) -> ValidationObservati
 class FakeToolbox:
     """FAKE tools bundled for the agent graph (same methods as the real toolbox will have).
 
-    `validate_result` fails the first `fail_times` validations (strain-fit check), then
-    passes, so the self-correction loop can be exercised. Every result is EXAMPLE DATA.
+    `validate_result` fails the strain-fit check on the first `fail_times` strain_energy runs,
+    then passes (the check only makes sense for a strain series), so the self-correction loop
+    can be exercised. Every result is EXAMPLE DATA.
     """
 
     is_fake = True
@@ -49,15 +50,18 @@ class FakeToolbox:
 
     def __init__(self, fail_times: int = 1) -> None:
         self.fail_times = fail_times
-        self.validations = 0
+        self.failed = 0
+        self.calc_type_by_run: dict[str, str] = {}
 
     def search_evidence(self, query: str, study_id=None, top_k: int = 5) -> list[Evidence]:
         return search_evidence(query, study_id, top_k)
 
     def submit_job(self, spec: SimulationSpec) -> Job:
-        return submit_job(spec)
+        job = submit_job(spec)
+        self.calc_type_by_run[job.run_id] = spec.calc_type.value
+        return job
 
     def validate_result(self, run_id: str) -> ValidationObservation:
-        fail = self.validations < self.fail_times
-        self.validations += 1
+        fail = self.calc_type_by_run.get(run_id) == "strain_energy" and self.failed < self.fail_times
+        self.failed += int(fail)
         return validate_result(run_id, fail_first=fail)

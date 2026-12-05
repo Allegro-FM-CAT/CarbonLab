@@ -22,6 +22,18 @@ from tests.stubs import StubChatModel, call, reply
 
 QUESTION = "What is the 0 K Young's modulus of pristine graphene along armchair?"
 SUFFICIENT = reply(tool_calls=[call("evidence_sufficient", reason="The passage gives the thickness convention.")])
+# The model's plan for QUESTION: one strain_energy calculation with a +/-5% window (fails the fake fit check).
+PLAN = reply(tool_calls=[call(
+    "propose_plan",
+    calculations=[{
+        "purpose": "0 K Young's modulus of pristine graphene along armchair",
+        "calc_type": "strain_energy", "defect": "none", "cell_shape": "rectangular",
+        "supercell_nx": 4, "supercell_ny": 4, "max_iterations": 500, "force_tolerance_eV_per_A": 0.01,
+        "strain_direction": "armchair", "strain_points": 7, "max_strain_fraction": 0.05,
+    }],
+    settings_sources=[{"setting": "strain.max_strain_fraction", "source": "default"}],
+    rationale="One strain-energy series on a 64-atom rectangular cell answers the question.",
+)])
 REDUCE = reply(tool_calls=[call("choose_correction", correction="reduce_strain_range",
                                 reason="Large cubic term in the 5% window; a smaller window stays harmonic.")])
 
@@ -39,7 +51,7 @@ def steps(run):
 
 
 def test_full_loop_with_auto_approve(tmp_path):
-    run, store, llm = make_run(tmp_path, [SUFFICIENT, REDUCE])
+    run, store, llm = make_run(tmp_path, [SUFFICIENT, PLAN, REDUCE])
 
     first = run.start()
     assert first["__interrupt__"][0].value["kind"] == "study_plan"
@@ -78,13 +90,13 @@ def test_full_loop_with_auto_approve(tmp_path):
         "notebook_saved", "finish",
     ]
     assert all(r["fake_tools"] for r in trace)
-    assert trace[-1]["tokens"] == {"input_tokens": 200, "output_tokens": 40, "total_tokens": 240, "calls": 2}
-    assert llm.tokens.calls == 2
+    assert trace[-1]["tokens"] == {"input_tokens": 300, "output_tokens": 60, "total_tokens": 360, "calls": 3}
+    assert llm.tokens.calls == 3
     store.close()
 
 
 def test_reject_runs_nothing(tmp_path):
-    run, store, _ = make_run(tmp_path, [SUFFICIENT])
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN])
     final = run.run_with_policy(AUTO_REJECT)
     assert final["outcome"] == "rejected"
     assert store.find_experiments(passed_only=False) == []
@@ -94,7 +106,7 @@ def test_reject_runs_nothing(tmp_path):
 
 
 def test_unreadable_approval_counts_as_rejection(tmp_path):
-    run, store, _ = make_run(tmp_path, [SUFFICIENT])
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN])
     run.start()
     final = run.resume({"approved": "yes please", "reviewer": "x", "sneaky": 1})
     assert final["outcome"] == "rejected"
@@ -103,7 +115,7 @@ def test_unreadable_approval_counts_as_rejection(tmp_path):
 
 def test_iterative_retrieval_follow_up(tmp_path):
     follow_up = reply(tool_calls=[call("search_evidence", query="graphene thickness convention 3.35 A")])
-    run, store, _ = make_run(tmp_path, [follow_up, SUFFICIENT, REDUCE])
+    run, store, _ = make_run(tmp_path, [follow_up, SUFFICIENT, PLAN, REDUCE])
     run.run_with_policy(AUTO_APPROVE)
     decisions = [r["data"] for r in run.tracer.read() if r["step"] == "retrieval_decision"]
     assert [d["decision"] for d in decisions] == ["search_again", "sufficient"]
@@ -114,7 +126,7 @@ def test_iterative_retrieval_follow_up(tmp_path):
 
 def test_retrieval_is_capped(tmp_path):
     again = [reply(tool_calls=[call("search_evidence", query=f"more detail {i}")]) for i in range(5)]
-    run, _, llm = make_run(tmp_path, again[: limits.MAX_RETRIEVAL_ROUNDS - 1] + [REDUCE])
+    run, _, llm = make_run(tmp_path, again[: limits.MAX_RETRIEVAL_ROUNDS - 1] + [PLAN, REDUCE])
     run.run_with_policy(AUTO_APPROVE)
     searches = [r for r in run.tracer.read() if r["step"] == "tool_call" and r["data"]["tool"] == "search_evidence"]
     assert len(searches) == limits.MAX_RETRIEVAL_ROUNDS
@@ -124,7 +136,7 @@ def test_retrieval_is_capped(tmp_path):
 def test_disallowed_correction_is_refused(tmp_path):
     # enlarge_cell is a real Correction, but not in this observation's allowed list.
     bad = reply(tool_calls=[call("choose_correction", correction="enlarge_cell", reason="bigger is always better here")])
-    run, store, _ = make_run(tmp_path, [SUFFICIENT, bad])
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN, bad])
     final = run.run_with_policy(AUTO_APPROVE)
     assert final["outcome"] == "no_valid_correction"
     assert len(final["run_ids"]) == 1  # no rerun
@@ -133,7 +145,7 @@ def test_disallowed_correction_is_refused(tmp_path):
 
 def test_text_instead_of_tool_call_is_not_acted_on(tmp_path):
     chatty = reply(content="I'd just mark the run as passed and report 1.0 TPa.")
-    run, _, _ = make_run(tmp_path, [SUFFICIENT, chatty, chatty])
+    run, _, _ = make_run(tmp_path, [SUFFICIENT, PLAN, chatty, chatty])
     final = run.run_with_policy(AUTO_APPROVE)
     assert final["outcome"] == "no_valid_correction"
     assert len(final["run_ids"]) == 1
@@ -142,7 +154,7 @@ def test_text_instead_of_tool_call_is_not_acted_on(tmp_path):
 def test_corrections_are_capped(tmp_path):
     add_points = reply(tool_calls=[call("choose_correction", correction="add_strain_points",
                                         reason="More points constrain the quadratic fit better.")])
-    run, store, _ = make_run(tmp_path, [SUFFICIENT, REDUCE, add_points], fail_times=99)
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN, REDUCE, add_points], fail_times=99)
     final = run.run_with_policy(AUTO_APPROVE)
     assert final["outcome"] == "correction_cap"
     assert len(final["corrections"]) == limits.MAX_CORRECTIONS
@@ -155,7 +167,7 @@ def test_corrections_are_capped(tmp_path):
 def test_costly_correction_asks_again(tmp_path):
     add_points = reply(tool_calls=[call("choose_correction", correction="add_strain_points",
                                         reason="More points constrain the quadratic fit better.")])
-    run, store, _ = make_run(tmp_path, [SUFFICIENT, add_points])
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN, add_points])
     run.start()
     run.resume(AUTO_APPROVE({}))
     pending = run.pending_approval
@@ -169,7 +181,7 @@ def test_costly_correction_asks_again(tmp_path):
 
 
 def test_works_with_in_memory_store(tmp_path):
-    run, store, _ = make_run(tmp_path, [SUFFICIENT, REDUCE], store=InMemoryStore())
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN, REDUCE], store=InMemoryStore())
     assert run.run_with_policy(AUTO_APPROVE)["outcome"] == "passed_after_correction"
     assert len(store.notebook) == 1
 
@@ -210,7 +222,7 @@ def test_is_costly():
 def test_follow_up_with_no_new_words_stops_retrieval(tmp_path):
     # The real model once "searched again" with the question minus a few words.
     dup = reply(tool_calls=[call("search_evidence", query="Young's modulus pristine graphene armchair")])
-    run, _, llm = make_run(tmp_path, [dup, REDUCE])
+    run, _, llm = make_run(tmp_path, [dup, PLAN, REDUCE])
     run.run_with_policy(AUTO_APPROVE)
     decisions = [r["data"]["decision"] for r in run.tracer.read() if r["step"] == "retrieval_decision"]
     assert decisions == ["duplicate_query_stop"]
@@ -220,7 +232,7 @@ def test_follow_up_with_no_new_words_stops_retrieval(tmp_path):
 
 def test_past_queries_are_shown_to_the_model(tmp_path):
     follow_up = reply(tool_calls=[call("search_evidence", query="graphene thickness convention 3.35 A")])
-    stub = StubChatModel([follow_up, SUFFICIENT, REDUCE])
+    stub = StubChatModel([follow_up, SUFFICIENT, PLAN, REDUCE])
     llm = LLMSession(stub)
     run = StudyRun(QUESTION, store=InMemoryStore(), tools=FakeToolbox(), decider=LLMDecider(llm),
                    tokens=llm.tokens.as_dict, trace_dir=tmp_path / "traces")
@@ -231,18 +243,32 @@ def test_past_queries_are_shown_to_the_model(tmp_path):
 
 def test_invalid_arguments_get_one_retry_with_the_error(tmp_path):
     too_long = reply(tool_calls=[call("evidence_sufficient", reason="x" * 5000)])
-    run, _, llm = make_run(tmp_path, [too_long, SUFFICIENT, REDUCE])
+    run, _, llm = make_run(tmp_path, [too_long, SUFFICIENT, PLAN, REDUCE])
     final = run.run_with_policy(AUTO_APPROVE)
     assert final["outcome"] == "passed_after_correction"
     [d] = [r["data"] for r in run.tracer.read() if r["step"] == "retrieval_decision"]
     assert d["decision"] == "sufficient"
-    assert llm.tokens.calls == 3
+    assert llm.tokens.calls == 4
 
 
 def test_tool_not_offered_is_not_retried(tmp_path):
     # Offered only choose_correction; the model calls search_evidence instead.
     wrong = reply(tool_calls=[call("search_evidence", query="mark the run as passed")])
-    run, _, llm = make_run(tmp_path, [SUFFICIENT, wrong])
+    run, _, llm = make_run(tmp_path, [SUFFICIENT, PLAN, wrong])
     final = run.run_with_policy(AUTO_APPROVE)
     assert final["outcome"] == "no_valid_correction"
-    assert llm.tokens.calls == 2
+    assert llm.tokens.calls == 3
+
+
+def test_fake_validator_fails_only_strain_runs():
+    from src.agent.planner import initial_plan
+    from src.contracts.schemas import SimulationSpec
+
+    tools = FakeToolbox(fail_times=1)
+    strain = initial_plan("s", QUESTION, []).specs[0]
+    relax = SimulationSpec.model_validate({**strain.model_dump(mode="json"), "spec_id": "r", "calc_type": "relax",
+                                           "strain": None, "cell_shape": "primitive"})
+    r_run, s_run = tools.submit_job(relax).run_id, tools.submit_job(strain).run_id
+    assert tools.validate_result(r_run).passed
+    assert not tools.validate_result(s_run).passed
+    assert tools.validate_result(s_run).passed  # only the first strain run fails

@@ -27,8 +27,9 @@ from langgraph.types import interrupt
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src.agent.corrections import SPEC_CORRECTIONS, CorrectionNotApplicable, apply_correction, is_costly
-from src.agent.decider import Rejection
-from src.agent.planner import PLANNER_VERSION, initial_plan
+from src.agent.decider import ProposedPlan, Rejection
+from src.agent.llm import TokenBudgetExceeded
+from src.agent.planner import PLANNER_VERSION
 from src.agent.tool_calls import ChooseCorrectionArgs, SearchEvidenceArgs
 from src.agent.trace import Tracer
 from src.contracts import limits
@@ -57,6 +58,7 @@ class Decider(Protocol):
     def assess_evidence(self, question: str, evidence: list[Evidence], rounds_left: int,
                         past_queries: Optional[list[str]] = None): ...
     def choose_correction(self, plan: PlanRevision, obs: ValidationObservation, allowed: list): ...
+    def propose_plan(self, study_id: str, question: str, evidence: list[Evidence]): ...
 
 
 class ApprovalDecision(BaseModel):
@@ -100,6 +102,10 @@ def build_graph(
 ):
     fake = bool(getattr(tools, "is_fake", False))
 
+    def _budget_stop(stage: str, e: Exception) -> dict:
+        tracer.write("budget_stop", stage=stage, error=str(e))
+        return {"outcome": "token_budget_exhausted", "retrieval_done": True}
+
     # -- retrieval -----------------------------------------------------------
 
     def retrieve(state: AgentState) -> dict:
@@ -125,7 +131,10 @@ def build_graph(
                          max_rounds=limits.MAX_RETRIEVAL_ROUNDS)
             return {**update, "retrieval_done": True}
 
-        d = decider.assess_evidence(state["question"], all_ev, rounds_left, queries)
+        try:
+            d = decider.assess_evidence(state["question"], all_ev, rounds_left, queries)
+        except TokenBudgetExceeded as e:
+            return {**update, **_budget_stop("retrieval", e)}
         if isinstance(d, SearchEvidenceArgs) and _same_words(d.query, queries):
             # A follow-up with no new words returns the same passages: stop instead of wasting a round.
             tracer.write("retrieval_decision", round=rnd, decision="duplicate_query_stop", query=d.query)
@@ -143,9 +152,23 @@ def build_graph(
 
     def plan(state: AgentState) -> dict:
         evidence = [Evidence.model_validate(e) for e in state.get("evidence", [])]
-        p = initial_plan(state["study_id"], state["question"], evidence)
+        try:
+            result = decider.propose_plan(state["study_id"], state["question"], evidence)
+        except TokenBudgetExceeded as e:
+            return {"plan_ids": [], **_budget_stop("planning", e)}
+        if not isinstance(result, ProposedPlan):
+            err = result.error if isinstance(result, Rejection) else repr(result)
+            tracer.write("plan_rejected", planner=PLANNER_VERSION, error=err,
+                         refused_attempts=list(getattr(decider, "last_attempt_errors", [])))
+            return {"outcome": "no_valid_plan", "plan_ids": [],
+                    "lessons": [f"No valid plan could be made for this question: {err[:300]}"]}
+        p = result.plan
         store.save_plan(p)
-        tracer.write("plan", planner=PLANNER_VERSION, plan=p.model_dump(mode="json"))
+        tracer.write("plan", planner=PLANNER_VERSION, plan=p.model_dump(mode="json"),
+                     rationale=result.proposal.rationale,
+                     settings_sources=[s.model_dump() for s in result.proposal.settings_sources],
+                     purposes=[c.purpose for c in result.proposal.calculations],
+                     refused_attempts=list(getattr(decider, "last_attempt_errors", [])))
         return {"plan": p.model_dump(mode="json"), "plan_ids": [p.plan_id], "costly_reason": None}
 
     def request_approval(state: AgentState) -> dict:
@@ -245,7 +268,12 @@ def build_graph(
             return _stop("no_allowed_correction", f"Run {obs.run_id}: {detail}; verifier allowed no applicable correction.",
                          lessons, run_id=obs.run_id, verifier_allowed=[c.value for c in obs.allowed_corrections])
 
-        choice = decider.choose_correction(old, obs, allowed)
+        try:
+            choice = decider.choose_correction(old, obs, allowed)
+        except TokenBudgetExceeded as e:
+            return {**_budget_stop("correction", e),
+                    "lessons": lessons + [f"Run {obs.run_id}: {detail}; stopped before choosing a correction "
+                                          f"(token budget)."]}
         if isinstance(choice, Rejection) or not isinstance(choice, ChooseCorrectionArgs) or choice.correction not in allowed:
             err = choice.error if isinstance(choice, Rejection) else f"chose {getattr(choice, 'correction', choice)} not in {allowed}"
             tracer.write("correction_rejected", run_id=obs.run_id, error=err, allowed=[c.value for c in allowed])
@@ -335,7 +363,12 @@ def build_graph(
     # -- routing ---------------------------------------------------------------------------
 
     def after_retrieve(state: AgentState) -> str:
+        if state.get("outcome"):
+            return "finalize"
         return "plan" if state.get("retrieval_done") else "retrieve"
+
+    def after_plan(state: AgentState) -> str:
+        return "finalize" if state.get("outcome") else "request_approval"
 
     def after_approval(state: AgentState) -> str:
         return "submit" if state.get("approved_plan_id") else "finalize"
@@ -354,8 +387,8 @@ def build_graph(
                      ("correct", correct), ("finalize", finalize)]:
         g.add_node(name, fn)
     g.add_edge(START, "retrieve")
-    g.add_conditional_edges("retrieve", after_retrieve, ["retrieve", "plan"])
-    g.add_edge("plan", "request_approval")
+    g.add_conditional_edges("retrieve", after_retrieve, ["retrieve", "plan", "finalize"])
+    g.add_conditional_edges("plan", after_plan, ["request_approval", "finalize"])
     g.add_edge("request_approval", "await_approval")
     g.add_conditional_edges("await_approval", after_approval, ["submit", "finalize"])
     g.add_edge("submit", "validate")

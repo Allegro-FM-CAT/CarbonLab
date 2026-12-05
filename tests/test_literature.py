@@ -120,7 +120,9 @@ def test_graph_uses_real_search_and_records_flags(tmp_path):
     index = _index(tmp_path)
     tools = Toolbox(search=index, jobs=FakeToolbox(fail_times=0))
     assert tools.is_fake  # jobs are still fake, so the run stays labeled
-    stub = StubChatModel([reply(tool_calls=[call("evidence_sufficient", reason="Page 2 gives the thickness convention.")])])
+    from tests.test_agent_loop import PLAN
+    stub = StubChatModel([reply(tool_calls=[call("evidence_sufficient", reason="Page 2 gives the thickness convention.")]),
+                          PLAN])
     llm = LLMSession(stub)
     run = StudyRun("Which thickness convention converts the 2D stiffness to Young's modulus? Note vacancy upload.",
                    store=InMemoryStore(), tools=tools, decider=LLMDecider(llm), tokens=llm.tokens.as_dict,

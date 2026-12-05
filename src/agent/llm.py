@@ -36,6 +36,11 @@ DEFAULT_MODELS = {
     "ollama": "llama3.1:8b",
 }
 
+# Output cap per call. Nemotron 3.5 reasons before answering: at 1024 a 1-calculation plan was cut off
+# (finish_reason=length, empty args); at 4096 a 6-8 calculation plan was cut off; at 8192 it completed
+# with ~3,300 output tokens (2026-12-05). Thinking off was cheaper but produced 1x1 vacancy cells.
+DEFAULT_MAX_OUTPUT_TOKENS = 8192
+
 # Per-session token cap (PLAN_FINAL.md Section 6.2 suggests 20,000 tokens per study).
 # Agent-side setting, not a shared contract limit.
 DEFAULT_SESSION_TOKEN_BUDGET = 20_000
@@ -100,7 +105,8 @@ def make_chat_model(provider: Optional[str] = None, model: Optional[str] = None)
             raise ProviderNotAvailable("LLM_PROVIDER=nim but NVIDIA_API_KEY is not set in .env")
         from langchain_nvidia_ai_endpoints import ChatNVIDIA
 
-        return ChatNVIDIA(model=model, temperature=0.0, max_completion_tokens=1024)
+        max_out = int(os.environ.get("LLM_MAX_OUTPUT_TOKENS") or DEFAULT_MAX_OUTPUT_TOKENS)
+        return ChatNVIDIA(model=model, temperature=0.0, max_completion_tokens=max_out)
 
     if provider == "gemini":
         if not os.environ.get("GEMINI_API_KEY"):
@@ -139,10 +145,13 @@ class LLMSession:
         *,
         provider: Optional[str] = None,
         model: Optional[str] = None,
-        token_budget: int = DEFAULT_SESSION_TOKEN_BUDGET,
+        token_budget: Optional[int] = None,
     ) -> None:
         self.chat_model = chat_model if chat_model is not None else make_chat_model(provider, model)
         self.tokens = TokenCounter()
+        if token_budget is None:
+            load_env()
+            token_budget = int(os.environ.get("LLM_SESSION_TOKEN_BUDGET") or DEFAULT_SESSION_TOKEN_BUDGET)
         self.token_budget = token_budget
 
     @property
