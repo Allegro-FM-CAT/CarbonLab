@@ -2,9 +2,13 @@
 pydantic>=2.6
 pytest>=8
 
-# Agent side (Tian) - uncomment when first used
-# langgraph
-# langchain-core
+# Agent side (Tian). Versions tested on 2026-12-05; pin exactly before evaluation.
+langgraph>=1.2.25
+langchain-core>=1.9.1
+langchain-nvidia-ai-endpoints>=1.5.0   # LLM_PROVIDER=nim (default)
+python-dotenv>=1.2.4
+# langchain-google-genai              # only for LLM_PROVIDER=gemini
+# langchain-ollama                    # only for LLM_PROVIDER=ollama
 # streamlit
 
 # Simulation side (Li) - uncomment when first used; LAMMPS itself goes in the worker image
