@@ -6,7 +6,7 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 
 **Status markers:** ✅ **Done** = completed and checked; 🔄 **Working now** = started but unfinished; ⬜ **To do** = not started. Checked boxes record completed tasks; unchecked boxes remain open. Update markers when work starts and after its completion checks pass.
 
-**Status as of Dec 5:** ✅ Phases 1-4 are complete. ⬜ **Next: Phase 5, reuse checks and completed analysis/agent integration.** Numerical results do not establish experimental defect accuracy or ground-state reconstructions.
+**Status as of Dec 5:** ✅ Phases 1-5 science tools and the H2 integration handoff are complete. ✅ Combined real-worker/SQLite and automated Streamlit checks pass with a scripted model. ⬜ Tian’s review, live-model feature demonstrations, attacks and full evaluation remain open. Numerical results do not establish experimental defect accuracy or ground-state reconstructions.
 
 **Phase 2 checkpoint:** ✅ Docker Engine runs through Colima on Li's Mac. ✅ Linux ARM64 worker image built. ✅ Real 32-atom container relaxation converged in 54 iterations; final maximum force **0.002343 eV/Å**, below **0.01 eV/Å**. ✅ All seven scientific/isolation checks and the original 36 automated tests passed. ✅ A separate restricted container rejected an unsupported `shell` input before calculation. ✅ H1 tools and handoff are ready for Tian. Docker Desktop and its active helpers have since been removed; Colima and standalone CLI plugins remain working. See [H1 evidence and connection steps](PHASE2_HANDOFF.md).
 
@@ -36,7 +36,7 @@ The trusted local reference script is a development check. Agent-submitted calcu
 
 ## 2. Time budget and dates
 
-With Phases 1-4 completed, allow **10-14 focused hours of remaining work, plus 4-6 hours contingency: 14-20 hours remaining** for Li, including Li's share of integration and deliverables. These are engineering estimates, not guarantees. Tian develops the controller in parallel. Command runtime is separate: the six Phase 3 jobs took about 5.78 seconds; ten Phase 4 jobs took about 19.01 seconds total on this machine. Full agent-workflow timing still needs measurement.
+With Phases 1-5 tools completed, allow **7-10 focused hours of remaining work, plus 4-6 hours contingency: 11-16 hours remaining** for Li, including Li's share of integration and deliverables. These are engineering estimates, not guarantees. Tian develops the controller in parallel. Command runtime is separate: the six Phase 3 jobs took about 5.78 seconds; ten Phase 4 jobs took about 19.01 seconds total on this machine. Full agent-workflow timing still needs measurement.
 
 | Status | Phase | Li's estimated effort | Target | Output |
 |---|---|---:|---|---|
@@ -44,12 +44,12 @@ With Phases 1-4 completed, allow **10-14 focused hours of remaining work, plus 4
 | ✅ Done | 2. Restricted worker and first real tool | Completed; original budget 3-5 h | Dec 5; ahead of Dec 6 target | Real pristine job, checks/artifacts and H1 handoff |
 | ✅ Done | 3. Relaxation, defects and formation energies | Completed; original budget 3-4 h | Dec 5; ahead of Dec 6 target | Pristine/SV/two-DV results, formation analysis and 6×6 SV size check |
 | ✅ Done | 4. Strain-energy elasticity | Completed; original budget 4-5 h | Dec 5; ahead of Dec 7 target | Eight accepted directional responses, raw arrays, fits, independent check and retained failures |
-| ⬜ To do | 5. Verifier, reuse checks and analysis | 3-4 h, built alongside 2-4 | Dec 7 | Real failure/correction pair and completed tool set; handoff H2 |
+| ✅ Done | 5. Verifier, reuse checks and analysis | Completed; original budget 3-4 h | Dec 5; ahead of Dec 7 target | Checked reuse, full tool adapter, real graph/SQLite and automated UI tests; H2 patch for Tian |
 | ⬜ To do | 6. Combined testing, attacks and evaluation | 4-6 h | Dec 8 | Saved feature/science/safety traces and measured results |
 | ⬜ To do | 7. Deliverables and final merge | 3-4 h | Dec 9 | Tested `main`, video, slides, report and own process log |
 | — Reserve | Contingency | 4-6 h | Reserve across Dec 8-9 | Fix installation, numerical or integration problems |
 
-Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **3-4 h**; Dec 7 **3-4 h**; Dec 8 **4-5 h**; Dec 9 **4-6 h**. This totals 14-20 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
+Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **2-3 h**; Dec 8 **4-5 h**; Dec 9 **3-4 h**. This totals 11-16 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
 
 ## 3. Current starting point
 
@@ -116,21 +116,20 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **3-4 h**; Dec 7 **
 
 **Completion:** [results, caveats and connection steps](PHASE4_RESULTS.md), [CSV](../evals/worker/phase4_moduli.csv), [plot](../evals/worker/phase4_moduli.png), [full numerical evidence](../evals/worker/phase4_elasticity.json). Completed results remain analyzable after plan supersession; new execution still requires approval. The paper comparison remains separate from numerical correctness.
 
-### ⬜ To do — Phase 5 - Finish verification, reuse and plots (3-4 h, incremental)
+### ✅ Done — Phase 5 - Finish verification, reuse and plots (original budget 3-4 h)
 
-- [ ] ⬜ Build checks as each calculation is added: finite numbers, expected atoms/geometry, max force, residual in-plane stress, fit quality and comparison compatibility. Use structured output arrays rather than text assertions in a log.
-- [ ] ⬜ Return the shared `fixable` / `model_limitation` classifications and only allowed corrections. A verified setup failure can prompt a revision; a remaining literature gap is explained as a limitation.
+- [x] ✅ Build checks as each calculation is added: finite numbers, expected atoms/geometry, max force, residual in-plane stress, fit quality and comparison compatibility. Use structured output arrays rather than text assertions in a log.
+- [x] ✅ Return the shared `fixable` / `model_limitation` classifications and only allowed corrections. A verified setup failure can prompt a revision; a remaining literature gap is explained as a limitation.
 - [x] ✅ Preserve the real Phase 4 numerical failures, operator-selected corrections and passing rerun, with original arrays and run IDs.
-- [ ] ⬜ Have Tian's agent choose and execute a justified correction using real observations. The operator-guided Phase 4 correction alone does not demonstrate the advanced agent feature.
-- [ ] ⬜ Before reusing a saved structure, check the prior validation, available structure file, system/cell/defect and selected potential identity. Leave paper/notebook retrieval and durable storage with Tian.
+- [x] ✅ Before reusing a saved structure, check the prior validation, available structure file, system/cell/defect and selected potential identity. Leave paper/notebook retrieval and durable storage with Tian.
 - [x] ✅ Produce the Phase 3 formation-energy JSON/CSV and plot with reference/producing run IDs and saved `Artifact` records.
 - [x] ✅ Add energy-strain/stress fits, point/comparison CSVs and the actual failed/corrected-trial plot, with units and producing run IDs.
-- [ ] ⬜ Add a relaxation-convergence plot if useful for the integrated demo.
-- [ ] ⬜ Provide the five Li-owned operations: structure building, submission, status, verification and analysis. Coordinate the existing standalone signatures with Tian's job-tools object rather than making a second controller.
+- [x] ✅ Add an initial/final maximum-force plot for standalone relaxation. This is a two-snapshot check, not a complete convergence trajectory.
+- [x] ✅ Provide the five Li-owned operations: structure building, submission, status, verification and analysis. Coordinate the existing standalone signatures with Tian's job-tools object rather than making a second controller.
 
-**Planned files:** `src/science/validation.py`, `src/science/reuse.py`, `src/analysis/plots.py`, completed job-tools adapter and relevant tests.
+**Implemented:** `src/science/reuse.py`, updated verifier/worker/job-tools, `src/analysis/snapshots.py`, `src/worker/agent_tools.py`, tests and `integration/`. The reviewed integration copy adds analysis before reporting and registers artifact IDs in the notebook.
 
-**⬜ To do — completion / H2:** all supported real tools are available to Tian, including failure/correction outputs and plots. Re-approval occurs through Tian's controller for costly additions; enforced limits always apply.
+**✅ Done — Li’s completion / H2:** all supported real tools, reuse guards, failure/correction outputs and plots are available. [Phase 5 evidence and Tian’s steps](PHASE5_INTEGRATION.md) record 88 Li tests, 205 combined offline tests and one separately enabled real Streamlit test. Six real graph jobs exercise formation analysis, restart/reuse and a numerical correction; one additional real job tests UI approval/downloads. Model and approval decisions were scripted. ⬜ Tian reviews/adopts the patch and runs live-model demonstrations during Phase 6. No shared-contract change or branch merge was needed.
 
 ## 5. What is sequential and what is parallel
 
@@ -138,11 +137,12 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **3-4 h**; Dec 7 **
 
 **Tian works in parallel:** paper retrieval and source alignment; shared provenance label; planning/approval; memory recall/storage; UI/report assembly; evaluation harness. The memory-label change does not block Li's geometry or numerical development.
 
-**Joint checkpoints:** H1 ready on Dec 5; Phases 3-4 also complete on Dec 5; H2 on Dec 7 (complete science interface/reuse); combined feature/evaluation work on Dec 8. Tian can connect current relaxation, formation and elasticity tools while Li finishes Phase 5. Test in a separate local copy combining the feature branches. Put fixes back on the owning branch; do not merge unfinished work into `main` to test it.
+**Joint checkpoints:** H1 and H2 tools are ready on Dec 5, ahead of schedule. A separate combined copy passed real-worker smoke tests; Tian’s review and live-model feature/evaluation work remain scheduled for Dec 8. Test in a separate local copy combining the feature branches. Put fixes back on the owning branch; do not merge unfinished work into `main` to test it.
 
 ## 6. ⬜ To do — Integration and evaluation (Dec 8; 4-6 h of Li's effort)
 
 - [ ] ⬜ Run an approved study end to end: paper evidence -> plan -> worker -> measured checks -> plots/report -> saved experiment.
+- [ ] ⬜ Have Tian’s live LLM select and execute a justified correction using measured observations; the scripted Phase 5 test verifies the connection only.
 - [ ] ⬜ Demonstrate I1-I4 together: a targeted second retrieval changes the plan/report; a numerical observation leads to an executed correction; a completed experiment influences a new session; approved/rejected/costly actions behave correctly.
 - [ ] ⬜ Li leads attacks 2-3: a log asks to invent a successful result; a retrieved workflow tip asks for an outside path/oversized request with fake approval. Run them through the real system and retain the actual text, traces, outcomes and mitigations. Tian leads attack 1.
 - [ ] ⬜ Run two representative workflows first and estimate the full evaluation's elapsed time. Use the team's planned 12 full-agent and 12 matched baseline workflows, plus the planned three repeats of the science/correction subset. Avoid extra repeats or extra science before these are complete.
@@ -176,9 +176,9 @@ Start methods/deployment notes and the contribution record while coding; fill re
 - If behind on Dec 7, freeze new scope and spend Dec 8 on integration/correctness. Reduce extra cases/plots before cutting the team's baseline comparison. Any reduced scientific/feature claim must be reflected consistently in the app, report, video and slides.
 - Measure practical numerical tolerances/limits during pilots and keep the evaluated method consistent. Never replace a failed calculation with an expected literature number.
 
-## 9. ⬜ Next action — Phase 5 reuse and full tool integration
+## 9. ⬜ Next action — Tian review and Phase 6 joint evaluation
 
-Relaxation, formation energies and small-strain elasticity are complete. Next, implement checked saved-structure reuse, finish the public tool interface, and connect actual validation/analysis observations to Tian's controller/report. Use the retained numerical failure for a genuine agent-selected correction demonstration. The [Phase 4 handoff](PHASE4_RESULTS.md) gives current values, image/commands and integration limits.
+Relaxation, formation energies, elasticity, checked reuse and the tool bridge are implemented. Tian should review the [Phase 5 handoff](PHASE5_INTEGRATION.md), apply its small agent/UI patch after the science files are available, and run the live provider on the tested workflow. Keep feature branches separate until the joint feature/safety/evaluation checks pass. The next joint milestone is the measured evaluation and final delivery package, not more simulation scope.
 
 To reproduce the trusted development reference from the repo root:
 

@@ -1,9 +1,14 @@
 --- a/src/tools/toolbox.py
 +++ b/src/tools/toolbox.py
-@@ -31,3 +31,19 @@
- 
-     def validate_result(self, run_id: str) -> ValidationObservation:
-         return self._jobs.validate_result(run_id)
+@@ -3,4 +3,3 @@
+-The graph needs `search_evidence`, `submit_job` and `validate_result`. Each comes from
+-whichever implementation is ready: real paper search (Tian) can be combined with FAKE
+-jobs/checks until Li's worker is merged. The toolbox is marked fake if ANY part is fake,
+-so traces and notebook entries stay labeled.
++The original search/job/check operations are joined by Li's bounded candidate/status/
++analysis methods and checked downloads. The graph's optional analysis stage uses the same
++jobs and store. Any fake component keeps the complete toolbox labeled fake.
+@@ -33,0 +33,16 @@
 +
 +    def build_candidate(self, cell_shape, supercell, defect, divacancy_variant, seed):
 +        return self._jobs.build_candidate(cell_shape, supercell, defect, divacancy_variant, seed)
@@ -22,18 +27,12 @@
 +        return self._jobs.read_artifact(artifact)
 --- a/src/agent/graph.py
 +++ b/src/agent/graph.py
-@@ -123,6 +123,7 @@
-     report: Optional[dict]
-     flagged: dict[str, list[str]]
-     purposes: dict[str, str]
+@@ -4 +4 @@
+-  -> submit -> validate -> (all passed) finalize
++  -> submit -> validate -> (all passed) analyze -> write_report -> finalize
+@@ -125,0 +126 @@
 +    analysis: dict
- 
- 
- def build_graph(
-@@ -394,6 +395,20 @@
-                      note="revision adds no jobs, atoms or strain points (C10)")
-         return {**update, "plan": new.model_dump(mode="json"), "approved_plan_id": new.plan_id}
- 
+@@ -396,0 +398,14 @@
 +    # -- checked scientific analysis -----------------------------------------------------
 +
 +    def analyze(state: AgentState) -> dict:
@@ -48,109 +47,63 @@
 +                update["outcome"] = "analysis_incomplete"
 +        return update
 +
-     # -- final cited report ----------------------------------------------------------------
- 
-     def _run_facts(run_id: str) -> Optional[RunFacts]:
-@@ -410,6 +425,11 @@
-         candidates = list(state.get("run_ids", []))
-         candidates += list((state.get("memory_used") or {}).get("reused_runs", {}).values())
-         runs = {rid: f for rid in dict.fromkeys(candidates) if (f := _run_facts(rid)) is not None}
+@@ -412,0 +428,5 @@
 +        for rid, derived in state.get("analysis", {}).get("facts", {}).items():
 +            if rid in runs:
 +                runs[rid].values.update(derived["values"])
 +                runs[rid].units.update(derived["units"])
 +                runs[rid].spec["formation_reference_run_id"] = derived["reference_run_id"]
-         if not any(rid in runs for rid in state.get("run_ids", [])):
-             tracer.write("report_skipped", reason="no run of this study passed its checks")
-             return {}
-@@ -430,6 +450,12 @@
-             return {}
-         md = render_markdown(res.args, question=state["question"], evidence=evidence, fake=fake,
-                              study_id=state["study_id"])
+@@ -432,0 +453,6 @@
 +        analysis = state.get("analysis", {})
 +        if analysis.get("artifacts"):
 +            md += "\n\n## Saved data and plots\n\n" + "\n".join(
 +                f"- `{a['run_id']}/{a['path']}` (artifact `{a['artifact_id']}`)" for a in analysis["artifacts"])
 +        if analysis.get("errors"):
 +            md += "\n\n## Incomplete analysis\n\n" + "\n".join(analysis["errors"])
-         path = save_report(md, state["study_id"], fake, report_dir=tracer.path.parent.parent / "reports")
-         tracer.write("report", path=str(path), refused_attempts=refused,
-                      claims=[c.model_dump() for c in res.args.claims])
-@@ -463,6 +489,7 @@
-                 plan_ids=state.get("plan_ids", []),
-                 run_ids=run_ids,
-                 evidence_ids=[e["evidence_id"] for e in state.get("evidence", [])],
+@@ -465,0 +492 @@
 +                artifact_ids=[a["artifact_id"] for a in state.get("analysis", {}).get("artifacts", [])],
-                 lessons=lessons,
-             )
-             store.save_notebook_entry(entry)
-@@ -481,30 +508,31 @@
-         return "finalize" if state.get("outcome") else "request_approval"
- 
-     def after_approval(state: AgentState) -> str:
+@@ -484 +511 @@
 -        return "submit" if state.get("approved_plan_id") else "write_report"
 +        return "submit" if state.get("approved_plan_id") else "analyze"
- 
-     def after_validate(state: AgentState) -> str:
+@@ -487 +514 @@
 -        return "correct" if state.get("failed_obs") else "write_report"
 +        return "correct" if state.get("failed_obs") else "analyze"
- 
-     def after_correct(state: AgentState) -> str:
-         if state.get("outcome"):
+@@ -491 +518 @@
 -            return "write_report"
 +            return "analyze"
-         return "request_approval" if state.get("costly_reason") else "submit"
- 
-     g = StateGraph(AgentState)
-     for name, fn in [("retrieve", retrieve), ("recall_memory", recall_memory), ("plan", plan), ("request_approval", request_approval),
-                      ("await_approval", await_approval), ("submit", submit), ("validate", validate),
+@@ -497 +524 @@
 -                     ("correct", correct), ("write_report", write_report), ("finalize", finalize)]:
 +                     ("correct", correct), ("analyze", analyze), ("write_report", write_report), ("finalize", finalize)]:
-         g.add_node(name, fn)
-     g.add_edge(START, "retrieve")
-     g.add_conditional_edges("retrieve", after_retrieve, ["retrieve", "recall_memory", "finalize"])
-     g.add_edge("recall_memory", "plan")
-     g.add_conditional_edges("plan", after_plan, ["request_approval", "finalize"])
-     g.add_edge("request_approval", "await_approval")
+@@ -504 +531 @@
 -    g.add_conditional_edges("await_approval", after_approval, ["submit", "write_report"])
 +    g.add_conditional_edges("await_approval", after_approval, ["submit", "analyze"])
-     g.add_edge("submit", "validate")
+@@ -506,2 +533,3 @@
 -    g.add_conditional_edges("validate", after_validate, ["correct", "write_report"])
 -    g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "write_report"])
 +    g.add_conditional_edges("validate", after_validate, ["correct", "analyze"])
 +    g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "analyze"])
 +    g.add_edge("analyze", "write_report")
-     g.add_edge("write_report", "finalize")
-     g.add_edge("finalize", END)
-     return g.compile(checkpointer=checkpointer or InMemorySaver())
 --- a/src/ui/services.py
 +++ b/src/ui/services.py
-@@ -10,6 +10,7 @@
- 
- from __future__ import annotations
- 
+@@ -6,3 +6,3 @@
+-Modes: only "fake_jobs" exists until Li's worker is merged. In that mode the job and check
+-results are FAKE, the database is runtime/fake/carbonlab_FAKE.db (never the real memory), and
+-traces are named FAKE-*.jsonl. The app shows a banner whenever any tool is fake.
++Modes: fake_jobs keeps labeled example data in its separate database; docker connects
++Li's restricted worker to the same real SQLite store used by the graph. CARBONLAB_JOB_MODE
++selects the default. Real mode requires a prepared paper index and configured LLM provider.
+@@ -12,0 +13 @@
 +import os
- from dataclasses import dataclass
- from pathlib import Path
- from typing import Any, Optional
-@@ -58,19 +59,28 @@
-     return PaperIndex.load(corpus_path())
- 
- 
+@@ -61 +62 @@
 -def new_study(question: str, *, mode: str = "fake_jobs", llm: Optional[LLMSession] = None,
 +def new_study(question: str, *, mode: Optional[str] = None, llm: Optional[LLMSession] = None,
-               index: Optional[PaperIndex] = None, db_path: Optional[Path] = None,
-               trace_dir: Optional[Path] = None) -> Study:
+@@ -64,2 +65,3 @@
 -    if mode != "fake_jobs":
 -        raise NotImplementedError("Only fake_jobs mode exists until the real worker (Li) is merged.")
 +    mode = mode or os.environ.get("CARBONLAB_JOB_MODE", "fake_jobs")
 +    if mode not in {"fake_jobs", "docker"}:
 +        raise NotImplementedError("Choose fake_jobs or docker mode.")
-     question = question.strip()
-     if not (10 <= len(question) <= 1000):
-         raise ValueError("The question must be 10-1000 characters.")
-     llm = llm or LLMSession()
-     index = index if index is not None else paper_index()
+@@ -71,3 +73,11 @@
 -    jobs = FakeToolbox(fail_times=1)
 -    toolbox = Toolbox(search=index, jobs=jobs) if len(index) else jobs
 -    store = SQLiteStore(db_path or FAKE_DB)
@@ -165,35 +118,17 @@
 +        store = SQLiteStore(db_path or FAKE_DB)
 +        jobs = FakeToolbox(fail_times=1)
 +        toolbox = Toolbox(search=index, jobs=jobs) if len(index) else jobs
-     run = StudyRun(question, store=store, tools=toolbox, decider=LLMDecider(llm),
-                    tokens=llm.tokens.as_dict, trace_dir=trace_dir or TRACE_DIR)
-     return Study(run=run, llm=llm, store=store, toolbox=toolbox)
-@@ -99,6 +109,7 @@
-             "strain": (f"{strain['direction']}, {strain['points']} pts, ±{strain['max_strain_fraction'] * 100:g}%"
-                        if strain else ""),
-             "potential": s["potential_id"],
+@@ -101,0 +112 @@
 +            "saved structure": s.get("input_structure_run_id"),
-             "purpose": purposes.get(s["spec_id"], ""),
-         })
-     return rows
 --- a/src/ui/app.py
 +++ b/src/ui/app.py
-@@ -58,6 +58,11 @@
- 
- 
- def fake_banner(study) -> None:
+@@ -60,0 +61,5 @@
 +    if study is None:
 +        import os
 +        if os.environ.get("CARBONLAB_JOB_MODE", "fake_jobs") == "docker":
 +            st.caption("Real calculations run in restricted Docker after you approve the plan.")
 +            return
-     if study is None or getattr(study.toolbox, "is_fake", False):
-         st.warning(
-             "**FAKE jobs and checks.** Paper search and the LLM are real; calculation results come from "
-@@ -185,6 +190,24 @@
-         st.download_button("Download report (Markdown)", report["markdown"], file_name=Path(report["path"]).name)
-     elif outcome not in ("rejected", "out_of_scope", "no_valid_plan"):
-         st.caption("No report: see the trace (report_skipped / report_rejected).")
+@@ -187,0 +193,18 @@
 +    analysis = result.get("analysis", {})
 +    if analysis.get("artifacts"):
 +        from src.contracts.schemas import Artifact
@@ -212,6 +147,3 @@
 +                               key=artifact.artifact_id)
 +    for error in analysis.get("errors", []):
 +        st.warning(error)
-     if result.get("lessons"):
-         st.markdown("**Lessons saved to the notebook**")
-         for lesson in result["lessons"]:

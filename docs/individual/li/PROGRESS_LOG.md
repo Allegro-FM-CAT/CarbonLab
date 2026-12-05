@@ -61,8 +61,8 @@ Original scientific run: `run-43f20d24b12c47af`. Full outputs are local under ig
 |---|---|---|
 | ✅ Done | Phase 3: vacancy/divacancy candidates, relaxation and formation energies; selected larger-cell comparison | Started and completed Dec 5. [Results](../../PHASE3_RESULTS.md) include actual run IDs, measured values, reference conditions and topology/model limitations. |
 | ✅ Done | Phase 4: small-strain elasticity and plots | Started and completed Dec 5. [Results](../../PHASE4_RESULTS.md) include eight accepted responses, two failed trials, accepted correction, independent checks and reproducible fits/plots. |
-| ⬜ To do | Phase 5: complete checks, saved-structure reuse and analysis | Real failure/correction data, allowed corrections and artifacts |
-| ⬜ To do | Joint integration with Tian | What Li connected/debugged/reviewed, combined-test commit, real UI/store traces |
+| ✅ Done | Phase 5: checked reuse, full tool adapter and analysis bridge | `3bab744`; [H2 evidence and Tian steps](../../PHASE5_INTEGRATION.md). Real graph/SQLite and automated UI checks passed with scripted decisions. |
+| 🔄 Working now | Joint integration with Tian | Isolated combined copy and scripted real-worker/UI checks passed. Tian’s review/adoption and live-model feature demonstrations remain open. |
 | ⬜ To do | Evaluation and full-system safety cases | Actual task counts, dates, outcomes, failures, latency/tokens/cost and attack traces; distinguish Li's work from Tian's |
 | ⬜ To do | Deliverables and final merge | Li's report/slides/demo sections, tested final commit and contribution review |
 | ⬜ To do | Li's personal code review and learning | Specific functions reviewed, an explanation in Li's own words, a problem diagnosed or a decision changed |
@@ -102,3 +102,21 @@ Time spent, if tracked:
 - [ ] Credit externally adapted code where applicable and verify every numerical claim against saved evidence.
 - [ ] Keep the final short log at 200-300 words and follow any instructor template.
 - [ ] Submit Li's own `PROCESS_LOG.md` separately as required; this longer tracker is supporting material, not a substitute. Tian submits her own log.
+
+## Phase 5 started — December 5, 2026
+
+Codex is implementing Li’s checked saved-structure reuse and the remaining tool adapter. Tian’s branch `8b00db7` already checks recalled spec identity; Li’s guard will independently check stored validation, immutable output hashes and the actual structure before Docker execution. Combined agent tests will use an isolated copy, with the two feature branches kept separate. This was the start marker; completed evidence follows below.
+
+## Phase 5 completed tools / H2 — December 5, 2026
+
+- ✅ **Implemented:** run-ID reuse guard; source status/validation/hash/identity checks; fixed-name input staging and worker recheck; zero-jitter saved starting geometry; recorded source provenance. No new shared schema or container mount.
+- ✅ **Finished tool adapter:** bounded unchecked candidate previews, submission, status, verification and analysis. Added checked artifact downloads and initial/final force plots.
+- ✅ **Connected in an isolated combined copy:** Tian’s graph, SQLite and Streamlit plus Li’s real tools. Analysis runs before reporting; computed formation energies reach checked report facts and artifact IDs reach notebook entries. Agent/UI edits are a patch for Tian’s review, not an early branch merge.
+- ✅ **Verified:** 88 Li tests; 205 combined offline tests (one real Docker test intentionally skipped); that real Streamlit test passed separately. Six final graph jobs and one additional UI job were executed in restricted containers. A preliminary development run remains local and is not double-counted.
+- ✅ **Restart/reuse:** reopening SQLite in a new session recalled pristine/SV relaxed structures. New strain jobs started from their saved coordinates/cells within 1e-8 Å. Reused zigzag moduli were 354.80534356 / 303.09156560 N/m. Source geometry and provenance remain saved.
+- ✅ **Correction/approval wiring:** an actual ±5% armchair series failed `small_cubic_term`; the scripted policy selected the allowed smaller window, executed it and passed at ±1%. Rejection submitted no jobs. Automated Streamlit approval executed a real relaxation and exposed checked downloads.
+- ⬜ **Still open:** Tian reviews/adopts the patch; live-model I1–I4 evidence, attack evaluations, matched baseline comparison, final merge and submission. Scripted decisions and automated approval do not establish autonomous reasoning or a manual UI demonstration.
+
+**Implementation:** `3bab744`. **Tian base:** `8b00db7`. **Evidence:** [Phase 5 handoff](../../PHASE5_INTEGRATION.md), [public record](../../../evals/worker/phase5_integration.json), local `runtime/phase5-studies/edbcc670/summary.json`. The final real image ID is recorded in that evidence. Full paper text, SQLite and traces stay local.
+
+**Attribution:** Codex generated the implementation/patch/tests and executed the recorded checks under Li’s instruction. Tian authored the underlying graph, provider adapter, retrieval, SQLite and UI. No provider credentials were available in Li’s checkout; no live-model API call or spend occurred. Li’s personal code review and learning entry remains to be written by Li. No personal hours are invented.

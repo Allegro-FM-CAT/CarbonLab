@@ -87,3 +87,6 @@ Completed validated runs remain analyzable after their plan becomes `superseded`
 Connect the analysis call and display to the controller/report, test the real SQLite/approval workflow, and replay the retained failure through the agent if used for the correction demo. MD, optional DV variants 2-3 and saved-structure reuse remain unsupported. Phase 5 is next; full integration/evaluation is still pending.
 
 Implementation references: [LAMMPS box/relax](https://docs.lammps.org/fix_box_relax.html), [LAMMPS elasticity guidance](https://docs.lammps.org/Howto_elastic.html), and the locally installed ASE `FrechetCellFilter`/BFGS API for the independent check. Source-paper interpretation is in the [method notes](../reference-paper/carbon_method_notes.md).
+
+
+**Later update:** Phase 5 now supports checked saved-relaxation reuse and the combined tool connection. Use [the current H2 handoff](PHASE5_INTEGRATION.md) and `carbonlab-worker:phase5`; the Phase 4 values/image above remain the historical measurement record.

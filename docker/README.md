@@ -12,7 +12,7 @@ Start your Docker runtime, then from the repository root with the project enviro
 
 ```bash
 python -m pip install -r requirements.txt -r requirements-physics.txt
-docker build -f docker/Dockerfile -t carbonlab-worker:phase4 .
+docker build -f docker/Dockerfile -t carbonlab-worker:phase5 .
 python -m src.worker.elastic_study
 ```
 
@@ -77,3 +77,7 @@ jobs = PhysicsJobTools(store)
 The object supplies `submit_job(spec)`, `get_job(run_id)`, `validate_result(run_id)` and `analyze_result(run_ids)`. Analyze strain groups separately from formation groups. Formation analysis needs explicit matching pristine reference runs; elastic analysis uses each series' relaxed reference and saves 2D moduli, effective 3D values, point CSVs and fit/comparison plots. It checks saved-file hashes and per-series quality before publishing. Completed checked results remain analyzable after plan supersession; new submission still requires an approved matching plan. All jobs/checks/artifacts go through `ExperimentStore`. Tian's SQLite store can replace the stand-in; keep fake and real data separate.
 
 Ordinary variable-cell relaxations start at 2.46 Å; fixed-cell jobs and strain-parent construction use the numerical reference minimum 2.49204894 Å. Reference relaxation uses seeded 0.02 Å coordinate perturbations. Strain points start independently from the stress-relaxed reference. These are implementation defaults, not paper settings. Cell height stays at 20 Å. It converts pressure to 2D stress but is never the physical thickness: only effective 3D moduli use 0.335 nm. Fixed-cell formation comparisons retain stress; strain runs require relaxed transverse/shear stress and a checked zero-stress reference.
+
+## Phase 5 integration
+
+The current image supports checked saved-relaxation reuse. The host stages only a hash-checked snapshot in the new job folder; no extra mount is added. Follow [the H2 handoff](../docs/PHASE5_INTEGRATION.md) for the isolated combined app and real-mode startup.

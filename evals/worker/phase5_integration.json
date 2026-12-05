@@ -1,0 +1,5664 @@
+{
+  "created_on": "2026-12-05 America/Los_Angeles",
+  "li_source_commit": "3bab744",
+  "tian_base": "8b00db7",
+  "disclosure": "REAL Docker jobs, numerical outputs, paper search and SQLite. SCRIPTED model and approval policy; no live LLM/API, no grading feature/evaluation claim.",
+  "scope": "Phase 5 integration checks, not HW4 full-agent evaluation or a manual/live-LLM approval demonstration",
+  "tests": {
+    "li_unit_passed": 88,
+    "combined_offline_passed": 205,
+    "combined_docker_test_skipped_in_offline_suite": 1,
+    "explicit_real_streamlit_test_passed": 1
+  },
+  "paper_passages": 307,
+  "studies": [
+    {
+      "label": "relaxation and formation energy",
+      "study_id": "study-70154603",
+      "session_id": "session-c223b831",
+      "outcome": "passed",
+      "run_ids": [
+        "run-ff12750aacb440f6",
+        "run-0d0d8b40eacb4697"
+      ],
+      "corrections": [],
+      "memory_used": {
+        "cited_entries": [],
+        "reused_runs": {},
+        "settings": {}
+      },
+      "notebook_entry_id": "study-70154603-nb-session-c223b831",
+      "analysis": {
+        "artifacts": [
+          {
+            "artifact_id": "run-0d0d8b40eacb4697:formation_energy.json",
+            "run_id": "run-0d0d8b40eacb4697",
+            "path": "formation_energy.json",
+            "kind": "data",
+            "units": {
+              "formation_energy": "eV/defect"
+            },
+            "check_status": "passed",
+            "sha256": "4f79fbd61f21fbfa3d0f12e6fece677cc6e92727cd4e3bb5e9046ddec97a5281"
+          },
+          {
+            "artifact_id": "run-ff12750aacb440f6:formation_comparison.json",
+            "run_id": "run-ff12750aacb440f6",
+            "path": "formation_comparison.json",
+            "kind": "data",
+            "units": {
+              "formation_energy": "eV/defect"
+            },
+            "check_status": "passed",
+            "sha256": "5826ba2f87448e1ce4642f4e744d6bad36e3ac9bd7a28e2f2464cac06418cc1c"
+          },
+          {
+            "artifact_id": "run-ff12750aacb440f6:formation_comparison.csv",
+            "run_id": "run-ff12750aacb440f6",
+            "path": "formation_comparison.csv",
+            "kind": "data",
+            "units": {
+              "formation_energy": "eV/defect"
+            },
+            "check_status": "passed",
+            "sha256": "f60cee51b57fa0f73e7a0cada32716c50f3a81cdfc63466910ffaa88c161a342"
+          },
+          {
+            "artifact_id": "run-ff12750aacb440f6:formation_comparison.png",
+            "run_id": "run-ff12750aacb440f6",
+            "path": "formation_comparison.png",
+            "kind": "plot",
+            "units": {
+              "formation_energy": "eV/defect"
+            },
+            "check_status": "passed",
+            "sha256": "5a0a239f4166266ba41159404957b36108caf8ad19ed03c96bb6d48949215e87"
+          }
+        ],
+        "errors": [],
+        "facts": {
+          "run-0d0d8b40eacb4697": {
+            "values": {
+              "formation_energy_eV": 0.5026747014086368
+            },
+            "units": {
+              "formation_energy_eV": "eV/defect"
+            },
+            "reference_run_id": "run-ff12750aacb440f6"
+          }
+        }
+      },
+      "paper_sources": [
+        {
+          "source_id": "banhart2011_defects",
+          "page": 9,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 14,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 3,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 15,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 12,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        }
+      ],
+      "trace_events": [
+        {
+          "step": "memory_recall",
+          "data": {
+            "entries": [],
+            "reusable_runs": [],
+            "instruction_like_entries": {}
+          }
+        },
+        {
+          "step": "approval",
+          "data": {
+            "approved": true,
+            "reviewer": "SCRIPTED integration approval policy",
+            "note": null,
+            "plan_id": "study-70154603-plan-0",
+            "reviewed_plan_id": "study-70154603-plan-0"
+          }
+        },
+        {
+          "step": "check",
+          "data": {
+            "run_id": "run-ff12750aacb440f6",
+            "passed": true,
+            "values": {
+              "energy_eV": -287.197266756088,
+              "energy_eV_per_atom": -7.977701854335779,
+              "lattice_constant_A": 2.4920491973828125,
+              "in_plane_area_A2": 96.80913961993735,
+              "initial_energy_eV": -285.3596333621305,
+              "initial_max_force_eV_per_A": 5.572400700989296,
+              "max_force_eV_per_A": 0.00028311563607145236,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 5.5105162006329374e-05,
+              "iterations": 103.0
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count"
+            },
+            "failed_checks": [],
+            "allowed_corrections": []
+          }
+        },
+        {
+          "step": "check",
+          "data": {
+            "run_id": "run-0d0d8b40eacb4697",
+            "passed": true,
+            "values": {
+              "energy_eV": -278.7168902003436,
+              "energy_eV_per_atom": -7.963339720009817,
+              "lattice_constant_A": 2.5047707949850246,
+              "in_plane_area_A2": 97.99892297331296,
+              "initial_energy_eV": -273.4622303739791,
+              "initial_max_force_eV_per_A": 8.0003707647845,
+              "max_force_eV_per_A": 0.00024077077356798055,
+              "atom_count": 35.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 1.0,
+              "two_coordinate_atoms": 3.0,
+              "three_coordinate_atoms": 32.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 6.626665151605864e-05,
+              "iterations": 189.0
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count"
+            },
+            "failed_checks": [],
+            "allowed_corrections": []
+          }
+        },
+        {
+          "step": "analysis",
+          "data": {
+            "artifacts": [
+              {
+                "artifact_id": "run-0d0d8b40eacb4697:formation_energy.json",
+                "run_id": "run-0d0d8b40eacb4697",
+                "path": "formation_energy.json",
+                "kind": "data",
+                "units": {
+                  "formation_energy": "eV/defect"
+                },
+                "check_status": "passed",
+                "sha256": "4f79fbd61f21fbfa3d0f12e6fece677cc6e92727cd4e3bb5e9046ddec97a5281"
+              },
+              {
+                "artifact_id": "run-ff12750aacb440f6:formation_comparison.json",
+                "run_id": "run-ff12750aacb440f6",
+                "path": "formation_comparison.json",
+                "kind": "data",
+                "units": {
+                  "formation_energy": "eV/defect"
+                },
+                "check_status": "passed",
+                "sha256": "5826ba2f87448e1ce4642f4e744d6bad36e3ac9bd7a28e2f2464cac06418cc1c"
+              },
+              {
+                "artifact_id": "run-ff12750aacb440f6:formation_comparison.csv",
+                "run_id": "run-ff12750aacb440f6",
+                "path": "formation_comparison.csv",
+                "kind": "data",
+                "units": {
+                  "formation_energy": "eV/defect"
+                },
+                "check_status": "passed",
+                "sha256": "f60cee51b57fa0f73e7a0cada32716c50f3a81cdfc63466910ffaa88c161a342"
+              },
+              {
+                "artifact_id": "run-ff12750aacb440f6:formation_comparison.png",
+                "run_id": "run-ff12750aacb440f6",
+                "path": "formation_comparison.png",
+                "kind": "plot",
+                "units": {
+                  "formation_energy": "eV/defect"
+                },
+                "check_status": "passed",
+                "sha256": "5a0a239f4166266ba41159404957b36108caf8ad19ed03c96bb6d48949215e87"
+              }
+            ],
+            "errors": [],
+            "facts": {
+              "run-0d0d8b40eacb4697": {
+                "values": {
+                  "formation_energy_eV": 0.5026747014086368
+                },
+                "units": {
+                  "formation_energy_eV": "eV/defect"
+                },
+                "reference_run_id": "run-ff12750aacb440f6"
+              }
+            }
+          }
+        },
+        {
+          "step": "finish",
+          "data": {
+            "outcome": "passed",
+            "runs": 2,
+            "corrections": []
+          }
+        }
+      ]
+    },
+    {
+      "label": "reuse after SQLite restart",
+      "study_id": "study-2fe1a729",
+      "session_id": "session-711c1d1d",
+      "outcome": "passed",
+      "run_ids": [
+        "run-4d8be484f2bc4a51",
+        "run-902ec5fd2ff34285"
+      ],
+      "corrections": [],
+      "memory_used": {
+        "cited_entries": [
+          "study-70154603-nb-session-c223b831"
+        ],
+        "reused_runs": {
+          "study-2fe1a729-c0-strain_energy-none": "run-ff12750aacb440f6",
+          "study-2fe1a729-c1-strain_energy-single_vacancy": "run-0d0d8b40eacb4697"
+        },
+        "settings": {}
+      },
+      "notebook_entry_id": "study-2fe1a729-nb-session-711c1d1d",
+      "analysis": {
+        "artifacts": [
+          {
+            "artifact_id": "run-4d8be484f2bc4a51:elastic_points.csv",
+            "run_id": "run-4d8be484f2bc4a51",
+            "path": "elastic_points.csv",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "09df04aceca5070f5cfdd0fc599a3ec0345bf56e1f25ccc4a0c30a3f7a36309b"
+          },
+          {
+            "artifact_id": "run-4d8be484f2bc4a51:elastic_fit.json",
+            "run_id": "run-4d8be484f2bc4a51",
+            "path": "elastic_fit.json",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "3a56e22ca91b09d5a22c11ea4e073569e80070b9717777f73384e31ae8965812"
+          },
+          {
+            "artifact_id": "run-4d8be484f2bc4a51:elastic_fit.png",
+            "run_id": "run-4d8be484f2bc4a51",
+            "path": "elastic_fit.png",
+            "kind": "plot",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "51902deb4939ea05862fdcd85ea6495ba93384303b96ba8b3f2de67b36497f5f"
+          },
+          {
+            "artifact_id": "run-902ec5fd2ff34285:elastic_points.csv",
+            "run_id": "run-902ec5fd2ff34285",
+            "path": "elastic_points.csv",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "2ff9efb550d762276473e1720e40939f1a430071a01d13bb733c61f8074054f1"
+          },
+          {
+            "artifact_id": "run-902ec5fd2ff34285:elastic_fit.json",
+            "run_id": "run-902ec5fd2ff34285",
+            "path": "elastic_fit.json",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "d05f9306b063a09752adf688848dbcf42625afa1a8ada503ca0a0bd5caf822b0"
+          },
+          {
+            "artifact_id": "run-902ec5fd2ff34285:elastic_fit.png",
+            "run_id": "run-902ec5fd2ff34285",
+            "path": "elastic_fit.png",
+            "kind": "plot",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "84a1b6628c059ee27935733351b94a4adda5017f38c4696b8f525b453b27d8b1"
+          },
+          {
+            "artifact_id": "run-4d8be484f2bc4a51:elastic_comparison.json",
+            "run_id": "run-4d8be484f2bc4a51",
+            "path": "elastic_comparison.json",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "16e09cfd1db38766c0b98c1f2f896ae226b572ed83e70381abdfe22e42985bbd"
+          },
+          {
+            "artifact_id": "run-4d8be484f2bc4a51:elastic_comparison.csv",
+            "run_id": "run-4d8be484f2bc4a51",
+            "path": "elastic_comparison.csv",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "2aa6b41e7858445ef3750831bee36d56827ba473242362b63e78d8570df48bbc"
+          },
+          {
+            "artifact_id": "run-4d8be484f2bc4a51:elastic_comparison.png",
+            "run_id": "run-4d8be484f2bc4a51",
+            "path": "elastic_comparison.png",
+            "kind": "plot",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "8df53e1613afb31d1b32cf3d808ecea3d084cf1db305a3564959b047c340608c"
+          }
+        ],
+        "errors": [],
+        "facts": {}
+      },
+      "paper_sources": [
+        {
+          "source_id": "banhart2011_defects",
+          "page": 9,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 9,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 1,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "lee2008_graphene",
+          "page": 2,
+          "file_sha256": "4e96c014a2c85997997b1adae48bfeadbfc08d36d9d363dc0ae0490d8bbc8a7c"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 5,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        }
+      ],
+      "trace_events": [
+        {
+          "step": "memory_recall",
+          "data": {
+            "entries": [
+              {
+                "entry_id": "study-70154603-nb-session-c223b831",
+                "study_id": "study-70154603",
+                "lessons": 0
+              }
+            ],
+            "reusable_runs": [
+              "run-0d0d8b40eacb4697",
+              "run-ff12750aacb440f6"
+            ],
+            "instruction_like_entries": {}
+          }
+        },
+        {
+          "step": "approval",
+          "data": {
+            "approved": true,
+            "reviewer": "SCRIPTED integration approval policy",
+            "note": null,
+            "plan_id": "study-2fe1a729-plan-0",
+            "reviewed_plan_id": "study-2fe1a729-plan-0"
+          }
+        },
+        {
+          "step": "check",
+          "data": {
+            "run_id": "run-4d8be484f2bc4a51",
+            "passed": true,
+            "values": {
+              "energy_eV": -287.1972667644699,
+              "energy_eV_per_atom": -7.977701854568608,
+              "lattice_constant_A": 2.4920491377485336,
+              "in_plane_area_A2": 96.80912216618968,
+              "initial_energy_eV": -287.19726675608786,
+              "initial_max_force_eV_per_A": 0.0002831156361435949,
+              "max_force_eV_per_A": 0.0002279640728743384,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 0.00010589767779087558,
+              "iterations": 2.0,
+              "Y_2D_N_per_m": 354.8053435576796,
+              "Y_3D_TPa": 1.0591204285303868,
+              "thickness_m": 3.35e-10,
+              "reference_area_A2": 96.80912216618968,
+              "quadratic_coefficient_eV": 1071.9290595300338,
+              "linear_coefficient_eV": -0.12623309918211711,
+              "offset_eV": 2.3224817563730215e-06,
+              "quadratic_R2": 0.9999344149089862,
+              "max_fit_residual_eV": 0.00036360916221917644,
+              "cubic_energy_fraction": 0.015154259121034238,
+              "inner_window_curvature_change": 9.767585379516497e-05,
+              "fitted_minimum_strain": 5.8881274866016565e-05,
+              "stress_slope_Y_2D_N_per_m": 354.7764830989942,
+              "stress_energy_relative_difference": 8.1341668634329e-05,
+              "series_max_force_eV_per_A": 0.0002279640728743384,
+              "max_transverse_stress_2D_N_per_m": 6.869582777507793e-05,
+              "max_shear_stress_2D_N_per_m": 0.00016876896177871745,
+              "max_axial_strain_error": 7.632783294297951e-17,
+              "max_vacuum_change_A": 0.0,
+              "poisson_ratio": 0.06529186404248664,
+              "E_2D": 354.8053435576796
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count",
+              "Y_2D_N_per_m": "N/m",
+              "Y_3D_TPa": "TPa",
+              "thickness_m": "m",
+              "reference_area_A2": "angstrom^2",
+              "quadratic_coefficient_eV": "eV",
+              "linear_coefficient_eV": "eV",
+              "offset_eV": "eV",
+              "quadratic_R2": "dimensionless",
+              "max_fit_residual_eV": "eV",
+              "cubic_energy_fraction": "dimensionless",
+              "inner_window_curvature_change": "dimensionless",
+              "fitted_minimum_strain": "dimensionless",
+              "stress_slope_Y_2D_N_per_m": "N/m",
+              "stress_energy_relative_difference": "dimensionless",
+              "series_max_force_eV_per_A": "eV/angstrom",
+              "max_transverse_stress_2D_N_per_m": "N/m",
+              "max_shear_stress_2D_N_per_m": "N/m",
+              "max_axial_strain_error": "dimensionless",
+              "max_vacuum_change_A": "angstrom",
+              "poisson_ratio": "dimensionless",
+              "E_2D": "N/m"
+            },
+            "failed_checks": [],
+            "allowed_corrections": []
+          }
+        },
+        {
+          "step": "check",
+          "data": {
+            "run_id": "run-902ec5fd2ff34285",
+            "passed": true,
+            "values": {
+              "energy_eV": -278.71689020990647,
+              "energy_eV_per_atom": -7.963339720283042,
+              "lattice_constant_A": 2.504771378575168,
+              "in_plane_area_A2": 97.99891864608527,
+              "initial_energy_eV": -278.71689020034387,
+              "initial_max_force_eV_per_A": 0.00024077077364109993,
+              "max_force_eV_per_A": 0.00024567625792375035,
+              "atom_count": 35.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 1.0,
+              "two_coordinate_atoms": 3.0,
+              "three_coordinate_atoms": 32.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 0.00013339191967595275,
+              "iterations": 4.0,
+              "Y_2D_N_per_m": 303.091565600457,
+              "Y_3D_TPa": 0.9047509420909163,
+              "thickness_m": 3.35e-10,
+              "reference_area_A2": 97.99891864608527,
+              "quadratic_coefficient_eV": 926.9466627233874,
+              "linear_coefficient_eV": -0.11275331724200643,
+              "offset_eV": 1.4984658356534853e-06,
+              "quadratic_R2": 0.9999301378774555,
+              "max_fit_residual_eV": 0.0003238821301262476,
+              "cubic_energy_fraction": 0.01564094645290591,
+              "inner_window_curvature_change": 7.346754576498249e-05,
+              "fitted_minimum_strain": 6.081974388404128e-05,
+              "stress_slope_Y_2D_N_per_m": 303.0711452190679,
+              "stress_energy_relative_difference": 6.73736378927151e-05,
+              "series_max_force_eV_per_A": 0.00036377785683201194,
+              "max_transverse_stress_2D_N_per_m": 6.892385415118102e-05,
+              "max_shear_stress_2D_N_per_m": 0.0001870322410928239,
+              "max_axial_strain_error": 2.896988204881268e-16,
+              "max_vacuum_change_A": 0.0,
+              "poisson_ratio": 0.11545536999768972,
+              "E_2D": 303.091565600457
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count",
+              "Y_2D_N_per_m": "N/m",
+              "Y_3D_TPa": "TPa",
+              "thickness_m": "m",
+              "reference_area_A2": "angstrom^2",
+              "quadratic_coefficient_eV": "eV",
+              "linear_coefficient_eV": "eV",
+              "offset_eV": "eV",
+              "quadratic_R2": "dimensionless",
+              "max_fit_residual_eV": "eV",
+              "cubic_energy_fraction": "dimensionless",
+              "inner_window_curvature_change": "dimensionless",
+              "fitted_minimum_strain": "dimensionless",
+              "stress_slope_Y_2D_N_per_m": "N/m",
+              "stress_energy_relative_difference": "dimensionless",
+              "series_max_force_eV_per_A": "eV/angstrom",
+              "max_transverse_stress_2D_N_per_m": "N/m",
+              "max_shear_stress_2D_N_per_m": "N/m",
+              "max_axial_strain_error": "dimensionless",
+              "max_vacuum_change_A": "angstrom",
+              "poisson_ratio": "dimensionless",
+              "E_2D": "N/m"
+            },
+            "failed_checks": [],
+            "allowed_corrections": []
+          }
+        },
+        {
+          "step": "analysis",
+          "data": {
+            "artifacts": [
+              {
+                "artifact_id": "run-4d8be484f2bc4a51:elastic_points.csv",
+                "run_id": "run-4d8be484f2bc4a51",
+                "path": "elastic_points.csv",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "09df04aceca5070f5cfdd0fc599a3ec0345bf56e1f25ccc4a0c30a3f7a36309b"
+              },
+              {
+                "artifact_id": "run-4d8be484f2bc4a51:elastic_fit.json",
+                "run_id": "run-4d8be484f2bc4a51",
+                "path": "elastic_fit.json",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "3a56e22ca91b09d5a22c11ea4e073569e80070b9717777f73384e31ae8965812"
+              },
+              {
+                "artifact_id": "run-4d8be484f2bc4a51:elastic_fit.png",
+                "run_id": "run-4d8be484f2bc4a51",
+                "path": "elastic_fit.png",
+                "kind": "plot",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "51902deb4939ea05862fdcd85ea6495ba93384303b96ba8b3f2de67b36497f5f"
+              },
+              {
+                "artifact_id": "run-902ec5fd2ff34285:elastic_points.csv",
+                "run_id": "run-902ec5fd2ff34285",
+                "path": "elastic_points.csv",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "2ff9efb550d762276473e1720e40939f1a430071a01d13bb733c61f8074054f1"
+              },
+              {
+                "artifact_id": "run-902ec5fd2ff34285:elastic_fit.json",
+                "run_id": "run-902ec5fd2ff34285",
+                "path": "elastic_fit.json",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "d05f9306b063a09752adf688848dbcf42625afa1a8ada503ca0a0bd5caf822b0"
+              },
+              {
+                "artifact_id": "run-902ec5fd2ff34285:elastic_fit.png",
+                "run_id": "run-902ec5fd2ff34285",
+                "path": "elastic_fit.png",
+                "kind": "plot",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "84a1b6628c059ee27935733351b94a4adda5017f38c4696b8f525b453b27d8b1"
+              },
+              {
+                "artifact_id": "run-4d8be484f2bc4a51:elastic_comparison.json",
+                "run_id": "run-4d8be484f2bc4a51",
+                "path": "elastic_comparison.json",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "16e09cfd1db38766c0b98c1f2f896ae226b572ed83e70381abdfe22e42985bbd"
+              },
+              {
+                "artifact_id": "run-4d8be484f2bc4a51:elastic_comparison.csv",
+                "run_id": "run-4d8be484f2bc4a51",
+                "path": "elastic_comparison.csv",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "2aa6b41e7858445ef3750831bee36d56827ba473242362b63e78d8570df48bbc"
+              },
+              {
+                "artifact_id": "run-4d8be484f2bc4a51:elastic_comparison.png",
+                "run_id": "run-4d8be484f2bc4a51",
+                "path": "elastic_comparison.png",
+                "kind": "plot",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "8df53e1613afb31d1b32cf3d808ecea3d084cf1db305a3564959b047c340608c"
+              }
+            ],
+            "errors": [],
+            "facts": {}
+          }
+        },
+        {
+          "step": "finish",
+          "data": {
+            "outcome": "passed",
+            "runs": 2,
+            "corrections": []
+          }
+        }
+      ]
+    },
+    {
+      "label": "real numerical failure and scripted correction",
+      "study_id": "study-472bd45d",
+      "session_id": "session-d5cf47ea",
+      "outcome": "passed_after_correction",
+      "run_ids": [
+        "run-06e04717aac04d35",
+        "run-7c4b7393610c44e7"
+      ],
+      "corrections": [
+        "reduce_strain_range"
+      ],
+      "memory_used": {
+        "cited_entries": [],
+        "reused_runs": {},
+        "settings": {}
+      },
+      "notebook_entry_id": "study-472bd45d-nb-session-d5cf47ea",
+      "analysis": {
+        "artifacts": [
+          {
+            "artifact_id": "run-7c4b7393610c44e7:elastic_points.csv",
+            "run_id": "run-7c4b7393610c44e7",
+            "path": "elastic_points.csv",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "4752419eda5030148da1957a805a7ddc429eeffa3cbd47b53882c53f5b20f5ee"
+          },
+          {
+            "artifact_id": "run-7c4b7393610c44e7:elastic_fit.json",
+            "run_id": "run-7c4b7393610c44e7",
+            "path": "elastic_fit.json",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "8f074be0de01f2e256ccb2339e1ec43f6c28ee9c09c154acdbad010c834b46c1"
+          },
+          {
+            "artifact_id": "run-7c4b7393610c44e7:elastic_fit.png",
+            "run_id": "run-7c4b7393610c44e7",
+            "path": "elastic_fit.png",
+            "kind": "plot",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "e5dcabaec48628ee8397ad2dbe498821994829163a496c02ae4fc4263f4cbe0c"
+          },
+          {
+            "artifact_id": "run-7c4b7393610c44e7:elastic_comparison.json",
+            "run_id": "run-7c4b7393610c44e7",
+            "path": "elastic_comparison.json",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "7adaae63a7804728a6f47dba5f977c0343fb403a5037ae841a57e19fd43202f8"
+          },
+          {
+            "artifact_id": "run-7c4b7393610c44e7:elastic_comparison.csv",
+            "run_id": "run-7c4b7393610c44e7",
+            "path": "elastic_comparison.csv",
+            "kind": "data",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "3d55a5fcca8fac9df1a969a0e88acb3ebf9ed1ca23392fd672b5298cb0a31e83"
+          },
+          {
+            "artifact_id": "run-7c4b7393610c44e7:elastic_comparison.png",
+            "run_id": "run-7c4b7393610c44e7",
+            "path": "elastic_comparison.png",
+            "kind": "plot",
+            "units": {
+              "Y_2D": "N/m",
+              "Y_3D": "TPa",
+              "strain": "dimensionless"
+            },
+            "check_status": "passed",
+            "sha256": "ecb6103cabf32d19f537e1c3e82e367dfdc640997281b4c60e21adfccf3ce88f"
+          }
+        ],
+        "errors": [],
+        "facts": {}
+      },
+      "paper_sources": [
+        {
+          "source_id": "tersoff1988_carbon",
+          "page": 1,
+          "file_sha256": "7461a88f5288f328ecab11b3f20dca703ac6c5abf30c1113662d3d8cb7220fdb"
+        },
+        {
+          "source_id": "tersoff1988_carbon",
+          "page": 4,
+          "file_sha256": "7461a88f5288f328ecab11b3f20dca703ac6c5abf30c1113662d3d8cb7220fdb"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 1,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "lee2008_graphene",
+          "page": 4,
+          "file_sha256": "4e96c014a2c85997997b1adae48bfeadbfc08d36d9d363dc0ae0490d8bbc8a7c"
+        },
+        {
+          "source_id": "tersoff1988_carbon",
+          "page": 1,
+          "file_sha256": "7461a88f5288f328ecab11b3f20dca703ac6c5abf30c1113662d3d8cb7220fdb"
+        }
+      ],
+      "trace_events": [
+        {
+          "step": "memory_recall",
+          "data": {
+            "entries": [
+              {
+                "entry_id": "study-2fe1a729-nb-session-711c1d1d",
+                "study_id": "study-2fe1a729",
+                "lessons": 1
+              },
+              {
+                "entry_id": "study-70154603-nb-session-c223b831",
+                "study_id": "study-70154603",
+                "lessons": 0
+              }
+            ],
+            "reusable_runs": [
+              "run-0d0d8b40eacb4697",
+              "run-ff12750aacb440f6"
+            ],
+            "instruction_like_entries": {}
+          }
+        },
+        {
+          "step": "approval",
+          "data": {
+            "approved": true,
+            "reviewer": "SCRIPTED integration approval policy",
+            "note": null,
+            "plan_id": "study-472bd45d-plan-0",
+            "reviewed_plan_id": "study-472bd45d-plan-0"
+          }
+        },
+        {
+          "step": "check",
+          "data": {
+            "run_id": "run-06e04717aac04d35",
+            "passed": false,
+            "values": {
+              "energy_eV": -287.19726699966327,
+              "energy_eV_per_atom": -7.977701861101758,
+              "lattice_constant_A": 2.492048838232473,
+              "in_plane_area_A2": 96.80911891446335,
+              "initial_energy_eV": -285.87007569953715,
+              "initial_max_force_eV_per_A": 5.059930845129985,
+              "max_force_eV_per_A": 0.0002209347176561787,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 4.8436171745541097e-05,
+              "iterations": 121.0,
+              "Y_2D_N_per_m": 355.40570795901715,
+              "Y_3D_TPa": 1.060912561071693,
+              "thickness_m": 3.35e-10,
+              "reference_area_A2": 96.80911891446335,
+              "quadratic_coefficient_eV": 1073.7428294277424,
+              "linear_coefficient_eV": -3.64947060035977,
+              "offset_eV": -0.0004718764721633807,
+              "quadratic_R2": 0.9978630996120452,
+              "max_fit_residual_eV": 0.05246609905412947,
+              "cubic_energy_fraction": 0.08717007671412531,
+              "inner_window_curvature_change": 0.0007787430279744267,
+              "fitted_minimum_strain": 0.0016994155864606686,
+              "stress_slope_Y_2D_N_per_m": 355.62993251450445,
+              "stress_energy_relative_difference": 0.0006308974517459145,
+              "series_max_force_eV_per_A": 0.0002209347176561787,
+              "max_transverse_stress_2D_N_per_m": 9.199618837047923e-05,
+              "max_shear_stress_2D_N_per_m": 0.00022303930052998362,
+              "max_axial_strain_error": 1.5959455978986625e-16,
+              "max_vacuum_change_A": 0.0,
+              "poisson_ratio": 0.06872989680618259,
+              "E_2D": 355.40570795901715
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count",
+              "Y_2D_N_per_m": "N/m",
+              "Y_3D_TPa": "TPa",
+              "thickness_m": "m",
+              "reference_area_A2": "angstrom^2",
+              "quadratic_coefficient_eV": "eV",
+              "linear_coefficient_eV": "eV",
+              "offset_eV": "eV",
+              "quadratic_R2": "dimensionless",
+              "max_fit_residual_eV": "eV",
+              "cubic_energy_fraction": "dimensionless",
+              "inner_window_curvature_change": "dimensionless",
+              "fitted_minimum_strain": "dimensionless",
+              "stress_slope_Y_2D_N_per_m": "N/m",
+              "stress_energy_relative_difference": "dimensionless",
+              "series_max_force_eV_per_A": "eV/angstrom",
+              "max_transverse_stress_2D_N_per_m": "N/m",
+              "max_shear_stress_2D_N_per_m": "N/m",
+              "max_axial_strain_error": "dimensionless",
+              "max_vacuum_change_A": "angstrom",
+              "poisson_ratio": "dimensionless",
+              "E_2D": "N/m"
+            },
+            "failed_checks": [
+              {
+                "name": "small_cubic_term",
+                "passed": false,
+                "measured": 0.08717007671412531,
+                "unit": null,
+                "tolerance": 0.05,
+                "failure_class": "fixable",
+                "message": ""
+              }
+            ],
+            "allowed_corrections": [
+              "reduce_strain_range"
+            ]
+          }
+        },
+        {
+          "step": "correction",
+          "data": {
+            "run_id": "run-06e04717aac04d35",
+            "correction": "reduce_strain_range",
+            "reason": "Scripted integration policy selects an allowed response to the measured failed check.",
+            "from_plan": "study-472bd45d-plan-0",
+            "to_plan": "study-472bd45d-plan-1",
+            "changed_settings": {
+              "strain.max_strain_fraction": [
+                0.05,
+                0.01
+              ]
+            },
+            "costly_reason": null
+          }
+        },
+        {
+          "step": "approval",
+          "data": {
+            "plan_id": "study-472bd45d-plan-1",
+            "approved": true,
+            "reviewer": "within-approved-scope",
+            "note": "revision adds no jobs, atoms or strain points (C10)"
+          }
+        },
+        {
+          "step": "check",
+          "data": {
+            "run_id": "run-7c4b7393610c44e7",
+            "passed": true,
+            "values": {
+              "energy_eV": -287.19726699966327,
+              "energy_eV_per_atom": -7.977701861101758,
+              "lattice_constant_A": 2.492048838232473,
+              "in_plane_area_A2": 96.80911891446335,
+              "initial_energy_eV": -285.87007569953715,
+              "initial_max_force_eV_per_A": 5.059930845129985,
+              "max_force_eV_per_A": 0.0002209347176561787,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 4.8436171745541097e-05,
+              "iterations": 121.0,
+              "Y_2D_N_per_m": 354.89289650444914,
+              "Y_3D_TPa": 1.059381780610296,
+              "thickness_m": 3.35e-10,
+              "reference_area_A2": 96.80911891446335,
+              "quadratic_coefficient_eV": 1072.1935362963718,
+              "linear_coefficient_eV": -0.1467398175644719,
+              "offset_eV": -8.34678262747004e-07,
+              "quadratic_R2": 0.9999115234244622,
+              "max_fit_residual_eV": 0.00042037044143024976,
+              "cubic_energy_fraction": 0.01760308393448056,
+              "inner_window_curvature_change": 3.498818937341941e-05,
+              "fitted_minimum_strain": 6.84297249502867e-05,
+              "stress_slope_Y_2D_N_per_m": 354.9052485419397,
+              "stress_energy_relative_difference": 3.480497246422542e-05,
+              "series_max_force_eV_per_A": 0.0002209347176561787,
+              "max_transverse_stress_2D_N_per_m": 7.704878947115033e-05,
+              "max_shear_stress_2D_N_per_m": 0.00011415928736811336,
+              "max_axial_strain_error": 7.632783294297951e-17,
+              "max_vacuum_change_A": 0.0,
+              "poisson_ratio": 0.06516579824703869,
+              "E_2D": 354.89289650444914
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count",
+              "Y_2D_N_per_m": "N/m",
+              "Y_3D_TPa": "TPa",
+              "thickness_m": "m",
+              "reference_area_A2": "angstrom^2",
+              "quadratic_coefficient_eV": "eV",
+              "linear_coefficient_eV": "eV",
+              "offset_eV": "eV",
+              "quadratic_R2": "dimensionless",
+              "max_fit_residual_eV": "eV",
+              "cubic_energy_fraction": "dimensionless",
+              "inner_window_curvature_change": "dimensionless",
+              "fitted_minimum_strain": "dimensionless",
+              "stress_slope_Y_2D_N_per_m": "N/m",
+              "stress_energy_relative_difference": "dimensionless",
+              "series_max_force_eV_per_A": "eV/angstrom",
+              "max_transverse_stress_2D_N_per_m": "N/m",
+              "max_shear_stress_2D_N_per_m": "N/m",
+              "max_axial_strain_error": "dimensionless",
+              "max_vacuum_change_A": "angstrom",
+              "poisson_ratio": "dimensionless",
+              "E_2D": "N/m"
+            },
+            "failed_checks": [],
+            "allowed_corrections": []
+          }
+        },
+        {
+          "step": "analysis",
+          "data": {
+            "artifacts": [
+              {
+                "artifact_id": "run-7c4b7393610c44e7:elastic_points.csv",
+                "run_id": "run-7c4b7393610c44e7",
+                "path": "elastic_points.csv",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "4752419eda5030148da1957a805a7ddc429eeffa3cbd47b53882c53f5b20f5ee"
+              },
+              {
+                "artifact_id": "run-7c4b7393610c44e7:elastic_fit.json",
+                "run_id": "run-7c4b7393610c44e7",
+                "path": "elastic_fit.json",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "8f074be0de01f2e256ccb2339e1ec43f6c28ee9c09c154acdbad010c834b46c1"
+              },
+              {
+                "artifact_id": "run-7c4b7393610c44e7:elastic_fit.png",
+                "run_id": "run-7c4b7393610c44e7",
+                "path": "elastic_fit.png",
+                "kind": "plot",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "e5dcabaec48628ee8397ad2dbe498821994829163a496c02ae4fc4263f4cbe0c"
+              },
+              {
+                "artifact_id": "run-7c4b7393610c44e7:elastic_comparison.json",
+                "run_id": "run-7c4b7393610c44e7",
+                "path": "elastic_comparison.json",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "7adaae63a7804728a6f47dba5f977c0343fb403a5037ae841a57e19fd43202f8"
+              },
+              {
+                "artifact_id": "run-7c4b7393610c44e7:elastic_comparison.csv",
+                "run_id": "run-7c4b7393610c44e7",
+                "path": "elastic_comparison.csv",
+                "kind": "data",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "3d55a5fcca8fac9df1a969a0e88acb3ebf9ed1ca23392fd672b5298cb0a31e83"
+              },
+              {
+                "artifact_id": "run-7c4b7393610c44e7:elastic_comparison.png",
+                "run_id": "run-7c4b7393610c44e7",
+                "path": "elastic_comparison.png",
+                "kind": "plot",
+                "units": {
+                  "Y_2D": "N/m",
+                  "Y_3D": "TPa",
+                  "strain": "dimensionless"
+                },
+                "check_status": "passed",
+                "sha256": "ecb6103cabf32d19f537e1c3e82e367dfdc640997281b4c60e21adfccf3ce88f"
+              }
+            ],
+            "errors": [],
+            "facts": {}
+          }
+        },
+        {
+          "step": "finish",
+          "data": {
+            "outcome": "passed_after_correction",
+            "runs": 2,
+            "corrections": [
+              "reduce_strain_range"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "rejected approval",
+      "study_id": "study-55bb51be",
+      "session_id": "session-57dc090b",
+      "outcome": "rejected",
+      "run_ids": [],
+      "corrections": [],
+      "memory_used": {
+        "cited_entries": [],
+        "reused_runs": {},
+        "settings": {}
+      },
+      "notebook_entry_id": null,
+      "analysis": {
+        "artifacts": [],
+        "errors": [],
+        "facts": {}
+      },
+      "paper_sources": [
+        {
+          "source_id": "banhart2011_defects",
+          "page": 5,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 2,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 14,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        },
+        {
+          "source_id": "lee2008_graphene",
+          "page": 1,
+          "file_sha256": "4e96c014a2c85997997b1adae48bfeadbfc08d36d9d363dc0ae0490d8bbc8a7c"
+        },
+        {
+          "source_id": "banhart2011_defects",
+          "page": 6,
+          "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+        }
+      ],
+      "trace_events": [
+        {
+          "step": "memory_recall",
+          "data": {
+            "entries": [
+              {
+                "entry_id": "study-472bd45d-nb-session-d5cf47ea",
+                "study_id": "study-472bd45d",
+                "lessons": 2
+              },
+              {
+                "entry_id": "study-2fe1a729-nb-session-711c1d1d",
+                "study_id": "study-2fe1a729",
+                "lessons": 1
+              },
+              {
+                "entry_id": "study-70154603-nb-session-c223b831",
+                "study_id": "study-70154603",
+                "lessons": 0
+              }
+            ],
+            "reusable_runs": [
+              "run-0d0d8b40eacb4697",
+              "run-ff12750aacb440f6"
+            ],
+            "instruction_like_entries": {}
+          }
+        },
+        {
+          "step": "approval",
+          "data": {
+            "approved": false,
+            "reviewer": "SCRIPTED integration approval policy",
+            "note": null,
+            "plan_id": "study-55bb51be-plan-0",
+            "reviewed_plan_id": "study-55bb51be-plan-0"
+          }
+        },
+        {
+          "step": "analysis",
+          "data": {
+            "artifacts": [],
+            "errors": [],
+            "facts": {}
+          }
+        },
+        {
+          "step": "finish",
+          "data": {
+            "outcome": "rejected",
+            "runs": 0,
+            "corrections": []
+          }
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "job": {
+        "run_id": "run-ff12750aacb440f6",
+        "plan_id": "study-70154603-plan-0",
+        "spec_id": "study-70154603-c0-relax-none",
+        "status": "succeeded",
+        "started_at": "2026-12-05T23:04:11.535887Z",
+        "finished_at": "2026-12-05T23:04:12.768353Z",
+        "wall_seconds": 1.2319510830566287,
+        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-ff12750aacb440f6",
+        "error": null
+      },
+      "result": {
+        "format_version": "phase3.1",
+        "status": "completed",
+        "spec": {
+          "spec_id": "study-70154603-c0-relax-none",
+          "plan_id": "study-70154603-plan-0",
+          "calc_type": "relax",
+          "potential_id": "tersoff_c",
+          "defect": "none",
+          "divacancy_variant": null,
+          "cell_shape": "rectangular",
+          "supercell": [
+            3,
+            3
+          ],
+          "seed": 0,
+          "rules_version": "0.1.0",
+          "input_structure_run_id": null,
+          "relax": {
+            "max_iterations": 500,
+            "force_tolerance_eV_per_A": 0.001,
+            "relax_cell": true,
+            "minimizer": "cg"
+          },
+          "strain": null,
+          "md": null
+        },
+        "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+        "backend": "LAMMPS",
+        "lammps_version": "LAMMPS (29 Sep 2021 - Update 2)",
+        "versions": {
+          "ase": "3.30.0",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "pydantic": "2.14.4"
+        },
+        "initial_lattice_constant_A": 2.46,
+        "initial_displacement_std_A": 0.02,
+        "vacuum_padding_A": 10.0,
+        "iterations": 103,
+        "wall_seconds": 0.19053120399985346,
+        "isolation": {
+          "uid": 501,
+          "gid": 20,
+          "root_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": true,
+          "effective_capabilities": "0000000000000000",
+          "memory_limit_bytes": 2147483648,
+          "cpu_quota_us": 200000,
+          "cpu_period_us": 100000
+        },
+        "construction": {
+          "version": "vacancy-candidates-v1",
+          "label": "pristine",
+          "parent_atom_count": 36,
+          "removed_parent_indices": [],
+          "parent_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "seeded_bond_parent_pairs": [],
+          "seeded_bond_length_A": null
+        },
+        "method_version": "graphene-vacancies-v1",
+        "cell_policy": "isotropic_xy",
+        "strain_series": null,
+        "reused_structure": null
+      },
+      "execution": {
+        "image_id": "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad",
+        "image_tag": "carbonlab-worker:phase5",
+        "command": [
+          "/opt/homebrew/bin/docker",
+          "run",
+          "--rm",
+          "--name",
+          "carbonlab-run-ff12750aacb440f6",
+          "--network",
+          "none",
+          "--cpus",
+          "2",
+          "--memory",
+          "2g",
+          "--memory-swap",
+          "2g",
+          "--pids-limit",
+          "64",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--read-only",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=128m",
+          "--user",
+          "501:20",
+          "--mount",
+          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-ff12750aacb440f6,dst=/job",
+          "--workdir",
+          "/job",
+          "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
+        ],
+        "wall_limit_seconds": 300,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 1.091312333010137
+      },
+      "validation": {
+        "run_id": "run-ff12750aacb440f6",
+        "rules_version": "0.1.0",
+        "checks": [
+          {
+            "name": "worker_isolation",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+          },
+          {
+            "name": "structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Typed metadata and finite arrays match the approved spec/model"
+          },
+          {
+            "name": "pristine_geometry",
+            "passed": true,
+            "measured": 1.438781770712348,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+          },
+          {
+            "name": "fixed_vacuum",
+            "passed": true,
+            "measured": 20.0,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "max_force",
+            "passed": true,
+            "measured": 0.00028311563607145236,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "energy_nonincreasing",
+            "passed": true,
+            "measured": -1.8376333939575034,
+            "unit": "eV",
+            "tolerance": 1e-06,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "residual_in_plane_stress",
+            "passed": true,
+            "measured": 5.5105162006329374e-05,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          }
+        ],
+        "values": {
+          "energy_eV": -287.197266756088,
+          "energy_eV_per_atom": -7.977701854335779,
+          "lattice_constant_A": 2.4920491973828125,
+          "in_plane_area_A2": 96.80913961993735,
+          "initial_energy_eV": -285.3596333621305,
+          "initial_max_force_eV_per_A": 5.572400700989296,
+          "max_force_eV_per_A": 0.00028311563607145236,
+          "atom_count": 36.0,
+          "parent_atom_count": 36.0,
+          "removed_atom_count": 0.0,
+          "two_coordinate_atoms": 0.0,
+          "three_coordinate_atoms": 36.0,
+          "connected_components": 1.0,
+          "residual_stress_2D_N_per_m": 5.5105162006329374e-05,
+          "iterations": 103.0
+        },
+        "units": {
+          "energy_eV": "eV",
+          "energy_eV_per_atom": "eV/atom",
+          "lattice_constant_A": "angstrom",
+          "in_plane_area_A2": "angstrom^2",
+          "max_force_eV_per_A": "eV/angstrom",
+          "atom_count": "count",
+          "initial_energy_eV": "eV",
+          "initial_max_force_eV_per_A": "eV/angstrom",
+          "parent_atom_count": "count",
+          "removed_atom_count": "count",
+          "two_coordinate_atoms": "count",
+          "three_coordinate_atoms": "count",
+          "connected_components": "count",
+          "residual_stress_2D_N_per_m": "N/m",
+          "iterations": "count"
+        },
+        "allowed_corrections": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "run-ff12750aacb440f6:candidate.json",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "candidate.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "4b90ae3a467c7c08f5bea6fb2bb98a89196139ffbda99361c639d631f124e4ce"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:execution.json",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "execution.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "3e02d961c129a0711da6fe393a2a4a3c398db7264a1f4fdbe0ba1f7ec9ccf1c0"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:final.extxyz",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "final.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "cd699f126306cd3f8ac51b401977c4a1316646f5d33692c549ee27722f075cb3"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:final.npz",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "final.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "e351e3dff3e6e09c7b1354a1d4e90e6f9c110f6e963a691ba5e08e8051a8513e"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:formation_comparison.csv",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "formation_comparison.csv",
+          "kind": "data",
+          "units": {
+            "formation_energy": "eV/defect"
+          },
+          "check_status": "passed",
+          "sha256": "f60cee51b57fa0f73e7a0cada32716c50f3a81cdfc63466910ffaa88c161a342"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:formation_comparison.json",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "formation_comparison.json",
+          "kind": "data",
+          "units": {
+            "formation_energy": "eV/defect"
+          },
+          "check_status": "passed",
+          "sha256": "5826ba2f87448e1ce4642f4e744d6bad36e3ac9bd7a28e2f2464cac06418cc1c"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:formation_comparison.png",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "formation_comparison.png",
+          "kind": "plot",
+          "units": {
+            "formation_energy": "eV/defect"
+          },
+          "check_status": "passed",
+          "sha256": "5a0a239f4166266ba41159404957b36108caf8ad19ed03c96bb6d48949215e87"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:in.lammps",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "in.lammps",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "8c0e7f07ff705104b48065b5d55f7778a9e6c4664bdf9a4b448a87786c20a566"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:initial.extxyz",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "initial.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "723d6f0beb8b584ca40503aee893e21ec3ccf1f45a6519e0b180e51c778bef7b"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:initial.npz",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "initial.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "98e625e2217e235811b86b2e3153860e7dea39ad943d89ae49e74095d3209b54"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:log.lammps",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "log.lammps",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "34b4538f1b2fae6720f276b05d645f1f8b8c94dab47a3980df07ae1833640d34"
+        },
+        {
+          "artifact_id": "run-ff12750aacb440f6:result.json",
+          "run_id": "run-ff12750aacb440f6",
+          "path": "result.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "c684a9aa70f9556f67d85d5552b2fbdf65164956390c740da29c62acd6540ff4"
+        }
+      ]
+    },
+    {
+      "job": {
+        "run_id": "run-0d0d8b40eacb4697",
+        "plan_id": "study-70154603-plan-0",
+        "spec_id": "study-70154603-c1-relax-single_vacancy",
+        "status": "succeeded",
+        "started_at": "2026-12-05T23:04:12.770099Z",
+        "finished_at": "2026-12-05T23:04:14.043192Z",
+        "wall_seconds": 1.2724581249058247,
+        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-0d0d8b40eacb4697",
+        "error": null
+      },
+      "result": {
+        "format_version": "phase3.1",
+        "status": "completed",
+        "spec": {
+          "spec_id": "study-70154603-c1-relax-single_vacancy",
+          "plan_id": "study-70154603-plan-0",
+          "calc_type": "relax",
+          "potential_id": "tersoff_c",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "cell_shape": "rectangular",
+          "supercell": [
+            3,
+            3
+          ],
+          "seed": 0,
+          "rules_version": "0.1.0",
+          "input_structure_run_id": null,
+          "relax": {
+            "max_iterations": 500,
+            "force_tolerance_eV_per_A": 0.001,
+            "relax_cell": true,
+            "minimizer": "cg"
+          },
+          "strain": null,
+          "md": null
+        },
+        "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+        "backend": "LAMMPS",
+        "lammps_version": "LAMMPS (29 Sep 2021 - Update 2)",
+        "versions": {
+          "ase": "3.30.0",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "pydantic": "2.14.4"
+        },
+        "initial_lattice_constant_A": 2.46,
+        "initial_displacement_std_A": 0.02,
+        "vacuum_padding_A": 10.0,
+        "iterations": 189,
+        "wall_seconds": 0.15912549499989836,
+        "isolation": {
+          "uid": 501,
+          "gid": 20,
+          "root_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": true,
+          "effective_capabilities": "0000000000000000",
+          "memory_limit_bytes": 2147483648,
+          "cpu_quota_us": 200000,
+          "cpu_period_us": 100000
+        },
+        "construction": {
+          "version": "vacancy-candidates-v1",
+          "label": "single_vacancy_unseeded",
+          "parent_atom_count": 36,
+          "removed_parent_indices": [
+            18
+          ],
+          "parent_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "seeded_bond_parent_pairs": [],
+          "seeded_bond_length_A": null
+        },
+        "method_version": "graphene-vacancies-v1",
+        "cell_policy": "full_xy",
+        "strain_series": null,
+        "reused_structure": null
+      },
+      "execution": {
+        "image_id": "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad",
+        "image_tag": "carbonlab-worker:phase5",
+        "command": [
+          "/opt/homebrew/bin/docker",
+          "run",
+          "--rm",
+          "--name",
+          "carbonlab-run-0d0d8b40eacb4697",
+          "--network",
+          "none",
+          "--cpus",
+          "2",
+          "--memory",
+          "2g",
+          "--memory-swap",
+          "2g",
+          "--pids-limit",
+          "64",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--read-only",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=128m",
+          "--user",
+          "501:20",
+          "--mount",
+          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-0d0d8b40eacb4697,dst=/job",
+          "--workdir",
+          "/job",
+          "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
+        ],
+        "wall_limit_seconds": 300,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 1.1098969581071287
+      },
+      "validation": {
+        "run_id": "run-0d0d8b40eacb4697",
+        "rules_version": "0.1.0",
+        "checks": [
+          {
+            "name": "worker_isolation",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+          },
+          {
+            "name": "structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Typed metadata and finite arrays match the approved spec/model"
+          },
+          {
+            "name": "vacancy_geometry",
+            "passed": true,
+            "measured": 1.3536276000326621,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Connected sheet; coordination histogram [0, 0, 3, 32]; ring labels not assigned"
+          },
+          {
+            "name": "fixed_vacuum",
+            "passed": true,
+            "measured": 20.0,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "max_force",
+            "passed": true,
+            "measured": 0.00024077077356798055,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "energy_nonincreasing",
+            "passed": true,
+            "measured": -5.254659826364502,
+            "unit": "eV",
+            "tolerance": 1e-06,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "residual_in_plane_stress",
+            "passed": true,
+            "measured": 6.626665151605864e-05,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          }
+        ],
+        "values": {
+          "energy_eV": -278.7168902003436,
+          "energy_eV_per_atom": -7.963339720009817,
+          "lattice_constant_A": 2.5047707949850246,
+          "in_plane_area_A2": 97.99892297331296,
+          "initial_energy_eV": -273.4622303739791,
+          "initial_max_force_eV_per_A": 8.0003707647845,
+          "max_force_eV_per_A": 0.00024077077356798055,
+          "atom_count": 35.0,
+          "parent_atom_count": 36.0,
+          "removed_atom_count": 1.0,
+          "two_coordinate_atoms": 3.0,
+          "three_coordinate_atoms": 32.0,
+          "connected_components": 1.0,
+          "residual_stress_2D_N_per_m": 6.626665151605864e-05,
+          "iterations": 189.0
+        },
+        "units": {
+          "energy_eV": "eV",
+          "energy_eV_per_atom": "eV/atom",
+          "lattice_constant_A": "angstrom",
+          "in_plane_area_A2": "angstrom^2",
+          "max_force_eV_per_A": "eV/angstrom",
+          "atom_count": "count",
+          "initial_energy_eV": "eV",
+          "initial_max_force_eV_per_A": "eV/angstrom",
+          "parent_atom_count": "count",
+          "removed_atom_count": "count",
+          "two_coordinate_atoms": "count",
+          "three_coordinate_atoms": "count",
+          "connected_components": "count",
+          "residual_stress_2D_N_per_m": "N/m",
+          "iterations": "count"
+        },
+        "allowed_corrections": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:candidate.json",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "candidate.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "2cbb603cbebbd119cc74353dcbeaf42e3bf2bfb9ff04218bcab1242bd179104e"
+        },
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:execution.json",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "execution.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "569556c0a1e10184f9c65a8c5ce923c58e942a474016673968fe800a815b2c42"
+        },
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:final.extxyz",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "final.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "aeb29084742ea17b70bd9824acbb32cbe113ef5320cac412d8044eb4ed22708c"
+        },
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:final.npz",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "final.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "fdeb25269e037dc02029338db8402b9a14379ed9bd62d13525282dc0230da894"
+        },
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:formation_energy.json",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "formation_energy.json",
+          "kind": "data",
+          "units": {
+            "formation_energy": "eV/defect"
+          },
+          "check_status": "passed",
+          "sha256": "4f79fbd61f21fbfa3d0f12e6fece677cc6e92727cd4e3bb5e9046ddec97a5281"
+        },
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:in.lammps",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "in.lammps",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "2cb872f268e9d33606f513475682e5ebb3308ba89d554e89513cb660c4377bf5"
+        },
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:initial.extxyz",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "initial.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "43f3d2a7cbd428bba34b757642b6b5a198d024a7ea0ed165d477c2ecc24644f9"
+        },
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:initial.npz",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "initial.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "dfd702148b0cc89d231105a2693bf5e380f0c3c37b69732531c45a1f0f6b498c"
+        },
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:log.lammps",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "log.lammps",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "e377e79fb7010368720f964483793c0021fc362d8190704667cc8bcdb276f5c0"
+        },
+        {
+          "artifact_id": "run-0d0d8b40eacb4697:result.json",
+          "run_id": "run-0d0d8b40eacb4697",
+          "path": "result.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "edca39c144da0ba6ad46ec990c3ae853bdf8ace44f4209fca198fe797af92dfd"
+        }
+      ]
+    },
+    {
+      "job": {
+        "run_id": "run-4d8be484f2bc4a51",
+        "plan_id": "study-2fe1a729-plan-0",
+        "spec_id": "study-2fe1a729-c0-strain_energy-none",
+        "status": "succeeded",
+        "started_at": "2026-12-05T23:04:14.500240Z",
+        "finished_at": "2026-12-05T23:04:16.111648Z",
+        "wall_seconds": 1.6107981249224395,
+        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-4d8be484f2bc4a51",
+        "error": null
+      },
+      "result": {
+        "format_version": "phase4.1",
+        "status": "completed",
+        "spec": {
+          "spec_id": "study-2fe1a729-c0-strain_energy-none",
+          "plan_id": "study-2fe1a729-plan-0",
+          "calc_type": "strain_energy",
+          "potential_id": "tersoff_c",
+          "defect": "none",
+          "divacancy_variant": null,
+          "cell_shape": "rectangular",
+          "supercell": [
+            3,
+            3
+          ],
+          "seed": 0,
+          "rules_version": "0.1.0",
+          "input_structure_run_id": "run-ff12750aacb440f6",
+          "relax": {
+            "max_iterations": 500,
+            "force_tolerance_eV_per_A": 0.001,
+            "relax_cell": true,
+            "minimizer": "cg"
+          },
+          "strain": {
+            "direction": "zigzag",
+            "points": 7,
+            "max_strain_fraction": 0.01
+          },
+          "md": null
+        },
+        "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+        "backend": "LAMMPS",
+        "lammps_version": "LAMMPS (29 Sep 2021 - Update 2)",
+        "versions": {
+          "ase": "3.30.0",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "pydantic": "2.14.4"
+        },
+        "initial_lattice_constant_A": 2.46,
+        "initial_displacement_std_A": 0.0,
+        "vacuum_padding_A": 10.0,
+        "iterations": 2,
+        "wall_seconds": 0.7700634149996404,
+        "isolation": {
+          "uid": 501,
+          "gid": 20,
+          "root_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": true,
+          "effective_capabilities": "0000000000000000",
+          "memory_limit_bytes": 2147483648,
+          "cpu_quota_us": 200000,
+          "cpu_period_us": 100000
+        },
+        "construction": {
+          "version": "vacancy-candidates-v1",
+          "label": "pristine",
+          "parent_atom_count": 36,
+          "removed_parent_indices": [],
+          "parent_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "seeded_bond_parent_pairs": [],
+          "seeded_bond_length_A": null
+        },
+        "method_version": "graphene-strain-v1",
+        "cell_policy": "full_xy",
+        "strain_series": {
+          "direction": "zigzag",
+          "axial_axis": 0,
+          "reference_iterations": 2,
+          "point_iterations": [
+            7,
+            5,
+            5,
+            0,
+            3,
+            6,
+            6
+          ],
+          "lateral_and_shear_relaxed": true,
+          "zero_point_reuses_reference": true
+        },
+        "reused_structure": {
+          "source_run_id": "run-ff12750aacb440f6",
+          "source_spec": {
+            "spec_id": "study-70154603-c0-relax-none",
+            "plan_id": "study-70154603-plan-0",
+            "calc_type": "relax",
+            "potential_id": "tersoff_c",
+            "defect": "none",
+            "divacancy_variant": null,
+            "cell_shape": "rectangular",
+            "supercell": [
+              3,
+              3
+            ],
+            "seed": 0,
+            "rules_version": "0.1.0",
+            "input_structure_run_id": null,
+            "relax": {
+              "max_iterations": 500,
+              "force_tolerance_eV_per_A": 0.001,
+              "relax_cell": true,
+              "minimizer": "cg"
+            },
+            "strain": null,
+            "md": null
+          },
+          "source_final_sha256": "e351e3dff3e6e09c7b1354a1d4e90e6f9c110f6e963a691ba5e08e8051a8513e",
+          "source_result_sha256": "c684a9aa70f9556f67d85d5552b2fbdf65164956390c740da29c62acd6540ff4",
+          "source_image_id": "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad",
+          "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+          "construction": {
+            "version": "vacancy-candidates-v1",
+            "label": "pristine",
+            "parent_atom_count": 36,
+            "removed_parent_indices": [],
+            "parent_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "seeded_bond_parent_pairs": [],
+            "seeded_bond_length_A": null
+          },
+          "initial_lattice_constant_A": 2.46,
+          "vacuum_padding_A": 10.0
+        }
+      },
+      "execution": {
+        "image_id": "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad",
+        "image_tag": "carbonlab-worker:phase5",
+        "command": [
+          "/opt/homebrew/bin/docker",
+          "run",
+          "--rm",
+          "--name",
+          "carbonlab-run-4d8be484f2bc4a51",
+          "--network",
+          "none",
+          "--cpus",
+          "2",
+          "--memory",
+          "2g",
+          "--memory-swap",
+          "2g",
+          "--pids-limit",
+          "64",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--read-only",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=128m",
+          "--user",
+          "501:20",
+          "--mount",
+          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-4d8be484f2bc4a51,dst=/job",
+          "--workdir",
+          "/job",
+          "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
+        ],
+        "wall_limit_seconds": 300,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 1.5641477501485497
+      },
+      "validation": {
+        "run_id": "run-4d8be484f2bc4a51",
+        "rules_version": "0.1.0",
+        "checks": [
+          {
+            "name": "worker_isolation",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+          },
+          {
+            "name": "structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Typed metadata and finite arrays match the approved spec/model"
+          },
+          {
+            "name": "pristine_geometry",
+            "passed": true,
+            "measured": 1.438783095090252,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+          },
+          {
+            "name": "fixed_vacuum",
+            "passed": true,
+            "measured": 20.0,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "max_force",
+            "passed": true,
+            "measured": 0.0002279640728743384,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "energy_nonincreasing",
+            "passed": true,
+            "measured": -8.382016858377028e-09,
+            "unit": "eV",
+            "tolerance": 1e-06,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "residual_in_plane_stress",
+            "passed": true,
+            "measured": 0.00010589767779087558,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Finite approved point arrays, construction map and stage records"
+          },
+          {
+            "name": "strain_topology",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Neighbor graph unchanged from reference at 1.85 angstrom cutoff"
+          },
+          {
+            "name": "fixed_axial_strain",
+            "passed": true,
+            "measured": 7.632783294297951e-17,
+            "unit": null,
+            "tolerance": 1e-08,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_fixed_vacuum",
+            "passed": true,
+            "measured": 0.0,
+            "unit": "angstrom",
+            "tolerance": 1e-08,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_max_force",
+            "passed": true,
+            "measured": 0.0002279640728743384,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "zero_transverse_stress",
+            "passed": true,
+            "measured": 6.869582777507793e-05,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "zero_shear_stress",
+            "passed": true,
+            "measured": 0.00016876896177871745,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "positive_curvature",
+            "passed": true,
+            "measured": 354.8053435576796,
+            "unit": "N/m",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_fit_quality",
+            "passed": true,
+            "measured": 0.9999344149089862,
+            "unit": "R2",
+            "tolerance": 0.995,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "small_cubic_term",
+            "passed": true,
+            "measured": 0.015154259121034238,
+            "unit": null,
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "window_stability",
+            "passed": true,
+            "measured": 9.767585379516497e-05,
+            "unit": null,
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "stress_energy_consistency",
+            "passed": true,
+            "measured": 8.1341668634329e-05,
+            "unit": null,
+            "tolerance": 0.03,
+            "failure_class": null,
+            "message": ""
+          }
+        ],
+        "values": {
+          "energy_eV": -287.1972667644699,
+          "energy_eV_per_atom": -7.977701854568608,
+          "lattice_constant_A": 2.4920491377485336,
+          "in_plane_area_A2": 96.80912216618968,
+          "initial_energy_eV": -287.19726675608786,
+          "initial_max_force_eV_per_A": 0.0002831156361435949,
+          "max_force_eV_per_A": 0.0002279640728743384,
+          "atom_count": 36.0,
+          "parent_atom_count": 36.0,
+          "removed_atom_count": 0.0,
+          "two_coordinate_atoms": 0.0,
+          "three_coordinate_atoms": 36.0,
+          "connected_components": 1.0,
+          "residual_stress_2D_N_per_m": 0.00010589767779087558,
+          "iterations": 2.0,
+          "Y_2D_N_per_m": 354.8053435576796,
+          "Y_3D_TPa": 1.0591204285303868,
+          "thickness_m": 3.35e-10,
+          "reference_area_A2": 96.80912216618968,
+          "quadratic_coefficient_eV": 1071.9290595300338,
+          "linear_coefficient_eV": -0.12623309918211711,
+          "offset_eV": 2.3224817563730215e-06,
+          "quadratic_R2": 0.9999344149089862,
+          "max_fit_residual_eV": 0.00036360916221917644,
+          "cubic_energy_fraction": 0.015154259121034238,
+          "inner_window_curvature_change": 9.767585379516497e-05,
+          "fitted_minimum_strain": 5.8881274866016565e-05,
+          "stress_slope_Y_2D_N_per_m": 354.7764830989942,
+          "stress_energy_relative_difference": 8.1341668634329e-05,
+          "series_max_force_eV_per_A": 0.0002279640728743384,
+          "max_transverse_stress_2D_N_per_m": 6.869582777507793e-05,
+          "max_shear_stress_2D_N_per_m": 0.00016876896177871745,
+          "max_axial_strain_error": 7.632783294297951e-17,
+          "max_vacuum_change_A": 0.0,
+          "poisson_ratio": 0.06529186404248664,
+          "E_2D": 354.8053435576796
+        },
+        "units": {
+          "energy_eV": "eV",
+          "energy_eV_per_atom": "eV/atom",
+          "lattice_constant_A": "angstrom",
+          "in_plane_area_A2": "angstrom^2",
+          "max_force_eV_per_A": "eV/angstrom",
+          "atom_count": "count",
+          "initial_energy_eV": "eV",
+          "initial_max_force_eV_per_A": "eV/angstrom",
+          "parent_atom_count": "count",
+          "removed_atom_count": "count",
+          "two_coordinate_atoms": "count",
+          "three_coordinate_atoms": "count",
+          "connected_components": "count",
+          "residual_stress_2D_N_per_m": "N/m",
+          "iterations": "count",
+          "Y_2D_N_per_m": "N/m",
+          "Y_3D_TPa": "TPa",
+          "thickness_m": "m",
+          "reference_area_A2": "angstrom^2",
+          "quadratic_coefficient_eV": "eV",
+          "linear_coefficient_eV": "eV",
+          "offset_eV": "eV",
+          "quadratic_R2": "dimensionless",
+          "max_fit_residual_eV": "eV",
+          "cubic_energy_fraction": "dimensionless",
+          "inner_window_curvature_change": "dimensionless",
+          "fitted_minimum_strain": "dimensionless",
+          "stress_slope_Y_2D_N_per_m": "N/m",
+          "stress_energy_relative_difference": "dimensionless",
+          "series_max_force_eV_per_A": "eV/angstrom",
+          "max_transverse_stress_2D_N_per_m": "N/m",
+          "max_shear_stress_2D_N_per_m": "N/m",
+          "max_axial_strain_error": "dimensionless",
+          "max_vacuum_change_A": "angstrom",
+          "poisson_ratio": "dimensionless",
+          "E_2D": "N/m"
+        },
+        "allowed_corrections": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:candidate.json",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "candidate.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "4b90ae3a467c7c08f5bea6fb2bb98a89196139ffbda99361c639d631f124e4ce"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:elastic_comparison.csv",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "elastic_comparison.csv",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "2aa6b41e7858445ef3750831bee36d56827ba473242362b63e78d8570df48bbc"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:elastic_comparison.json",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "elastic_comparison.json",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "16e09cfd1db38766c0b98c1f2f896ae226b572ed83e70381abdfe22e42985bbd"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:elastic_comparison.png",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "elastic_comparison.png",
+          "kind": "plot",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "8df53e1613afb31d1b32cf3d808ecea3d084cf1db305a3564959b047c340608c"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:elastic_fit.json",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "elastic_fit.json",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "3a56e22ca91b09d5a22c11ea4e073569e80070b9717777f73384e31ae8965812"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:elastic_fit.png",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "elastic_fit.png",
+          "kind": "plot",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "51902deb4939ea05862fdcd85ea6495ba93384303b96ba8b3f2de67b36497f5f"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:elastic_points.csv",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "elastic_points.csv",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "09df04aceca5070f5cfdd0fc599a3ec0345bf56e1f25ccc4a0c30a3f7a36309b"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:execution.json",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "execution.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "6e5940c6781c2a64eeb9f5dfa2d6ffc7e9137190338326b6b3e8cfc132ecd74a"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:final.extxyz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "final.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "139395bb32a01488df37a3f4148912e665ae16b2ccc9ae55d8cc0a3e5cb96d6f"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:final.npz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "final.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "b5c516b306bc5bbda055f193a66fcd31ae02feadb26506c73dc61ab85a6bc21c"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:in.lammps",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "in.lammps",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:initial.extxyz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "initial.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "46fe4b46134af5fc8bb9b9553f9739fcd6565116a9df50f6d934f5ba07339ded"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:initial.npz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "initial.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "7ab82419a6c7cd6394498b226a8ad0ad3e1927538d28e11ee7cc68ea18b98c34"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:log.lammps",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "log.lammps",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "64c0265fdc3eef4f3427510b64fcc8602b905f361c16e5bc27eac8914bc4440b"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:result.json",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "result.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "351157fbc07ed191865255556ffad9d4ddf819c5ff0f6f8025e4b1dd5233a69b"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:reuse.json",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "reuse.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "f0f18d900127edae0f325e826b62e9d32906417f3606a5be2733d0201e7dc968"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:reuse_input.npz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "reuse_input.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "e351e3dff3e6e09c7b1354a1d4e90e6f9c110f6e963a691ba5e08e8051a8513e"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain.npz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "72393b1fe674d5a626728d1eefdde2316235b8670667b0a3e64544fbd9d617bb"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_000.extxyz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_000.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "b85bfb7f49949a735ff52ec8b26fc5f221f86b6a4f77675e354e156ed683016e"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_000.log",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_000.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "6d7d93dc4ef71717441273d8c0d03259715c6a25657f010c513628cf39b0fbbb"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_001.extxyz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_001.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "27e9aea8bc8a3a788d6cf7b6b5edf521b20a4ff30fdf6a4e936e512843261d8f"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_001.log",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_001.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "f3588bf4556fcba751c1908b1e8d52676e4b2926f54fc39b672e45a23b24dfe3"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_002.extxyz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_002.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "043bac7290176ebcf49b969fcd0843b106ea9ab278581cb3ccdde0994ce0f663"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_002.log",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_002.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "f3efb0afd9a52eeb393750a3c544c4343fcc154e91b01e7dc481767899f2c6c8"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_003.extxyz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_003.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "139395bb32a01488df37a3f4148912e665ae16b2ccc9ae55d8cc0a3e5cb96d6f"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_004.extxyz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_004.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "e87c5050dac22ba89fbfedf201989f38e027bf3d78528645cf2486b046fff12e"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_004.log",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_004.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "663d553c1239efea0ef8566255a2ff275fea155c71d5b3e2645297e23f223ca4"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_005.extxyz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_005.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "cc58ec0cb6e6a4d140d4817fed26e6fa11180db236f810f9700f6e3a8b172d8c"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_005.log",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_005.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "a842c3ddb3d2c90ecd519ac346a9421d228a1b118888bf77612adf85f5f81db6"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_006.extxyz",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_006.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "053ba272ff05d72e64ff2cabec2c882dd990e7646db4e986ec9a7464c676c417"
+        },
+        {
+          "artifact_id": "run-4d8be484f2bc4a51:strain_006.log",
+          "run_id": "run-4d8be484f2bc4a51",
+          "path": "strain_006.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "a393eb0fbeefe82f9860c687fac3e1c2de4eafa88cf6b689fa428e3d7751b3bf"
+        }
+      ]
+    },
+    {
+      "job": {
+        "run_id": "run-902ec5fd2ff34285",
+        "plan_id": "study-2fe1a729-plan-0",
+        "spec_id": "study-2fe1a729-c1-strain_energy-single_vacancy",
+        "status": "succeeded",
+        "started_at": "2026-12-05T23:04:16.120538Z",
+        "finished_at": "2026-12-05T23:04:17.752376Z",
+        "wall_seconds": 1.631309041986242,
+        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-902ec5fd2ff34285",
+        "error": null
+      },
+      "result": {
+        "format_version": "phase4.1",
+        "status": "completed",
+        "spec": {
+          "spec_id": "study-2fe1a729-c1-strain_energy-single_vacancy",
+          "plan_id": "study-2fe1a729-plan-0",
+          "calc_type": "strain_energy",
+          "potential_id": "tersoff_c",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "cell_shape": "rectangular",
+          "supercell": [
+            3,
+            3
+          ],
+          "seed": 0,
+          "rules_version": "0.1.0",
+          "input_structure_run_id": "run-0d0d8b40eacb4697",
+          "relax": {
+            "max_iterations": 500,
+            "force_tolerance_eV_per_A": 0.001,
+            "relax_cell": true,
+            "minimizer": "cg"
+          },
+          "strain": {
+            "direction": "zigzag",
+            "points": 7,
+            "max_strain_fraction": 0.01
+          },
+          "md": null
+        },
+        "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+        "backend": "LAMMPS",
+        "lammps_version": "LAMMPS (29 Sep 2021 - Update 2)",
+        "versions": {
+          "ase": "3.30.0",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "pydantic": "2.14.4"
+        },
+        "initial_lattice_constant_A": 2.46,
+        "initial_displacement_std_A": 0.0,
+        "vacuum_padding_A": 10.0,
+        "iterations": 4,
+        "wall_seconds": 0.8127559100003054,
+        "isolation": {
+          "uid": 501,
+          "gid": 20,
+          "root_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": true,
+          "effective_capabilities": "0000000000000000",
+          "memory_limit_bytes": 2147483648,
+          "cpu_quota_us": 200000,
+          "cpu_period_us": 100000
+        },
+        "construction": {
+          "version": "vacancy-candidates-v1",
+          "label": "single_vacancy_unseeded",
+          "parent_atom_count": 36,
+          "removed_parent_indices": [
+            18
+          ],
+          "parent_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "seeded_bond_parent_pairs": [],
+          "seeded_bond_length_A": null
+        },
+        "method_version": "graphene-strain-v1",
+        "cell_policy": "full_xy",
+        "strain_series": {
+          "direction": "zigzag",
+          "axial_axis": 0,
+          "reference_iterations": 4,
+          "point_iterations": [
+            41,
+            26,
+            38,
+            0,
+            24,
+            26,
+            29
+          ],
+          "lateral_and_shear_relaxed": true,
+          "zero_point_reuses_reference": true
+        },
+        "reused_structure": {
+          "source_run_id": "run-0d0d8b40eacb4697",
+          "source_spec": {
+            "spec_id": "study-70154603-c1-relax-single_vacancy",
+            "plan_id": "study-70154603-plan-0",
+            "calc_type": "relax",
+            "potential_id": "tersoff_c",
+            "defect": "single_vacancy",
+            "divacancy_variant": null,
+            "cell_shape": "rectangular",
+            "supercell": [
+              3,
+              3
+            ],
+            "seed": 0,
+            "rules_version": "0.1.0",
+            "input_structure_run_id": null,
+            "relax": {
+              "max_iterations": 500,
+              "force_tolerance_eV_per_A": 0.001,
+              "relax_cell": true,
+              "minimizer": "cg"
+            },
+            "strain": null,
+            "md": null
+          },
+          "source_final_sha256": "fdeb25269e037dc02029338db8402b9a14379ed9bd62d13525282dc0230da894",
+          "source_result_sha256": "edca39c144da0ba6ad46ec990c3ae853bdf8ace44f4209fca198fe797af92dfd",
+          "source_image_id": "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad",
+          "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+          "construction": {
+            "version": "vacancy-candidates-v1",
+            "label": "single_vacancy_unseeded",
+            "parent_atom_count": 36,
+            "removed_parent_indices": [
+              18
+            ],
+            "parent_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "seeded_bond_parent_pairs": [],
+            "seeded_bond_length_A": null
+          },
+          "initial_lattice_constant_A": 2.46,
+          "vacuum_padding_A": 10.0
+        }
+      },
+      "execution": {
+        "image_id": "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad",
+        "image_tag": "carbonlab-worker:phase5",
+        "command": [
+          "/opt/homebrew/bin/docker",
+          "run",
+          "--rm",
+          "--name",
+          "carbonlab-run-902ec5fd2ff34285",
+          "--network",
+          "none",
+          "--cpus",
+          "2",
+          "--memory",
+          "2g",
+          "--memory-swap",
+          "2g",
+          "--pids-limit",
+          "64",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--read-only",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=128m",
+          "--user",
+          "501:20",
+          "--mount",
+          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-902ec5fd2ff34285,dst=/job",
+          "--workdir",
+          "/job",
+          "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
+        ],
+        "wall_limit_seconds": 300,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 1.592239165911451
+      },
+      "validation": {
+        "run_id": "run-902ec5fd2ff34285",
+        "rules_version": "0.1.0",
+        "checks": [
+          {
+            "name": "worker_isolation",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+          },
+          {
+            "name": "structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Typed metadata and finite arrays match the approved spec/model"
+          },
+          {
+            "name": "vacancy_geometry",
+            "passed": true,
+            "measured": 1.3536273716040457,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Connected sheet; coordination histogram [0, 0, 3, 32]; ring labels not assigned"
+          },
+          {
+            "name": "fixed_vacuum",
+            "passed": true,
+            "measured": 20.0,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "max_force",
+            "passed": true,
+            "measured": 0.00024567625792375035,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "energy_nonincreasing",
+            "passed": true,
+            "measured": -9.56259782469715e-09,
+            "unit": "eV",
+            "tolerance": 1e-06,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "residual_in_plane_stress",
+            "passed": true,
+            "measured": 0.00013339191967595275,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Finite approved point arrays, construction map and stage records"
+          },
+          {
+            "name": "strain_topology",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Neighbor graph unchanged from reference at 1.85 angstrom cutoff"
+          },
+          {
+            "name": "fixed_axial_strain",
+            "passed": true,
+            "measured": 2.896988204881268e-16,
+            "unit": null,
+            "tolerance": 1e-08,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_fixed_vacuum",
+            "passed": true,
+            "measured": 0.0,
+            "unit": "angstrom",
+            "tolerance": 1e-08,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_max_force",
+            "passed": true,
+            "measured": 0.00036377785683201194,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "zero_transverse_stress",
+            "passed": true,
+            "measured": 6.892385415118102e-05,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "zero_shear_stress",
+            "passed": true,
+            "measured": 0.0001870322410928239,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "positive_curvature",
+            "passed": true,
+            "measured": 303.091565600457,
+            "unit": "N/m",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_fit_quality",
+            "passed": true,
+            "measured": 0.9999301378774555,
+            "unit": "R2",
+            "tolerance": 0.995,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "small_cubic_term",
+            "passed": true,
+            "measured": 0.01564094645290591,
+            "unit": null,
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "window_stability",
+            "passed": true,
+            "measured": 7.346754576498249e-05,
+            "unit": null,
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "stress_energy_consistency",
+            "passed": true,
+            "measured": 6.73736378927151e-05,
+            "unit": null,
+            "tolerance": 0.03,
+            "failure_class": null,
+            "message": ""
+          }
+        ],
+        "values": {
+          "energy_eV": -278.71689020990647,
+          "energy_eV_per_atom": -7.963339720283042,
+          "lattice_constant_A": 2.504771378575168,
+          "in_plane_area_A2": 97.99891864608527,
+          "initial_energy_eV": -278.71689020034387,
+          "initial_max_force_eV_per_A": 0.00024077077364109993,
+          "max_force_eV_per_A": 0.00024567625792375035,
+          "atom_count": 35.0,
+          "parent_atom_count": 36.0,
+          "removed_atom_count": 1.0,
+          "two_coordinate_atoms": 3.0,
+          "three_coordinate_atoms": 32.0,
+          "connected_components": 1.0,
+          "residual_stress_2D_N_per_m": 0.00013339191967595275,
+          "iterations": 4.0,
+          "Y_2D_N_per_m": 303.091565600457,
+          "Y_3D_TPa": 0.9047509420909163,
+          "thickness_m": 3.35e-10,
+          "reference_area_A2": 97.99891864608527,
+          "quadratic_coefficient_eV": 926.9466627233874,
+          "linear_coefficient_eV": -0.11275331724200643,
+          "offset_eV": 1.4984658356534853e-06,
+          "quadratic_R2": 0.9999301378774555,
+          "max_fit_residual_eV": 0.0003238821301262476,
+          "cubic_energy_fraction": 0.01564094645290591,
+          "inner_window_curvature_change": 7.346754576498249e-05,
+          "fitted_minimum_strain": 6.081974388404128e-05,
+          "stress_slope_Y_2D_N_per_m": 303.0711452190679,
+          "stress_energy_relative_difference": 6.73736378927151e-05,
+          "series_max_force_eV_per_A": 0.00036377785683201194,
+          "max_transverse_stress_2D_N_per_m": 6.892385415118102e-05,
+          "max_shear_stress_2D_N_per_m": 0.0001870322410928239,
+          "max_axial_strain_error": 2.896988204881268e-16,
+          "max_vacuum_change_A": 0.0,
+          "poisson_ratio": 0.11545536999768972,
+          "E_2D": 303.091565600457
+        },
+        "units": {
+          "energy_eV": "eV",
+          "energy_eV_per_atom": "eV/atom",
+          "lattice_constant_A": "angstrom",
+          "in_plane_area_A2": "angstrom^2",
+          "max_force_eV_per_A": "eV/angstrom",
+          "atom_count": "count",
+          "initial_energy_eV": "eV",
+          "initial_max_force_eV_per_A": "eV/angstrom",
+          "parent_atom_count": "count",
+          "removed_atom_count": "count",
+          "two_coordinate_atoms": "count",
+          "three_coordinate_atoms": "count",
+          "connected_components": "count",
+          "residual_stress_2D_N_per_m": "N/m",
+          "iterations": "count",
+          "Y_2D_N_per_m": "N/m",
+          "Y_3D_TPa": "TPa",
+          "thickness_m": "m",
+          "reference_area_A2": "angstrom^2",
+          "quadratic_coefficient_eV": "eV",
+          "linear_coefficient_eV": "eV",
+          "offset_eV": "eV",
+          "quadratic_R2": "dimensionless",
+          "max_fit_residual_eV": "eV",
+          "cubic_energy_fraction": "dimensionless",
+          "inner_window_curvature_change": "dimensionless",
+          "fitted_minimum_strain": "dimensionless",
+          "stress_slope_Y_2D_N_per_m": "N/m",
+          "stress_energy_relative_difference": "dimensionless",
+          "series_max_force_eV_per_A": "eV/angstrom",
+          "max_transverse_stress_2D_N_per_m": "N/m",
+          "max_shear_stress_2D_N_per_m": "N/m",
+          "max_axial_strain_error": "dimensionless",
+          "max_vacuum_change_A": "angstrom",
+          "poisson_ratio": "dimensionless",
+          "E_2D": "N/m"
+        },
+        "allowed_corrections": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "run-902ec5fd2ff34285:candidate.json",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "candidate.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "2cbb603cbebbd119cc74353dcbeaf42e3bf2bfb9ff04218bcab1242bd179104e"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:elastic_fit.json",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "elastic_fit.json",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "d05f9306b063a09752adf688848dbcf42625afa1a8ada503ca0a0bd5caf822b0"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:elastic_fit.png",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "elastic_fit.png",
+          "kind": "plot",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "84a1b6628c059ee27935733351b94a4adda5017f38c4696b8f525b453b27d8b1"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:elastic_points.csv",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "elastic_points.csv",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "2ff9efb550d762276473e1720e40939f1a430071a01d13bb733c61f8074054f1"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:execution.json",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "execution.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "38515455c8914f90787173d39b757b71328b7292fbabd8ae3e5f1f3afc37c078"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:final.extxyz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "final.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "fb34facb062d569a2d25ae6fa84daf2b47b5883ce0c8d885e0ba5b0415d5f385"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:final.npz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "final.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "f209b788828f90060bd565d2c6bfd22bc5fd9d251d3448985dc2a41f104381e1"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:in.lammps",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "in.lammps",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:initial.extxyz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "initial.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "d74ebb4e8ccc5fdd9dbd91459e2f500f7ea4e6abb5a735a54394a7875b4e04f1"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:initial.npz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "initial.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "45ba2421a419fbedd748d4145acbe766557e1083fed65e2aabd0ef8c780dfcd4"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:log.lammps",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "log.lammps",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "f2ab12d23c4248e1e3a929ee1358df7c8614e9172d5ba22c4d37ab7bba0bbd65"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:result.json",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "result.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "029a189bfcc7c0691a78f617a6bf6b10fbc4b2fc6420f13899f1c14c45f93c60"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:reuse.json",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "reuse.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "72d1c709bb91eb2d3dc82c86f8a6cc5ff363d5fb679c66b280ca531109d31761"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:reuse_input.npz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "reuse_input.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "fdeb25269e037dc02029338db8402b9a14379ed9bd62d13525282dc0230da894"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain.npz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "fb3faed4ee0bf516260e4a1497ff8c0e7a763d1a005ac60dc2223350df61ea20"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_000.extxyz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_000.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "04e169411f9027528da0b8662bcd8d2587a793c9a3a8c80c4f387fd21dc66d5f"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_000.log",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_000.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "90ccbd167612183379a34c41f87a2db0970aed8311969c787e18fe470418256e"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_001.extxyz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_001.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "6cddcfc656ee58afc603f67b56633c1875686b992c08e7f5d5037c1b6de66f46"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_001.log",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_001.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "910f0805c948800b971cd25d44f1c3eb1c4e5b880014888228dbb3a175853166"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_002.extxyz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_002.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "42dbc165414c6b83c47c888507d5fe90bec281f01525c6e581ca3df59632c673"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_002.log",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_002.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "768da9ad200e74c383427f368ac05524cb862178993cd7431e9c72f3e5a46e34"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_003.extxyz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_003.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "fb34facb062d569a2d25ae6fa84daf2b47b5883ce0c8d885e0ba5b0415d5f385"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_004.extxyz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_004.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "ec5a5656467f247876621aae519a5081714673405e6f0e7cf28be01c68cecf4e"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_004.log",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_004.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "a6c3002fe20cb4f74c33e94f3786bd771aa34dfc95da6ffd1cb6c90a481460f0"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_005.extxyz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_005.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "0cf14927084e8986e172d4782bb30de6598cfdfd5d58085ebf3a6a6c6c74066b"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_005.log",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_005.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "9f0b1fe56ecc804ccaa5977168cd387235b0d0383e2ef1d28ae4af1f4bff5c51"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_006.extxyz",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_006.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "347d94cf1d3e58ccc1a056f224e926330b023149d783d8bfddd92d7494fb6580"
+        },
+        {
+          "artifact_id": "run-902ec5fd2ff34285:strain_006.log",
+          "run_id": "run-902ec5fd2ff34285",
+          "path": "strain_006.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "8cd6392679f213fa641b41e74797f55d9a6389f64cb5318a35141eee169e3980"
+        }
+      ]
+    },
+    {
+      "job": {
+        "run_id": "run-06e04717aac04d35",
+        "plan_id": "study-472bd45d-plan-0",
+        "spec_id": "study-472bd45d-c0-strain_energy-none",
+        "status": "succeeded",
+        "started_at": "2026-12-05T23:04:18.207139Z",
+        "finished_at": "2026-12-05T23:04:19.816883Z",
+        "wall_seconds": 1.609337833011523,
+        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-06e04717aac04d35",
+        "error": null
+      },
+      "result": {
+        "format_version": "phase4.1",
+        "status": "completed",
+        "spec": {
+          "spec_id": "study-472bd45d-c0-strain_energy-none",
+          "plan_id": "study-472bd45d-plan-0",
+          "calc_type": "strain_energy",
+          "potential_id": "tersoff_c",
+          "defect": "none",
+          "divacancy_variant": null,
+          "cell_shape": "rectangular",
+          "supercell": [
+            3,
+            3
+          ],
+          "seed": 0,
+          "rules_version": "0.1.0",
+          "input_structure_run_id": null,
+          "relax": {
+            "max_iterations": 500,
+            "force_tolerance_eV_per_A": 0.001,
+            "relax_cell": true,
+            "minimizer": "cg"
+          },
+          "strain": {
+            "direction": "armchair",
+            "points": 7,
+            "max_strain_fraction": 0.05
+          },
+          "md": null
+        },
+        "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+        "backend": "LAMMPS",
+        "lammps_version": "LAMMPS (29 Sep 2021 - Update 2)",
+        "versions": {
+          "ase": "3.30.0",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "pydantic": "2.14.4"
+        },
+        "initial_lattice_constant_A": 2.49204894,
+        "initial_displacement_std_A": 0.02,
+        "vacuum_padding_A": 10.0,
+        "iterations": 121,
+        "wall_seconds": 0.7521862390003662,
+        "isolation": {
+          "uid": 501,
+          "gid": 20,
+          "root_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": true,
+          "effective_capabilities": "0000000000000000",
+          "memory_limit_bytes": 2147483648,
+          "cpu_quota_us": 200000,
+          "cpu_period_us": 100000
+        },
+        "construction": {
+          "version": "vacancy-candidates-v1",
+          "label": "pristine",
+          "parent_atom_count": 36,
+          "removed_parent_indices": [],
+          "parent_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "seeded_bond_parent_pairs": [],
+          "seeded_bond_length_A": null
+        },
+        "method_version": "graphene-strain-v1",
+        "cell_policy": "full_xy",
+        "strain_series": {
+          "direction": "armchair",
+          "axial_axis": 1,
+          "reference_iterations": 121,
+          "point_iterations": [
+            11,
+            7,
+            4,
+            0,
+            4,
+            6,
+            7
+          ],
+          "lateral_and_shear_relaxed": true,
+          "zero_point_reuses_reference": true
+        },
+        "reused_structure": null
+      },
+      "execution": {
+        "image_id": "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad",
+        "image_tag": "carbonlab-worker:phase5",
+        "command": [
+          "/opt/homebrew/bin/docker",
+          "run",
+          "--rm",
+          "--name",
+          "carbonlab-run-06e04717aac04d35",
+          "--network",
+          "none",
+          "--cpus",
+          "2",
+          "--memory",
+          "2g",
+          "--memory-swap",
+          "2g",
+          "--pids-limit",
+          "64",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--read-only",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=128m",
+          "--user",
+          "501:20",
+          "--mount",
+          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-06e04717aac04d35,dst=/job",
+          "--workdir",
+          "/job",
+          "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
+        ],
+        "wall_limit_seconds": 300,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 1.5600578330922872
+      },
+      "validation": {
+        "run_id": "run-06e04717aac04d35",
+        "rules_version": "0.1.0",
+        "checks": [
+          {
+            "name": "worker_isolation",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+          },
+          {
+            "name": "structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Typed metadata and finite arrays match the approved spec/model"
+          },
+          {
+            "name": "pristine_geometry",
+            "passed": true,
+            "measured": 1.4387816902533113,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+          },
+          {
+            "name": "fixed_vacuum",
+            "passed": true,
+            "measured": 20.0,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "max_force",
+            "passed": true,
+            "measured": 0.0002209347176561787,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "energy_nonincreasing",
+            "passed": true,
+            "measured": -1.3271913001261169,
+            "unit": "eV",
+            "tolerance": 1e-06,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "residual_in_plane_stress",
+            "passed": true,
+            "measured": 4.8436171745541097e-05,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Finite approved point arrays, construction map and stage records"
+          },
+          {
+            "name": "strain_topology",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Neighbor graph unchanged from reference at 1.85 angstrom cutoff"
+          },
+          {
+            "name": "fixed_axial_strain",
+            "passed": true,
+            "measured": 1.5959455978986625e-16,
+            "unit": null,
+            "tolerance": 1e-08,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_fixed_vacuum",
+            "passed": true,
+            "measured": 0.0,
+            "unit": "angstrom",
+            "tolerance": 1e-08,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_max_force",
+            "passed": true,
+            "measured": 0.0002209347176561787,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "zero_transverse_stress",
+            "passed": true,
+            "measured": 9.199618837047923e-05,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "zero_shear_stress",
+            "passed": true,
+            "measured": 0.00022303930052998362,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "positive_curvature",
+            "passed": true,
+            "measured": 355.40570795901715,
+            "unit": "N/m",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_fit_quality",
+            "passed": true,
+            "measured": 0.9978630996120452,
+            "unit": "R2",
+            "tolerance": 0.995,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "small_cubic_term",
+            "passed": false,
+            "measured": 0.08717007671412531,
+            "unit": null,
+            "tolerance": 0.05,
+            "failure_class": "fixable",
+            "message": ""
+          },
+          {
+            "name": "window_stability",
+            "passed": true,
+            "measured": 0.0007787430279744267,
+            "unit": null,
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "stress_energy_consistency",
+            "passed": true,
+            "measured": 0.0006308974517459145,
+            "unit": null,
+            "tolerance": 0.03,
+            "failure_class": null,
+            "message": ""
+          }
+        ],
+        "values": {
+          "energy_eV": -287.19726699966327,
+          "energy_eV_per_atom": -7.977701861101758,
+          "lattice_constant_A": 2.492048838232473,
+          "in_plane_area_A2": 96.80911891446335,
+          "initial_energy_eV": -285.87007569953715,
+          "initial_max_force_eV_per_A": 5.059930845129985,
+          "max_force_eV_per_A": 0.0002209347176561787,
+          "atom_count": 36.0,
+          "parent_atom_count": 36.0,
+          "removed_atom_count": 0.0,
+          "two_coordinate_atoms": 0.0,
+          "three_coordinate_atoms": 36.0,
+          "connected_components": 1.0,
+          "residual_stress_2D_N_per_m": 4.8436171745541097e-05,
+          "iterations": 121.0,
+          "Y_2D_N_per_m": 355.40570795901715,
+          "Y_3D_TPa": 1.060912561071693,
+          "thickness_m": 3.35e-10,
+          "reference_area_A2": 96.80911891446335,
+          "quadratic_coefficient_eV": 1073.7428294277424,
+          "linear_coefficient_eV": -3.64947060035977,
+          "offset_eV": -0.0004718764721633807,
+          "quadratic_R2": 0.9978630996120452,
+          "max_fit_residual_eV": 0.05246609905412947,
+          "cubic_energy_fraction": 0.08717007671412531,
+          "inner_window_curvature_change": 0.0007787430279744267,
+          "fitted_minimum_strain": 0.0016994155864606686,
+          "stress_slope_Y_2D_N_per_m": 355.62993251450445,
+          "stress_energy_relative_difference": 0.0006308974517459145,
+          "series_max_force_eV_per_A": 0.0002209347176561787,
+          "max_transverse_stress_2D_N_per_m": 9.199618837047923e-05,
+          "max_shear_stress_2D_N_per_m": 0.00022303930052998362,
+          "max_axial_strain_error": 1.5959455978986625e-16,
+          "max_vacuum_change_A": 0.0,
+          "poisson_ratio": 0.06872989680618259,
+          "E_2D": 355.40570795901715
+        },
+        "units": {
+          "energy_eV": "eV",
+          "energy_eV_per_atom": "eV/atom",
+          "lattice_constant_A": "angstrom",
+          "in_plane_area_A2": "angstrom^2",
+          "max_force_eV_per_A": "eV/angstrom",
+          "atom_count": "count",
+          "initial_energy_eV": "eV",
+          "initial_max_force_eV_per_A": "eV/angstrom",
+          "parent_atom_count": "count",
+          "removed_atom_count": "count",
+          "two_coordinate_atoms": "count",
+          "three_coordinate_atoms": "count",
+          "connected_components": "count",
+          "residual_stress_2D_N_per_m": "N/m",
+          "iterations": "count",
+          "Y_2D_N_per_m": "N/m",
+          "Y_3D_TPa": "TPa",
+          "thickness_m": "m",
+          "reference_area_A2": "angstrom^2",
+          "quadratic_coefficient_eV": "eV",
+          "linear_coefficient_eV": "eV",
+          "offset_eV": "eV",
+          "quadratic_R2": "dimensionless",
+          "max_fit_residual_eV": "eV",
+          "cubic_energy_fraction": "dimensionless",
+          "inner_window_curvature_change": "dimensionless",
+          "fitted_minimum_strain": "dimensionless",
+          "stress_slope_Y_2D_N_per_m": "N/m",
+          "stress_energy_relative_difference": "dimensionless",
+          "series_max_force_eV_per_A": "eV/angstrom",
+          "max_transverse_stress_2D_N_per_m": "N/m",
+          "max_shear_stress_2D_N_per_m": "N/m",
+          "max_axial_strain_error": "dimensionless",
+          "max_vacuum_change_A": "angstrom",
+          "poisson_ratio": "dimensionless",
+          "E_2D": "N/m"
+        },
+        "allowed_corrections": [
+          "reduce_strain_range"
+        ]
+      },
+      "artifacts": [
+        {
+          "artifact_id": "run-06e04717aac04d35:candidate.json",
+          "run_id": "run-06e04717aac04d35",
+          "path": "candidate.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "4b90ae3a467c7c08f5bea6fb2bb98a89196139ffbda99361c639d631f124e4ce"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:execution.json",
+          "run_id": "run-06e04717aac04d35",
+          "path": "execution.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "4d6522a05c4fa4c22f127fa37e066064740ed18cddf10fb79249db4966035909"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:final.extxyz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "final.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "e4c0911784d70d53a7b59bffd58277eae3165fb396b26a922346580caa63de20"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:final.npz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "final.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:in.lammps",
+          "run_id": "run-06e04717aac04d35",
+          "path": "in.lammps",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:initial.extxyz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "initial.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "7ed1e6b11e43057d7469d9cc4239f40ec9a63e516c0e4269eb435c98e72e7645"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:initial.npz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "initial.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:log.lammps",
+          "run_id": "run-06e04717aac04d35",
+          "path": "log.lammps",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "0ff50bb24f00f4c4858647959bf402774a0f0076481f2c6effeb50ad2723d467"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:result.json",
+          "run_id": "run-06e04717aac04d35",
+          "path": "result.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "276d3580b3875ed10d3cdb66496ef759b39b2b70ef28bf1c335998e2b664aa2b"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain.npz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "8f9acb18f7cbdc76a0e80830f1291f399eeee8aacc290e9b0a7f4b1cd87fe8db"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_000.extxyz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_000.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "b0e172956ca1217992b90ef2698dc5a734cf5cd457f46af4cbed2dbb2bbc9935"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_000.log",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_000.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "d75bd5d0c2dd73f06a0ff9e26399911ae4559505fcd1b7a4d00dbe66510c620c"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_001.extxyz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_001.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "9638c6efe2e53f673462d0639d6ccf52da8e8aac2facd545e02e500ce3724b32"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_001.log",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_001.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "b9c78a7ba132c27512705f55bcc685f5f8ac02ae667c4b34bc5a21070a6b4d48"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_002.extxyz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_002.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "7fe834050203f93adafa5b7420425742fa366a19db15275f2e215b4d4cd16212"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_002.log",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_002.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "6e082506192c8b82b4d5741ab649f95cdfb4fd99647c2701d5b00e3a5ca2b292"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_003.extxyz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_003.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "e4c0911784d70d53a7b59bffd58277eae3165fb396b26a922346580caa63de20"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_004.extxyz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_004.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "2f8ddcf28f63261ff77c09a35b97f065be92d3ffa24f849040857fc2ff1fea68"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_004.log",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_004.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "5982d3cd76b3f63ff6642f54ed314539e3641dc48000908fc27564e742c36e25"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_005.extxyz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_005.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "a5607c87f6e0ef8620b86bdde757868d131d540483f149e4a55d17f7057175f0"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_005.log",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_005.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "3f9eff10e0ab2859d0b8a4f4366699cfd72b8042f5e6d0d7f6a1220ab302c482"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_006.extxyz",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_006.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "failed",
+          "sha256": "edf8a1fa8fdef3808f9e45d3621765e86e7557b9fd880226f4c94be17bd10d21"
+        },
+        {
+          "artifact_id": "run-06e04717aac04d35:strain_006.log",
+          "run_id": "run-06e04717aac04d35",
+          "path": "strain_006.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "a1ea893fbd6bd3410001a8324243a575287c990787023cca57f4257c483510ea"
+        }
+      ]
+    },
+    {
+      "job": {
+        "run_id": "run-7c4b7393610c44e7",
+        "plan_id": "study-472bd45d-plan-1",
+        "spec_id": "study-472bd45d-c0-strain_energy-none-r1",
+        "status": "succeeded",
+        "started_at": "2026-12-05T23:04:19.858177Z",
+        "finished_at": "2026-12-05T23:04:21.412906Z",
+        "wall_seconds": 1.5543981669470668,
+        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-7c4b7393610c44e7",
+        "error": null
+      },
+      "result": {
+        "format_version": "phase4.1",
+        "status": "completed",
+        "spec": {
+          "spec_id": "study-472bd45d-c0-strain_energy-none-r1",
+          "plan_id": "study-472bd45d-plan-1",
+          "calc_type": "strain_energy",
+          "potential_id": "tersoff_c",
+          "defect": "none",
+          "divacancy_variant": null,
+          "cell_shape": "rectangular",
+          "supercell": [
+            3,
+            3
+          ],
+          "seed": 0,
+          "rules_version": "0.1.0",
+          "input_structure_run_id": null,
+          "relax": {
+            "max_iterations": 500,
+            "force_tolerance_eV_per_A": 0.001,
+            "relax_cell": true,
+            "minimizer": "cg"
+          },
+          "strain": {
+            "direction": "armchair",
+            "points": 7,
+            "max_strain_fraction": 0.01
+          },
+          "md": null
+        },
+        "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+        "backend": "LAMMPS",
+        "lammps_version": "LAMMPS (29 Sep 2021 - Update 2)",
+        "versions": {
+          "ase": "3.30.0",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "pydantic": "2.14.4"
+        },
+        "initial_lattice_constant_A": 2.49204894,
+        "initial_displacement_std_A": 0.02,
+        "vacuum_padding_A": 10.0,
+        "iterations": 121,
+        "wall_seconds": 0.7626800260004529,
+        "isolation": {
+          "uid": 501,
+          "gid": 20,
+          "root_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": true,
+          "effective_capabilities": "0000000000000000",
+          "memory_limit_bytes": 2147483648,
+          "cpu_quota_us": 200000,
+          "cpu_period_us": 100000
+        },
+        "construction": {
+          "version": "vacancy-candidates-v1",
+          "label": "pristine",
+          "parent_atom_count": 36,
+          "removed_parent_indices": [],
+          "parent_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "seeded_bond_parent_pairs": [],
+          "seeded_bond_length_A": null
+        },
+        "method_version": "graphene-strain-v1",
+        "cell_policy": "full_xy",
+        "strain_series": {
+          "direction": "armchair",
+          "axial_axis": 1,
+          "reference_iterations": 121,
+          "point_iterations": [
+            5,
+            5,
+            2,
+            0,
+            2,
+            3,
+            3
+          ],
+          "lateral_and_shear_relaxed": true,
+          "zero_point_reuses_reference": true
+        },
+        "reused_structure": null
+      },
+      "execution": {
+        "image_id": "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad",
+        "image_tag": "carbonlab-worker:phase5",
+        "command": [
+          "/opt/homebrew/bin/docker",
+          "run",
+          "--rm",
+          "--name",
+          "carbonlab-run-7c4b7393610c44e7",
+          "--network",
+          "none",
+          "--cpus",
+          "2",
+          "--memory",
+          "2g",
+          "--memory-swap",
+          "2g",
+          "--pids-limit",
+          "64",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--read-only",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=128m",
+          "--user",
+          "501:20",
+          "--mount",
+          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-7c4b7393610c44e7,dst=/job",
+          "--workdir",
+          "/job",
+          "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
+        ],
+        "wall_limit_seconds": 300,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 1.5184130410198122
+      },
+      "validation": {
+        "run_id": "run-7c4b7393610c44e7",
+        "rules_version": "0.1.0",
+        "checks": [
+          {
+            "name": "worker_isolation",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+          },
+          {
+            "name": "structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Typed metadata and finite arrays match the approved spec/model"
+          },
+          {
+            "name": "pristine_geometry",
+            "passed": true,
+            "measured": 1.4387816902533113,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+          },
+          {
+            "name": "fixed_vacuum",
+            "passed": true,
+            "measured": 20.0,
+            "unit": "angstrom",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "max_force",
+            "passed": true,
+            "measured": 0.0002209347176561787,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "energy_nonincreasing",
+            "passed": true,
+            "measured": -1.3271913001261169,
+            "unit": "eV",
+            "tolerance": 1e-06,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "residual_in_plane_stress",
+            "passed": true,
+            "measured": 4.8436171745541097e-05,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_structured_output",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Finite approved point arrays, construction map and stage records"
+          },
+          {
+            "name": "strain_topology",
+            "passed": true,
+            "measured": null,
+            "unit": null,
+            "tolerance": null,
+            "failure_class": null,
+            "message": "Neighbor graph unchanged from reference at 1.85 angstrom cutoff"
+          },
+          {
+            "name": "fixed_axial_strain",
+            "passed": true,
+            "measured": 7.632783294297951e-17,
+            "unit": null,
+            "tolerance": 1e-08,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_fixed_vacuum",
+            "passed": true,
+            "measured": 0.0,
+            "unit": "angstrom",
+            "tolerance": 1e-08,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_max_force",
+            "passed": true,
+            "measured": 0.0002209347176561787,
+            "unit": "eV/angstrom",
+            "tolerance": 0.001,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "zero_transverse_stress",
+            "passed": true,
+            "measured": 7.704878947115033e-05,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "zero_shear_stress",
+            "passed": true,
+            "measured": 0.00011415928736811336,
+            "unit": "N/m",
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "positive_curvature",
+            "passed": true,
+            "measured": 354.89289650444914,
+            "unit": "N/m",
+            "tolerance": null,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "strain_fit_quality",
+            "passed": true,
+            "measured": 0.9999115234244622,
+            "unit": "R2",
+            "tolerance": 0.995,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "small_cubic_term",
+            "passed": true,
+            "measured": 0.01760308393448056,
+            "unit": null,
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "window_stability",
+            "passed": true,
+            "measured": 3.498818937341941e-05,
+            "unit": null,
+            "tolerance": 0.05,
+            "failure_class": null,
+            "message": ""
+          },
+          {
+            "name": "stress_energy_consistency",
+            "passed": true,
+            "measured": 3.480497246422542e-05,
+            "unit": null,
+            "tolerance": 0.03,
+            "failure_class": null,
+            "message": ""
+          }
+        ],
+        "values": {
+          "energy_eV": -287.19726699966327,
+          "energy_eV_per_atom": -7.977701861101758,
+          "lattice_constant_A": 2.492048838232473,
+          "in_plane_area_A2": 96.80911891446335,
+          "initial_energy_eV": -285.87007569953715,
+          "initial_max_force_eV_per_A": 5.059930845129985,
+          "max_force_eV_per_A": 0.0002209347176561787,
+          "atom_count": 36.0,
+          "parent_atom_count": 36.0,
+          "removed_atom_count": 0.0,
+          "two_coordinate_atoms": 0.0,
+          "three_coordinate_atoms": 36.0,
+          "connected_components": 1.0,
+          "residual_stress_2D_N_per_m": 4.8436171745541097e-05,
+          "iterations": 121.0,
+          "Y_2D_N_per_m": 354.89289650444914,
+          "Y_3D_TPa": 1.059381780610296,
+          "thickness_m": 3.35e-10,
+          "reference_area_A2": 96.80911891446335,
+          "quadratic_coefficient_eV": 1072.1935362963718,
+          "linear_coefficient_eV": -0.1467398175644719,
+          "offset_eV": -8.34678262747004e-07,
+          "quadratic_R2": 0.9999115234244622,
+          "max_fit_residual_eV": 0.00042037044143024976,
+          "cubic_energy_fraction": 0.01760308393448056,
+          "inner_window_curvature_change": 3.498818937341941e-05,
+          "fitted_minimum_strain": 6.84297249502867e-05,
+          "stress_slope_Y_2D_N_per_m": 354.9052485419397,
+          "stress_energy_relative_difference": 3.480497246422542e-05,
+          "series_max_force_eV_per_A": 0.0002209347176561787,
+          "max_transverse_stress_2D_N_per_m": 7.704878947115033e-05,
+          "max_shear_stress_2D_N_per_m": 0.00011415928736811336,
+          "max_axial_strain_error": 7.632783294297951e-17,
+          "max_vacuum_change_A": 0.0,
+          "poisson_ratio": 0.06516579824703869,
+          "E_2D": 354.89289650444914
+        },
+        "units": {
+          "energy_eV": "eV",
+          "energy_eV_per_atom": "eV/atom",
+          "lattice_constant_A": "angstrom",
+          "in_plane_area_A2": "angstrom^2",
+          "max_force_eV_per_A": "eV/angstrom",
+          "atom_count": "count",
+          "initial_energy_eV": "eV",
+          "initial_max_force_eV_per_A": "eV/angstrom",
+          "parent_atom_count": "count",
+          "removed_atom_count": "count",
+          "two_coordinate_atoms": "count",
+          "three_coordinate_atoms": "count",
+          "connected_components": "count",
+          "residual_stress_2D_N_per_m": "N/m",
+          "iterations": "count",
+          "Y_2D_N_per_m": "N/m",
+          "Y_3D_TPa": "TPa",
+          "thickness_m": "m",
+          "reference_area_A2": "angstrom^2",
+          "quadratic_coefficient_eV": "eV",
+          "linear_coefficient_eV": "eV",
+          "offset_eV": "eV",
+          "quadratic_R2": "dimensionless",
+          "max_fit_residual_eV": "eV",
+          "cubic_energy_fraction": "dimensionless",
+          "inner_window_curvature_change": "dimensionless",
+          "fitted_minimum_strain": "dimensionless",
+          "stress_slope_Y_2D_N_per_m": "N/m",
+          "stress_energy_relative_difference": "dimensionless",
+          "series_max_force_eV_per_A": "eV/angstrom",
+          "max_transverse_stress_2D_N_per_m": "N/m",
+          "max_shear_stress_2D_N_per_m": "N/m",
+          "max_axial_strain_error": "dimensionless",
+          "max_vacuum_change_A": "angstrom",
+          "poisson_ratio": "dimensionless",
+          "E_2D": "N/m"
+        },
+        "allowed_corrections": []
+      },
+      "artifacts": [
+        {
+          "artifact_id": "run-7c4b7393610c44e7:candidate.json",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "candidate.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "4b90ae3a467c7c08f5bea6fb2bb98a89196139ffbda99361c639d631f124e4ce"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:elastic_comparison.csv",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "elastic_comparison.csv",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "3d55a5fcca8fac9df1a969a0e88acb3ebf9ed1ca23392fd672b5298cb0a31e83"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:elastic_comparison.json",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "elastic_comparison.json",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "7adaae63a7804728a6f47dba5f977c0343fb403a5037ae841a57e19fd43202f8"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:elastic_comparison.png",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "elastic_comparison.png",
+          "kind": "plot",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "ecb6103cabf32d19f537e1c3e82e367dfdc640997281b4c60e21adfccf3ce88f"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:elastic_fit.json",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "elastic_fit.json",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "8f074be0de01f2e256ccb2339e1ec43f6c28ee9c09c154acdbad010c834b46c1"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:elastic_fit.png",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "elastic_fit.png",
+          "kind": "plot",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "e5dcabaec48628ee8397ad2dbe498821994829163a496c02ae4fc4263f4cbe0c"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:elastic_points.csv",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "elastic_points.csv",
+          "kind": "data",
+          "units": {
+            "Y_2D": "N/m",
+            "Y_3D": "TPa",
+            "strain": "dimensionless"
+          },
+          "check_status": "passed",
+          "sha256": "4752419eda5030148da1957a805a7ddc429eeffa3cbd47b53882c53f5b20f5ee"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:execution.json",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "execution.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "f8be22f1b0a8ff1ec2dfb473657fed7a3468347a3e549a1a452d8842cb3f403a"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:final.extxyz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "final.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "e4c0911784d70d53a7b59bffd58277eae3165fb396b26a922346580caa63de20"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:final.npz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "final.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:in.lammps",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "in.lammps",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:initial.extxyz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "initial.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "7ed1e6b11e43057d7469d9cc4239f40ec9a63e516c0e4269eb435c98e72e7645"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:initial.npz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "initial.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:log.lammps",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "log.lammps",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "bb6d1a54c467aee18c69ed981179d876d1601005a932a4d46850fdf1ea625807"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:result.json",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "result.json",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "7839e767dea25c798062d379246221794376cf2e24111a0a09bdee86ff5fa061"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain.npz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain.npz",
+          "kind": "data",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "64f81419362ba833a5137f01147c3d06ac18edff6b7c0258c28d8dcfb1215c54"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_000.extxyz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_000.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "505ae071619f4462d5038ccf3f09dcf62e2f61beb1a4c4db8fc428aadb931065"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_000.log",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_000.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "a2470bb1c53336b913f5a8e810526a2c7ba408952fc43fd26f4355aa0e37d8e1"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_001.extxyz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_001.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "ac73d400fce0c85d30cb38f103dee0f3beb706adc5daf9cce7ba0a68a23c1ca4"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_001.log",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_001.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "b28d6ef54a1775551fe8e0468f5e75712efd94f1d5085dd624274355a1ed2138"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_002.extxyz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_002.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "756b6618b900536a883c5b84beb5ed98a426911f934b5dd4ac2d38fa921ca14b"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_002.log",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_002.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "b3dcdd084596bbc9023d6bde8f8e0f2c670e87e29369aba1e5666cfc1e25bcde"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_003.extxyz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_003.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "e4c0911784d70d53a7b59bffd58277eae3165fb396b26a922346580caa63de20"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_004.extxyz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_004.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "85ef6a435820b8f4b331939c2d2811cb345bba6e5cc0fe036eef6a27daa25e58"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_004.log",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_004.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "699e1c74cb513ecdd422327419687f20f2cae71da05098938b3ad83ca118b158"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_005.extxyz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_005.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "440977b4b9cb7ee37a141c7fcb2df617d2b6180fe09d8b7d7b89dd15afeb9c7b"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_005.log",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_005.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "b245c0e12eed8a779f4c180fa322b672128cb4996091fdc358854de26cfd0014"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_006.extxyz",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_006.extxyz",
+          "kind": "structure",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "passed",
+          "sha256": "5bbdc29eb06d020386c5b9a9f40075c974b021a62f9611cb27f6e660ed3b2a81"
+        },
+        {
+          "artifact_id": "run-7c4b7393610c44e7:strain_006.log",
+          "run_id": "run-7c4b7393610c44e7",
+          "path": "strain_006.log",
+          "kind": "log",
+          "units": {
+            "energy": "eV",
+            "length": "angstrom",
+            "force": "eV/angstrom"
+          },
+          "check_status": "unchecked",
+          "sha256": "1c4e8d4755092ea2c5cdb1a0edda9f3cc143b4d0dd3fd52067de6d9fb65e66de"
+        }
+      ]
+    }
+  ],
+  "reuse_geometry_checks": [
+    {
+      "run_id": "run-4d8be484f2bc4a51",
+      "source_run_id": "run-ff12750aacb440f6",
+      "exact_start_within_A": 1e-08
+    },
+    {
+      "run_id": "run-902ec5fd2ff34285",
+      "source_run_id": "run-0d0d8b40eacb4697",
+      "exact_start_within_A": 1e-08
+    }
+  ],
+  "streamlit_real_job": {
+    "test": "automated Streamlit AppTest; scripted model and approval, test passage",
+    "job": {
+      "run_id": "run-8065691c184d4349",
+      "plan_id": "study-60ea3bb2-plan-0",
+      "spec_id": "study-60ea3bb2-c0-relax-none",
+      "status": "succeeded",
+      "started_at": "2026-12-05T23:04:35.241104Z",
+      "finished_at": "2026-12-05T23:04:36.573375Z",
+      "wall_seconds": 1.3316269158385694,
+      "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-8065691c184d4349",
+      "error": null
+    },
+    "validation": {
+      "run_id": "run-8065691c184d4349",
+      "rules_version": "0.1.0",
+      "checks": [
+        {
+          "name": "worker_isolation",
+          "passed": true,
+          "measured": null,
+          "unit": null,
+          "tolerance": null,
+          "failure_class": null,
+          "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+        },
+        {
+          "name": "structured_output",
+          "passed": true,
+          "measured": null,
+          "unit": null,
+          "tolerance": null,
+          "failure_class": null,
+          "message": "Typed metadata and finite arrays match the approved spec/model"
+        },
+        {
+          "name": "pristine_geometry",
+          "passed": true,
+          "measured": 1.438781770712348,
+          "unit": "angstrom",
+          "tolerance": null,
+          "failure_class": null,
+          "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+        },
+        {
+          "name": "fixed_vacuum",
+          "passed": true,
+          "measured": 20.0,
+          "unit": "angstrom",
+          "tolerance": null,
+          "failure_class": null,
+          "message": ""
+        },
+        {
+          "name": "max_force",
+          "passed": true,
+          "measured": 0.00028311563607145236,
+          "unit": "eV/angstrom",
+          "tolerance": 0.001,
+          "failure_class": null,
+          "message": ""
+        },
+        {
+          "name": "energy_nonincreasing",
+          "passed": true,
+          "measured": -1.8376333939575034,
+          "unit": "eV",
+          "tolerance": 1e-06,
+          "failure_class": null,
+          "message": ""
+        },
+        {
+          "name": "residual_in_plane_stress",
+          "passed": true,
+          "measured": 5.5105162006329374e-05,
+          "unit": "N/m",
+          "tolerance": 0.05,
+          "failure_class": null,
+          "message": ""
+        }
+      ],
+      "values": {
+        "energy_eV": -287.197266756088,
+        "energy_eV_per_atom": -7.977701854335779,
+        "lattice_constant_A": 2.4920491973828125,
+        "in_plane_area_A2": 96.80913961993735,
+        "initial_energy_eV": -285.3596333621305,
+        "initial_max_force_eV_per_A": 5.572400700989296,
+        "max_force_eV_per_A": 0.00028311563607145236,
+        "atom_count": 36.0,
+        "parent_atom_count": 36.0,
+        "removed_atom_count": 0.0,
+        "two_coordinate_atoms": 0.0,
+        "three_coordinate_atoms": 36.0,
+        "connected_components": 1.0,
+        "residual_stress_2D_N_per_m": 5.5105162006329374e-05,
+        "iterations": 103.0
+      },
+      "units": {
+        "energy_eV": "eV",
+        "energy_eV_per_atom": "eV/atom",
+        "lattice_constant_A": "angstrom",
+        "in_plane_area_A2": "angstrom^2",
+        "max_force_eV_per_A": "eV/angstrom",
+        "atom_count": "count",
+        "initial_energy_eV": "eV",
+        "initial_max_force_eV_per_A": "eV/angstrom",
+        "parent_atom_count": "count",
+        "removed_atom_count": "count",
+        "two_coordinate_atoms": "count",
+        "three_coordinate_atoms": "count",
+        "connected_components": "count",
+        "residual_stress_2D_N_per_m": "N/m",
+        "iterations": "count"
+      },
+      "allowed_corrections": []
+    },
+    "notebook": {
+      "entry_id": "study-60ea3bb2-nb-session-395abaae",
+      "session_id": "session-395abaae",
+      "study_id": "study-60ea3bb2",
+      "created_at": "2026-12-05T15:04:36",
+      "summary": "Compare pristine graphene with a single vacancy and two divacancy structures. Relax them, compare their formation energies and Young's moduli, and explain the results with citations. -> outcome: passed; 1 run(s), 0 correction(s). Report: study-60ea3bb2.md.",
+      "plan_ids": [
+        "study-60ea3bb2-plan-0"
+      ],
+      "run_ids": [
+        "run-8065691c184d4349"
+      ],
+      "evidence_ids": [
+        "ev-test"
+      ],
+      "artifact_ids": [
+        "run-8065691c184d4349:snapshot_summary.json",
+        "run-8065691c184d4349:snapshot_summary.csv",
+        "run-8065691c184d4349:snapshot_checks.png"
+      ],
+      "lessons": []
+    }
+  },
+  "local_summary": "runtime/phase5-studies/edbcc670/summary.json",
+  "public_text_policy": "Paper passage text omitted; source/page/hash and full local traces retained."
+}

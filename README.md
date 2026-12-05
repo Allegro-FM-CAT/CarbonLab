@@ -5,9 +5,9 @@ A laptop-run research agent for graphene: it reads a small set of papers, plans 
 CSCI 599 Assignment 4 (Final Capstone). Team: **Tian** (agent side) and **Li** (simulation side).
 Working plan: `PLAN_FINAL.md` (kept outside this repository for now).
 
-> **Status on Li's branch:** Phases 1-4 are complete. Relaxation, formation energies and small-strain Young's modulus are implemented; **69 automated tests** pass. Phase 4 produced eight accepted directional responses, with two failed trials retained. See [Phase 4 results, plots and connection steps](docs/PHASE4_RESULTS.md) and [Phase 3 formation results](docs/PHASE3_RESULTS.md). These are local candidate calculations, not verified defect ground states or experimental predictions. Li uses Colima; Tian's agent/UI work is on `feature/agent-workflow`. Combined testing remains open. Anything under `src/tools/fakes.py` is example data, never results.
+> **Status on Li’s branch:** Phases 1-5 science tools and the H2 handoff are complete. **88 Li tests**, **205 combined offline tests** and **one separately enabled real Streamlit test** pass. Checked saved-structure reuse, SQLite restart, analysis/report artifacts and real numerical correction were exercised with scripted model/approval decisions. See [Phase 5 evidence and Tian’s next steps](docs/PHASE5_INTEGRATION.md), [Phase 4 elasticity](docs/PHASE4_RESULTS.md) and [Phase 3 formation results](docs/PHASE3_RESULTS.md). Tian’s review, live-model feature demonstrations and full evaluation remain open. Local candidates are not verified defect ground states or experimental predictions. `src/tools/fakes.py` contains example data only.
 
-The selected carbon model is **Lindsay-Broido 2010 optimized Tersoff**, using the pinned carbon entry in [`potentials/BNC.tersoff`](potentials/BNC.tersoff). See [potential provenance and usage](potentials/README.md), [scientific method notes](reference-paper/carbon_method_notes.md), and [Li's properties roadmap](docs/PROPERTIES_ROADMAP.md). Energy/relaxation, formation analysis and stress-relaxed strain series are ready for Tian to connect. Saved-structure reuse is next; MD and optional DV variants 2-3 remain unsupported.
+The selected carbon model is **Lindsay-Broido 2010 optimized Tersoff**, using the pinned carbon entry in [`potentials/BNC.tersoff`](potentials/BNC.tersoff). See [potential provenance and usage](potentials/README.md), [scientific method notes](reference-paper/carbon_method_notes.md), and [Li's properties roadmap](docs/PROPERTIES_ROADMAP.md). Energy/relaxation, formation analysis, stress-relaxed strain series and checked reuse are ready. The isolated integration patch connects Tian’s existing graph, store and UI; MD and optional DV variants 2-3 remain unsupported.
 
 The current [properties implementation plan](docs/PROPERTIES_IMPLEMENTATION_PLAN.md) gives hour estimates, file/task ownership and Dec 6/7 handoffs, with combined testing on Dec 8 and a Dec 9 finish target.
 
@@ -37,7 +37,7 @@ Changes to `src/contracts/` go in their own reviewed commit and are applied to b
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-physics.txt
 pytest -q
 ```
 
@@ -73,8 +73,10 @@ Required by HW4, including line numbers. Fill in from the final code before subm
 | Guardrail 1 | Typed tool inputs and limits | `src/contracts/schemas.py:117`, `src/contracts/limits.py:9` | `SimulationSpec` | Rejects raw commands, oversized jobs, unknown potentials |
 | Guardrail 2 | Sandboxed worker | `src/worker/runner.py:68`, `src/worker/entrypoint.py:18` | `DockerRunner.command`, `isolation_evidence` | Real jobs verified; network off, non-root, read-only root, CPU/memory/time bounds |
 | Guardrail 3 | Path checks / results only from files | `src/security/paths.py:9`, `src/science/validation.py:55` | `run_directory`, `output_file`, `validate_graphene` | Rejects escapes/symlinks; typed metadata, atom maps and numerical arrays determine validation |
-| Scientific tools | Vacancy candidates, relaxation and formation energies | `src/science/structures.py:69`, `src/science/relax.py:61`, `src/analysis/energies.py:95` | `build_graphene_candidate`, `run_graphene`, `analyze_formation_energies` | Six-job real study; reference/hash/boundary checks. Supports agent features; not a separate menu feature |
+| Scientific tools | Vacancy candidates, relaxation and formation energies | `src/science/structures.py:69`, `src/science/relax.py:63`, `src/analysis/energies.py:100` | `build_graphene_candidate`, `run_graphene`, `analyze_formation_energies` | Six-job real study; reference/hash/boundary checks. Supports agent features; not a separate menu feature |
 | Scientific tools | Small-strain Young's modulus | `src/science/strain.py:81`, `src/science/strain_validation.py:68`, `src/analysis/elasticity.py:17` | `run_strain_series`, `validate_strain`, `analyze_elasticity` | Free transverse/shear stress; 2D/3D units; eight accepted series and retained failed/corrected trials |
+| Scientific reuse | Saved relaxation checked again before new execution | `src/science/reuse.py:55`, `src/worker/job_tools.py:57` | `prepare_reuse`, `submit_job` | Status, identity, hashes, fresh checks; fixed-name copy into the existing sandbox |
+| Integration handoff | Analysis → report/artifacts → durable notebook | `src/worker/agent_tools.py:10`, `integration/tian-phase5.patch` | `analyze_completed` | Tested against Tian `8b00db7` in an isolated copy; pending Tian review/live-model checks |
 | Adversarial Evals | 3 prompt-injection tests | `evals/attacks/` | TODO | Traces and mitigations |
 | Evaluation Harness | Custom task set, full agent vs. one-pass baseline | `evals/tasks.json`, TODO | TODO | Success rate, reference error, tokens, latency |
 | Deployment / Persistence | Local app + Docker worker + SQLite | TODO | TODO | Survives app restart |
