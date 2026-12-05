@@ -28,6 +28,8 @@ All entries below are dated **December 5, 2026**. No personal working hours are 
 | ✅ Done | Implemented the restricted Docker worker, store-backed job adapter, output validation and artifact records. | Commit `06b5cfc`; `src/worker/`, `src/security/paths.py`, `src/science/validation.py` | Codex generated substantial code/configuration and tests. Shared contracts were unchanged. |
 | ✅ Done | Used Colima's Docker Engine after Docker Desktop's helper warning persisted. Built the Linux ARM64 worker and ran the first actual container relaxation. | Commit `06b5cfc`; [H1 handoff](../../PHASE2_HANDOFF.md); [smoke-check evidence](../../../evals/worker/phase2_smoke.json) | Codex set up the runtime and executed the pilot. macOS protections remained enabled. |
 | ✅ Done | Prepared H1 connection code and Tian's combined-test checklist. | [H1 handoff](../../PHASE2_HANDOFF.md) | Ready for integration; this does not claim that Tian's UI/SQLite workflow has already run with the real tools. |
+| ✅ Done | Reviewed Tian's issue #1 fixes; applied her isolated shared `memory` provenance commit and tested both branches separately. | Tian `d71c534` applied as Li `827ed1b`; [review notes](../../ISSUE1_REVIEW.md) | Tian authored the fix. Codex reviewed/synced it and ran 42 Li tests and 137 agent-branch tests. Erratum indexing on Tian's machine and Lee page cleanup remain open. |
+| ✅ Done | Made the Docker CLI independent of Desktop using standalone Homebrew build/keychain plugins; verified Desktop app/helpers were removed and Colima still responded. | Worker Dockerfile build check passed; Colima Engine `29.5.2`; Desktop helper services and active binaries absent | Codex prepared configuration backups and a targeted helper cleanup script. The administrator step required Li's Mac password. Colima data and the worker image were preserved. |
 
 ## Verification recorded so far
 
@@ -40,6 +42,7 @@ All entries below are dated **December 5, 2026**. No personal working hours are 
 | Native ASE check of the container's final geometry | Energy difference `5.68e-14 eV`; maximum force-component difference `2.32e-13 eV/angstrom` | Independent numerical implementation comparison on the actual final geometry. |
 | Real container input rejection | Unknown `shell` field rejected; exit code 2; calculation did not start | Container input boundary works for this probe; not the required three full-agent injection evaluations. |
 | Automated tests | 36 passed after Phase 2 | Includes authorization, paths, runner lifecycle and numeric validation. Fixtures are not real experimental results. |
+| Tests after shared-format sync | 42 Li tests and 137 Tian-branch tests passed separately | Compatibility review; not a merged real-worker agent workflow. |
 
 Original scientific run: `run-43f20d24b12c47af`. Full outputs are local under ignored `runtime/runs/`; the committed smoke-check record includes metadata, checks and output hashes. The pilot uses `InMemoryStore` for controller testing. Neither a Streamlit approval demonstration nor durable experiment recall is claimed.
 

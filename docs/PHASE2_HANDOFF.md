@@ -55,7 +55,7 @@ tools = Toolbox(search=paper_index, jobs=jobs)
 # Give tools and the same store to the existing controller.
 ```
 
-`submit_job(spec)` returns the shared `Job`; `get_job(run_id)` returns its status; `validate_result(run_id)` returns the shared `ValidationObservation`. The adapter saves jobs, checks and hashed artifacts through `ExperimentStore`. It sets `is_fake = False`. Shared formats in `src/contracts/` are unchanged.
+`submit_job(spec)` returns the shared `Job`; `get_job(run_id)` returns its status; `validate_result(run_id)` returns the shared `ValidationObservation`. The adapter saves jobs, checks and hashed artifacts through `ExperimentStore`. It sets `is_fake = False`. Tool signatures are unchanged. After H1, Tian's shared-format commit `d71c534` was synced to Li as `827ed1b`, allowing `memory` as a plan setting's provenance. It does not change execution approval. See the [issue #1 review](ISSUE1_REVIEW.md).
 
 Example spec, copied from the successful pilot with placeholder IDs for the new study:
 

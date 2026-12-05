@@ -52,6 +52,7 @@ Suggested remaining daily allocation: Dec 5 **1-2 h**; Dec 6 **5-6 h**; Dec 7 **
 - ✅ **Done — branch ready:** `feature/physics-tools`. Continue here; test combined code separately and merge into `main` at the end.
 - ✅ **Done — potential and sources:** selected, downloaded and recorded. `tersoff_c` resolves to the saved carbon parameters in `potentials/BNC.tersoff`.
 - ✅ **Done — store interface:** synced with Tian's `c511dc9`; `InMemoryStore` is the test stand-in, not durable app memory.
+- ✅ **Done — shared memory label reviewed/synced:** Tian's isolated `d71c534` is applied as `827ed1b`. Li's 42 tests and Tian's 137 tests pass in separate checkouts. The [issue #1 review](ISSUE1_REVIEW.md) records resolved items and the remaining erratum/Lee-page cleanup.
 - ✅ **Done — host environment checked:** Apple Silicon; installed LAMMPS reports 22 Jul 2025, Update 1, with Tersoff support.
 - ✅ **Done — Docker setup:** Colima profile `carbonlab` runs Docker Engine; the image and actual restricted pilot are verified on Apple Silicon. Docker Desktop can remain closed. Tian's machine still needs its own architecture/startup check.
 - ✅ **Done — numerical packages:** installed in `.venv`; `requirements-physics.txt` records the tested direct versions separately from Tian's shared dependency file.
