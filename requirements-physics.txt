@@ -1,0 +1,6 @@
+# Li's numerical development dependencies, tested with Python 3.12 on Dec 5, 2026.
+# Install alongside requirements.txt; worker image pins are finalized after its pilot.
+ase==3.30.0
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2

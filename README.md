@@ -5,9 +5,11 @@ A laptop-run research agent for graphene: it reads a small set of papers, plans 
 CSCI 599 Assignment 4 (Final Capstone). Team: **Tian** (agent side) and **Li** (simulation side).
 Working plan: `PLAN_FINAL.md` (kept outside this repository for now).
 
-> **Status:** skeleton only. Shared formats, example data and interfaces exist; the agent, tools and worker are not built yet. Anything under `src/tools/fakes.py` is example data, never results.
+> **Status on Li's branch:** shared formats and initial science modules are present. A trusted pristine-graphene development reference runs with native ASE and checks against installed LAMMPS. The restricted worker and agent-facing properties tools are still to build; Tian's agent/UI work is on `feature/agent-workflow`. Anything under `src/tools/fakes.py` is example data, never results.
 
-The selected carbon model is **Lindsay-Broido 2010 optimized Tersoff**, using the pinned carbon entry in [`potentials/BNC.tersoff`](potentials/BNC.tersoff). See [potential provenance and usage](potentials/README.md), [scientific method notes](reference-paper/carbon_method_notes.md), and [Li's step-by-step properties roadmap](docs/PROPERTIES_ROADMAP.md). The files are prepared; numerical validation and runtime integration are the next tasks.
+The selected carbon model is **Lindsay-Broido 2010 optimized Tersoff**, using the pinned carbon entry in [`potentials/BNC.tersoff`](potentials/BNC.tersoff). See [potential provenance and usage](potentials/README.md), [scientific method notes](reference-paper/carbon_method_notes.md), and [Li's step-by-step properties roadmap](docs/PROPERTIES_ROADMAP.md). The pristine reference is checked; defect/elasticity validation and runtime integration come next.
+
+The current [properties implementation plan](docs/PROPERTIES_IMPLEMENTATION_PLAN.md) gives hour estimates, file/task ownership and Dec 6/7 handoffs, with combined testing on Dec 8 and a Dec 9 finish target.
 
 ## Layout and owners
 
@@ -40,6 +42,15 @@ pytest -q
 ```
 
 Copy `.env.example` to `.env` for API keys. **This repository is public: never commit `.env` or any key.**
+
+For Li's numerical development reference (not an agent job):
+
+```bash
+pip install -r requirements-physics.txt
+python -m src.science.pristine_reference --compare-lammps
+```
+
+The comparison requires `lmp_serial` or `lmp` on PATH; omit the flag for native ASE alone. JSON, CSV, structures, a plot and LAMMPS logs are saved under ignored `runtime/physics-reference/`. The app's execution worker remains a separate implementation task.
 
 ## Branches
 
