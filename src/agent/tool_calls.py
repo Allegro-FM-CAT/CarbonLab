@@ -33,8 +33,15 @@ class ChooseCorrectionArgs(_Args):
     reason: str = Field(min_length=10, max_length=600, description="Why this correction fixes the observed failure")
 
 
+class EvidenceSufficientArgs(_Args):
+    """Declare that the cited passages are enough to plan the study; stop searching."""
+
+    reason: str = Field(min_length=10, max_length=600, description="Which passages support the plan and why")
+
+
 TOOL_ARGS: dict[str, type[_Args]] = {
     "search_evidence": SearchEvidenceArgs,
+    "evidence_sufficient": EvidenceSufficientArgs,
     "choose_correction": ChooseCorrectionArgs,
 }
 
@@ -54,6 +61,23 @@ def tool_schema(name: str) -> dict[str, Any]:
             "parameters": model.model_json_schema(),
         },
     }
+
+
+def correction_tool_schema(allowed: list[Correction]) -> dict[str, Any]:
+    """`choose_correction` schema whose enum lists only this observation's allowed corrections.
+
+    This narrows what the model is shown; `parse_tool_call` plus the caller's membership
+    check still enforce it in code.
+    """
+    schema = tool_schema("choose_correction")
+    params = schema["function"]["parameters"]
+    params["properties"]["correction"] = {
+        "type": "string",
+        "enum": [c.value for c in allowed],
+        "description": "One of the allowed corrections for the failed check",
+    }
+    params.pop("$defs", None)
+    return schema
 
 
 def parse_tool_call(call: dict[str, Any], allowed: Optional[set[str]] = None) -> tuple[str, _Args]:

@@ -3,35 +3,12 @@
 from __future__ import annotations
 
 import pytest
-from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.messages import HumanMessage
 
 from src.agent.llm import LLMSession, ProviderNotAvailable, TokenBudgetExceeded, TokenCounter, make_chat_model
 from src.agent.tool_calls import ChooseCorrectionArgs, SearchEvidenceArgs, ToolCallRejected, parse_tool_call, tool_schema
-
-
-class StubChatModel:
-    """Minimal stand-in for a LangChain chat model: returns scripted AIMessages."""
-
-    model = "stub-model"
-
-    def __init__(self, replies):
-        self.replies = list(replies)
-        self.bound_tools = None
-
-    def bind_tools(self, tools, **kwargs):
-        self.bound_tools = (tools, kwargs)
-        return self
-
-    def invoke(self, messages):
-        return self.replies.pop(0)
-
-
-def _reply(inp, out, tool_calls=None):
-    return AIMessage(
-        content="",
-        tool_calls=tool_calls or [],
-        usage_metadata={"input_tokens": inp, "output_tokens": out, "total_tokens": inp + out},
-    )
+from tests.stubs import StubChatModel
+from tests.stubs import reply as _reply
 
 
 def test_token_counter_accumulates():

@@ -1,0 +1,374 @@
+"""The CarbonLab agent loop as a LangGraph graph (owner: Tian).
+
+retrieve (iterative, LLM decides) -> plan -> request_approval -> await_approval [interrupt]
+  -> submit -> validate -> (all passed) finalize
+                        -> (a check failed) correct: LLM picks one allowed correction,
+                           code applies it as a revised PlanRevision with reason_for_change
+                           -> (costly) request_approval   (PLAN_FINAL.md C10)
+                           -> (not costly) submit          (rerun -> recheck)
+                           -> (cap / not fixable / invalid choice) finalize
+finalize saves a NotebookEntry (long-term memory) and the trace has one JSONL line per step.
+
+Guardrails enforced here in code (not in prompts):
+- jobs are submitted only for the plan the human approved (status + plan id checked);
+- a correction must be in the verifier's `allowed_corrections` and is applied by code;
+- corrections are capped at limits.MAX_CORRECTIONS, retrieval at limits.MAX_RETRIEVAL_ROUNDS;
+- an unreadable approval answer counts as a rejection (fail closed).
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Any, Optional, Protocol, TypedDict
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import interrupt
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from src.agent.corrections import SPEC_CORRECTIONS, CorrectionNotApplicable, apply_correction, is_costly
+from src.agent.decider import Rejection
+from src.agent.planner import PLANNER_VERSION, initial_plan
+from src.agent.tool_calls import ChooseCorrectionArgs, SearchEvidenceArgs
+from src.agent.trace import Tracer
+from src.contracts import limits
+from src.contracts.schemas import (
+    Evidence,
+    FailureClass,
+    Job,
+    NotebookEntry,
+    PlanRevision,
+    SimulationSpec,
+    ValidationObservation,
+)
+from src.memory.store import ExperimentStore
+
+
+class Toolbox(Protocol):
+    is_fake: bool
+
+    def search_evidence(self, query: str, study_id: Optional[str] = None, top_k: int = 5) -> list[Evidence]: ...
+    def submit_job(self, spec: SimulationSpec) -> Job: ...
+    def validate_result(self, run_id: str) -> ValidationObservation: ...
+
+
+class Decider(Protocol):
+    def assess_evidence(self, question: str, evidence: list[Evidence], rounds_left: int): ...
+    def choose_correction(self, plan: PlanRevision, obs: ValidationObservation, allowed: list): ...
+
+
+class ApprovalDecision(BaseModel):
+    """What the human (or the disclosed auto-approve policy) sends back to resume the graph."""
+
+    model_config = ConfigDict(extra="forbid")
+    approved: bool
+    reviewer: str = Field(min_length=1, max_length=100)
+    note: Optional[str] = Field(default=None, max_length=1000)
+
+
+class AgentState(TypedDict, total=False):
+    question: str
+    study_id: str
+    session_id: str
+    evidence: list[dict]
+    retrieval_round: int
+    next_query: Optional[str]
+    retrieval_done: bool
+    plan: dict
+    plan_ids: list[str]
+    costly_reason: Optional[str]
+    approved_plan_id: Optional[str]
+    run_ids: list[str]
+    current_run_ids: list[str]
+    passed_spec_ids: list[str]
+    failed_obs: Optional[dict]
+    corrections: list[str]
+    lessons: list[str]
+    outcome: Optional[str]
+    notebook_entry_id: Optional[str]
+
+
+def build_graph(
+    store: ExperimentStore,
+    tools: Toolbox,
+    decider: Decider,
+    tracer: Tracer,
+    checkpointer: Any = None,
+):
+    fake = bool(getattr(tools, "is_fake", False))
+
+    # -- retrieval -----------------------------------------------------------
+
+    def retrieve(state: AgentState) -> dict:
+        rnd = state.get("retrieval_round", 0) + 1
+        query = state.get("next_query") or state["question"]
+        found = tools.search_evidence(query, state["study_id"], top_k=5)
+        evidence = {e["evidence_id"]: e for e in state.get("evidence", [])}
+        for ev in found:
+            store.save_evidence(ev)
+            evidence[ev.evidence_id] = ev.model_dump(mode="json")
+        tracer.write("tool_call", tool="search_evidence", round=rnd, args={"query": query, "top_k": 5},
+                     result_ids=[e.evidence_id for e in found])
+
+        rounds_left = limits.MAX_RETRIEVAL_ROUNDS - rnd
+        all_ev = [Evidence.model_validate(e) for e in evidence.values()]
+        update: dict = {"retrieval_round": rnd, "evidence": list(evidence.values()), "next_query": None}
+        if rounds_left <= 0:
+            tracer.write("retrieval_decision", round=rnd, decision="cap_reached",
+                         max_rounds=limits.MAX_RETRIEVAL_ROUNDS)
+            return {**update, "retrieval_done": True}
+
+        d = decider.assess_evidence(state["question"], all_ev, rounds_left)
+        if isinstance(d, SearchEvidenceArgs):
+            tracer.write("retrieval_decision", round=rnd, decision="search_again", query=d.query)
+            return {**update, "retrieval_done": False, "next_query": d.query}
+        if isinstance(d, Rejection):
+            tracer.write("retrieval_decision", round=rnd, decision="rejected_output_proceed", error=d.error)
+        else:
+            tracer.write("retrieval_decision", round=rnd, decision="sufficient", reason=d.reason)
+        return {**update, "retrieval_done": True}
+
+    # -- planning and approval ---------------------------------------------------
+
+    def plan(state: AgentState) -> dict:
+        evidence = [Evidence.model_validate(e) for e in state.get("evidence", [])]
+        p = initial_plan(state["study_id"], state["question"], evidence)
+        store.save_plan(p)
+        tracer.write("plan", planner=PLANNER_VERSION, plan=p.model_dump(mode="json"))
+        return {"plan": p.model_dump(mode="json"), "plan_ids": [p.plan_id], "costly_reason": None}
+
+    def request_approval(state: AgentState) -> dict:
+        p = PlanRevision.model_validate(state["plan"]).model_copy(update={"status": "awaiting_approval"})
+        store.save_plan(p)
+        tracer.write("approval_requested", plan_id=p.plan_id, estimated_jobs=p.estimated_jobs,
+                     estimated_minutes=p.estimated_minutes, costly_reason=state.get("costly_reason"))
+        return {"plan": p.model_dump(mode="json")}
+
+    def await_approval(state: AgentState) -> dict:
+        # No side effects before interrupt(): this node re-runs from the top on resume.
+        raw = interrupt({
+            "kind": "costly_revision" if state.get("costly_reason") else "study_plan",
+            "plan": state["plan"],
+            "costly_reason": state.get("costly_reason"),
+        })
+        try:
+            decision = ApprovalDecision.model_validate(raw)
+        except ValidationError as e:
+            decision = ApprovalDecision(approved=False, reviewer="invalid-resume-value",
+                                        note=f"unreadable approval answer treated as rejection: {e.error_count()} errors")
+        p = PlanRevision.model_validate(state["plan"])
+        p = p.model_copy(update={"status": "approved" if decision.approved else "rejected"})
+        store.save_plan(p)
+        tracer.write("approval", plan_id=p.plan_id, **decision.model_dump())
+        if decision.approved:
+            return {"plan": p.model_dump(mode="json"), "approved_plan_id": p.plan_id}
+        return {"plan": p.model_dump(mode="json"), "approved_plan_id": None, "outcome": "rejected"}
+
+    # -- execution and checks ------------------------------------------------------
+
+    def submit(state: AgentState) -> dict:
+        p = PlanRevision.model_validate(state["plan"])
+        if p.status != "approved" or state.get("approved_plan_id") != p.plan_id:
+            raise PermissionError(f"plan {p.plan_id} is not approved; refusing to submit jobs")
+        passed = set(state.get("passed_spec_ids", []))
+        run_ids = list(state.get("run_ids", []))
+        current = []
+        for spec in p.specs:
+            if spec.spec_id in passed:
+                continue
+            job = tools.submit_job(spec)
+            if job.plan_id != p.plan_id or job.spec_id != spec.spec_id:
+                raise RuntimeError(f"job {job.run_id} does not match the submitted spec")
+            store.save_job(job)
+            tracer.write("tool_call", tool="submit_job", plan_id=p.plan_id, spec_id=spec.spec_id,
+                         run_id=job.run_id, status=job.status)
+            current.append(job.run_id)
+            run_ids.append(job.run_id)
+        return {"current_run_ids": current, "run_ids": run_ids}
+
+    def validate(state: AgentState) -> dict:
+        passed = list(state.get("passed_spec_ids", []))
+        failed_obs = None
+        for run_id in state.get("current_run_ids", []):
+            obs = tools.validate_result(run_id)
+            if obs.run_id != run_id:
+                raise RuntimeError(f"validation for {obs.run_id} returned for run {run_id}")
+            store.save_validation(obs)
+            job = store.get_job(run_id)
+            tracer.write("check", run_id=run_id, passed=obs.passed,
+                         failed_checks=[c.model_dump(mode="json") for c in obs.checks if not c.passed],
+                         allowed_corrections=[c.value for c in obs.allowed_corrections])
+            if obs.passed:
+                passed.append(job.spec_id)
+            elif failed_obs is None:
+                failed_obs = obs.model_dump(mode="json")
+        update: dict = {"passed_spec_ids": passed, "failed_obs": failed_obs}
+        if failed_obs is None:
+            update["outcome"] = "passed_after_correction" if state.get("corrections") else "passed"
+        return update
+
+    # -- self-correction -------------------------------------------------------------
+
+    def _stop(outcome: str, lesson: str, lessons: list[str], **trace_data) -> dict:
+        tracer.write("correction_stop", outcome=outcome, **trace_data)
+        return {"outcome": outcome, "lessons": lessons + [lesson]}
+
+    def correct(state: AgentState) -> dict:
+        old = PlanRevision.model_validate(state["plan"])
+        obs = ValidationObservation.model_validate(state["failed_obs"])
+        lessons = list(state.get("lessons", []))
+        done = list(state.get("corrections", []))
+        failed = [c for c in obs.checks if not c.passed]
+        names = ", ".join(c.name for c in failed)
+        detail = "; ".join(f"{c.name}: measured {c.measured} {c.unit or ''} vs tolerance {c.tolerance}" for c in failed)
+
+        if any(c.failure_class == FailureClass.model_limitation for c in failed):
+            return _stop("model_limitation", f"Run {obs.run_id}: {detail} is a model limitation; reported, not corrected.",
+                         lessons, run_id=obs.run_id)
+        if len(done) >= limits.MAX_CORRECTIONS:
+            return _stop("correction_cap", f"Run {obs.run_id}: {detail} still failing after {len(done)} corrections "
+                         f"({', '.join(done)}); stopped at the cap.", lessons,
+                         run_id=obs.run_id, max_corrections=limits.MAX_CORRECTIONS)
+        allowed = [c for c in obs.allowed_corrections if c in SPEC_CORRECTIONS]
+        if not allowed:
+            return _stop("no_allowed_correction", f"Run {obs.run_id}: {detail}; verifier allowed no applicable correction.",
+                         lessons, run_id=obs.run_id, verifier_allowed=[c.value for c in obs.allowed_corrections])
+
+        choice = decider.choose_correction(old, obs, allowed)
+        if isinstance(choice, Rejection) or not isinstance(choice, ChooseCorrectionArgs) or choice.correction not in allowed:
+            err = choice.error if isinstance(choice, Rejection) else f"chose {getattr(choice, 'correction', choice)} not in {allowed}"
+            tracer.write("correction_rejected", run_id=obs.run_id, error=err, allowed=[c.value for c in allowed])
+            return {"outcome": "no_valid_correction",
+                    "lessons": lessons + [f"Run {obs.run_id}: {detail}; the model gave no valid correction ({err})."]}
+
+        job = store.get_job(obs.run_id)
+        n = len(done) + 1
+        new_plan_id = f"{old.study_id}-plan-{n}"
+        new_specs = []
+        try:
+            for s in old.specs:
+                if s.spec_id == job.spec_id:
+                    new_specs.append(apply_correction(s, choice.correction, f"{s.spec_id}-r{n}", new_plan_id))
+                else:
+                    new_specs.append(SimulationSpec.model_validate({**s.model_dump(mode="json"), "plan_id": new_plan_id}))
+        except CorrectionNotApplicable as e:
+            tracer.write("correction_rejected", run_id=obs.run_id, correction=choice.correction.value, error=str(e))
+            return {"outcome": "no_valid_correction",
+                    "lessons": lessons + [f"Run {obs.run_id}: {choice.correction.value} not applicable ({e})."]}
+
+        reason = (f"Check(s) {names} failed on run {obs.run_id} ({detail}). "
+                  f"Chose {choice.correction.value}: {choice.reason}")
+        new = PlanRevision.model_validate({
+            **old.model_dump(mode="json"),
+            "plan_id": new_plan_id,
+            "parent_plan_id": old.plan_id,
+            "specs": [s.model_dump(mode="json") for s in new_specs],
+            "estimated_jobs": sum(1 for s in new_specs if s.spec_id not in set(state.get("passed_spec_ids", []))),
+            "reason_for_change": reason,
+            "status": "draft",
+        })
+        costly = is_costly(old, new)
+        store.save_plan(old.model_copy(update={"status": "superseded"}))
+
+        changed_old = next(s for s in old.specs if s.spec_id == job.spec_id)
+        changed_new = next(s for s in new_specs if s.spec_id == f"{job.spec_id}-r{n}")
+        diff = _settings_diff(changed_old, changed_new)
+        tracer.write("correction", run_id=obs.run_id, correction=choice.correction.value, reason=choice.reason,
+                     from_plan=old.plan_id, to_plan=new.plan_id, changed_settings=diff, costly_reason=costly)
+        lessons.append(f"Run {obs.run_id}: {detail}. Tried {choice.correction.value} ({diff}).")
+
+        update = {"plan_ids": list(state.get("plan_ids", [])) + [new.plan_id], "corrections": done + [choice.correction.value],
+                  "lessons": lessons, "failed_obs": None, "costly_reason": costly}
+        if costly:
+            store.save_plan(new)
+            tracer.write("plan", planner="correction", plan=new.model_dump(mode="json"))
+            return {**update, "plan": new.model_dump(mode="json"), "approved_plan_id": None}
+        # Within the approved cost: approved under the C10 rule, recorded as such.
+        new = new.model_copy(update={"status": "approved"})
+        store.save_plan(new)
+        tracer.write("plan", planner="correction", plan=new.model_dump(mode="json"))
+        tracer.write("approval", plan_id=new.plan_id, approved=True, reviewer="within-approved-scope",
+                     note="revision adds no jobs, atoms or strain points (C10)")
+        return {**update, "plan": new.model_dump(mode="json"), "approved_plan_id": new.plan_id}
+
+    # -- memory --------------------------------------------------------------------------
+
+    def finalize(state: AgentState) -> dict:
+        outcome = state.get("outcome") or "unknown"
+        run_ids = state.get("run_ids", [])
+        lessons = list(state.get("lessons", []))
+        if outcome == "passed_after_correction":
+            lessons.append(f"After correction(s) {', '.join(state['corrections'])}, all checks passed "
+                           f"(run {run_ids[-1]}).")
+        entry_id = None
+        if run_ids:
+            entry_id = f"{state['study_id']}-nb-{state['session_id']}"
+            prefix = "[FAKE TOOLS - example data, not results] " if fake else ""
+            entry = NotebookEntry(
+                entry_id=entry_id,
+                session_id=state["session_id"],
+                study_id=state["study_id"],
+                created_at=_now(),
+                summary=f"{prefix}{state['question']} -> outcome: {outcome}; "
+                        f"{len(run_ids)} run(s), {len(state.get('corrections', []))} correction(s).",
+                plan_ids=state.get("plan_ids", []),
+                run_ids=run_ids,
+                evidence_ids=[e["evidence_id"] for e in state.get("evidence", [])],
+                lessons=lessons,
+            )
+            store.save_notebook_entry(entry)
+            tracer.write("notebook_saved", entry_id=entry_id, outcome=outcome, lessons=lessons)
+        tracer.write("finish", outcome=outcome, runs=len(run_ids), corrections=state.get("corrections", []))
+        return {"notebook_entry_id": entry_id, "lessons": lessons}
+
+    # -- routing ---------------------------------------------------------------------------
+
+    def after_retrieve(state: AgentState) -> str:
+        return "plan" if state.get("retrieval_done") else "retrieve"
+
+    def after_approval(state: AgentState) -> str:
+        return "submit" if state.get("approved_plan_id") else "finalize"
+
+    def after_validate(state: AgentState) -> str:
+        return "correct" if state.get("failed_obs") else "finalize"
+
+    def after_correct(state: AgentState) -> str:
+        if state.get("outcome"):
+            return "finalize"
+        return "request_approval" if state.get("costly_reason") else "submit"
+
+    g = StateGraph(AgentState)
+    for name, fn in [("retrieve", retrieve), ("plan", plan), ("request_approval", request_approval),
+                     ("await_approval", await_approval), ("submit", submit), ("validate", validate),
+                     ("correct", correct), ("finalize", finalize)]:
+        g.add_node(name, fn)
+    g.add_edge(START, "retrieve")
+    g.add_conditional_edges("retrieve", after_retrieve, ["retrieve", "plan"])
+    g.add_edge("plan", "request_approval")
+    g.add_edge("request_approval", "await_approval")
+    g.add_conditional_edges("await_approval", after_approval, ["submit", "finalize"])
+    g.add_edge("submit", "validate")
+    g.add_conditional_edges("validate", after_validate, ["correct", "finalize"])
+    g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "finalize"])
+    g.add_edge("finalize", END)
+    return g.compile(checkpointer=checkpointer or InMemorySaver())
+
+
+def _settings_diff(old: SimulationSpec, new: SimulationSpec) -> dict[str, list]:
+    a, b = _flat(old.model_dump(mode="json", exclude={"spec_id", "plan_id"})), _flat(
+        new.model_dump(mode="json", exclude={"spec_id", "plan_id"}))
+    return {k: [a.get(k), b.get(k)] for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)}
+
+
+def _flat(d: dict, prefix: str = "") -> dict:
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out.update(_flat(v, f"{prefix}{k}."))
+        else:
+            out[f"{prefix}{k}"] = v
+    return out
+
+
+def _now() -> datetime:
+    return datetime.now().replace(microsecond=0)

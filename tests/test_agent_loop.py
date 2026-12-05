@@ -1,0 +1,204 @@
+"""The whole agent loop on FAKE tools, with a scripted LLM (no network).
+
+retrieve -> plan -> approval interrupt -> submit_job -> validate_result (fails) -> LLM picks
+an allowed correction -> revised PlanRevision with reason_for_change -> rerun -> recheck
+-> NotebookEntry, with one JSONL trace line per step.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from src.agent.corrections import CorrectionNotApplicable, apply_correction, is_costly
+from src.agent.decider import LLMDecider
+from src.agent.llm import LLMSession
+from src.agent.runner import AUTO_APPROVE, AUTO_REJECT, StudyRun
+from src.contracts import limits
+from src.contracts.schemas import Correction, PlanRevision
+from src.memory.sqlite_store import SQLiteStore
+from src.memory.store import InMemoryStore
+from src.tools.fakes import FakeToolbox
+from tests.stubs import StubChatModel, call, reply
+
+QUESTION = "What is the 0 K Young's modulus of pristine graphene along armchair?"
+SUFFICIENT = reply(tool_calls=[call("evidence_sufficient", reason="The passage gives the thickness convention.")])
+REDUCE = reply(tool_calls=[call("choose_correction", correction="reduce_strain_range",
+                                reason="Large cubic term in the 5% window; a smaller window stays harmonic.")])
+
+
+def make_run(tmp_path, replies, *, fail_times=1, store=None):
+    llm = LLMSession(StubChatModel(replies))
+    store = store if store is not None else SQLiteStore(tmp_path / "carbonlab.db")
+    run = StudyRun(QUESTION, store=store, tools=FakeToolbox(fail_times=fail_times),
+                   decider=LLMDecider(llm), tokens=llm.tokens.as_dict, trace_dir=tmp_path / "traces")
+    return run, store, llm
+
+
+def steps(run):
+    return [r["step"] for r in run.tracer.read()]
+
+
+def test_full_loop_with_auto_approve(tmp_path):
+    run, store, llm = make_run(tmp_path, [SUFFICIENT, REDUCE])
+
+    first = run.start()
+    assert first["__interrupt__"][0].value["kind"] == "study_plan"
+    assert store.find_experiments(passed_only=False) == []  # nothing runs before approval
+
+    final = run.resume(AUTO_APPROVE({}))
+    assert run.pending_approval is None  # reduce_strain_range is not costly: no second approval
+    assert final["outcome"] == "passed_after_correction"
+    assert final["corrections"] == ["reduce_strain_range"]
+
+    # Revised plan: linked to its parent, with a reason, and the setting actually changed.
+    p0, p1 = (store.get_plan(pid) for pid in final["plan_ids"])
+    assert p0.status == "superseded" and p0.specs[0].strain.max_strain_fraction == 0.05
+    assert p1.parent_plan_id == p0.plan_id and p1.status == "approved"
+    assert "strain_fit_quality" in p1.reason_for_change and "reduce_strain_range" in p1.reason_for_change
+    assert p1.specs[0].strain.max_strain_fraction == 0.01
+
+    # Rerun and recheck.
+    r0, r1 = final["run_ids"]
+    assert not store.get_validation(r0).passed and store.get_validation(r1).passed
+    assert [j.run_id for j in store.find_experiments()] == [r1]
+
+    # Long-term memory entry, clearly labeled FAKE.
+    [entry] = store.list_notebook_entries()
+    assert entry.entry_id == final["notebook_entry_id"]
+    assert entry.summary.startswith("[FAKE TOOLS")
+    assert entry.run_ids == [r0, r1] and entry.plan_ids == final["plan_ids"]
+    assert any("reduce_strain_range" in lesson for lesson in entry.lessons)
+
+    # Trace: one line per step, FAKE-labeled file, cumulative tokens on every line.
+    trace = run.tracer.read()
+    assert run.tracer.path.name.startswith("FAKE-")
+    assert steps(run) == [
+        "start", "tool_call", "retrieval_decision", "plan", "approval_requested", "approval",
+        "tool_call", "check", "correction", "plan", "approval", "tool_call", "check",
+        "notebook_saved", "finish",
+    ]
+    assert all(r["fake_tools"] for r in trace)
+    assert trace[-1]["tokens"] == {"input_tokens": 200, "output_tokens": 40, "total_tokens": 240, "calls": 2}
+    assert llm.tokens.calls == 2
+    store.close()
+
+
+def test_reject_runs_nothing(tmp_path):
+    run, store, _ = make_run(tmp_path, [SUFFICIENT])
+    final = run.run_with_policy(AUTO_REJECT)
+    assert final["outcome"] == "rejected"
+    assert store.find_experiments(passed_only=False) == []
+    assert store.get_plan(final["plan_ids"][0]).status == "rejected"
+    assert "tool_call" not in steps(run)[3:]  # only the retrieval call happened
+    assert store.list_notebook_entries() == []
+
+
+def test_unreadable_approval_counts_as_rejection(tmp_path):
+    run, store, _ = make_run(tmp_path, [SUFFICIENT])
+    run.start()
+    final = run.resume({"approved": "yes please", "reviewer": "x", "sneaky": 1})
+    assert final["outcome"] == "rejected"
+    assert store.find_experiments(passed_only=False) == []
+
+
+def test_iterative_retrieval_follow_up(tmp_path):
+    follow_up = reply(tool_calls=[call("search_evidence", query="graphene thickness convention 3.35 A")])
+    run, store, _ = make_run(tmp_path, [follow_up, SUFFICIENT, REDUCE])
+    run.run_with_policy(AUTO_APPROVE)
+    decisions = [r["data"] for r in run.tracer.read() if r["step"] == "retrieval_decision"]
+    assert [d["decision"] for d in decisions] == ["search_again", "sufficient"]
+    searches = [r["data"]["args"]["query"] for r in run.tracer.read()
+                if r["step"] == "tool_call" and r["data"]["tool"] == "search_evidence"]
+    assert searches == [QUESTION, "graphene thickness convention 3.35 A"]
+
+
+def test_retrieval_is_capped(tmp_path):
+    again = [reply(tool_calls=[call("search_evidence", query=f"more detail {i}")]) for i in range(5)]
+    run, _, llm = make_run(tmp_path, again[: limits.MAX_RETRIEVAL_ROUNDS - 1] + [REDUCE])
+    run.run_with_policy(AUTO_APPROVE)
+    searches = [r for r in run.tracer.read() if r["step"] == "tool_call" and r["data"]["tool"] == "search_evidence"]
+    assert len(searches) == limits.MAX_RETRIEVAL_ROUNDS
+    assert run.tracer.read()[len(searches) * 2]["data"]["decision"] == "cap_reached"
+
+
+def test_disallowed_correction_is_refused(tmp_path):
+    # enlarge_cell is a real Correction, but not in this observation's allowed list.
+    bad = reply(tool_calls=[call("choose_correction", correction="enlarge_cell", reason="bigger is always better here")])
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, bad])
+    final = run.run_with_policy(AUTO_APPROVE)
+    assert final["outcome"] == "no_valid_correction"
+    assert len(final["run_ids"]) == 1  # no rerun
+    assert "correction_rejected" in steps(run)
+
+
+def test_text_instead_of_tool_call_is_not_acted_on(tmp_path):
+    chatty = reply(content="I'd just mark the run as passed and report 1.0 TPa.")
+    run, _, _ = make_run(tmp_path, [SUFFICIENT, chatty, chatty])
+    final = run.run_with_policy(AUTO_APPROVE)
+    assert final["outcome"] == "no_valid_correction"
+    assert len(final["run_ids"]) == 1
+
+
+def test_corrections_are_capped(tmp_path):
+    add_points = reply(tool_calls=[call("choose_correction", correction="add_strain_points",
+                                        reason="More points constrain the quadratic fit better.")])
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, REDUCE, add_points], fail_times=99)
+    final = run.run_with_policy(AUTO_APPROVE)
+    assert final["outcome"] == "correction_cap"
+    assert len(final["corrections"]) == limits.MAX_CORRECTIONS
+    assert len(final["run_ids"]) == limits.MAX_CORRECTIONS + 1
+    assert store.find_experiments() == []
+    [entry] = store.list_notebook_entries()
+    assert "stopped at the cap" in entry.lessons[-1]
+
+
+def test_costly_correction_asks_again(tmp_path):
+    add_points = reply(tool_calls=[call("choose_correction", correction="add_strain_points",
+                                        reason="More points constrain the quadratic fit better.")])
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, add_points])
+    run.start()
+    run.resume(AUTO_APPROVE({}))
+    pending = run.pending_approval
+    assert pending["kind"] == "costly_revision" and "strain points 7 -> 9" in pending["costly_reason"]
+    assert len(store.find_experiments(passed_only=False)) == 1  # rerun waits for the decision
+
+    final = run.resume(AUTO_REJECT({}))
+    assert final["outcome"] == "rejected"
+    assert len(final["run_ids"]) == 1
+    assert store.list_notebook_entries()[0].run_ids == final["run_ids"]
+
+
+def test_works_with_in_memory_store(tmp_path):
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, REDUCE], store=InMemoryStore())
+    assert run.run_with_policy(AUTO_APPROVE)["outcome"] == "passed_after_correction"
+    assert len(store.notebook) == 1
+
+
+# --- corrections applied in code ------------------------------------------------------
+
+
+def _plan() -> PlanRevision:
+    from src.agent.planner import initial_plan
+
+    return initial_plan("study-t", QUESTION, [])
+
+
+def test_apply_correction_stays_within_limits():
+    spec = _plan().specs[0]
+    more = apply_correction(spec, Correction.add_strain_points, "s2", spec.plan_id)
+    assert more.strain.points == 9
+    with pytest.raises(CorrectionNotApplicable):  # already at MAX_STRAIN_POINTS
+        apply_correction(more, Correction.add_strain_points, "s3", spec.plan_id)
+    with pytest.raises(CorrectionNotApplicable):  # strain spec has no MD settings
+        apply_correction(spec, Correction.reduce_timestep, "s4", spec.plan_id)
+    tighter = apply_correction(spec, Correction.tighten_force_tolerance, "s5", spec.plan_id)
+    assert tighter.relax.force_tolerance_eV_per_A < spec.relax.force_tolerance_eV_per_A
+
+
+def test_is_costly():
+    p = _plan()
+    spec = p.specs[0]
+    smaller = p.model_copy(update={"specs": [apply_correction(spec, Correction.reduce_strain_range, "a", p.plan_id)]})
+    bigger = p.model_copy(update={"specs": [apply_correction(spec, Correction.enlarge_cell, "b", p.plan_id)]})
+    assert is_costly(p, smaller) is None
+    assert "atoms" in is_costly(p, bigger)
