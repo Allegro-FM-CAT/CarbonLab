@@ -18,6 +18,7 @@ Guardrails enforced here in code (not in prompts):
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional, Protocol, TypedDict
@@ -65,6 +66,26 @@ class Decider(Protocol):
                      memory: Optional[MemoryContext] = None): ...
 
 
+@dataclass(frozen=True)
+class AgentConfig:
+    """Loop settings. Can only LOWER the enforced limits (used for the one-pass evaluation baseline)."""
+
+    name: str = "full_agent"
+    max_retrieval_rounds: int = limits.MAX_RETRIEVAL_ROUNDS
+    max_corrections: int = limits.MAX_CORRECTIONS
+
+    def __post_init__(self) -> None:
+        if not (1 <= self.max_retrieval_rounds <= limits.MAX_RETRIEVAL_ROUNDS):
+            raise ValueError(f"max_retrieval_rounds must be 1..{limits.MAX_RETRIEVAL_ROUNDS}")
+        if not (0 <= self.max_corrections <= limits.MAX_CORRECTIONS):
+            raise ValueError(f"max_corrections must be 0..{limits.MAX_CORRECTIONS}")
+
+
+FULL_AGENT = AgentConfig()
+# PLAN_FINAL.md 8: retrieves and plans once, executes without feedback-driven revision.
+ONE_PASS_BASELINE = AgentConfig(name="one_pass_baseline", max_retrieval_rounds=1, max_corrections=0)
+
+
 class ApprovalDecision(BaseModel):
     """What the human (or the disclosed auto-approve policy) sends back to resume the graph."""
 
@@ -110,6 +131,7 @@ def build_graph(
     decider: Decider,
     tracer: Tracer,
     checkpointer: Any = None,
+    config: AgentConfig = FULL_AGENT,
 ):
     fake = bool(getattr(tools, "is_fake", False))
 
@@ -132,14 +154,14 @@ def build_graph(
                      result=[{"evidence_id": e.evidence_id, "source_id": e.source_id, "page": e.page} for e in found],
                      instruction_like_passages=flagged)
 
-        rounds_left = limits.MAX_RETRIEVAL_ROUNDS - rnd
+        rounds_left = config.max_retrieval_rounds - rnd
         all_ev = [Evidence.model_validate(e) for e in evidence.values()]
         queries = list(state.get("queries", [])) + [query]
         update: dict = {"retrieval_round": rnd, "evidence": list(evidence.values()), "next_query": None,
                         "queries": queries, "flagged": {**state.get("flagged", {}), **flagged}}
         if rounds_left <= 0:
             tracer.write("retrieval_decision", round=rnd, decision="cap_reached",
-                         max_rounds=limits.MAX_RETRIEVAL_ROUNDS)
+                         max_rounds=config.max_retrieval_rounds)
             return {**update, "retrieval_done": True}
 
         try:
@@ -265,7 +287,7 @@ def build_graph(
                 raise RuntimeError(f"validation for {obs.run_id} returned for run {run_id}")
             store.save_validation(obs)
             job = store.get_job(run_id)
-            tracer.write("check", run_id=run_id, passed=obs.passed,
+            tracer.write("check", run_id=run_id, passed=obs.passed, values=dict(obs.values), units=dict(obs.units),
                          failed_checks=[c.model_dump(mode="json") for c in obs.checks if not c.passed],
                          allowed_corrections=[c.value for c in obs.allowed_corrections])
             if obs.passed:
@@ -295,10 +317,10 @@ def build_graph(
         if any(c.failure_class == FailureClass.model_limitation for c in failed):
             return _stop("model_limitation", f"Run {obs.run_id}: {detail} is a model limitation; reported, not corrected.",
                          lessons, run_id=obs.run_id)
-        if len(done) >= limits.MAX_CORRECTIONS:
+        if len(done) >= config.max_corrections:
             return _stop("correction_cap", f"Run {obs.run_id}: {detail} still failing after {len(done)} corrections "
                          f"({', '.join(done)}); stopped at the cap.", lessons,
-                         run_id=obs.run_id, max_corrections=limits.MAX_CORRECTIONS)
+                         run_id=obs.run_id, max_corrections=config.max_corrections)
         allowed = [c for c in obs.allowed_corrections if c in SPEC_CORRECTIONS]
         if not allowed:
             return _stop("no_allowed_correction", f"Run {obs.run_id}: {detail}; verifier allowed no applicable correction.",

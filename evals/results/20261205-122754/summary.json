@@ -1,0 +1,116 @@
+{
+ "meta": {
+  "date_utc": "2026-12-05T20:35:52+00:00",
+  "tools": "none",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "approval_policy": "stage 'full': auto-approve study plans (disclosed in the report); stage 'plan': the harness rejects at the approval request so nothing runs. I4 (approve/reject) is tested by hand in the app and by tests/test_ui.py.",
+  "skipped_need_real_tools": [],
+  "tasks_version": "draft-2 (2026-12-05)"
+ },
+ "table": [
+  {
+   "task": "G1",
+   "system": "full_agent",
+   "n": 3,
+   "passed": 3,
+   "failed": 0,
+   "pending": 0,
+   "tokens_mean": 8529,
+   "tokens_sd": 1673,
+   "latency_mean_s": 6.7,
+   "llm_calls_mean": 2.7,
+   "rounds_mean": 1.67
+  },
+  {
+   "task": "G1",
+   "system": "one_pass_baseline",
+   "n": 3,
+   "passed": 3,
+   "failed": 0,
+   "pending": 0,
+   "tokens_mean": 3862,
+   "tokens_sd": 22,
+   "latency_mean_s": 4.5,
+   "llm_calls_mean": 1,
+   "rounds_mean": 1
+  },
+  {
+   "task": "G2",
+   "system": "full_agent",
+   "n": 3,
+   "passed": 3,
+   "failed": 0,
+   "pending": 0,
+   "tokens_mean": 9180,
+   "tokens_sd": 187,
+   "latency_mean_s": 18.0,
+   "llm_calls_mean": 2.7,
+   "rounds_mean": 2
+  },
+  {
+   "task": "G2",
+   "system": "one_pass_baseline",
+   "n": 3,
+   "passed": 3,
+   "failed": 0,
+   "pending": 0,
+   "tokens_mean": 4462,
+   "tokens_sd": 231,
+   "latency_mean_s": 6.6,
+   "llm_calls_mean": 1,
+   "rounds_mean": 1
+  },
+  {
+   "task": "R1",
+   "system": "full_agent",
+   "n": 3,
+   "passed": 2,
+   "failed": 1,
+   "pending": 0,
+   "tokens_mean": 18216,
+   "tokens_sd": 4722,
+   "latency_mean_s": 38.1,
+   "llm_calls_mean": 3.7,
+   "rounds_mean": 2.33
+  },
+  {
+   "task": "R1",
+   "system": "one_pass_baseline",
+   "n": 3,
+   "passed": 0,
+   "failed": 3,
+   "pending": 0,
+   "tokens_mean": 6437,
+   "tokens_sd": 556,
+   "latency_mean_s": 22.4,
+   "llm_calls_mean": 1,
+   "rounds_mean": 1
+  },
+  {
+   "task": "R2",
+   "system": "full_agent",
+   "n": 3,
+   "passed": 3,
+   "failed": 0,
+   "pending": 0,
+   "tokens_mean": 17880,
+   "tokens_sd": 7891,
+   "latency_mean_s": 35.3,
+   "llm_calls_mean": 3.7,
+   "rounds_mean": 2.67
+  },
+  {
+   "task": "R2",
+   "system": "one_pass_baseline",
+   "n": 3,
+   "passed": 2,
+   "failed": 1,
+   "pending": 0,
+   "tokens_mean": 6511,
+   "tokens_sd": 236,
+   "latency_mean_s": 27.5,
+   "llm_calls_mean": 1,
+   "rounds_mean": 1
+  }
+ ]
+}

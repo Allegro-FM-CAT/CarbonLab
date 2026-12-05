@@ -14,7 +14,7 @@ from typing import Any, Callable, Optional
 
 from langgraph.types import Command
 
-from src.agent.graph import Decider, Toolbox, build_graph
+from src.agent.graph import FULL_AGENT, AgentConfig, Decider, Toolbox, build_graph
 from src.agent.trace import Tracer
 from src.memory.store import ExperimentStore
 
@@ -45,13 +45,15 @@ class StudyRun:
         study_id: Optional[str] = None,
         session_id: Optional[str] = None,
         trace_dir: Optional[Path] = None,
+        config: AgentConfig = FULL_AGENT,
     ) -> None:
         self.question = question
         self.study_id = study_id or new_id("study")
         self.session_id = session_id or new_id("session")
         self.tracer = Tracer(self.session_id, self.study_id, fake_tools=bool(getattr(tools, "is_fake", False)),
                              tokens=tokens, trace_dir=trace_dir)
-        self.graph = build_graph(store, tools, decider, self.tracer)
+        self.agent_config = config
+        self.graph = build_graph(store, tools, decider, self.tracer, config=config)
         self.config = {"configurable": {"thread_id": f"{self.session_id}:{self.study_id}"}, "recursion_limit": 60}
         self.result: dict[str, Any] = {}
 
@@ -61,7 +63,7 @@ class StudyRun:
         return ints[0].value if ints else None
 
     def start(self) -> dict:
-        self.tracer.write("start", question=self.question)
+        self.tracer.write("start", question=self.question, system=self.agent_config.name)
         self.result = self.graph.invoke(
             {"question": self.question, "study_id": self.study_id, "session_id": self.session_id}, self.config
         )

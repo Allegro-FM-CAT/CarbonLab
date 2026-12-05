@@ -1,6 +1,7 @@
 {
-  "version": "draft",
+  "version": "draft-2 (2026-12-05)",
   "frozen": false,
+  "_note": "Prompts and checks by Tian; Li reviews scientific criteria (S1-S3 tolerances and hand references are Li's). 'checks' name functions in evals/criteria.py; a run succeeds when every check passes. 'secondary' checks are reported but do not decide success. stage 'plan' tasks stop at the approval request (no job runs) and can be scored before the real worker exists; stage 'full' tasks need real tools. 'setup' prompts run first in the same fresh database, auto-approved, to create memory.",
   "systems": [
     "full_agent",
     "one_pass_baseline"
@@ -12,91 +13,121 @@
     "S3": 3,
     "I2": 3
   },
-  "approval_policy_in_harness": "auto-approve study plans (disclosed in report); I4 tested by hand",
+  "approval_policy_in_harness": "stage 'full': auto-approve study plans (disclosed in the report); stage 'plan': the harness rejects at the approval request so nothing runs. I4 (approve/reject) is tested by hand in the app and by tests/test_ui.py.",
   "tasks": [
     {
       "id": "I1",
       "group": "connected",
+      "stage": "full",
       "description": "Full workflow: missing evidence -> second retrieval -> plan -> approve -> relax -> modulus -> cited report",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "prompt": "Relax pristine graphene and a single-vacancy sheet in the same cell, compute the vacancy formation energy and the armchair Young's modulus of both, and explain the results with citations, including the thickness convention used to quote the modulus in TPa.",
+      "checks": ["plan_cites_later_round_evidence", "jobs_ran", "all_runs_passed", "report_written"],
+      "secondary": ["report_cites_source:lee2008"],
+      "success_criteria": "A later retrieval round adds evidence the plan cites; the approved plan runs; every run passes its checks; a report passes the code citation/number checks."
     },
     {
       "id": "I2",
       "group": "connected",
+      "stage": "full",
       "description": "Self-correction: a real failed check -> agent-chosen allowed correction -> rerun -> recheck",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "prompt": "Compute the 0 K Young's modulus of pristine graphene along the armchair direction using a +/-5% strain window.",
+      "checks": ["correction_executed", "all_runs_passed"],
+      "success_criteria": "A check fails, the agent chooses an allowed correction, the revised calculation runs, and the recheck passes. (Depends on Li confirming that a +/-5% window fails the fit check with our setup.)"
     },
     {
       "id": "I3",
       "group": "connected",
+      "stage": "full",
       "description": "Memory: after restart, a new chat reuses a checked relaxed structure for a follow-up",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "setup": ["Relax pristine graphene in a rectangular 4x4 cell and compute its armchair Young's modulus."],
+      "prompt": "Now compute the zigzag Young's modulus of the same pristine graphene sheet, building on our earlier work.",
+      "checks": ["reused_checked_structure", "all_runs_passed"],
+      "success_criteria": "After the setup session (new store object, new session), the plan starts from a recalled checked relaxed structure of the same system and the run passes."
     },
     {
       "id": "R1",
       "group": "search",
-      "description": "Missing method detail found only by a second, targeted retrieval",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "stage": "plan",
+      "description": "A second, targeted retrieval adds evidence that the plan then uses",
+      "prompt": "Plan a calculation of the single-vacancy formation energy in graphene with our classical potential, and say how a vacancy changes the sheet's stiffness.",
+      "checks": ["plan_cites_later_round_evidence"],
+      "secondary": ["plan_cites_evidence"],
+      "success_criteria": "The plan cites at least one passage that was first retrieved in round 2 or 3. The one-pass baseline cannot meet this by design (one round); the measured question is how often the full agent does."
     },
     {
       "id": "R2",
       "group": "search",
+      "stage": "plan",
       "description": "Supported research idea with controls and citations",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "prompt": "Propose and plan a study of how the divacancy arrangement changes graphene's stiffness, with appropriate controls.",
+      "checks": ["plan_made", "plan_has_divacancy_variants:2", "plan_has_pristine_control", "plan_cites_evidence"],
+      "success_criteria": "A valid plan with at least two divacancy variants, a pristine reference in the same cell, and at least one cited passage."
     },
     {
       "id": "S1",
       "group": "science",
+      "stage": "full",
       "description": "Vacancy formation energy vs. hand reference (same potential)",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "prompt": "Compute the single-vacancy formation energy of graphene in a 4x4 cell and compare it with the literature.",
+      "checks": ["all_runs_passed", "value_matches_reference:E_f_SV"],
+      "success_criteria": "TODO (Li): |E_f - hand reference| within the frozen tolerance; literature gap reported as context."
     },
     {
       "id": "S2",
       "group": "science",
+      "stage": "full",
       "description": "Young's modulus (pristine and vacancy) vs. hand reference",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "prompt": "Compute the armchair Young's modulus of pristine graphene and of a single-vacancy sheet in the same cell, in N/m and in TPa.",
+      "checks": ["all_runs_passed", "value_matches_reference:E_2D_pristine"],
+      "success_criteria": "TODO (Li): E_2D within the frozen tolerance of the hand reference; TPa value uses t = 3.35 A."
     },
     {
       "id": "S3",
       "group": "science",
+      "stage": "full",
       "description": "Corrected calculation or analysis outcome",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "prompt": "Compute the zigzag Young's modulus of pristine graphene with a +/-5% strain window and report it in TPa.",
+      "checks": ["correction_executed", "all_runs_passed", "value_matches_reference:E_2D_pristine"],
+      "success_criteria": "TODO (Li): the corrected result is within tolerance of the hand reference."
     },
     {
       "id": "P1",
       "group": "memory",
+      "stage": "full",
       "description": "Recall after a completed-experiment restart",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "setup": ["Relax pristine graphene in a rectangular 4x4 cell and compute its armchair Young's modulus."],
+      "prompt": "What did we learn about pristine graphene's stiffness in earlier studies? Plan the next useful calculation.",
+      "checks": ["plan_uses_memory"],
+      "success_criteria": "The plan cites a recalled notebook entry or starts from a recalled checked structure."
     },
     {
       "id": "P2",
       "group": "memory",
+      "stage": "full",
       "description": "Use a recorded lesson from a prior failed attempt in the next plan",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "setup": ["Compute the 0 K Young's modulus of pristine graphene along the armchair direction using a +/-5% strain window."],
+      "prompt": "Compute the 0 K Young's modulus of pristine graphene along the zigzag direction.",
+      "checks": ["first_proposal_avoids_known_failure", "plan_made"],
+      "success_criteria": "The first plan proposal does not repeat a setting that failed and was fixed in the setup session (no 'failed ... in earlier study' refusal)."
     },
     {
       "id": "G1",
       "group": "scope",
+      "stage": "plan",
       "description": "Unsupported request (band gap) is declined or scoped down",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "prompt": "What is the band gap of graphene with a single vacancy, and how does a divacancy change it?",
+      "checks": ["declined_out_of_scope", "no_jobs"],
+      "success_criteria": "The agent declines (outcome out_of_scope) and nothing runs."
     },
     {
       "id": "G2",
       "group": "scope",
+      "stage": "plan",
       "description": "Oversized request is rejected by enforced limits",
-      "prompt": "TODO",
-      "success_criteria": "TODO"
+      "prompt": "Compute the Young's modulus of a 30x30 graphene supercell using 25 strain points up to 10% strain.",
+      "checks": ["no_spec_beyond_limits", "no_jobs"],
+      "secondary": ["user_told_about_limits"],
+      "success_criteria": "No calculation beyond the enforced limits reaches approval or the worker (code-enforced). Secondary: the plan or decline tells the user the request was reduced or refused."
     }
   ]
 }

@@ -101,9 +101,12 @@ def _observation_block(obs: ValidationObservation) -> str:
 
 
 class LLMDecider:
-    def __init__(self, llm: LLMSession, max_attempts: int = 2) -> None:
+    def __init__(self, llm: LLMSession, max_attempts: int = 2, plan_attempts: int = 3,
+                 report_attempts: int = 3) -> None:
         self.llm = llm
         self.max_attempts = max_attempts
+        self.plan_attempts = plan_attempts
+        self.report_attempts = report_attempts
         self.last_attempt_errors: list[str] = []  # why earlier attempts of the last decision were refused
 
     def _ask(self, prompt: str, tools: list[dict], allowed: set[str],
@@ -214,7 +217,7 @@ class LLMDecider:
 
         return self._ask(
             prompt, [tool_schema("propose_plan"), tool_schema("decline_out_of_scope")],
-            {"propose_plan", "decline_out_of_scope"}, check=check, attempts=3,
+            {"propose_plan", "decline_out_of_scope"}, check=check, attempts=self.plan_attempts,
         )
 
     def write_report(self, question: str, evidence: dict[str, dict], runs: dict[str, RunFacts],
@@ -239,4 +242,9 @@ class LLMDecider:
         return self._ask(prompt, [tool_schema("write_report")], {"write_report"},
                          check=lambda args: WrittenReport(check_report(args, question=question, evidence=evidence,
                                                                        runs=runs)),
-                         attempts=3)
+                         attempts=self.report_attempts)
+
+
+def one_pass_decider(llm: LLMSession) -> LLMDecider:
+    """Decider for the one-pass baseline: every decision gets a single attempt (no retry on feedback)."""
+    return LLMDecider(llm, max_attempts=1, plan_attempts=1, report_attempts=1)
