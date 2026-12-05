@@ -30,4 +30,6 @@
 
 The review environment also emitted optional `fontTools` warnings during PDF extraction. Source/page spot-checks remain useful before evaluation; no font-related failure is claimed from those warnings alone.
 
-Li can continue Phase 3 while Tian finishes the paper cleanup and connects the H1 tools. The GitHub issue was read during this review; no new comment or closure was posted.
+Li can continue Phase 3 while Tian finishes the paper cleanup and connects the H1 tools.
+
+**Follow-up posted at Li's request:** issue #1's checklist now separates six completed items from five open paper/worker tasks. A [handoff comment tagging @tians302](https://github.com/Allegro-FM-CAT/CarbonLab/issues/1#issuecomment-7446078941) links the H1 instructions, records the shared-format sync and test results, and asks for update commits, checks and any interface mismatches. The issue remains open; no remaining task is marked complete in advance.
