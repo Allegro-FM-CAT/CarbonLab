@@ -34,8 +34,11 @@ class Source(BaseModel):
     model_config = ConfigDict(extra="forbid")
     source_id: str = Field(pattern=r"^[a-z0-9_\-]+$")
     citation: str
-    role: Literal["related_work", "reference_values", "method", "potential", "documentation"]
+    role: Literal["related_work", "reference_values", "method", "potential", "background", "documentation"]
     file: str
+    # Other ids for the same paper, e.g. Li's source pack (reference-paper/carbon_sources.json). Our ids are kept
+    # because saved citations (evidence ids are derived from them) must keep resolving.
+    aliases: list[str] = Field(default_factory=list)
 
     @property
     def path(self) -> Path:
@@ -57,7 +60,20 @@ def default_corpus_path() -> Path:
 
 def load_sources(path: Path = SOURCES_FILE) -> list[Source]:
     data = json.loads(Path(path).read_text())
-    return [Source.model_validate(s) for s in data["sources"]]
+    sources = [Source.model_validate(s) for s in data["sources"]]
+    names = [n for s in sources for n in (s.source_id, *s.aliases)]
+    dup = {n for n in names if names.count(n) > 1}
+    if dup:
+        raise ValueError(f"source ids/aliases used twice: {sorted(dup)}")
+    return sources
+
+
+def resolve_source_id(any_id: str, sources: Optional[list[Source]] = None) -> Optional[str]:
+    """Our source_id for an id or alias (e.g. Li's "lee2008_graphene" -> "lee2008"); None if unknown."""
+    for s in sources if sources is not None else load_sources():
+        if any_id == s.source_id or any_id in s.aliases:
+            return s.source_id
+    return None
 
 
 # Symbol-font glyphs that pypdf cannot map emits as "/Hnnnnn" (seen in the ACS Nano PDF).

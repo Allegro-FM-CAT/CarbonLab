@@ -326,3 +326,21 @@ I2 and I3 passed; P2 failed (first proposal repeated the known failed window and
 **Verified by me**
 - [ ] Read `evals/results/20261205-122754/summary.md` and one trace per task.
 - [ ] Li reviews the S1–S3 criteria and adds `evals/references.json`.
+
+## 2026-12-05 — Issue #1 from Li (memory label, registry alignment, Lindsay–Broido)
+
+**Done by AI** (Tian approved the contract change and the arXiv download)
+- `d71c534`: shared format: `"memory"` added to `PlanRevision.settings_provenance` (own commit for Li).
+  Tests: old plans load, memory accepted and round-trips, unknown labels rejected.
+- `28fd2c1`: planner may label a setting `memory` only with a `memory_ref` naming a recalled notebook entry or
+  run (checked in code); trace keeps setting → reference; approval screen lists them.
+- Registry: kept our source ids (saved evidence ids derive from them; all 255 existing passage ids unchanged
+  after the rebuild), added `aliases` for Li's ids (`lee2008_graphene`, `banhart2011_defects`,
+  `tersoff1988_carbon`), `resolve_source_id()`, and renamed the local PDFs to Li's file names (byte-identical
+  to Li's: same SHA-256). Tersoff 1988 is now role `background`.
+- Downloaded arXiv:1003.2236v1 as `lindsay2010_tersoff.pdf` (273 KB; SHA-256 matches Li's catalog);
+  indexed 56 passages; top hit page checked against the PDF text. `lindsay2010_erratum` registered, waiting
+  for Tian's copy (APS access). Prompts name Lindsay–Broido as the selected potential.
+- Fixed my own error: the Lindsay title I first wrote from memory omitted "carbon nanotubes and".
+- Noted, not done: Li's corpus script trims the neighbouring article on Lee's PDF pages 1 and 4; our ingester
+  does not, which may explain the earlier "118–121 GPa modulus" misreading.

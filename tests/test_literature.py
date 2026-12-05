@@ -142,3 +142,12 @@ def test_graph_uses_real_search_and_records_flags(tmp_path):
     # The LLM saw paper text only inside the <evidence> data block.
     prompt = stub.prompts[0][1].content
     assert "<evidence>" in prompt and "3.35 Angstrom" in prompt.split("<evidence>", 1)[1]
+
+
+def test_registry_maps_li_source_ids():
+    from src.literature.corpus import resolve_source_id
+
+    for li_id, ours in [("lee2008_graphene", "lee2008"), ("banhart2011_defects", "banhart2011"),
+                        ("tersoff1988_carbon", "tersoff1988"), ("lindsay2010_tersoff", "lindsay2010_tersoff")]:
+        assert resolve_source_id(li_id) == ours
+    assert resolve_source_id("lee2008") == "lee2008" and resolve_source_id("unknown2020") is None
