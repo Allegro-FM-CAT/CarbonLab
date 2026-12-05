@@ -106,5 +106,23 @@
     "passage": "Therefore, the experimentally determined values of the second-order and third-order elastic stiffnesses for monolayer graphene are E2D = 340 ± 50 N m−1",
     "supports_claim": "The paper reports a final experimental second-order 2D stiffness of 340 plus or minus 50 N/m.",
     "file_sha256": "4e96c014a2c85997997b1adae48bfeadbfc08d36d9d363dc0ae0490d8bbc8a7c"
+  },
+  {
+    "evidence_id": "ev_lindsay2010_fit",
+    "source_id": "lindsay2010_tersoff",
+    "page": 8,
+    "section": "Parameter optimization",
+    "passage": "We attached the most significance to the phonon frequencies and zone-center acoustic velocities",
+    "supports_claim": "The fitting emphasized phonon frequencies and zone-center acoustic velocities.",
+    "file_sha256": "0a6548e8db8ba1ec0f9f7f91171909663ac5f9299bb7bad4ff01bbb8b9e7dc1e"
+  },
+  {
+    "evidence_id": "ev_lindsay2010_unchanged_parameters",
+    "source_id": "lindsay2010_tersoff",
+    "page": 10,
+    "section": "Table 3 caption",
+    "passage": "All parameters not listed are unaltered from the original sets.",
+    "supports_claim": "Parameters not listed among the optimized values remain from the original parameter sets.",
+    "file_sha256": "0a6548e8db8ba1ec0f9f7f91171909663ac5f9299bb7bad4ff01bbb8b9e7dc1e"
   }
 ]

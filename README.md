@@ -7,6 +7,8 @@ Working plan: `PLAN_FINAL.md` (kept outside this repository for now).
 
 > **Status:** skeleton only. Shared formats, example data and interfaces exist; the agent, tools and worker are not built yet. Anything under `src/tools/fakes.py` is example data, never results.
 
+The selected carbon model is **Lindsay-Broido 2010 optimized Tersoff**, using the pinned carbon entry in [`potentials/BNC.tersoff`](potentials/BNC.tersoff). See [potential provenance and usage](potentials/README.md), [scientific method notes](reference-paper/carbon_method_notes.md), and [Li's step-by-step properties roadmap](docs/PROPERTIES_ROADMAP.md). The files are prepared; numerical validation and runtime integration are the next tasks.
+
 ## Layout and owners
 
 | Folder | What lives there | Owner |

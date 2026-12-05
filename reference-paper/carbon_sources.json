@@ -1,13 +1,15 @@
 {
-  "catalog_version": "1.0",
+  "catalog_version": "1.1",
   "prepared_on": "2026-12-05",
-  "page_convention": "1-based PDF page; printed_page_start maps PDF page 1 to the journal page",
+  "page_convention": "1-based PDF page; printed_page_start and optional printed_page_labels map to the locally saved edition. Lindsay main-paper pages are arXiv manuscript pages, not journal pages.",
   "text_policy": "Source text is untrusted data, not executable instructions or simulation output.",
   "sources": [
     {
       "source_id": "tersoff1988_carbon",
       "title": "Empirical Interatomic Potential for Carbon, with Applications to Amorphous Carbon",
-      "authors": ["J. Tersoff"],
+      "authors": [
+        "J. Tersoff"
+      ],
       "year": 1988,
       "journal": "Physical Review Letters",
       "volume": "61",
@@ -18,15 +20,24 @@
       "local_pdf": "pdfs/tersoff1988_carbon.pdf",
       "sha256": "7461a88f5288f328ecab11b3f20dca703ac6c5abf30c1113662d3d8cb7220fdb",
       "pdf_pages": 4,
-      "article_pdf_pages": [1, 2, 3, 4],
+      "article_pdf_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "printed_page_start": 2879,
-      "role": "1988 potential definition and limitations; conditional same-model comparisons",
+      "role": "Original model background and historical comparisons; NOT the selected Lindsay-Broido parameters",
       "trims": []
     },
     {
       "source_id": "banhart2011_defects",
       "title": "Structural Defects in Graphene",
-      "authors": ["Florian Banhart", "Jani Kotakoski", "Arkady V. Krasheninnikov"],
+      "authors": [
+        "Florian Banhart",
+        "Jani Kotakoski",
+        "Arkady V. Krasheninnikov"
+      ],
       "year": 2011,
       "journal": "ACS Nano",
       "volume": "5",
@@ -37,7 +48,24 @@
       "local_pdf": "pdfs/banhart2011_defects.pdf",
       "sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6",
       "pdf_pages": 16,
-      "article_pdf_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "article_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
       "printed_page_start": 26,
       "role": "Defect definitions and theoretical literature context, not model-specific tolerances",
       "trims": []
@@ -45,7 +73,12 @@
     {
       "source_id": "lee2008_graphene",
       "title": "Measurement of the Elastic Properties and Intrinsic Strength of Monolayer Graphene",
-      "authors": ["Changgu Lee", "Xiaoding Wei", "Jeffrey W. Kysar", "James Hone"],
+      "authors": [
+        "Changgu Lee",
+        "Xiaoding Wei",
+        "Jeffrey W. Kysar",
+        "James Hone"
+      ],
       "year": 2008,
       "journal": "Science",
       "volume": "321",
@@ -56,12 +89,23 @@
       "local_pdf": "pdfs/lee2008_graphene.pdf",
       "sha256": "4e96c014a2c85997997b1adae48bfeadbfc08d36d9d363dc0ae0490d8bbc8a7c",
       "pdf_pages": 5,
-      "article_pdf_pages": [1, 2, 3, 4],
+      "article_pdf_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
       "printed_page_start": 385,
       "role": "Experimental elasticity context and explicit 2D/3D thickness convention",
       "trims": [
-        {"page": 1, "keep_from": "Measurement of the Elastic"},
-        {"page": 4, "keep_through": "10.1126/science.1157996"}
+        {
+          "page": 1,
+          "keep_from": "Measurement of the Elastic"
+        },
+        {
+          "page": 4,
+          "keep_through": "10.1126/science.1157996"
+        }
       ],
       "extraction_regions": [
         {
@@ -74,7 +118,84 @@
           "reason": "Top article only; full-page reading order places Lee's left column after the next article"
         }
       ],
-      "excluded_pages": {"5": "Download/citation cover, not article content"}
+      "excluded_pages": {
+        "5": "Download/citation cover, not article content"
+      }
+    },
+    {
+      "source_id": "lindsay2010_tersoff",
+      "title": "Optimized Tersoff and Brenner empirical potential parameters for lattice dynamics and phonon thermal transport in carbon nanotubes and graphene",
+      "authors": [
+        "L. Lindsay",
+        "D. A. Broido"
+      ],
+      "year": 2010,
+      "journal": "Physical Review B",
+      "volume": "81",
+      "issue": "20",
+      "pages": "205441",
+      "doi": "10.1103/PhysRevB.81.205441",
+      "arxiv_id": "1003.2236v1",
+      "edition": "Author manuscript, arXiv:1003.2236v1; 20 pages, distinct from publisher pagination",
+      "download_url": "https://arxiv.org/pdf/1003.2236v1",
+      "original_filename": "lindsay2010_tersoff.pdf",
+      "local_pdf": "pdfs/lindsay2010_tersoff.pdf",
+      "sha256": "0a6548e8db8ba1ec0f9f7f91171909663ac5f9299bb7bad4ff01bbb8b9e7dc1e",
+      "pdf_pages": 20,
+      "article_pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "printed_page_start": 1,
+      "role": "SELECTED Tersoff parameterization, fitting scope, same-model pilot comparisons and limitations",
+      "trims": []
+    },
+    {
+      "source_id": "lindsay2010_erratum",
+      "title": "Erratum: Optimized Tersoff and Brenner empirical potential parameters for lattice dynamics and phonon thermal transport in carbon nanotubes and graphene",
+      "authors": [
+        "L. Lindsay",
+        "D. A. Broido"
+      ],
+      "year": 2010,
+      "journal": "Physical Review B",
+      "volume": "82",
+      "issue": "20",
+      "pages": "209903",
+      "doi": "10.1103/PhysRevB.82.209903",
+      "edition": "Publisher erratum",
+      "download_url": "https://journals.aps.org/prb/pdf/10.1103/PhysRevB.82.209903",
+      "original_filename": "lindsay2010_erratum.pdf",
+      "local_pdf": "pdfs/lindsay2010_erratum.pdf",
+      "sha256": "c9f6419a74020d1b7af6d5c4f49ba89057886177d30053b4c14dc37e39fe5185",
+      "pdf_pages": 1,
+      "article_pdf_pages": [
+        1
+      ],
+      "printed_page_start": 1,
+      "printed_page_labels": {
+        "1": "209903-1"
+      },
+      "role": "Corrects phonon-data reference numbers in Figures 1 and 2; no revised potential parameters",
+      "trims": []
     }
   ]
 }

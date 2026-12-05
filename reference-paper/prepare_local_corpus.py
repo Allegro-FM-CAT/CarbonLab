@@ -60,7 +60,9 @@ def prepare() -> None:
             pages.append({
                 "source_id": source["source_id"],
                 "page": page,
-                "printed_page": source["printed_page_start"] + page - 1,
+                "printed_page": source.get("printed_page_labels", {}).get(
+                    str(page), source["printed_page_start"] + page - 1
+                ),
                 "file_sha256": digest,
                 "text": text,
             })

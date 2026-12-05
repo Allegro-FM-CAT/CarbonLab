@@ -1,10 +1,35 @@
 # Carbon paper method notes - Li
 
-Prepared December 5, 2026 from the three supplied PDFs. These notes support the frozen team plan; they do not change its scope or choose final simulation settings. All numerical values below are literature values, not CarbonLab results. Page references give PDF page first, then the printed journal page.
+Updated December 5, 2026. Li and Tian's project will use **Lindsay-Broido 2010 optimized Tersoff** for all core carbon calculations. This records the selected potential within the frozen team's scope; relaxation/strain tolerances and software versions will be tested during the pilot. All numerical values below are literature values, not CarbonLab results. Page references use the locally saved PDF edition.
+
+## Selected potential
+
+| Item | Decision |
+|---|---|
+| Shared API alias | `tersoff_c` (unchanged) |
+| Parameter source | `lindsay2010_tersoff`, PRB 81, 205441 (2010) |
+| Local source edition | arXiv:1003.2236v1, 20 manuscript pages; the publisher PDF required access |
+| Potential file | [`../potentials/BNC.tersoff`](../potentials/BNC.tersoff), unchanged from the pinned LAMMPS source |
+| Elements used | Carbon only; select `C` in LAMMPS. The B/N entries do not expand our project scope |
+| Execution | LAMMPS in the restricted worker; ASE builds structures and analyzes outputs. Native ASE Tersoff remains the fallback, using the same parameters |
+| Units | LAMMPS `metal`: energy eV, length Å, time ps |
+| Provenance | Exact upstream revision and SHA-256 in [`../potentials/provenance.json`](../potentials/provenance.json) |
+
+The alias and source files are now recorded; the application still needs the worker/tool implementation that loads this file and records its identity in each run. See [the properties roadmap](../docs/PROPERTIES_ROADMAP.md).
 
 ## What each source supports
 
-### `tersoff1988_carbon` - potential definition and limitations
+### `lindsay2010_tersoff` - the parameters we selected
+
+- **Manuscript PDF p. 8:** the fit gives greatest weight to graphene phonon frequencies and zone-center acoustic velocities. Cohesive energies and lattice constants have lower weight. This is a useful reason to select it for our graphene-focused small-strain work; it is not evidence of a fit to vacancy energies or Lee's measured Young's modulus.
+- **Manuscript PDF p. 10, Table 3:** optimized Tersoff has **h = -0.930** and **B = 430.0 eV**; the other parameters remain from the original set. These match the `C C C` entry of our saved potential file. The paper also describes an optimized Brenner model; we are using its Tersoff model.
+- **Manuscript PDF p. 14, Table 4:** the optimized-Tersoff column gives an in-plane graphite lattice constant **a = 2.492 Å** and cohesive energy **-7.978 eV/atom**, using the paper's negative-energy convention. These are useful approximate same-model pilot comparisons, not final tolerances or measured CarbonLab results.
+- **Manuscript PDF p. 15:** the improved lattice-dynamics fit comes with a worse graphite cohesive-energy fit. The parameterization is a tradeoff, not a general accuracy guarantee for carbon structures.
+- **`lindsay2010_erratum`, PDF p. 1 / 209903-1:** corrects the experimental phonon-data references in Figures 1 and 2. It does not give revised potential parameters.
+
+**Implementation consequence:** use the same pinned carbon parameters for pristine, single-vacancy and divacancy calculations. Compare implementation checks with independently checked calculations using this potential. Keep experimental and mixed-method review values as context. The equilibrium lattice constant, force consistency and strain response still need to be tested before evaluation.
+
+### `tersoff1988_carbon` - original model background, not our selected parameters
 
 - **PDF p. 1 / 2879:** the 1988 parameters were fitted primarily to carbon-polytype cohesive energies and diamond lattice constant/bulk modulus, with a diamond-vacancy constraint. This is not a fit specifically to our graphene elasticity task.
 - **PDF p. 1 / 2879:** the short range excludes dihedral-angle and weak graphite interlayer forces. Use the model within its supported scope.
@@ -12,7 +37,7 @@ Prepared December 5, 2026 from the three supplied PDFs. These notes support the 
 - **PDF p. 2 / 2880, Table II:** graphite vacancy formation energy is 7.1 eV for the model. The defect calculations use 216-atom periodic cells. Our small monolayer calculation has different finite-size conditions.
 - **PDF p. 3 / 2881:** the graphite bond length for this potential is 1.46 Å. This is a bond length, not the graphene lattice constant.
 
-**Implementation consequence:** `tersoff_c` is only the shared API alias. Before using these as same-model references, choose and record the actual potential file, its source, version/hash and parameterization. A file named Tersoff may use a later parameter set. Do not generate an executable parameter file by copying OCR. Numerical tolerances will be chosen after checking the selected implementation.
+**Implementation consequence:** the original 1988 bond length and defect energy above are historical comparisons, not same-model checks for Lindsay-Broido 2010. Do not use the 1988 values as the selected model's targets. Keep the published functional-form background and its short-range limitations, and cite Lindsay-Broido for the parameters actually used.
 
 ### `banhart2011_defects` - defect definitions and theoretical context
 
@@ -45,4 +70,4 @@ The following are analysis definitions/guidance for implementation, not settings
 
 Tian can use `carbon_evidence.json` immediately as starter source evidence and extend retrieval using the local page corpus. This does not implement iterative retrieval or count as a completed feature demonstration.
 
-Li's next step is to select/test the allowed potential and worker environment, then run one pristine graphene relaxation through the existing `SimulationSpec`/`Job`/`ValidationObservation` interfaces. Record versions and a real energy/force/bond-length result before adding defect and strain comparisons. Final force tolerances, strain settings and cell choices remain open for that pilot; the papers do not prescribe our defaults.
+Li's next step is to set up/test the worker environment, then run one pristine graphene relaxation with the selected potential through the existing `SimulationSpec`/`Job`/`ValidationObservation` interfaces. Record versions and a real energy/force/bond-length result before adding defect and strain comparisons. Final force tolerances, strain settings and cell choices remain open for that pilot; the papers do not prescribe our defaults. The detailed order, responsibilities and completion checks are in [the roadmap](../docs/PROPERTIES_ROADMAP.md).
