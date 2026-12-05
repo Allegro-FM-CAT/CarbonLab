@@ -19,6 +19,7 @@ Guardrails enforced here in code (not in prompts):
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 from typing import Any, Optional, Protocol, TypedDict
 
 from langgraph.checkpoint.memory import InMemorySaver
@@ -27,7 +28,8 @@ from langgraph.types import interrupt
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src.agent.corrections import SPEC_CORRECTIONS, CorrectionNotApplicable, apply_correction, is_costly
-from src.agent.decider import ProposedPlan, Rejection
+from src.agent.decider import Declined, ProposedPlan, Rejection, WrittenReport
+from src.agent.report import RunFacts, render_markdown, save_report
 from src.agent.llm import TokenBudgetExceeded
 from src.agent.planner import PLANNER_VERSION
 from src.agent.tool_calls import ChooseCorrectionArgs, SearchEvidenceArgs
@@ -97,6 +99,7 @@ class AgentState(TypedDict, total=False):
     plan_rationale: Optional[str]
     memory: dict
     memory_used: dict
+    report: Optional[dict]
     purposes: dict[str, str]
 
 
@@ -175,6 +178,10 @@ def build_graph(
             result = decider.propose_plan(state["study_id"], state["question"], evidence, memory)
         except TokenBudgetExceeded as e:
             return {"plan_ids": [], **_budget_stop("planning", e)}
+        if isinstance(result, Declined):
+            tracer.write("declined", reason=result.args.reason, suggestion=result.args.suggestion)
+            return {"outcome": "out_of_scope", "plan_ids": [],
+                    "lessons": [f"Declined as out of scope: {result.args.reason[:300]}"]}
         if not isinstance(result, ProposedPlan):
             err = result.error if isinstance(result, Rejection) else repr(result)
             tracer.write("plan_rejected", planner=PLANNER_VERSION, error=err,
@@ -361,6 +368,47 @@ def build_graph(
                      note="revision adds no jobs, atoms or strain points (C10)")
         return {**update, "plan": new.model_dump(mode="json"), "approved_plan_id": new.plan_id}
 
+    # -- final cited report ----------------------------------------------------------------
+
+    def _run_facts(run_id: str) -> Optional[RunFacts]:
+        obs = store.get_validation(run_id)
+        job = store.get_job(run_id)
+        plan = store.get_plan(job.plan_id) if job else None
+        spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
+        if obs is None or not obs.passed or spec is None:
+            return None
+        return RunFacts(run_id, spec.model_dump(mode="json", exclude={"spec_id", "plan_id"}), dict(obs.values),
+                        dict(obs.units))
+
+    def write_report(state: AgentState) -> dict:
+        candidates = list(state.get("run_ids", []))
+        candidates += list((state.get("memory_used") or {}).get("reused_runs", {}).values())
+        runs = {rid: f for rid in dict.fromkeys(candidates) if (f := _run_facts(rid)) is not None}
+        if not any(rid in runs for rid in state.get("run_ids", [])):
+            tracer.write("report_skipped", reason="no run of this study passed its checks")
+            return {}
+        evidence = {e["evidence_id"]: {"source_id": e["source_id"], "page": e["page"], "passage": e["passage"]}
+                    for e in state.get("evidence", [])}
+        cited = set((state.get("plan") or {}).get("evidence_ids", []))
+        if cited & set(evidence):  # keep the prompt small: the passages the plan rests on
+            evidence = {k: v for k, v in evidence.items() if k in cited}
+        try:
+            res = decider.write_report(state["question"], evidence, runs, state.get("outcome") or "unknown",
+                                       list(state.get("lessons", [])))
+        except TokenBudgetExceeded as e:
+            tracer.write("budget_stop", stage="report", error=str(e))
+            return {}
+        refused = list(getattr(decider, "last_attempt_errors", []))
+        if not isinstance(res, WrittenReport):
+            tracer.write("report_rejected", error=getattr(res, "error", repr(res)), refused_attempts=refused)
+            return {}
+        md = render_markdown(res.args, question=state["question"], evidence=evidence, fake=fake,
+                             study_id=state["study_id"])
+        path = save_report(md, state["study_id"], fake, report_dir=tracer.path.parent.parent / "reports")
+        tracer.write("report", path=str(path), refused_attempts=refused,
+                     claims=[c.model_dump() for c in res.args.claims])
+        return {"report": {"path": str(path), "markdown": md, "claims": len(res.args.claims)}}
+
     # -- memory --------------------------------------------------------------------------
 
     def finalize(state: AgentState) -> dict:
@@ -384,7 +432,8 @@ def build_graph(
                 study_id=state["study_id"],
                 created_at=_now(),
                 summary=f"{prefix}{state['question']} -> outcome: {outcome}; "
-                        f"{len(run_ids)} run(s), {len(state.get('corrections', []))} correction(s).",
+                        f"{len(run_ids)} run(s), {len(state.get('corrections', []))} correction(s)."
+                        + (f" Report: {Path(state['report']['path']).name}." if state.get("report") else ""),
                 plan_ids=state.get("plan_ids", []),
                 run_ids=run_ids,
                 evidence_ids=[e["evidence_id"] for e in state.get("evidence", [])],
@@ -406,30 +455,31 @@ def build_graph(
         return "finalize" if state.get("outcome") else "request_approval"
 
     def after_approval(state: AgentState) -> str:
-        return "submit" if state.get("approved_plan_id") else "finalize"
+        return "submit" if state.get("approved_plan_id") else "write_report"
 
     def after_validate(state: AgentState) -> str:
-        return "correct" if state.get("failed_obs") else "finalize"
+        return "correct" if state.get("failed_obs") else "write_report"
 
     def after_correct(state: AgentState) -> str:
         if state.get("outcome"):
-            return "finalize"
+            return "write_report"
         return "request_approval" if state.get("costly_reason") else "submit"
 
     g = StateGraph(AgentState)
     for name, fn in [("retrieve", retrieve), ("recall_memory", recall_memory), ("plan", plan), ("request_approval", request_approval),
                      ("await_approval", await_approval), ("submit", submit), ("validate", validate),
-                     ("correct", correct), ("finalize", finalize)]:
+                     ("correct", correct), ("write_report", write_report), ("finalize", finalize)]:
         g.add_node(name, fn)
     g.add_edge(START, "retrieve")
     g.add_conditional_edges("retrieve", after_retrieve, ["retrieve", "recall_memory", "finalize"])
     g.add_edge("recall_memory", "plan")
     g.add_conditional_edges("plan", after_plan, ["request_approval", "finalize"])
     g.add_edge("request_approval", "await_approval")
-    g.add_conditional_edges("await_approval", after_approval, ["submit", "finalize"])
+    g.add_conditional_edges("await_approval", after_approval, ["submit", "write_report"])
     g.add_edge("submit", "validate")
-    g.add_conditional_edges("validate", after_validate, ["correct", "finalize"])
-    g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "finalize"])
+    g.add_conditional_edges("validate", after_validate, ["correct", "write_report"])
+    g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "write_report"])
+    g.add_edge("write_report", "finalize")
     g.add_edge("finalize", END)
     return g.compile(checkpointer=checkpointer or InMemorySaver())
 

@@ -158,6 +158,21 @@ def outcome_panel(study) -> None:
     c1.metric("Runs", len(result.get("run_ids", [])))
     c2.metric("Corrections", len(result.get("corrections", [])))
     c3.metric("Plans", len(result.get("plan_ids", [])))
+    if outcome == "out_of_scope":
+        declined = next((r["data"] for r in study.run.tracer.read() if r["step"] == "declined"), {})
+        st.markdown(f"**Declined:** {declined.get('reason', '')}")
+        if declined.get("suggestion"):
+            st.markdown(f"**A question we could answer instead:** {declined['suggestion']}")
+    report = result.get("report")
+    if report:
+        st.markdown("### Report")
+        st.caption("Every claim was checked in code: it cites retrieved passages or checked runs, and its numbers "
+                   "appear in what it cites. Whether a number was read correctly still needs a human check.")
+        with st.container(border=True):
+            st.markdown(report["markdown"])
+        st.download_button("Download report (Markdown)", report["markdown"], file_name=Path(report["path"]).name)
+    elif outcome not in ("rejected", "out_of_scope", "no_valid_plan"):
+        st.caption("No report: see the trace (report_skipped / report_rejected).")
     if result.get("lessons"):
         st.markdown("**Lessons saved to the notebook**")
         for lesson in result["lessons"]:

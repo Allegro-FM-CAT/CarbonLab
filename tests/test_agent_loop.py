@@ -7,6 +7,8 @@ an allowed correction -> revised PlanRevision with reason_for_change -> rerun ->
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from src.agent.corrections import CorrectionNotApplicable, apply_correction, is_costly
@@ -34,6 +36,14 @@ PLAN = reply(tool_calls=[call(
     settings_sources=[{"setting": "strain.max_strain_fraction", "source": "default"}],
     rationale="One strain-energy series on a 64-atom rectangular cell answers the question.",
 )])
+# Final report citing the fake example passage (no numbers, so the number check has nothing to refuse).
+REPORT = reply(tool_calls=[call(
+    "write_report",
+    summary="FAKE example study: the strain-energy series was corrected once and then passed its checks.",
+    claims=[{"statement": "The cited passage gives the thickness convention for reporting the modulus.",
+             "evidence_ids": ["ev-001"]}],
+    limitations="All job results here are FAKE example data.",
+)])
 REDUCE = reply(tool_calls=[call("choose_correction", correction="reduce_strain_range",
                                 reason="Large cubic term in the 5% window; a smaller window stays harmonic.")])
 
@@ -51,7 +61,7 @@ def steps(run):
 
 
 def test_full_loop_with_auto_approve(tmp_path):
-    run, store, llm = make_run(tmp_path, [SUFFICIENT, PLAN, REDUCE])
+    run, store, llm = make_run(tmp_path, [SUFFICIENT, PLAN, REDUCE, REPORT])
 
     first = run.start()
     assert first["__interrupt__"][0].value["kind"] == "study_plan"
@@ -87,11 +97,13 @@ def test_full_loop_with_auto_approve(tmp_path):
     assert steps(run) == [
         "start", "tool_call", "retrieval_decision", "memory_recall", "plan", "approval_requested", "approval",
         "tool_call", "check", "correction", "plan", "approval", "tool_call", "check",
-        "notebook_saved", "finish",
+        "report", "notebook_saved", "finish",
     ]
     assert all(r["fake_tools"] for r in trace)
-    assert trace[-1]["tokens"] == {"input_tokens": 300, "output_tokens": 60, "total_tokens": 360, "calls": 3}
-    assert llm.tokens.calls == 3
+    assert trace[-1]["tokens"] == {"input_tokens": 400, "output_tokens": 80, "total_tokens": 480, "calls": 4}
+    assert llm.tokens.calls == 4
+    assert final["report"]["claims"] == 1 and Path(final["report"]["path"]).name.startswith("FAKE-")
+    assert "FAKE TOOLS" in Path(final["report"]["path"]).read_text()
     store.close()
 
 
@@ -244,12 +256,12 @@ def test_past_queries_are_shown_to_the_model(tmp_path):
 
 def test_invalid_arguments_get_one_retry_with_the_error(tmp_path):
     too_long = reply(tool_calls=[call("evidence_sufficient", reason="x" * 5000)])
-    run, _, llm = make_run(tmp_path, [too_long, SUFFICIENT, PLAN, REDUCE])
+    run, _, llm = make_run(tmp_path, [too_long, SUFFICIENT, PLAN, REDUCE, REPORT])
     final = run.run_with_policy(AUTO_APPROVE)
     assert final["outcome"] == "passed_after_correction"
     [d] = [r["data"] for r in run.tracer.read() if r["step"] == "retrieval_decision"]
     assert d["decision"] == "sufficient"
-    assert llm.tokens.calls == 4
+    assert llm.tokens.calls == 5
 
 
 def test_tool_not_offered_is_not_retried(tmp_path):

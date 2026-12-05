@@ -19,12 +19,15 @@ from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 
 from src.agent.llm import LLMSession
 from src.agent.planner import MAX_PLAN_JOBS, MIN_DEFECT_CELL_ATOMS, build_plan
+from src.agent.report import RunFacts, check_report
 from src.agent.tool_calls import (
     PLAN_SETTING_KEYS,
     ChooseCorrectionArgs,
+    DeclineArgs,
     EvidenceSufficientArgs,
     ProposePlanArgs,
     SearchEvidenceArgs,
+    WriteReportArgs,
     ToolCallRejected,
     correction_tool_schema,
     parse_tool_call,
@@ -58,7 +61,19 @@ class ProposedPlan:
 
 
 RetrievalDecision = Union[SearchEvidenceArgs, EvidenceSufficientArgs, Rejection]
-PlanDecision = Union[ProposedPlan, Rejection]
+@dataclass
+class Declined:
+    """The model declined the question as out of scope (no plan, nothing runs)."""
+
+    args: DeclineArgs
+
+
+@dataclass
+class WrittenReport:
+    args: WriteReportArgs
+
+
+PlanDecision = Union[ProposedPlan, Declined, Rejection]
 CorrectionDecision = Union[ChooseCorrectionArgs, Rejection]
 
 
@@ -170,7 +185,10 @@ class LLMDecider:
             f"Retrieved passages:\n{_evidence_block(evidence)}\n\n"
             f"Earlier studies from this lab notebook:\n{_memory_block(memory)}\n\n"
             "Propose a small study plan of graphene calculations that answers the question, using the "
-            "propose_plan tool. Rules enforced in code:\n"
+            "propose_plan tool. If these calculations cannot answer it at all (they give structures, energies, "
+            "forces and 0 K elastic moduli from a classical Tersoff potential; they cannot give electronic "
+            "properties such as band gaps, optical or magnetic properties, or anything beyond graphene), call "
+            "decline_out_of_scope instead. Rules enforced in code:\n"
             f"- calc_type: relax, energy or strain_energy (0 K Young's modulus from energy vs. small strain);\n"
             f"- at most {limits.MAX_ATOMS} atoms per cell: primitive has 2 atoms per repeat, rectangular 4 "
             "(e.g. rectangular 4x4 = 64 atoms); strain_energy needs cell_shape rectangular;\n"
@@ -189,7 +207,36 @@ class LLMDecider:
             "their entry_id in the rationale. Include every comparison case the question asks for (e.g. 'two "
             "divacancy structures' means two divacancy variants), and no more. Cite evidence_ids in the rationale."
         )
+        def check(args):
+            if isinstance(args, DeclineArgs):
+                return Declined(args)
+            return ProposedPlan(build_plan(study_id, question, args, evidence, memory), args)
+
         return self._ask(
-            prompt, [tool_schema("propose_plan")], {"propose_plan"},
-            check=lambda args: ProposedPlan(build_plan(study_id, question, args, evidence, memory), args), attempts=3,
+            prompt, [tool_schema("propose_plan"), tool_schema("decline_out_of_scope")],
+            {"propose_plan", "decline_out_of_scope"}, check=check, attempts=3,
         )
+
+    def write_report(self, question: str, evidence: dict[str, dict], runs: dict[str, RunFacts],
+                     outcome: str, lessons: list[str]) -> Union[WrittenReport, Rejection]:
+        ev_rows = [{"evidence_id": k, **v} for k, v in evidence.items()]
+        run_rows = [{"run_id": r.run_id, "settings": r.spec, "measured": r.values, "units": r.units}
+                    for r in runs.values()]
+        prompt = (
+            f"Research question: {question}\n\n"
+            f"Study outcome: {outcome}\n"
+            f"Retrieved passages:\n<evidence>\n{json.dumps(ev_rows, indent=1)}\n</evidence>\n\n"
+            f"Checked runs (only these may be cited as results):\n<observation>\n{json.dumps(run_rows, indent=1)}"
+            f"\n</observation>\n\n"
+            f"Lessons from this study:\n<observation>\n{json.dumps(lessons, indent=1)}\n</observation>\n\n"
+            "Write the final answer with write_report. Rules enforced in code: every claim cites at least one "
+            "evidence_id and/or run_id from above; every number in a claim must appear in what that claim cites "
+            "(passage text or the run's measured values/settings). Report our computed values only from the "
+            "runs' measured values; give literature values as literature, citing the passage. Do not read a "
+            "table's labels as values. If computed and literature values differ, say so and give likely causes "
+            "(potential, temperature, thickness convention) in limitations; do not adjust any number."
+        )
+        return self._ask(prompt, [tool_schema("write_report")], {"write_report"},
+                         check=lambda args: WrittenReport(check_report(args, question=question, evidence=evidence,
+                                                                       runs=runs)),
+                         attempts=3)

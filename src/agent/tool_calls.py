@@ -97,11 +97,36 @@ class ProposePlanArgs(_Args):
     rationale: str = Field(min_length=10, max_length=1500, description="How the evidence shaped this plan (a few sentences)")
 
 
+class DeclineArgs(_Args):
+    """Decline a question these calculations cannot answer (e.g. electronic properties with a classical potential)."""
+
+    reason: str = Field(min_length=10, max_length=600, description="Why the question is out of scope")
+    suggestion: Optional[str] = Field(default=None, max_length=300, description="A related question we could answer")
+
+
+class ReportClaim(_Args):
+    """One statement in the final report, with the sources it rests on."""
+
+    statement: str = Field(min_length=10, max_length=400)
+    evidence_ids: list[str] = Field(default_factory=list, max_length=6, description="Retrieved passages it rests on")
+    run_ids: list[str] = Field(default_factory=list, max_length=8, description="Checked runs it rests on")
+
+
+class WriteReportArgs(_Args):
+    """Write the final answer: a short summary and claims, each citing passages and/or checked runs."""
+
+    summary: str = Field(min_length=20, max_length=1500)
+    claims: list[ReportClaim] = Field(min_length=1, max_length=12)
+    limitations: str = Field(default="", max_length=1000, description="What the calculations cannot show")
+
+
 TOOL_ARGS: dict[str, type[_Args]] = {
     "search_evidence": SearchEvidenceArgs,
     "evidence_sufficient": EvidenceSufficientArgs,
     "choose_correction": ChooseCorrectionArgs,
     "propose_plan": ProposePlanArgs,
+    "decline_out_of_scope": DeclineArgs,
+    "write_report": WriteReportArgs,
 }
 
 

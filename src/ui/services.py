@@ -125,6 +125,11 @@ _STEP_TEXT = {
     "correction_rejected": lambda d: f"Correction refused: {d['error'][:160]}",
     "correction_stop": lambda d: f"Stopped correcting: {d['outcome']}",
     "budget_stop": lambda d: f"Token budget used up during {d['stage']}",
+    "declined": lambda d: f"Declined as out of scope: {d['reason'][:160]}",
+    "report": lambda d: f"Report written: {len(d['claims'])} claim(s)"
+    + (f", {len(d['refused_attempts'])} refused attempt(s) first" if d.get("refused_attempts") else ""),
+    "report_rejected": lambda d: f"No report: {d['error'][:160]}",
+    "report_skipped": lambda d: f"No report: {d['reason']}",
     "notebook_saved": lambda d: f"Notebook entry {d['entry_id']} saved",
     "finish": lambda d: f"Finished: {d['outcome']}",
 }
