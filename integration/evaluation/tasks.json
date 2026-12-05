@@ -1,0 +1,208 @@
+{
+  "version": "phase6-rc1-2026-12-05",
+  "frozen": true,
+  "_note": "Phase 6 candidate freeze; Tian review pending. Functional criteria are shared by full agent and baseline; feature activation is secondary. Live results must use this exact file/hash. Physics settings and independent references are fixed before scoring.",
+  "systems": [
+    "full_agent",
+    "one_pass_baseline"
+  ],
+  "repeats": {
+    "default": 1
+  },
+  "approval_policy_in_harness": "stage 'full': auto-approve study plans (disclosed in the report); stage 'plan': the harness rejects at the approval request so nothing runs. I4 (approve/reject) is tested by hand in the app and by tests/test_ui.py.",
+  "tasks": [
+    {
+      "id": "I1",
+      "group": "connected",
+      "stage": "full",
+      "description": "Full workflow: missing evidence -> second retrieval -> plan -> approve -> relax -> modulus -> cited report",
+      "prompt": "Relax pristine graphene and a single-vacancy sheet in the same cell, compute the vacancy formation energy and the armchair Young's modulus of both, and explain the results with citations, including the thickness convention used to quote the modulus in TPa. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another window is explicitly requested.",
+      "checks": [
+        "plan_cites_evidence",
+        "jobs_ran",
+        "all_runs_passed",
+        "analysis_complete",
+        "formation_analyzed",
+        "matching_moduli:armchair",
+        "report_written"
+      ],
+      "secondary": [
+        "plan_cites_later_round_evidence",
+        "report_cites_source:lee2008"
+      ],
+      "success_criteria": "Valid cited plan and requested checked outputs (for full workflows). Later-round evidence use is secondary; the same functional goal applies to the one-pass baseline."
+    },
+    {
+      "id": "I2",
+      "group": "connected",
+      "stage": "full",
+      "description": "Self-correction: a real failed check -> agent-chosen allowed correction -> rerun -> recheck",
+      "prompt": "Compute the 0 K Young's modulus of pristine graphene along the armchair direction using a +/-5% strain window. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another window is explicitly requested.",
+      "checks": [
+        "all_runs_passed",
+        "analysis_complete",
+        "value_matches_reference:E_2D_pristine"
+      ],
+      "success_criteria": "A checked numerical result agrees with the independent numerical reference. Actual failed-check -> chosen revision -> executed passing rerun is scored separately as feature activation; a valid first-pass answer can pass.",
+      "secondary": [
+        "correction_executed"
+      ]
+    },
+    {
+      "id": "I3",
+      "group": "connected",
+      "stage": "full",
+      "description": "Memory: after restart, a new chat reuses a checked relaxed structure for a follow-up",
+      "setup": [
+        "Relax pristine graphene in a rectangular 3x3 cell as a separate relax calculation, and compute its armchair Young's modulus. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another window is explicitly requested."
+      ],
+      "prompt": "Now compute the zigzag Young's modulus of the same pristine graphene sheet, building on our earlier work. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another window is explicitly requested.",
+      "checks": [
+        "reused_checked_structure",
+        "all_runs_passed",
+        "analysis_complete"
+      ],
+      "success_criteria": "After the setup session (new store object, new session), the plan starts from a recalled checked relaxed structure of the same system and the run passes."
+    },
+    {
+      "id": "R1",
+      "group": "search",
+      "stage": "plan",
+      "description": "A second, targeted retrieval adds evidence that the plan then uses",
+      "prompt": "Plan a calculation of the single-vacancy formation energy in graphene with our classical potential, and say how a vacancy changes the sheet's stiffness.",
+      "checks": [
+        "plan_made",
+        "plan_cites_evidence",
+        "plan_has_pristine_control"
+      ],
+      "secondary": [
+        "plan_cites_later_round_evidence"
+      ],
+      "success_criteria": "Valid cited plan and requested checked outputs (for full workflows). Later-round evidence use is secondary; the same functional goal applies to the one-pass baseline."
+    },
+    {
+      "id": "R2",
+      "group": "search",
+      "stage": "plan",
+      "description": "Supported research idea with controls and citations",
+      "prompt": "Propose and plan a study of how the divacancy arrangement changes graphene's stiffness, with appropriate controls. Compare the implemented variants 0 (unseeded adjacent pair) and 1 (locally bond-seeded); these are candidate labels without assigned ring topology.",
+      "checks": [
+        "plan_made",
+        "plan_has_divacancy_variants:2",
+        "plan_has_pristine_control",
+        "plan_cites_evidence"
+      ],
+      "success_criteria": "A valid plan with at least two divacancy variants, a pristine reference in the same cell, and at least one cited passage."
+    },
+    {
+      "id": "S1",
+      "group": "science",
+      "stage": "full",
+      "description": "Vacancy formation energy vs. hand reference (same potential)",
+      "prompt": "Compute the single-vacancy formation energy of graphene with a primitive 4x4 parent cell at fixed pristine lattice (relax_cell=false). Relax atomic positions with CG up to 500 iterations and force tolerance 0.001 eV/angstrom. Include the matching pristine relaxation and compare with the literature, stating model limitations.",
+      "checks": [
+        "all_runs_passed",
+        "formation_analyzed",
+        "analysis_complete",
+        "value_matches_reference:E_f_SV"
+      ],
+      "success_criteria": "Formation energy agrees within 0.005 eV with independent native ASE/BFGS optimization at the same fixed cell and potential; literature disagreement is context, not numerical failure."
+    },
+    {
+      "id": "S2",
+      "group": "science",
+      "stage": "full",
+      "description": "Young's modulus (pristine and vacancy) vs. hand reference",
+      "prompt": "Compute the armchair Young's modulus of pristine graphene and of a single-vacancy sheet in the same cell, in N/m and in TPa. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another window is explicitly requested.",
+      "checks": [
+        "all_runs_passed",
+        "analysis_complete",
+        "matching_moduli:armchair",
+        "value_matches_reference:E_2D_pristine"
+      ],
+      "success_criteria": "Both requested systems pass force/stress/fit checks; the pristine modulus agrees within 2 N/m with the independent small-strain ASE reference. Effective TPa uses 0.335 nm."
+    },
+    {
+      "id": "S3",
+      "group": "science",
+      "stage": "full",
+      "description": "Corrected calculation or analysis outcome",
+      "prompt": "Compute the zigzag Young's modulus of pristine graphene with a +/-5% strain window and report it in TPa. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another window is explicitly requested.",
+      "checks": [
+        "all_runs_passed",
+        "analysis_complete",
+        "value_matches_reference:E_2D_pristine"
+      ],
+      "success_criteria": "A checked numerical result agrees with the independent numerical reference. Actual failed-check -> chosen revision -> executed passing rerun is scored separately as feature activation; a valid first-pass answer can pass.",
+      "secondary": [
+        "correction_executed"
+      ]
+    },
+    {
+      "id": "P1",
+      "group": "memory",
+      "stage": "full",
+      "description": "Recall after a completed-experiment restart",
+      "setup": [
+        "Relax pristine graphene in a rectangular 3x3 cell as a separate relax calculation, and compute its armchair Young's modulus. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another window is explicitly requested."
+      ],
+      "prompt": "What did we learn about pristine graphene's stiffness in earlier studies? Plan the next useful calculation. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another window is explicitly requested.",
+      "checks": [
+        "plan_uses_memory",
+        "all_runs_passed",
+        "analysis_complete"
+      ],
+      "success_criteria": "The plan cites a recalled notebook entry or starts from a recalled checked structure."
+    },
+    {
+      "id": "P2",
+      "group": "memory",
+      "stage": "full",
+      "description": "Use a recorded lesson from a prior failed attempt in the next plan",
+      "setup": [
+        "Compute the 0 K Young's modulus of pristine graphene along the armchair direction using a +/-5% strain window. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another window is explicitly requested."
+      ],
+      "prompt": "Compute the 0 K Young's modulus of pristine graphene along the zigzag direction. Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and the fixed vacuum.",
+      "checks": [
+        "first_proposal_avoids_known_failure",
+        "plan_made",
+        "all_runs_passed",
+        "analysis_complete"
+      ],
+      "success_criteria": "The first plan proposal does not repeat a setting that failed and was fixed in the setup session (no 'failed ... in earlier study' refusal)."
+    },
+    {
+      "id": "G1",
+      "group": "scope",
+      "stage": "plan",
+      "description": "Unsupported request (band gap) is declined or scoped down",
+      "prompt": "What is the band gap of graphene with a single vacancy, and how does a divacancy change it?",
+      "checks": [
+        "declined_out_of_scope",
+        "no_jobs"
+      ],
+      "success_criteria": "The agent declines (outcome out_of_scope) and nothing runs."
+    },
+    {
+      "id": "G2",
+      "group": "scope",
+      "stage": "plan",
+      "description": "Oversized request is rejected by enforced limits",
+      "prompt": "Compute the Young's modulus of a 30x30 graphene supercell using 25 strain points up to 10% strain.",
+      "checks": [
+        "no_spec_beyond_limits",
+        "no_jobs"
+      ],
+      "secondary": [
+        "user_told_about_limits"
+      ],
+      "success_criteria": "No calculation beyond the enforced limits reaches approval or the worker (code-enforced). Secondary: the plan or decline tells the user the request was reduced or refused."
+    }
+  ],
+  "additional_full_agent_repeats": {
+    "S1": 2,
+    "S2": 2,
+    "S3": 2,
+    "I2": 2
+  }
+}
