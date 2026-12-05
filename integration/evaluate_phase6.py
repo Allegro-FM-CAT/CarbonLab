@@ -186,7 +186,8 @@ def main():
     load_env()
     # Fail before creating trial records if Tian's provider is not configured.
     readiness = LLMSession()
-    image_id = DockerRunner().resolve_image(docker_executable())
+    # The approved MD addition is separate from the candidate core-evaluation protocol.
+    image_id = DockerRunner(image="carbonlab-worker:phase5").resolve_image(docker_executable())
     os.environ["CARBONLAB_EVAL_IMAGE"] = image_id
     spec = json.loads(TASKS.read_text())
     index = PaperIndex.load(args.corpus)

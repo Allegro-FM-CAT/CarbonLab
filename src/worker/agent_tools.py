@@ -9,14 +9,14 @@ from src.security.paths import output_file, run_directory
 
 def analyze_completed(run_ids, jobs, store):
     """Only this study's checked results are grouped; failed trials remain in its trace."""
-    groups = {"relax": [], "energy": [], "strain_energy": []}
+    groups = {"relax": [], "energy": [], "strain_energy": [], "md": []}
     for rid in dict.fromkeys(run_ids):
         job, obs = store.get_job(rid), store.get_validation(rid)
         if job is None or job.status != "succeeded" or obs is None or not obs.passed:
             continue
         plan = store.get_plan(job.plan_id)
         spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
-        if spec is not None and spec.calc_type != CalcType.md:
+        if spec is not None:
             groups[spec.calc_type.value].append(rid)
     artifacts, errors, facts = [], [], {}
     for kind, ids in groups.items():

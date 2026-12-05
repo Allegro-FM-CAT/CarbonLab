@@ -36,7 +36,8 @@ def check_identity(old: SimulationSpec, new: SimulationSpec) -> None:
     for field in ("defect", "divacancy_variant", "cell_shape", "supercell", "potential_id", "rules_version"):
         if getattr(old, field) != getattr(new, field):
             raise ValueError(f"Saved structure has a different {field}")
-    if old.relax.relax_cell != bool(new.relax and new.relax.relax_cell):
+    # MD preserves the actual saved cell instead of requesting a new cell optimization.
+    if new.calc_type != CalcType.md and old.relax.relax_cell != bool(new.relax and new.relax.relax_cell):
         raise ValueError("Saved structure uses a different fixed-cell/zero-stress convention")
 
 

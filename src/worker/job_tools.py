@@ -122,6 +122,9 @@ class PhysicsJobTools:
             if spec.calc_type == CalcType.strain_energy:
                 from src.science.strain_validation import validate_strain
                 observation = validate_strain(run_id, spec, directory)
+            elif spec.calc_type == CalcType.md:
+                from src.science.md_validation import validate_md
+                observation = validate_md(run_id, spec, directory)
             else:
                 observation = validate_graphene(run_id, spec, directory)
         self.store.save_validation(observation)
@@ -137,6 +140,8 @@ class PhysicsJobTools:
                 names.append(("strain.npz", "data"))
                 for i in range(spec.strain.points):
                     names.extend([(f"strain_{i:03d}.extxyz", "structure"), (f"strain_{i:03d}.log", "log")])
+            if spec.calc_type == CalcType.md:
+                names.extend([("md.npz", "data"), ("trajectory.extxyz", "structure")])
             for name, kind in names:
                 try:
                     path = output_file(directory, name, required=False)
@@ -152,7 +157,7 @@ class PhysicsJobTools:
         return observation
 
     def analyze_result(self, run_ids: list[str]) -> list[Artifact]:
-        """Analyze a checked formation study or strain-series group; never mix the two."""
+        """Analyze one checked calculation family; the graph bridge groups mixed studies."""
         kinds = set()
         calculations = []
         for run_id in run_ids:
@@ -166,6 +171,11 @@ class PhysicsJobTools:
         if kinds == {CalcType.strain_energy}:
             from src.analysis.elasticity import analyze_elasticity
             return analyze_elasticity(run_ids, self.store, self.runner.runtime_root)
+        if kinds == {CalcType.md}:
+            from src.analysis.md import analyze_md
+            return analyze_md(run_ids, self.store, self.runner.runtime_root)
+        if CalcType.md in kinds:
+            raise ValueError("Analyze MD histories separately from static energy/strain groups")
         if CalcType.strain_energy in kinds:
             raise ValueError("Analyze strain series separately from formation-energy reference groups")
         if kinds == {CalcType.energy} or all(s.defect == Defect.none for s in calculations):
