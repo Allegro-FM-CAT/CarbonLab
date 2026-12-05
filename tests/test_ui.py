@@ -99,3 +99,26 @@ def test_new_study_validates_question_and_mode(tmp_path):
         services.new_study("short", llm=LLMSession(StubChatModel([])), index=PaperIndex([]), db_path=tmp_path / "x.db")
     with pytest.raises(NotImplementedError):
         services.new_study("a long enough question", mode="real", llm=LLMSession(StubChatModel([])))
+
+
+def test_approval_screen_shows_memory_used(monkeypatch, tmp_path):
+    from src.memory.sqlite_store import SQLiteStore
+    from tests.test_memory_recall import ENTRY, PLAN_SESSION_1, PLAN_SESSION_2, RELAX_RUN, _study
+
+    db = tmp_path / "ui.db"
+    with SQLiteStore(db) as store:  # an earlier session, before the app starts
+        earlier, _ = _study(store, [SUFFICIENT, PLAN_SESSION_1, REDUCE], "study-one", "s1", tmp_path,
+                            "armchair modulus of pristine graphene")
+        earlier.run_with_policy(lambda p: {"approved": True, "reviewer": "t"})
+
+    real = services.new_study
+    monkeypatch.setattr(services, "new_study", lambda q, **kw: real(
+        q, llm=LLMSession(StubChatModel([SUFFICIENT, PLAN_SESSION_2])), index=PaperIndex([]), db_path=db,
+        trace_dir=tmp_path / "traces"))
+    monkeypatch.setattr(services, "paper_index", lambda: PaperIndex([]))
+
+    at = _start(AppTest.from_file(APP, default_timeout=30))
+    assert any("From earlier studies" in m.value for m in at.markdown)
+    assert any(ENTRY in e.label for e in at.expander)
+    [reused] = [d.value for d in at.dataframe if "starts from run" in d.value.columns]
+    assert RELAX_RUN in reused["starts from run"].tolist()

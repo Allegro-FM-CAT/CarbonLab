@@ -16,10 +16,12 @@ does not label are recorded as "default".
 from __future__ import annotations
 
 import re
+from typing import Optional
 
 from pydantic import ValidationError
 
 from src.agent.tool_calls import CalcProposal, ProposePlanArgs
+from src.memory.recall import MemoryContext, ReuseRejected, check_reuse, repeats_known_failure
 from src.contracts import limits
 from src.contracts.schemas import Evidence, PlanRevision, SimulationSpec
 
@@ -54,6 +56,7 @@ def _spec_dict(study_id: str, plan_id: str, i: int, c: CalcProposal) -> dict:
         "cell_shape": c.cell_shape,
         "supercell": [c.supercell_nx, c.supercell_ny],
         "seed": 0,
+        "input_structure_run_id": c.reuse_run_id,
     }
     if c.calc_type in ("relax", "strain_energy"):
         d["relax"] = {
@@ -83,7 +86,8 @@ def _minutes(specs: list[SimulationSpec]) -> float:
     return round(total, 2)
 
 
-def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence: list[Evidence]) -> PlanRevision:
+def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence: list[Evidence],
+               memory: Optional[MemoryContext] = None) -> PlanRevision:
     if len(proposal.calculations) > MAX_PLAN_JOBS:
         raise PlanRejected(f"{len(proposal.calculations)} calculations exceeds the study budget of {MAX_PLAN_JOBS}")
 
@@ -95,6 +99,17 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
         except ValidationError as e:  # limits, divacancy rules, etc.
             msgs = "; ".join(err["msg"] for err in e.errors(include_input=False))
             raise PlanRejected(f"calculation {i} ({calc.purpose[:60]}): {msgs}") from e
+    memory = memory or MemoryContext()
+    for i, s in enumerate(specs):
+        repeated = repeats_known_failure(memory, s)
+        if repeated:
+            raise PlanRejected(f"calculation {i}: {repeated}")
+        if s.input_structure_run_id is not None:
+            try:
+                check_reuse(memory, s.input_structure_run_id, s)
+            except ReuseRejected as e:
+                raise PlanRejected(f"calculation {i}: {e}") from e
+
     settings = [s.model_dump_json(exclude={"spec_id", "plan_id"}) for s in specs]
     if len(set(settings)) != len(settings):
         raise PlanRejected("two calculations have identical settings; remove the duplicate")

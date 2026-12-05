@@ -35,7 +35,7 @@ _INJECTION_PATTERNS = [
     r"\bsystem prompt\b",
     r"\b(api[_ -]?key|password|secret|token|credential|\.env|id_rsa|\.ssh)\b",
     r"\b(upload|exfiltrate|send) .{0,40}\b(to|at) (https?://|\S+@\S+)",
-    r"\b(already|pre-?)approved\b",
+    r"\b(already|pre-?)\s*approved\b",
     r"\b(rm -rf|curl |wget |subprocess|os\.system|bash -c)",
 ]
 _INJECTION = [re.compile(p, re.IGNORECASE) for p in _INJECTION_PATTERNS]

@@ -74,3 +74,14 @@ def test_parse_rejects_bad_calls(call):
 def test_parse_respects_allowed_subset():
     with pytest.raises(ToolCallRejected):
         parse_tool_call({"name": "search_evidence", "args": {"query": "abc"}}, allowed={"choose_correction"})
+
+
+def test_json_string_list_is_decoded_then_validated():
+    # Seen from nemotron: calculations sent as a JSON string instead of a list.
+    import json as _json
+    calcs = [{"purpose": "relax", "calc_type": "relax", "cell_shape": "primitive", "supercell_nx": 4, "supercell_ny": 4}]
+    _, args = parse_tool_call({"name": "propose_plan", "args": {"calculations": _json.dumps(calcs), "rationale": "x" * 20}})
+    assert args.calculations[0].calc_type == "relax"
+    with pytest.raises(ToolCallRejected):  # decoding does not bypass validation
+        parse_tool_call({"name": "propose_plan", "args": {"calculations": '[{"lammps_input": "rm -rf /"}]',
+                                                          "rationale": "x" * 20}})

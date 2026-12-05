@@ -107,7 +107,12 @@ _STEP_TEXT = {
     ),
     "retrieval_decision": lambda d: f"Retrieval round {d['round']}: {d['decision']}"
     + (f" → “{d['query']}”" if d.get("query") else ""),
+    "memory_recall": lambda d: f"Recalled {len(d['entries'])} notebook entr{'y' if len(d['entries']) == 1 else 'ies'}, "
+    f"{len(d['reusable_runs'])} reusable relaxed structure(s)"
+    + (f"  ⚠ {len(d['instruction_like_entries'])} instruction-like entr(ies)" if d.get("instruction_like_entries") else ""),
     "plan": lambda d: f"Plan {d['plan']['plan_id']} ({d['planner']}): {len(d['plan']['specs'])} calculation(s)"
+    + (f", reuses {len(d['memory_used']['reused_runs'])} earlier structure(s)" if (d.get("memory_used") or {}).get("reused_runs") else "")
+    + (f", cites {', '.join(d['memory_used']['cited_entries'])}" if (d.get("memory_used") or {}).get("cited_entries") else "")
     + (f", {len(d['refused_attempts'])} refused attempt(s) first" if d.get("refused_attempts") else ""),
     "plan_rejected": lambda d: f"No valid plan: {d['error'][:160]}",
     "approval_requested": lambda d: f"Approval requested for {d['plan_id']}"

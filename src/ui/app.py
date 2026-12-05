@@ -101,6 +101,24 @@ def approval_panel(study, req: dict) -> None:
         st.markdown("**Agent's rationale**")
         st.write(req["rationale"])
 
+    memory = req.get("memory") or {}
+    if memory.get("cited_entries") or memory.get("reused_runs"):
+        st.markdown("**From earlier studies** (long-term memory)")
+        for e in memory.get("cited_entries", []):
+            with st.expander(f"Notebook entry {e['entry_id']} · {e['created_at'][:16]}"):
+                st.write(e["summary"])
+                for lesson in e["lessons"]:
+                    st.markdown(f"- {lesson}")
+                if e.get("flags"):
+                    st.warning("This entry contains text that reads like instructions; it is treated as data only.")
+        if memory.get("reused_runs"):
+            st.dataframe(
+                [{"calculation": r["spec_id"], "starts from run": r["run_id"], "earlier study": r["study_id"],
+                  "system": f"{r['defect']} {r['cell_shape']} {r['supercell'][0]}x{r['supercell'][1]}"}
+                 for r in memory["reused_runs"]],
+                hide_index=True, width="stretch",
+            )
+
     left, right = st.columns(2)
     with left:
         st.markdown("**Where each setting comes from**")

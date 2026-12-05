@@ -8,9 +8,10 @@ caller records the rejection instead of acting on it.
 
 from __future__ import annotations
 
+import json
 from typing import Any, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, ValidationError
 
 from src.contracts import limits
 from src.contracts.schemas import Correction
@@ -64,13 +65,20 @@ class CalcProposal(_Args):
     cell_shape: Literal["primitive", "rectangular"] = Field(description="rectangular is needed for strain along armchair/zigzag")
     supercell_nx: int = Field(ge=1, le=16)
     supercell_ny: int = Field(ge=1, le=16)
-    max_iterations: int = Field(default=500, ge=1, le=limits.MAX_RELAX_ITERATIONS)
-    force_tolerance_eV_per_A: float = Field(default=0.01, gt=0, le=1.0)
-    relax_cell: bool = True
-    minimizer: Literal["cg", "fire", "sd"] = "cg"
+    # Aliases: the model sometimes writes relax_minimizer / relax_relax_cell (mixing in the
+    # "relax.minimizer" provenance keys); accepting them avoids a costly retry (seen 2026-12-05).
+    max_iterations: int = Field(default=500, ge=1, le=limits.MAX_RELAX_ITERATIONS,
+                                validation_alias=AliasChoices("max_iterations", "relax_max_iterations"))
+    force_tolerance_eV_per_A: float = Field(default=0.01, gt=0, le=1.0, validation_alias=AliasChoices(
+        "force_tolerance_eV_per_A", "relax_force_tolerance_eV_per_A"))
+    relax_cell: bool = Field(default=True, validation_alias=AliasChoices("relax_cell", "relax_relax_cell"))
+    minimizer: Literal["cg", "fire", "sd"] = Field(default="cg", validation_alias=AliasChoices("minimizer", "relax_minimizer"))
     strain_direction: Optional[Literal["armchair", "zigzag"]] = Field(default=None, description="strain_energy only")
     strain_points: Optional[int] = Field(default=None, ge=limits.MIN_STRAIN_POINTS, le=limits.MAX_STRAIN_POINTS)
     max_strain_fraction: Optional[float] = Field(default=None, gt=0, le=limits.MAX_STRAIN_FRACTION)
+    reuse_run_id: Optional[str] = Field(
+        default=None, max_length=120,
+        description="Start from this earlier checked relaxed structure (a run_id from <memory>); same system only")
 
 
 class SettingSource(_Args):
@@ -151,13 +159,29 @@ def correction_tool_schema(allowed: list[Correction]) -> dict[str, Any]:
     return schema
 
 
+def _decode_json_strings(args: dict[str, Any]) -> dict[str, Any]:
+    """Some models send a list/object argument as a JSON string ("[{...}]"). Decode those only;
+    the result is validated by the same strict model, so this accepts nothing new."""
+    out = dict(args)
+    for k, v in args.items():
+        if isinstance(v, str) and v.strip()[:1] in ("[", "{"):
+            try:
+                decoded = json.loads(v)
+            except ValueError:
+                continue
+            if isinstance(decoded, (list, dict)):
+                out[k] = decoded
+    return out
+
+
 def parse_tool_call(call: dict[str, Any], allowed: Optional[set[str]] = None) -> tuple[str, _Args]:
     """Validate one LangChain tool call `{"name", "args", ...}` into typed arguments."""
     name = call.get("name")
     permitted = allowed if allowed is not None else set(TOOL_ARGS)
     if name not in permitted or name not in TOOL_ARGS:
         raise ToolCallRejected(f"tool '{name}' is not allowed here", "not_allowed")
+    args = _decode_json_strings(call.get("args") or {})
     try:
-        return name, TOOL_ARGS[name].model_validate(call.get("args") or {})
+        return name, TOOL_ARGS[name].model_validate(args)
     except ValidationError as e:
         raise ToolCallRejected(f"invalid arguments for '{name}': {e.errors(include_input=False)}", "invalid_args") from e

@@ -38,10 +38,10 @@ REDUCE = reply(tool_calls=[call("choose_correction", correction="reduce_strain_r
                                 reason="Large cubic term in the 5% window; a smaller window stays harmonic.")])
 
 
-def make_run(tmp_path, replies, *, fail_times=1, store=None):
+def make_run(tmp_path, replies, *, fail_times=1, store=None, wide_window=0.02):
     llm = LLMSession(StubChatModel(replies))
     store = store if store is not None else SQLiteStore(tmp_path / "carbonlab.db")
-    run = StudyRun(QUESTION, store=store, tools=FakeToolbox(fail_times=fail_times),
+    run = StudyRun(QUESTION, store=store, tools=FakeToolbox(fail_times=fail_times, wide_window=wide_window),
                    decider=LLMDecider(llm), tokens=llm.tokens.as_dict, trace_dir=tmp_path / "traces")
     return run, store, llm
 
@@ -85,7 +85,7 @@ def test_full_loop_with_auto_approve(tmp_path):
     trace = run.tracer.read()
     assert run.tracer.path.name.startswith("FAKE-")
     assert steps(run) == [
-        "start", "tool_call", "retrieval_decision", "plan", "approval_requested", "approval",
+        "start", "tool_call", "retrieval_decision", "memory_recall", "plan", "approval_requested", "approval",
         "tool_call", "check", "correction", "plan", "approval", "tool_call", "check",
         "notebook_saved", "finish",
     ]
@@ -154,7 +154,8 @@ def test_text_instead_of_tool_call_is_not_acted_on(tmp_path):
 def test_corrections_are_capped(tmp_path):
     add_points = reply(tool_calls=[call("choose_correction", correction="add_strain_points",
                                         reason="More points constrain the quadratic fit better.")])
-    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN, REDUCE, add_points], fail_times=99)
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN, REDUCE, add_points], fail_times=99,
+                                  wide_window=0.0)  # every window "too wide": keeps failing
     final = run.run_with_policy(AUTO_APPROVE)
     assert final["outcome"] == "correction_cap"
     assert len(final["corrections"]) == limits.MAX_CORRECTIONS
@@ -272,6 +273,10 @@ def test_fake_validator_fails_only_strain_runs():
     assert tools.validate_result(r_run).passed
     assert not tools.validate_result(s_run).passed
     assert tools.validate_result(s_run).passed  # only the first strain run fails
+    narrow = SimulationSpec.model_validate({**strain.model_dump(mode="json"), "spec_id": "n",
+                                            "strain": {**strain.strain.model_dump(), "max_strain_fraction": 0.01}})
+    fresh = FakeToolbox(fail_times=1)
+    assert fresh.validate_result(fresh.submit_job(narrow).run_id).passed  # a narrow window passes
 
 
 def test_approval_for_a_different_plan_is_a_rejection(tmp_path):

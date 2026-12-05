@@ -34,6 +34,7 @@ from src.agent.tool_calls import ChooseCorrectionArgs, SearchEvidenceArgs
 from src.agent.trace import Tracer
 from src.contracts import limits
 from src.literature.search import instruction_flags, tokenize
+from src.memory.recall import MemoryContext, entry_ids_in_text, recall
 from src.contracts.schemas import (
     Evidence,
     FailureClass,
@@ -58,7 +59,8 @@ class Decider(Protocol):
     def assess_evidence(self, question: str, evidence: list[Evidence], rounds_left: int,
                         past_queries: Optional[list[str]] = None): ...
     def choose_correction(self, plan: PlanRevision, obs: ValidationObservation, allowed: list): ...
-    def propose_plan(self, study_id: str, question: str, evidence: list[Evidence]): ...
+    def propose_plan(self, study_id: str, question: str, evidence: list[Evidence],
+                     memory: Optional[MemoryContext] = None): ...
 
 
 class ApprovalDecision(BaseModel):
@@ -93,6 +95,8 @@ class AgentState(TypedDict, total=False):
     outcome: Optional[str]
     notebook_entry_id: Optional[str]
     plan_rationale: Optional[str]
+    memory: dict
+    memory_used: dict
     purposes: dict[str, str]
 
 
@@ -151,12 +155,24 @@ def build_graph(
             tracer.write("retrieval_decision", round=rnd, decision="sufficient", reason=d.reason)
         return {**update, "retrieval_done": True}
 
+    # -- long-term memory -----------------------------------------------------------
+
+    def recall_memory(state: AgentState) -> dict:
+        memory = recall(store, state["question"])
+        tracer.write("memory_recall",
+                     entries=[{"entry_id": e["entry_id"], "study_id": e["study_id"], "lessons": len(e["lessons"])}
+                              for e in memory.entries],
+                     reusable_runs=[r.run_id for r in memory.runs],
+                     instruction_like_entries={e["entry_id"]: e["flags"] for e in memory.entries if e["flags"]})
+        return {"memory": memory.to_state()}
+
     # -- planning and approval ---------------------------------------------------
 
     def plan(state: AgentState) -> dict:
         evidence = [Evidence.model_validate(e) for e in state.get("evidence", [])]
         try:
-            result = decider.propose_plan(state["study_id"], state["question"], evidence)
+            memory = MemoryContext.from_state(state.get("memory"))
+            result = decider.propose_plan(state["study_id"], state["question"], evidence, memory)
         except TokenBudgetExceeded as e:
             return {"plan_ids": [], **_budget_stop("planning", e)}
         if not isinstance(result, ProposedPlan):
@@ -166,15 +182,20 @@ def build_graph(
             return {"outcome": "no_valid_plan", "plan_ids": [],
                     "lessons": [f"No valid plan could be made for this question: {err[:300]}"]}
         p = result.plan
+        memory_used = {
+            "cited_entries": entry_ids_in_text(result.proposal.rationale, memory),
+            "reused_runs": {s.spec_id: s.input_structure_run_id for s in p.specs if s.input_structure_run_id},
+        }
         store.save_plan(p)
         tracer.write("plan", planner=PLANNER_VERSION, plan=p.model_dump(mode="json"),
                      rationale=result.proposal.rationale,
                      settings_sources=[s.model_dump() for s in result.proposal.settings_sources],
                      purposes=[c.purpose for c in result.proposal.calculations],
-                     refused_attempts=list(getattr(decider, "last_attempt_errors", [])))
+                     refused_attempts=list(getattr(decider, "last_attempt_errors", [])),
+                     memory_used=memory_used)
         purposes = {s.spec_id: c.purpose for s, c in zip(p.specs, result.proposal.calculations)}
         return {"plan": p.model_dump(mode="json"), "plan_ids": [p.plan_id], "costly_reason": None,
-                "plan_rationale": result.proposal.rationale, "purposes": purposes}
+                "plan_rationale": result.proposal.rationale, "purposes": purposes, "memory_used": memory_used}
 
     def request_approval(state: AgentState) -> dict:
         p = PlanRevision.model_validate(state["plan"]).model_copy(update={"status": "awaiting_approval"})
@@ -346,6 +367,10 @@ def build_graph(
         outcome = state.get("outcome") or "unknown"
         run_ids = state.get("run_ids", [])
         lessons = list(state.get("lessons", []))
+        used = state.get("memory_used") or {}
+        if used.get("cited_entries") or used.get("reused_runs"):
+            lessons.append("Built on earlier work: notebook entries " + (", ".join(used.get("cited_entries", [])) or "none")
+                           + "; reused relaxed structures " + (", ".join(sorted(set(used.get("reused_runs", {}).values()))) or "none") + ".")
         if outcome == "passed_after_correction":
             lessons.append(f"After correction(s) {', '.join(state['corrections'])}, all checks passed "
                            f"(run {run_ids[-1]}).")
@@ -375,7 +400,7 @@ def build_graph(
     def after_retrieve(state: AgentState) -> str:
         if state.get("outcome"):
             return "finalize"
-        return "plan" if state.get("retrieval_done") else "retrieve"
+        return "recall_memory" if state.get("retrieval_done") else "retrieve"
 
     def after_plan(state: AgentState) -> str:
         return "finalize" if state.get("outcome") else "request_approval"
@@ -392,12 +417,13 @@ def build_graph(
         return "request_approval" if state.get("costly_reason") else "submit"
 
     g = StateGraph(AgentState)
-    for name, fn in [("retrieve", retrieve), ("plan", plan), ("request_approval", request_approval),
+    for name, fn in [("retrieve", retrieve), ("recall_memory", recall_memory), ("plan", plan), ("request_approval", request_approval),
                      ("await_approval", await_approval), ("submit", submit), ("validate", validate),
                      ("correct", correct), ("finalize", finalize)]:
         g.add_node(name, fn)
     g.add_edge(START, "retrieve")
-    g.add_conditional_edges("retrieve", after_retrieve, ["retrieve", "plan", "finalize"])
+    g.add_conditional_edges("retrieve", after_retrieve, ["retrieve", "recall_memory", "finalize"])
+    g.add_edge("recall_memory", "plan")
     g.add_conditional_edges("plan", after_plan, ["request_approval", "finalize"])
     g.add_edge("request_approval", "await_approval")
     g.add_conditional_edges("await_approval", after_approval, ["submit", "finalize"])
@@ -423,7 +449,17 @@ def _approval_request(state: AgentState) -> dict:
         "rationale": state.get("plan_rationale"),
         "purposes": state.get("purposes", {}),
         "evidence": evidence,
+        "memory": _memory_for_review(state),
     }
+
+
+def _memory_for_review(state: AgentState) -> dict:
+    used = state.get("memory_used") or {}
+    memory = MemoryContext.from_state(state.get("memory"))
+    cited = [e for e in memory.entries if e["entry_id"] in set(used.get("cited_entries", []))]
+    reused = [{"spec_id": sid, **memory.run(rid).summary()} for sid, rid in used.get("reused_runs", {}).items()
+              if memory.run(rid) is not None]
+    return {"cited_entries": cited, "reused_runs": reused}
 
 
 def _same_words(query: str, previous: list[str]) -> bool:
