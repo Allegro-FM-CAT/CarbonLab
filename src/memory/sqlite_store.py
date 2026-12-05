@@ -21,6 +21,7 @@ from typing import Optional, TypeVar
 
 from pydantic import BaseModel
 
+from src.tools.runtime import runtime_dir
 from src.contracts.schemas import (
     Artifact,
     CalcType,
@@ -93,7 +94,7 @@ CREATE INDEX IF NOT EXISTS idx_notebook_study ON notebook(study_id);
 
 def default_db_path() -> Path:
     """`$CARBONLAB_RUNTIME_DIR/carbonlab.db`, defaulting to `runtime/carbonlab.db`."""
-    return Path(os.environ.get("CARBONLAB_RUNTIME_DIR", "runtime")) / DB_FILENAME
+    return runtime_dir() / DB_FILENAME
 
 
 class SQLiteStore:

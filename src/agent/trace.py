@@ -8,14 +8,15 @@ attack traces. Never write keys or .env values here.
 from __future__ import annotations
 
 import json
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from src.tools.runtime import runtime_dir
+
 
 def default_trace_dir() -> Path:
-    return Path(os.environ.get("CARBONLAB_RUNTIME_DIR", "runtime")) / "traces"
+    return runtime_dir() / "traces"
 
 
 class Tracer:

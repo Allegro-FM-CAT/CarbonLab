@@ -68,6 +68,7 @@ class ApprovalDecision(BaseModel):
     approved: bool
     reviewer: str = Field(min_length=1, max_length=100)
     note: Optional[str] = Field(default=None, max_length=1000)
+    plan_id: Optional[str] = Field(default=None, description="The plan the reviewer saw; the UI always sends it")
 
 
 class AgentState(TypedDict, total=False):
@@ -91,6 +92,8 @@ class AgentState(TypedDict, total=False):
     lessons: list[str]
     outcome: Optional[str]
     notebook_entry_id: Optional[str]
+    plan_rationale: Optional[str]
+    purposes: dict[str, str]
 
 
 def build_graph(
@@ -169,7 +172,9 @@ def build_graph(
                      settings_sources=[s.model_dump() for s in result.proposal.settings_sources],
                      purposes=[c.purpose for c in result.proposal.calculations],
                      refused_attempts=list(getattr(decider, "last_attempt_errors", [])))
-        return {"plan": p.model_dump(mode="json"), "plan_ids": [p.plan_id], "costly_reason": None}
+        purposes = {s.spec_id: c.purpose for s, c in zip(p.specs, result.proposal.calculations)}
+        return {"plan": p.model_dump(mode="json"), "plan_ids": [p.plan_id], "costly_reason": None,
+                "plan_rationale": result.proposal.rationale, "purposes": purposes}
 
     def request_approval(state: AgentState) -> dict:
         p = PlanRevision.model_validate(state["plan"]).model_copy(update={"status": "awaiting_approval"})
@@ -180,20 +185,22 @@ def build_graph(
 
     def await_approval(state: AgentState) -> dict:
         # No side effects before interrupt(): this node re-runs from the top on resume.
-        raw = interrupt({
-            "kind": "costly_revision" if state.get("costly_reason") else "study_plan",
-            "plan": state["plan"],
-            "costly_reason": state.get("costly_reason"),
-        })
+        raw = interrupt(_approval_request(state))
         try:
             decision = ApprovalDecision.model_validate(raw)
         except ValidationError as e:
             decision = ApprovalDecision(approved=False, reviewer="invalid-resume-value",
                                         note=f"unreadable approval answer treated as rejection: {e.error_count()} errors")
         p = PlanRevision.model_validate(state["plan"])
+        if decision.approved and decision.plan_id is not None and decision.plan_id != p.plan_id:
+            # The decision was made on a different plan than the one waiting: do not run anything.
+            decision = decision.model_copy(update={
+                "approved": False,
+                "note": f"approval was for plan {decision.plan_id}, but plan {p.plan_id} is waiting; treated as rejection",
+            })
         p = p.model_copy(update={"status": "approved" if decision.approved else "rejected"})
         store.save_plan(p)
-        tracer.write("approval", plan_id=p.plan_id, **decision.model_dump())
+        tracer.write("approval", **{**decision.model_dump(), "plan_id": p.plan_id, "reviewed_plan_id": decision.plan_id})
         if decision.approved:
             return {"plan": p.model_dump(mode="json"), "approved_plan_id": p.plan_id}
         return {"plan": p.model_dump(mode="json"), "approved_plan_id": None, "outcome": "rejected"}
@@ -316,7 +323,10 @@ def build_graph(
                      from_plan=old.plan_id, to_plan=new.plan_id, changed_settings=diff, costly_reason=costly)
         lessons.append(f"Run {obs.run_id}: {detail}. Tried {choice.correction.value} ({diff}).")
 
+        purposes = dict(state.get("purposes", {}))
+        purposes[changed_new.spec_id] = f"{purposes.get(job.spec_id, job.spec_id)} (revised: {choice.correction.value})"
         update = {"plan_ids": list(state.get("plan_ids", [])) + [new.plan_id], "corrections": done + [choice.correction.value],
+                  "purposes": purposes,
                   "lessons": lessons, "failed_obs": None, "costly_reason": costly}
         if costly:
             store.save_plan(new)
@@ -396,6 +406,24 @@ def build_graph(
     g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "finalize"])
     g.add_edge("finalize", END)
     return g.compile(checkpointer=checkpointer or InMemorySaver())
+
+
+def _approval_request(state: AgentState) -> dict:
+    """Everything the reviewer needs to decide, built only from the graph state (what will run)."""
+    plan = state["plan"]
+    cited = set(plan.get("evidence_ids", []))
+    evidence = [
+        {k: e[k] for k in ("evidence_id", "source_id", "page", "passage")}
+        for e in state.get("evidence", []) if e["evidence_id"] in cited
+    ]
+    return {
+        "kind": "costly_revision" if state.get("costly_reason") else "study_plan",
+        "plan": plan,
+        "costly_reason": state.get("costly_reason"),
+        "rationale": state.get("plan_rationale"),
+        "purposes": state.get("purposes", {}),
+        "evidence": evidence,
+    }
 
 
 def _same_words(query: str, previous: list[str]) -> bool:

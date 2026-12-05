@@ -11,12 +11,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import re
 from pathlib import Path
 from typing import Iterable, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
+
+from src.tools.runtime import runtime_dir
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PAPER_DIR = REPO_ROOT / "reference-paper"
@@ -51,7 +52,7 @@ class Passage(BaseModel):
 
 
 def default_corpus_path() -> Path:
-    return Path(os.environ.get("CARBONLAB_RUNTIME_DIR", "runtime")) / "literature" / "passages.jsonl"
+    return runtime_dir() / "literature" / "passages.jsonl"
 
 
 def load_sources(path: Path = SOURCES_FILE) -> list[Source]:

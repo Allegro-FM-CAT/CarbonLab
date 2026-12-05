@@ -1,0 +1,175 @@
+"""CarbonLab Streamlit app: ask, review the study plan, approve or reject, follow the run.
+
+    streamlit run src/ui/app.py
+
+Human-in-the-loop (PLAN_FINAL.md C10): the graph pauses with LangGraph interrupt() before any
+calculation runs, and again for a costly revision. This page shows exactly the plan that will
+run and sends the decision back with that plan's id; an approval for any other plan id is
+treated as a rejection by the graph. A pending approval lives only in this browser session:
+after an app restart it is gone and the study must be started again.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import streamlit as st  # noqa: E402
+
+from src.agent.llm import ProviderNotAvailable  # noqa: E402
+from src.ui import services  # noqa: E402
+
+st.set_page_config(page_title="CarbonLab", layout="wide")
+
+
+def _reset() -> None:
+    for key in ("study", "error"):
+        st.session_state.pop(key, None)
+
+
+@st.cache_resource
+def _index():
+    return services.paper_index()
+
+
+def sidebar(study) -> None:
+    with st.sidebar:
+        st.header("CarbonLab")
+        st.caption("Graphene research agent · CSCI 599")
+        index = _index()
+        st.metric("Indexed paper passages", len(index))
+        if study is not None:
+            t = study.llm.tokens.as_dict()
+            st.metric("LLM tokens this session", f"{t['total_tokens']:,}",
+                      help=f"{t['calls']} calls · {t['input_tokens']:,} in / {t['output_tokens']:,} out")
+            st.progress(min(t["total_tokens"] / study.llm.token_budget, 1.0),
+                        text=f"budget {study.llm.token_budget:,}")
+            st.caption(f"Model: `{study.llm.model_name}`")
+            st.caption(f"Study `{study.run.study_id}` · session `{study.run.session_id}`")
+        if st.button("New study", width="stretch"):
+            _reset()
+            st.rerun()
+
+
+def fake_banner(study) -> None:
+    if study is None or getattr(study.toolbox, "is_fake", False):
+        st.warning(
+            "**FAKE jobs and checks.** Paper search and the LLM are real; calculation results come from "
+            "labeled example data until the sandboxed worker is connected. Do not use these results.",
+            icon="⚠️",
+        )
+
+
+def start_form() -> None:
+    st.title("Ask a research question")
+    with st.form("start"):
+        question = st.text_area("Question", value=services.EXAMPLE_QUESTION, height=110, max_chars=1000)
+        go = st.form_submit_button("Search papers and plan", type="primary")
+    if go:
+        try:
+            with st.spinner("Searching papers and planning (the model reasons first; this can take a minute)…"):
+                study = services.new_study(question)
+                study.run.start()
+            st.session_state.study = study
+        except (ValueError, ProviderNotAvailable, NotImplementedError) as e:
+            st.session_state.error = str(e)
+        st.rerun()
+
+
+def approval_panel(study, req: dict) -> None:
+    plan = req["plan"]
+    costly = req["kind"] == "costly_revision"
+    st.subheader("Approval needed: " + ("costly revision" if costly else "study plan"))
+    if costly:
+        st.error(f"This revision costs more than what you approved: **{req['costly_reason']}**")
+    if plan.get("reason_for_change"):
+        st.info(f"**Why the plan changed:** {plan['reason_for_change']}")
+
+    c1, c2 = st.columns(2)
+    c1.metric("Calculations", plan["estimated_jobs"])
+    c2.metric("Estimated time", f"{plan['estimated_minutes']:g} min")
+    st.caption(f"Plan id `{plan['plan_id']}` · your decision applies to this plan only")
+
+    st.markdown("**Calculations that will run** (exactly these settings)")
+    st.dataframe(services.plan_rows(plan, req.get("purposes")), hide_index=True, width="stretch")
+
+    if req.get("rationale"):
+        st.markdown("**Agent's rationale**")
+        st.write(req["rationale"])
+
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Where each setting comes from**")
+        st.dataframe(services.provenance_rows(plan), hide_index=True, width="stretch")
+    with right:
+        st.markdown(f"**Cited passages** ({len(req.get('evidence', []))})")
+        for ev in req.get("evidence", []):
+            with st.expander(f"{ev['source_id']}, PDF p. {ev['page']} · {ev['evidence_id']}"):
+                st.write(ev["passage"])
+        if not req.get("evidence"):
+            st.caption("No passages cited.")
+
+    st.divider()
+    with st.form("decision"):
+        reviewer = st.text_input("Your name (recorded in the trace)", max_chars=100)
+        note = st.text_input("Note (optional)", max_chars=1000)
+        a, r = st.columns(2)
+        approve = a.form_submit_button("Approve and run", type="primary", width="stretch")
+        reject = r.form_submit_button("Reject", width="stretch")
+    if approve or reject:
+        if not reviewer.strip():
+            st.error("Enter your name before deciding.")
+            return
+        decision = {"approved": bool(approve), "reviewer": reviewer.strip(), "note": note.strip() or None,
+                    "plan_id": plan["plan_id"]}
+        with st.spinner("Running…" if approve else "Recording rejection…"):
+            study.run.resume(decision)
+        st.rerun()
+
+
+def outcome_panel(study) -> None:
+    result = study.run.result
+    outcome = result.get("outcome", "unknown")
+    good = outcome in ("passed", "passed_after_correction")
+    (st.success if good else st.info if outcome == "rejected" else st.warning)(f"**Outcome:** {outcome}")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Runs", len(result.get("run_ids", [])))
+    c2.metric("Corrections", len(result.get("corrections", [])))
+    c3.metric("Plans", len(result.get("plan_ids", [])))
+    if result.get("lessons"):
+        st.markdown("**Lessons saved to the notebook**")
+        for lesson in result["lessons"]:
+            st.markdown(f"- {lesson}")
+    if result.get("notebook_entry_id"):
+        st.caption(f"Notebook entry `{result['notebook_entry_id']}`")
+
+
+def main() -> None:
+    study = st.session_state.get("study")
+    sidebar(study)
+    fake_banner(study)
+    if st.session_state.get("error"):
+        st.error(st.session_state.pop("error"))
+    if study is None:
+        start_form()
+        return
+
+    st.title("Study")
+    st.markdown(f"> {study.run.question}")
+    req = study.run.pending_approval
+    if req is not None:
+        approval_panel(study, req)
+    else:
+        outcome_panel(study)
+
+    with st.expander("Step-by-step trace", expanded=req is None):
+        st.dataframe(services.timeline_rows(study.run.tracer.read()), hide_index=True, width="stretch")
+        path = study.run.tracer.path
+        st.caption(f"Trace file: `{path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}`")
+
+
+main()

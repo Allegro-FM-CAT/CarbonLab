@@ -272,3 +272,21 @@ def test_fake_validator_fails_only_strain_runs():
     assert tools.validate_result(r_run).passed
     assert not tools.validate_result(s_run).passed
     assert tools.validate_result(s_run).passed  # only the first strain run fails
+
+
+def test_approval_for_a_different_plan_is_a_rejection(tmp_path):
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN])
+    run.start()
+    pending = run.pending_approval["plan"]["plan_id"]
+    final = run.resume({"approved": True, "reviewer": "tian", "plan_id": pending + "-stale"})
+    assert final["outcome"] == "rejected" and store.find_experiments(passed_only=False) == []
+    [appr] = [r["data"] for r in run.tracer.read() if r["step"] == "approval"]
+    assert appr["approved"] is False and "treated as rejection" in appr["note"]
+
+
+def test_approval_naming_the_waiting_plan_runs_it(tmp_path):
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, PLAN, REDUCE])
+    run.start()
+    pending = run.pending_approval["plan"]["plan_id"]
+    final = run.resume({"approved": True, "reviewer": "tian", "plan_id": pending})
+    assert final["outcome"] == "passed_after_correction"

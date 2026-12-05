@@ -10,7 +10,7 @@ python-dotenv>=1.2.4
 pypdf>=7.2.0                          # paper text extraction (src/literature)
 # langchain-google-genai              # only for LLM_PROVIDER=gemini
 # langchain-ollama                    # only for LLM_PROVIDER=ollama
-# streamlit
+streamlit>=1.68.0                     # src/ui/app.py
 
 # Simulation side (Li) - uncomment when first used; LAMMPS itself goes in the worker image
 # ase

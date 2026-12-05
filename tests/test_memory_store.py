@@ -222,3 +222,13 @@ def test_tampered_row_is_rejected(tmp_path):
 
     with SQLiteStore(db) as s, pytest.raises(ValidationError):
         s.get_job("run-1")
+
+
+def test_relative_runtime_dir_resolves_against_repo_root(tmp_path, monkeypatch):
+    from src.tools.runtime import REPO_ROOT, runtime_dir
+
+    monkeypatch.chdir(tmp_path)  # start "the app" from another folder
+    monkeypatch.setenv("CARBONLAB_RUNTIME_DIR", "runtime")
+    assert runtime_dir() == REPO_ROOT / "runtime"
+    monkeypatch.setenv("CARBONLAB_RUNTIME_DIR", str(tmp_path / "rt"))
+    assert runtime_dir() == tmp_path / "rt"

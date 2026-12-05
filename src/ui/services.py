@@ -1,0 +1,138 @@
+"""What the Streamlit app needs, without Streamlit (owner: Tian). Unit-testable.
+
+- `new_study` wires the store, toolbox, LLM and tracer for one study.
+- `plan_rows`, `timeline_rows` turn graph data into plain rows for tables.
+
+Modes: only "fake_jobs" exists until Li's worker is merged. In that mode the job and check
+results are FAKE, the database is runtime/fake/carbonlab_FAKE.db (never the real memory), and
+traces are named FAKE-*.jsonl. The app shows a banner whenever any tool is fake.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Optional
+
+from src.agent.decider import LLMDecider
+from src.agent.llm import LLMSession
+from src.agent.runner import StudyRun
+from src.contracts import limits
+from src.literature.search import PaperIndex
+from src.memory.sqlite_store import SQLiteStore
+from src.tools.fakes import FakeToolbox
+from src.tools.runtime import runtime_dir
+from src.tools.toolbox import Toolbox
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+FAKE_DB = runtime_dir() / "fake" / "carbonlab_FAKE.db"
+TRACE_DIR = runtime_dir() / "traces"
+
+EXAMPLE_QUESTION = (
+    "Compare pristine graphene with a single vacancy and two divacancy structures. Relax them, "
+    "compare their formation energies and Young's moduli, and explain the results with citations."
+)
+
+
+@dataclass
+class Study:
+    run: StudyRun
+    llm: LLMSession
+    store: Any
+    toolbox: Any
+
+
+def paper_index() -> PaperIndex:
+    return PaperIndex.load()
+
+
+def new_study(question: str, *, mode: str = "fake_jobs", llm: Optional[LLMSession] = None,
+              index: Optional[PaperIndex] = None, db_path: Optional[Path] = None,
+              trace_dir: Optional[Path] = None) -> Study:
+    if mode != "fake_jobs":
+        raise NotImplementedError("Only fake_jobs mode exists until the real worker (Li) is merged.")
+    question = question.strip()
+    if not (10 <= len(question) <= 1000):
+        raise ValueError("The question must be 10-1000 characters.")
+    llm = llm or LLMSession()
+    index = index if index is not None else paper_index()
+    jobs = FakeToolbox(fail_times=1)
+    toolbox = Toolbox(search=index, jobs=jobs) if len(index) else jobs
+    store = SQLiteStore(db_path or FAKE_DB)
+    run = StudyRun(question, store=store, tools=toolbox, decider=LLMDecider(llm),
+                   tokens=llm.tokens.as_dict, trace_dir=trace_dir or TRACE_DIR)
+    return Study(run=run, llm=llm, store=store, toolbox=toolbox)
+
+
+def atoms(spec: dict) -> int:
+    nx, ny = spec["supercell"]
+    return nx * ny * limits.ATOMS_PER_CELL[spec["cell_shape"]]
+
+
+def plan_rows(plan: dict, purposes: Optional[dict] = None) -> list[dict]:
+    """One row per calculation: exactly the settings that will be submitted."""
+    purposes = purposes or {}
+    rows = []
+    for i, s in enumerate(plan["specs"]):
+        relax, strain = s.get("relax") or {}, s.get("strain") or {}
+        rows.append({
+            "#": i,
+            "calculation": s["calc_type"],
+            "defect": s["defect"] + (f" (variant {s['divacancy_variant']})" if s.get("divacancy_variant") is not None else ""),
+            "cell": f"{s['cell_shape']} {s['supercell'][0]}x{s['supercell'][1]}",
+            "atoms before removal": atoms(s),
+            "max iterations": relax.get("max_iterations"),
+            "force tol (eV/Å)": relax.get("force_tolerance_eV_per_A"),
+            "minimizer": relax.get("minimizer"),
+            "strain": (f"{strain['direction']}, {strain['points']} pts, ±{strain['max_strain_fraction'] * 100:g}%"
+                       if strain else ""),
+            "potential": s["potential_id"],
+            "purpose": purposes.get(s["spec_id"], ""),
+        })
+    return rows
+
+
+def provenance_rows(plan: dict) -> list[dict]:
+    return [{"setting": k, "source": v} for k, v in plan.get("settings_provenance", {}).items()]
+
+
+_STEP_TEXT = {
+    "start": lambda d: f"Question received",
+    "tool_call": lambda d: (
+        f"search_evidence “{d['args']['query'][:80]}” → "
+        + ", ".join(f"{e['source_id']} p.{e['page']}" for e in d.get("result", []))
+        + (f"  ⚠ {len(d['instruction_like_passages'])} instruction-like passage(s)" if d.get("instruction_like_passages") else "")
+        if d.get("tool") == "search_evidence"
+        else f"{d.get('tool')} {d.get('spec_id', '')} → {d.get('run_id', '')} ({d.get('status', '')})"
+    ),
+    "retrieval_decision": lambda d: f"Retrieval round {d['round']}: {d['decision']}"
+    + (f" → “{d['query']}”" if d.get("query") else ""),
+    "plan": lambda d: f"Plan {d['plan']['plan_id']} ({d['planner']}): {len(d['plan']['specs'])} calculation(s)"
+    + (f", {len(d['refused_attempts'])} refused attempt(s) first" if d.get("refused_attempts") else ""),
+    "plan_rejected": lambda d: f"No valid plan: {d['error'][:160]}",
+    "approval_requested": lambda d: f"Approval requested for {d['plan_id']}"
+    + (f" (costly: {d['costly_reason']})" if d.get("costly_reason") else ""),
+    "approval": lambda d: f"{'Approved' if d['approved'] else 'Rejected'} {d['plan_id']} by {d['reviewer']}"
+    + (f" — {d['note']}" if d.get("note") else ""),
+    "check": lambda d: f"Check {d['run_id']}: {'passed' if d['passed'] else 'FAILED ' + ', '.join(c['name'] for c in d['failed_checks'])}",
+    "correction": lambda d: f"Correction {d['correction']}: {d['changed_settings']}"
+    + (f" (costly: {d['costly_reason']})" if d.get("costly_reason") else ""),
+    "correction_rejected": lambda d: f"Correction refused: {d['error'][:160]}",
+    "correction_stop": lambda d: f"Stopped correcting: {d['outcome']}",
+    "budget_stop": lambda d: f"Token budget used up during {d['stage']}",
+    "notebook_saved": lambda d: f"Notebook entry {d['entry_id']} saved",
+    "finish": lambda d: f"Finished: {d['outcome']}",
+}
+
+
+def timeline_rows(records: list[dict]) -> list[dict]:
+    rows = []
+    for r in records:
+        fmt = _STEP_TEXT.get(r["step"])
+        try:
+            text = fmt(r["data"]) if fmt else r["step"]
+        except (KeyError, TypeError):
+            text = r["step"]
+        rows.append({"time": r["ts"][11:19], "step": r["step"], "what happened": text,
+                     "tokens so far": r["tokens"].get("total_tokens", 0)})
+    return rows

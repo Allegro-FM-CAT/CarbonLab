@@ -1,0 +1,101 @@
+"""Streamlit approval screen (I4): approve -> runs, reject -> nothing runs. Headless, scripted LLM."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+from src.agent.llm import LLMSession
+from src.literature.search import PaperIndex
+from src.ui import services
+from tests.stubs import StubChatModel
+from tests.test_agent_loop import PLAN, REDUCE, SUFFICIENT
+
+APP = str(Path(__file__).resolve().parents[1] / "src" / "ui" / "app.py")
+
+
+@pytest.fixture
+def scripted(monkeypatch, tmp_path):
+    """Make the app build studies with a scripted model, an empty index and tmp storage."""
+    def fake_new_study(question, **kw):
+        llm = LLMSession(StubChatModel([SUFFICIENT, PLAN, REDUCE]))
+        return _real_new_study(question, llm=llm, index=PaperIndex([]), db_path=tmp_path / "ui.db",
+                               trace_dir=tmp_path / "traces")
+
+    _real_new_study = services.new_study
+    monkeypatch.setattr(services, "new_study", fake_new_study)
+    monkeypatch.setattr(services, "paper_index", lambda: PaperIndex([]))
+    return tmp_path
+
+
+def _start(at: AppTest) -> AppTest:
+    at.run()
+    assert not at.exception
+    at.button[0].click().run()  # "Search papers and plan"
+    assert not at.exception
+    return at
+
+
+def _button(at, label):
+    return next(b for b in at.button if b.label == label)
+
+
+def test_start_page_shows_fake_banner_and_form(scripted):
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert not at.exception
+    assert any("FAKE jobs and checks" in w.value for w in at.warning)
+    assert at.text_area[0].value == services.EXAMPLE_QUESTION
+
+
+def test_approve_runs_the_reviewed_plan(scripted):
+    at = _start(AppTest.from_file(APP, default_timeout=30))
+    assert any("Approval needed" in s.value for s in at.subheader)
+    study = at.session_state["study"]
+    assert study.store.find_experiments(passed_only=False) == []  # nothing ran yet
+
+    at.text_input[0].input("tian")
+    _button(at, "Approve and run").click().run()
+    assert not at.exception
+    assert any("passed_after_correction" in s.value for s in at.success)
+    [appr] = [r["data"] for r in study.run.tracer.read() if r["step"] == "approval" and r["data"]["reviewer"] == "tian"]
+    assert appr["approved"] and appr["reviewed_plan_id"] == appr["plan_id"]
+    assert len(study.store.find_experiments()) == 1
+
+
+def test_reject_runs_nothing(scripted):
+    at = _start(AppTest.from_file(APP, default_timeout=30))
+    study = at.session_state["study"]
+    at.text_input[0].input("tian")
+    at.text_input[1].input("too many calculations")
+    _button(at, "Reject").click().run()
+    assert not at.exception
+    assert any("rejected" in s.value for s in at.info)
+    assert study.store.find_experiments(passed_only=False) == []
+
+
+def test_decision_needs_a_name(scripted):
+    at = _start(AppTest.from_file(APP, default_timeout=30))
+    _button(at, "Approve and run").click().run()
+    assert any("Enter your name" in e.value for e in at.error)
+    assert at.session_state["study"].run.pending_approval is not None
+
+
+# --- pure helpers -------------------------------------------------------------------------
+
+
+def test_plan_rows_show_what_will_run():
+    from src.agent.planner import initial_plan
+
+    plan = initial_plan("s", "q", []).model_dump(mode="json")
+    [row] = services.plan_rows(plan, {plan["specs"][0]["spec_id"]: "modulus"})
+    assert row["purpose"] == "modulus" and row["atoms before removal"] == 64
+    assert row["strain"] == "armchair, 7 pts, ±5%" and row["potential"] == "tersoff_c"
+
+
+def test_new_study_validates_question_and_mode(tmp_path):
+    with pytest.raises(ValueError):
+        services.new_study("short", llm=LLMSession(StubChatModel([])), index=PaperIndex([]), db_path=tmp_path / "x.db")
+    with pytest.raises(NotImplementedError):
+        services.new_study("a long enough question", mode="real", llm=LLMSession(StubChatModel([])))
