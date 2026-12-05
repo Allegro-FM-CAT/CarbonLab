@@ -5,10 +5,14 @@
 
 from __future__ import annotations
 
+import logging
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# pypdf logs font-encoding warnings for the ACS PDF (harmless: symbols are mapped in corpus._clean).
+logging.getLogger("pypdf").setLevel(logging.ERROR)
 sys.path.insert(0, str(ROOT))
 
 from src.literature.search import PaperIndex  # noqa: E402
