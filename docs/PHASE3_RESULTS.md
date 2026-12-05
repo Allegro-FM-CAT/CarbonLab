@@ -1,6 +1,8 @@
 # Phase 3: vacancy calculations and formation energies
 
-**Completed December 5, 2026.** Implementation: `dc2c1cb` on `feature/physics-tools`. Eight real restricted-container jobs passed: six for the formation-energy study and two separate cell-relaxation checks. All **55 automated tests** pass.
+**Completed December 5, 2026.** Implementation: `dc2c1cb` on `feature/physics-tools`. Eight real restricted-container jobs passed: six for the formation-energy study and two separate cell-relaxation checks. At that checkpoint, **55 automated tests passed**.
+
+**Later update:** [Phase 4 elasticity](PHASE4_RESULTS.md) is complete and the current suite has 69 tests. The measurements below remain the original Phase 3 record. On the current branch, build the `phase4` image shown below.
 
 The calculations and comparisons are implemented and checked. Their numerical pass status does not establish experimental accuracy or a ground-state defect structure. The bare vacancy candidates retain dangling bonds, and reconstructed ring labels have not been assigned.
 
@@ -54,7 +56,7 @@ From the repository root with Colima/Docker running:
 ```bash
 source .venv/bin/activate
 python -m pip install -r requirements.txt -r requirements-physics.txt
-docker build -f docker/Dockerfile -t carbonlab-worker:phase3 .
+docker build -f docker/Dockerfile -t carbonlab-worker:phase4 .
 python -m src.worker.defect_study
 ```
 
@@ -70,7 +72,7 @@ artifacts = jobs.analyze_result(run_ids)  # Include pristine references and defe
 
 Analysis saves per-defect JSON, a comparison JSON/CSV and the plot through `ExperimentStore`. Reference run IDs and the formula remain in the output. Tian still needs to connect analysis into the agent/report flow; no automatic production approval is supplied by the CLI harness. Keep real/fake data separate and test combined code before the final merge.
 
-The current default image tag is `carbonlab-worker:phase3`; rebuild after updating the checkout. Original Phase 2 image/results remain historical evidence. Strain/MD, optional DV variants 2-3 and saved-structure reuse are still rejected. No shared-contract edit was needed for Phase 3.
+The current default image tag is `carbonlab-worker:phase4`; rebuild after updating the checkout. Original image/results remain historical evidence. Strain energy is now supported; MD, optional DV variants 2-3 and saved-structure reuse remain rejected. No shared-contract edit was needed for Phases 3-4.
 
 ## Saved evidence
 
@@ -79,4 +81,4 @@ The current default image tag is `carbonlab-worker:phase3`; rebuild after updati
 - Original local manifest: `runtime/defect-studies/defects-study-9c76b747/summary.json`.
 - Pristine references: `run-50e5ce95d9cd48a7` (4×4), `run-e426774a9b994ab0` (6×6). Defect and diagnostic run IDs are in the evidence file.
 
-Next is **Phase 4: small-strain elasticity**. Full analysis/reuse integration, the agent correction example and combined evaluation remain later checkpoints.
+Phase 4 is now complete. **Phase 5: reuse and full tool integration** is next; the agent correction example and combined evaluation remain open.

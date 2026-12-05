@@ -6,11 +6,13 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 
 **Status markers:** ✅ **Done** = completed and checked; 🔄 **Working now** = started but unfinished; ⬜ **To do** = not started. Checked boxes record completed tasks; unchecked boxes remain open. Update markers when work starts and after its completion checks pass.
 
-**Status as of Dec 5:** ✅ Phases 1-3 are complete. ⬜ **Next: Phase 4, small-strain elasticity.** Phase 3 includes actual restricted-container results; it does not establish experimental defect-energy accuracy or ground-state reconstructions.
+**Status as of Dec 5:** ✅ Phases 1-4 are complete. ⬜ **Next: Phase 5, reuse checks and completed analysis/agent integration.** Numerical results do not establish experimental defect accuracy or ground-state reconstructions.
 
 **Phase 2 checkpoint:** ✅ Docker Engine runs through Colima on Li's Mac. ✅ Linux ARM64 worker image built. ✅ Real 32-atom container relaxation converged in 54 iterations; final maximum force **0.002343 eV/Å**, below **0.01 eV/Å**. ✅ All seven scientific/isolation checks and the original 36 automated tests passed. ✅ A separate restricted container rejected an unsupported `shell` input before calculation. ✅ H1 tools and handoff are ready for Tian. Docker Desktop and its active helpers have since been removed; Colima and standalone CLI plugins remain working. See [H1 evidence and connection steps](PHASE2_HANDOFF.md).
 
 **Phase 3 checkpoint:** ✅ Six formation-study jobs plus two cell-relaxation diagnostics passed. ✅ SV formation energy **0.593620 eV** (4×4) and **0.545223 eV** (6×6); DV candidates **0.885572 / 10.886207 eV**. ✅ Independent ASE checks agree with all six final LAMMPS geometries to about 3e-13 in energy/force units. ✅ **55 automated tests pass.** ✅ JSON/CSV, a plot, atom maps and reference run IDs are saved. Bare candidates retain dangling bonds; report the measured local states without assigning unverified ring labels. See [Phase 3 results and handoff](PHASE3_RESULTS.md).
+
+**Phase 4 checkpoint:** ✅ Ten real series executed; eight accepted and two earlier compression-sensitive failures retained. ✅ Pristine Young's moduli **354.805 / 354.893 N/m**, effective **1.05912 / 1.05938 TPa** at 0.335 nm thickness. ✅ Both directions and all four candidate families checked. ✅ Corrected DV1/armchair passes at ±0.25%, without loosening acceptance criteria. ✅ Independent ASE pristine moduli agree within **0.02%**; all 70 saved point energies/forces/stresses independently checked. ✅ **69 automated tests pass**; CSVs, fits and correction history saved. This is operator-guided development, not the graded agent correction demonstration. See [Phase 4 results and handoff](PHASE4_RESULTS.md).
 
 
 ## 1. What we are building
@@ -34,20 +36,20 @@ The trusted local reference script is a development check. Agent-submitted calcu
 
 ## 2. Time budget and dates
 
-With Phases 1-3 completed, allow **14-19 focused hours of remaining work, plus 4-6 hours contingency: 18-25 hours remaining** for Li, including Li's share of integration and deliverables. These are engineering estimates, not guarantees. Tian develops the controller in parallel. Command runtime is separate from development time: the six Phase 3 jobs took about 5.78 seconds total on this machine; strain and complete agent-workflow timing still need measurement.
+With Phases 1-4 completed, allow **10-14 focused hours of remaining work, plus 4-6 hours contingency: 14-20 hours remaining** for Li, including Li's share of integration and deliverables. These are engineering estimates, not guarantees. Tian develops the controller in parallel. Command runtime is separate: the six Phase 3 jobs took about 5.78 seconds; ten Phase 4 jobs took about 19.01 seconds total on this machine. Full agent-workflow timing still needs measurement.
 
 | Status | Phase | Li's estimated effort | Target | Output |
 |---|---|---:|---|---|
 | ✅ Done | 1. Foundation and pristine reference | Completed initial increment; original budget 2-3 h | Dec 5 | Verified potential, geometry builders and numerical reference files |
 | ✅ Done | 2. Restricted worker and first real tool | Completed; original budget 3-5 h | Dec 5; ahead of Dec 6 target | Real pristine job, checks/artifacts and H1 handoff |
 | ✅ Done | 3. Relaxation, defects and formation energies | Completed; original budget 3-4 h | Dec 5; ahead of Dec 6 target | Pristine/SV/two-DV results, formation analysis and 6×6 SV size check |
-| ⬜ To do | 4. Strain-energy elasticity | 4-5 h | Dec 7 | Reproducible moduli, raw strain arrays and fit plots |
+| ✅ Done | 4. Strain-energy elasticity | Completed; original budget 4-5 h | Dec 5; ahead of Dec 7 target | Eight accepted directional responses, raw arrays, fits, independent check and retained failures |
 | ⬜ To do | 5. Verifier, reuse checks and analysis | 3-4 h, built alongside 2-4 | Dec 7 | Real failure/correction pair and completed tool set; handoff H2 |
 | ⬜ To do | 6. Combined testing, attacks and evaluation | 4-6 h | Dec 8 | Saved feature/science/safety traces and measured results |
 | ⬜ To do | 7. Deliverables and final merge | 3-4 h | Dec 9 | Tested `main`, video, slides, report and own process log |
 | — Reserve | Contingency | 4-6 h | Reserve across Dec 8-9 | Fix installation, numerical or integration problems |
 
-Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **5-6 h**; Dec 7 **5-7 h**; Dec 8 **4-5 h**; Dec 9 **4-6 h**. This totals 18-25 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
+Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **3-4 h**; Dec 7 **3-4 h**; Dec 8 **4-5 h**; Dec 9 **4-6 h**. This totals 14-20 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
 
 ## 3. Current starting point
 
@@ -102,26 +104,28 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **5-6 h**; Dec 7 **
 
 **Completion:** [reproducible results, caveats and Tian connection steps](PHASE3_RESULTS.md); [saved measured evidence](../evals/worker/phase3_defects.json). The CLI controller uses `InMemoryStore`; real files persist, but full agent/SQLite integration remains open. Literature ranges are context, not numerical targets.
 
-### ⬜ To do — Phase 4 - Implement true small-strain Young's modulus (4-5 h)
+### ✅ Done — Phase 4 - Implement true small-strain Young's modulus (original budget 4-5 h)
 
-- [ ] ⬜ Use a relaxed rectangular cell and verify its armchair/zigzag axes and residual in-plane stress.
-- [ ] ⬜ Begin with a small interval, such as seven points over -1% to +1%, within existing limits. At each fixed axial strain, relax atom positions and the lateral dimension so transverse stress can relax.
-- [ ] ⬜ Save every strain, energy, force/convergence result and final lateral dimension. Fit the energy curve using the reference area; keep fit residuals and enough information to reproduce the curvature.
-- [ ] ⬜ Report `Y_2D` in N/m, and effective `Y_3D` with the stated thickness 0.335 nm. A transverse-clamped calculation must be labeled as a constrained elastic response rather than Young's modulus.
-- [ ] ⬜ Implement one direction first, then the second. Check pristine and the supported defect cases. Choose final numerical/fit tolerances from independent checks before evaluation, not to force agreement with experiment.
+- [x] ✅ Use a relaxed rectangular parent cell and verify its armchair/zigzag axes and residual in-plane stress. Stress-free references have passed for all four candidate families.
+- [x] ✅ Begin with seven points over -1% to +1%. Keep axial strain fixed while relaxing atomic positions, lateral dimension and shear stress. Retain two failed DV1/armchair trials; its accepted series uses ±0.25% with tighter forces.
+- [x] ✅ Save all strains, energies, force/stress arrays, iterations, cell dimensions and structures. Fit against the relaxed reference area; retain residuals and an independent stress-slope check.
+- [x] ✅ Report `Y_2D` in N/m and effective `Y_3D` using 0.335 nm thickness. Unit tests show laterally clamped data fail even with a good energy fit.
+- [x] ✅ Run zigzag and armchair series for pristine/SV/DV0/DV1. All eight accepted series pass the same predeclared checks. Independent native ASE verifies pristine moduli within 0.02%; no parameter or acceptance-threshold tuning to experiment.
 
-**Planned files:** `src/science/strain.py`, `src/analysis/elasticity.py`, elasticity tests and saved reference series.
+**Implemented files:** `src/science/strain.py`, `elastic_fit.py`, `strain_validation.py`, `src/analysis/elasticity.py`, `src/worker/elastic_study.py`, updated dispatch/adapter and `tests/test_elasticity.py`.
 
-**Completion:** saved arrays reproduce the fitted values, with units, boundary conditions and convergence/fit checks. The paper comparison is reported separately from numerical correctness.
+**Completion:** [results, caveats and connection steps](PHASE4_RESULTS.md), [CSV](../evals/worker/phase4_moduli.csv), [plot](../evals/worker/phase4_moduli.png), [full numerical evidence](../evals/worker/phase4_elasticity.json). Completed results remain analyzable after plan supersession; new execution still requires approval. The paper comparison remains separate from numerical correctness.
 
 ### ⬜ To do — Phase 5 - Finish verification, reuse and plots (3-4 h, incremental)
 
 - [ ] ⬜ Build checks as each calculation is added: finite numbers, expected atoms/geometry, max force, residual in-plane stress, fit quality and comparison compatibility. Use structured output arrays rather than text assertions in a log.
 - [ ] ⬜ Return the shared `fixable` / `model_limitation` classifications and only allowed corrections. A verified setup failure can prompt a revision; a remaining literature gap is explained as a limitation.
-- [ ] ⬜ Find and document one genuine numerical failure followed by a useful correction and a passing rerun. Keep the actual failed data. Tian's agent chooses the correction; Li's verifier supplies observations and allowed choices.
+- [x] ✅ Preserve the real Phase 4 numerical failures, operator-selected corrections and passing rerun, with original arrays and run IDs.
+- [ ] ⬜ Have Tian's agent choose and execute a justified correction using real observations. The operator-guided Phase 4 correction alone does not demonstrate the advanced agent feature.
 - [ ] ⬜ Before reusing a saved structure, check the prior validation, available structure file, system/cell/defect and selected potential identity. Leave paper/notebook retrieval and durable storage with Tian.
 - [x] ✅ Produce the Phase 3 formation-energy JSON/CSV and plot with reference/producing run IDs and saved `Artifact` records.
-- [ ] ⬜ Add energy-strain fit plots and any useful relaxation-convergence plot. Keep units, producing runs and check status on every artifact.
+- [x] ✅ Add energy-strain/stress fits, point/comparison CSVs and the actual failed/corrected-trial plot, with units and producing run IDs.
+- [ ] ⬜ Add a relaxation-convergence plot if useful for the integrated demo.
 - [ ] ⬜ Provide the five Li-owned operations: structure building, submission, status, verification and analysis. Coordinate the existing standalone signatures with Tian's job-tools object rather than making a second controller.
 
 **Planned files:** `src/science/validation.py`, `src/science/reuse.py`, `src/analysis/plots.py`, completed job-tools adapter and relevant tests.
@@ -134,7 +138,7 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **5-6 h**; Dec 7 **
 
 **Tian works in parallel:** paper retrieval and source alignment; shared provenance label; planning/approval; memory recall/storage; UI/report assembly; evaluation harness. The memory-label change does not block Li's geometry or numerical development.
 
-**Joint checkpoints:** H1 ready on Dec 5 (first real tool; planned Dec 6); Phase 3 also complete on Dec 5; H2 on Dec 7 (complete science interface); combined feature/evaluation work on Dec 8. Tian can connect current relaxation/formation tools while Li develops the remaining science. Test in a separate local copy combining the feature branches. Put fixes back on the owning branch; do not merge unfinished work into `main` to test it.
+**Joint checkpoints:** H1 ready on Dec 5; Phases 3-4 also complete on Dec 5; H2 on Dec 7 (complete science interface/reuse); combined feature/evaluation work on Dec 8. Tian can connect current relaxation, formation and elasticity tools while Li finishes Phase 5. Test in a separate local copy combining the feature branches. Put fixes back on the owning branch; do not merge unfinished work into `main` to test it.
 
 ## 6. ⬜ To do — Integration and evaluation (Dec 8; 4-6 h of Li's effort)
 
@@ -172,9 +176,9 @@ Start methods/deployment notes and the contribution record while coding; fill re
 - If behind on Dec 7, freeze new scope and spend Dec 8 on integration/correctness. Reduce extra cases/plots before cutting the team's baseline comparison. Any reduced scientific/feature claim must be reflected consistently in the app, report, video and slides.
 - Measure practical numerical tolerances/limits during pilots and keep the evaluated method consistent. Never replace a failed calculation with an expected literature number.
 
-## 9. ⬜ Next action — Phase 4 small-strain elasticity
+## 9. ⬜ Next action — Phase 5 reuse and full tool integration
 
-Pristine/defect relaxation and formation energies are complete. Next, build the rectangular zero-stress reference and bounded strain series, relax transverse stress, then fit/report the 2D Young's modulus with the stated thickness only for effective 3D conversion. Tian can connect the current tools and `analyze_result(run_ids)` in parallel using the [Phase 3 handoff](PHASE3_RESULTS.md). See [worker setup](../docker/README.md) for the current image/commands.
+Relaxation, formation energies and small-strain elasticity are complete. Next, implement checked saved-structure reuse, finish the public tool interface, and connect actual validation/analysis observations to Tian's controller/report. Use the retained numerical failure for a genuine agent-selected correction demonstration. The [Phase 4 handoff](PHASE4_RESULTS.md) gives current values, image/commands and integration limits.
 
 To reproduce the trusted development reference from the repo root:
 

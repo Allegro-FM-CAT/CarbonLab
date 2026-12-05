@@ -8,9 +8,10 @@ Status legend: ✅ **Done** · 🔄 **Working now** · ⬜ **To do**.
 
 - ✅ **Done:** potential/source preparation, store-interface sync, geometry builders, pristine reference and numerical checks.
 - ✅ **Done:** Phase 2 — restricted Docker worker and store adapter, with a real pristine pilot. Li uses Colima and standalone CLI plugins; Docker Desktop/helpers were removed.
-- ✅ **Done:** Phase 3 — SV/two DV candidates, relaxation, formation energies and a 6×6 SV size check. Eight actual container jobs and 55 automated tests pass. [Measured results and limitations](PHASE3_RESULTS.md) distinguish local candidates from verified reconstructed defects.
-- ⬜ **Next:** Phase 4 — small-strain elasticity.
-- ⬜ **To do:** remaining verifier/reuse/analysis integration, combined testing, evaluation, merge and deliverables.
+- ✅ **Done:** Phase 3 — SV/two DV candidates, relaxation, formation energies and a 6×6 SV size check. Eight actual container jobs and the then-current 55 tests passed. [Measured results and limitations](PHASE3_RESULTS.md) distinguish local candidates from verified reconstructed defects.
+- ✅ **Done:** Phase 4 — eight accepted directional Young's moduli, two retained failed trials, independent ASE checks and fit/correction plots. All 69 automated tests pass. [Results and handoff](PHASE4_RESULTS.md).
+- ⬜ **Next:** Phase 5 — reuse guards and remaining verifier/analysis/tool integration.
+- ⬜ **To do:** combined agent correction/testing, evaluation, merge and deliverables.
 
 The detailed plan has phase status labels and task checkboxes; update them as implementation progresses.
 

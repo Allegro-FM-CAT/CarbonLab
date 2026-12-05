@@ -1,8 +1,8 @@
 # H1: real pristine job tools ready for Tian
 
-**Completed December 5, 2026, on `feature/physics-tools`.** This handoff records the original real pristine energy/relaxation pilot. Agent integration, durable-memory testing and elasticity remain to finish; the later Phase 3 update is below.
+**Completed December 5, 2026, on `feature/physics-tools`.** This handoff records the original pristine pilot. Phases 3-4 science tools are now complete; agent integration, reuse and durable-memory testing remain open.
 
-**Later update:** Phase 3 defects/formation analysis is now complete; see [current support, measured results and connection steps](PHASE3_RESULTS.md). The H1 measurements below remain the original pristine pilot. On the current branch, build the `phase3` image shown below.
+**Later update:** see [Phase 3 formation results](PHASE3_RESULTS.md) and [Phase 4 elasticity/results/connection steps](PHASE4_RESULTS.md). H1 measurements below remain the original pristine pilot. On the current branch, build the `phase4` image shown below.
 
 ## What passed
 
@@ -37,7 +37,7 @@ From the repository root:
 ```bash
 source .venv/bin/activate
 python -m pip install -r requirements.txt -r requirements-physics.txt
-docker build -f docker/Dockerfile -t carbonlab-worker:phase3 .
+docker build -f docker/Dockerfile -t carbonlab-worker:phase4 .
 python -m src.worker.pilot
 ```
 
@@ -93,6 +93,6 @@ Tian's connection checks:
 
 ## Scope and next work
 
-The original H1 scope was pristine `energy` and `relax`. Current support also includes SV, DV variants 0/1 and formation analysis; see [Phase 3](PHASE3_RESULTS.md). CG/SD can relax the in-plane cell; FIRE supports fixed-cell atomic relaxation only. Strain/MD, optional DV variants 2/3 and reuse of saved structures remain rejected. A completed process can still fail scientific validation; the controller should use `ValidationObservation`, not just `Job.status` or log text.
+The original H1 scope was pristine `energy` and `relax`. Current support also includes SV, DV 0/1, formation analysis and [small-strain Young's modulus](PHASE4_RESULTS.md). CG/SD can relax cell/stress; FIRE supports fixed-cell atomic relaxation only. MD, DV variants 2/3 and saved-structure reuse remain rejected. A completed process can still fail validation; use `ValidationObservation`, not just `Job.status` or log text.
 
-Phase 3 is now complete. Li's next science step is Phase 4 elasticity. Tian can connect the current submission/validation tools and `analyze_result(run_ids)` in parallel; the complete controller/UI/SQLite workflow still needs combined testing.
+Phases 3-4 are complete. Li's next step is Phase 5 reuse/complete tool integration. Tian can connect submission, validation and `analyze_result(run_ids)` in parallel; the controller/UI/SQLite workflow still needs combined testing.
