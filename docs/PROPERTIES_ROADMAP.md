@@ -19,3 +19,5 @@ The detailed plan has phase status labels and task checkboxes; update them as im
 Li builds the scientific tools, restricted worker, verifier and plots. Tian builds the connected research workflow. The [H1 handoff](PHASE2_HANDOFF.md) includes the real tool connection, example settings and measured results. Combined scripted graph/SQLite and automated UI checks pass; live-model feature/safety/evaluation checks remain open.
 
 See [method notes](../reference-paper/carbon_method_notes.md) for the selected model and scientific conventions, and [issue #1](https://github.com/Allegro-FM-CAT/CarbonLab/issues/1) for Tian's coordination tasks.
+
+- ✅ **Done — approved MD addition:** real short MD, thermal-scale NVE drift checks, timestep refinement, plots and optional typed agent integration. [Measured results and commands](SHORT_MD.md). Live/core evaluation remains open with Tian.

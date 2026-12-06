@@ -1,0 +1,95 @@
+# Short MD and NVE conservation
+
+**✅ Implemented and checked December 5, 2026.** Code: `2e40e33`; tested agent base: `8b00db7`. This is Li’s approved optional addition while Tian configures the live provider. The original 32-workflow core evaluation remains separate and open.
+
+## What the tool does
+
+1. Loads a **checked saved relaxation** by run ID. The existing store, hash, identity, numerical and path checks still apply. It preserves the actual saved cell, including small shear tilts.
+2. Creates reproducible three-dimensional velocities with zero initial center-of-mass motion. The velocity seed is recorded.
+3. Optionally runs fixed-cell NVT thermostat startup, then removes that thermostat and runs fixed-cell NVE. No velocity rescaling, momentum fix or barostat is applied during NVE.
+4. Saves every step’s temperature, potential/kinetic/total energy and in-plane pressure, plus a bounded sampled trajectory with positions, velocities, forces and parent atom IDs.
+5. Checks the measured NVE energy history and produces JSON, CSV and plots. The same approval, offline Docker, CPU/memory/time, atom and path limits apply.
+
+The default pilot is **0.25 fs, 300 K startup target, 100 NVT steps + 300 NVE steps**: 0.025 ps startup and 0.075 ps NVE. The thermostat damping time stays fixed at 0.025 ps in timestep-refinement tests. Total requested MD steps remain capped at **1,000**, atoms at 128, CPUs at two, memory at 2 GiB and wall time at 300 s.
+
+The method follows LAMMPS’s [velocity initialization](https://docs.lammps.org/velocity.html), [NVT thermostat](https://docs.lammps.org/fix_nh.html), [NVE velocity-Verlet integrator](https://docs.lammps.org/fix_nve.html) and [structured time output](https://docs.lammps.org/fix_ave_time.html). Unit constants match the measured LAMMPS 29 Sep 2021 Update 2 backend’s [`metal` constants](https://github.com/lammps/lammps/blob/stable_29Sep2021_update2/src/update.cpp#L163). No potential parameters were changed.
+
+## Energy-drift check
+
+Only the **NVE segment**, including its initial reference point, is scored. The free three-dimensional atoms use the [LAMMPS temperature convention](https://docs.lammps.org/compute_temp.html) with 3N−3 degrees of freedom. Physical total energy is `potential + kinetic`; energy added during thermostat startup is excluded.
+
+```text
+thermal scale = 0.5 × (3N − 3) × kB × target temperature
+peak fraction = max |E(t) − E(start of NVE)| / thermal scale
+pass when peak fraction ≤ 0.01
+```
+
+The **1% thermal-scale guard was recorded before the pilots**. The large negative cohesive energy is not used as the denominator. Outputs also report signed endpoint change per atom, peak change per atom and fitted slope in eV/atom/ps. The slope is descriptive over this short window, not a long-time extrapolation.
+
+Other checks cover exact approved steps/time units, finite arrays, source/cell/atom-map consistency, endpoint snapshots, `PE + KE = total`, velocity/kinetic-energy/temperature consistency, sampled overlaps and atoms leaving the nonperiodic cell, and actual container isolation. MD does not use the minimization force threshold or require potential energy to decrease. A drift-only failure allows `reduce_timestep`; corrupted metadata/arrays do not.
+
+## Measured results
+
+Pristine graphene uses a rectangular 3×3 parent, 36 atoms, and seed 42. The first three rows use the same physical startup/NVE durations. Their time-step counts differ accordingly.
+
+| Case | Timestep | Startup / NVE steps | Peak deviation as % of thermal scale | Outcome |
+|---|---:|---:|---:|---|
+| Finer | 0.125 fs | 200 / 600 | **0.01183%** | Passed |
+| Nominal | 0.25 fs | 100 / 300 | **0.04738%** | Passed |
+| Coarser | 0.5 fs | 50 / 150 | **0.18956%** | Passed |
+| Separate large-step stress probe | 2 fs | 0 / 50 | **4.16887%** | Failed; retained |
+
+Halving the timestep reduced the measured peak error by about fourfold in this test. The nominal peak is **1.786e-5 eV/atom**. Its fitted slope is about **−7.30e-6 eV/atom/ps**.
+
+**300 K is the initial/thermostat target.** The very short nominal NVE segment averages about **174.8 K**. Startup is not sufficient to claim an equilibrated 300 K state. These runs demonstrate integration/conservation; they do not measure equilibrium thermodynamics, thermal conductivity, diffusion, melting or tensile strength.
+
+![Nominal temperature and energy history](../evals/worker/md_nominal_history.png)
+
+## Agent, memory and correction check
+
+The optional adapter uses Tian’s existing graph, approval interrupt, SQLite and report checks. It does not add another controller or change the shared schema. MD request fields and `Correction.reduce_timestep` already existed. Static planning delegates to the original decider.
+
+A separate **scripted-model** integration test copied a completed SQLite study, recalled its checked 35-atom single-vacancy relaxation, showed the MD timestep/temperature/counts/seed/source for approval, and ran real jobs:
+
+| Timestep | NVE steps | Duration | Peak thermal-scale deviation | Outcome |
+|---:|---:|---:|---:|---|
+| 2 fs | 50 | 0.10 ps | 4.29506% | Failed |
+| 1 fs | 50 | 0.05 ps | 1.07386% | Failed |
+| 0.5 fs | 50 | 0.025 ps | 0.26425% | Passed |
+
+The graph selected the allowed smaller-timestep correction twice, saved plan revisions and retained both failures. A checked MD summary, plot and CSV were attached to the final report/notebook. The correction retains 50 steps, so its physical duration shortens; it is distinct from the equal-duration refinement experiment above. No live provider call occurred in this test.
+
+![Refinement and scripted corrections](../evals/worker/md_timestep_checks.png)
+
+**Verification:** 99 science/worker tests and 228 combined tests passed; the separately enabled Docker/UI test remains skipped in the offline suite. Independent native ASE checks on sampled dynamic configurations agreed with LAMMPS within **3.5e-13 eV** in energy and **3.4e-13 eV/Å** in force components. Single-point agreement and trajectory-conservation checks establish different things; both are recorded.
+
+Two development failures are retained separately: the first reader rejected a legitimate duplicate step-zero record, and the first vacancy trial lost a tiny tilt through ASE’s automatic skew tolerance. The reader now verifies the duplicate; the writer always preserves the full triclinic cell. Verification tolerances were not loosened.
+
+## Files and commands
+
+- [Measured evidence, checks, histories and hashes](../evals/worker/md_results.json).
+- [Nominal CSV](../evals/worker/md_nominal_thermo.csv), [corrected vacancy CSV](../evals/worker/md_vacancy_corrected_thermo.csv), [history plot](../evals/worker/md_nominal_history.png) and [timestep plot](../evals/worker/md_timestep_checks.png).
+- Local final pilot: `runtime/md-studies/b39cd953/summary.json`.
+- Local graph/SQLite/trace/report: `runtime/md-agent-check/20261205-155637-170948/`.
+- Individual run files: `runtime/runs/<run_id>/md.npz`, `trajectory.extxyz`, `md_summary.json`, `md_thermo.csv`, `md_history.png`, inputs/logs, initial/final snapshots and reuse provenance. Failed trials keep their raw arrays/checks and are excluded from accepted analysis.
+
+The current full-capability image is `carbonlab-worker:md1`; the measured immutable ID is `sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb`.
+
+From Li’s checkout, with the existing Colima runs mount:
+
+```bash
+docker build -f docker/Dockerfile -t carbonlab-worker:md1 .
+python -m src.worker.md_study
+```
+
+For the optional combined agent/UI:
+
+```bash
+python integration/prepare_md.py --destination runtime/integration/md-ready
+```
+
+In that combined copy, install both requirements files, use the original absolute runtime path for the Colima mount, and configure the provider privately. Enable `CARBONLAB_JOB_MODE=docker` and `CARBONLAB_ENABLE_MD=1`, then start Streamlit normally. First complete a relaxation study if the real database has no checked relaxation; then ask for short MD from the earlier structure. The MD plan table displays its actual dynamics settings before approval.
+
+The adapter is [integration/md_decider.py](../integration/md_decider.py); [the small service patch](../integration/tian-md.patch) is for Tian’s review. The core Phase 6 driver still selects the separate `carbonlab-worker:phase5` tag and freezes its actual image ID at evaluation start. Keep that existing image on Li’s Mac; do not retag the MD build as `phase5`. Another machine can build the historical core image from checkpoint `23159b8` when reproducing that candidate protocol. MD does not change the core task/reference JSON or add scored runs to that comparison.
+
+**Next:** Tian’s live provider/evaluation work remains in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2). Live MD decisions are optional follow-up evidence; the completed MD checks use a scripted model.

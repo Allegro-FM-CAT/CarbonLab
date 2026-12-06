@@ -137,3 +137,24 @@ Codex is implementing Li’s checked saved-structure reuse and the remaining too
 - ⬜ **Still open with Tian:** provider configuration and live typed-tool check; two live pilot workflows; 24 paired comparison runs plus eight extra full-agent repeats; live attacks; manual I4; citation audit; tokens/session and weekly cost analysis. The earlier 24 live plan-only diagnostics are historical and do not replace this full-workflow comparison.
 
 **Code:** `2647c6b`. **Evidence:** [Phase 6 status](../../PHASE6_STATUS.md), [public preflight record](../../../evals/worker/phase6_preflight.json), local `runtime/phase6-regression/` and `runtime/phase6-safety/`. Codex generated the new scripts/tests and ran these checks. Tian authored the underlying agent, provider adapter, retrieval, store and UI. There were no new live provider calls on Li’s checkout; personal hours and personal code review are not invented.
+
+## Short MD extension started — December 5, 2026
+
+🔄 At Li’s explicit request, Codex is adding the previously optional short MD/NVE tool while Tian handles LLM provider setup. Planned work: checked saved-relaxation input; existing bounded Docker worker and approval checks; seeded fixed-cell thermostat/NVE stages; measured drift verification; timestep refinement; arrays/CSV/plots and tests. The pre-pilot drift guard is peak NVE total-energy deviation no greater than 1% of target thermal kinetic energy. Live-model/core-evaluation outcomes remain unclaimed and unchanged. No MD result is claimed at this start marker.
+
+### MD checkpoint — worker and numerical checks
+
+✅ The first completed pilot passed at 0.25 fs: peak NVE energy deviation was 0.04738% of the target thermal kinetic-energy scale (guard 1%). Equal-duration 0.5/0.25/0.125 fs runs passed, with approximately fourfold error reduction per timestep halving. A separate 2 fs stress probe failed at 4.1689% and retained its fixable drift observation. Twelve independent ASE single-point comparisons of dynamic snapshots agreed within about 3e-13 eV and 2e-13 eV/Å.
+
+Two development problems were retained and corrected: duplicate step-zero output initially stopped the parser; a saved vacancy’s small cell tilt was omitted by ASE’s default writer tolerance. The writer now preserves the full triclinic cell, without weakening the reuse check. Final-image pilot reruns and the optional agent integration check are being completed. These are developer/scripted checks, not live LLM evidence.
+
+### MD extension completed — December 5, 2026
+
+- ✅ Restricted MD worker, existing schema/approval limits, checked-source reuse, seeded velocities, fixed-cell NVT/NVE, per-step energy/temperature arrays and bounded trajectories are implemented.
+- ✅ The final pristine pilot at 0.25 fs passed with 0.04738% peak deviation relative to target thermal kinetic energy; the guard is 1%. Equal-duration 0.5/0.25/0.125 fs comparisons showed roughly fourfold error reduction for each timestep halving. The 2 fs stress probe failed at 4.16887% and was retained.
+- ✅ A separate optional agent test copied an actual completed SQLite study, reused its saved SV cell, requested approval with visible MD settings, and executed measured drift corrections 2 → 1 → 0.5 fs. The first two failed, and the final 0.26425% case passed. Model and approval decisions were scripted; no live API/feature claim is made.
+- ✅ Final evidence contains eight real jobs: five passing validations and three retained numerical failures. Earlier development runs, including the reader/cell-tilt incidents, remain local and are not double-counted as final evidence. Sampled dynamic configurations independently agree in ASE/LAMMPS energy/force components within about 3.5e-13 in their respective units.
+- ✅ 99 science/worker tests and 228 combined tests passed; one explicitly enabled real Docker/UI test remains skipped in this offline suite. Plots were visually inspected. The short process-log draft is updated separately within the word limit.
+- ⬜ Tian’s provider setup, live core evaluation, manual demonstrations, citation/cost audit and final delivery remain open. The original 32-workflow task/reference protocol is unchanged; MD is an opt-in addition with a separate worker image.
+
+**Code:** `2e40e33`. **Results and run IDs:** [short MD handoff](../../SHORT_MD.md), [public evidence](../../../evals/worker/md_results.json), `runtime/md-studies/b39cd953/summary.json`, and `runtime/md-agent-check/20261205-155637-170948/summary.json`. Codex wrote the new code/tests and performed these checks under Li’s instruction. A 300 K startup target is not an equilibrated 300 K result: the short nominal NVE mean was about 174.8 K. No personal review/hours are invented.

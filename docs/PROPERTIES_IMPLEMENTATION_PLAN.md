@@ -19,7 +19,7 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 
 Li provides the **science tools, execution worker, verifier and result analysis** used by Tian's research agent. Tian's planner chooses the next action using Li's observations and the retrieved papers. Li's tools return measured results, failure classes, allowed corrections, structure files and plots through the existing shared formats.
 
-The supported study is: pristine graphene, a single vacancy and two divacancy candidate arrangements; relaxation, energy/forces, defect formation energies and small-strain 0 K Young's modulus. Use the same pinned Lindsay-Broido 2010 potential throughout. Add the planned selected larger-cell check; extra divacancy variants and MD come after the working core.
+The supported study is: pristine graphene, a single vacancy and two divacancy candidate arrangements; relaxation, energy/forces, defect formation energies and small-strain 0 K Young's modulus. Use the same pinned Lindsay-Broido 2010 potential throughout. Add the planned selected larger-cell check; the approved short MD/NVE extension is complete while Tian prepares provider access. MD tensile testing and extra divacancy variants remain optional.
 
 ```mermaid
 flowchart TD
@@ -158,6 +158,20 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **
 
 **Completion:** saved evidence supports each claimed capability. The four-feature target and evaluation sizes are our team choices; course minimums and deliverables remain those in `PLAN_FINAL.md`.
 
+### 6.1 ✅ Done — approved short MD/NVE addition (Dec 5; original budget 2–4 focused hours)
+
+Li requested this optional tool while Tian handles provider setup. Keep the existing 32-workflow core evaluation protocol intact; record MD as an additional scientific capability and test it separately.
+
+- [x] ✅ Extend the restricted worker and real tool adapter for `calc_type=md`, using the existing shared MD fields and a checked saved relaxation as the starting geometry. Keep atom/step/CPU/memory/time/path and approval limits.
+- [x] ✅ Record seeded velocity initialization, fixed-cell thermostat startup, unthermostatted NVE, per-step temperature/kinetic/potential/total energies and a bounded trajectory.
+- [x] ✅ Validate energy conservation from finite arrays. Report endpoint/peak change per atom and a fitted drift rate; judge the NVE peak deviation against 1% of the target thermal kinetic-energy scale, not the large cohesive energy. Freeze this guard before pilots.
+- [x] ✅ Run a real 300 K pilot: 0.25 fs, 100 thermostat steps + 300 NVE steps. Compare timesteps at equal physical startup/production durations; retain any failure instead of changing its result.
+- [x] ✅ Add CSV/JSON/plots, saved artifacts, focused tests and optional agent wiring; update the implementation plan and Li’s progress/process logs with actual results.
+
+**Completion:** [MD methods, measured results, files and commands](SHORT_MD.md). The nominal 0.25 fs case passed at 0.04738% thermal-scale deviation (guard 1%). Equal-duration timestep refinement passed; a real 2 fs stress probe failed. The optional graph reused a saved SV cell, retained failures at 2/1 fs and passed at 0.5 fs after two scripted corrections. **99 science/worker and 228 combined tests pass**. No shared schema changed.
+
+This is a short numerical MD demonstration, not a claim of equilibrium thermodynamics, thermal conductivity, diffusion, melting or tensile strength. The live core evaluation and final delivery dates remain the priority. `MDSettings` and `Correction.reduce_timestep` were reused. Agent MD is opt-in; the 32-workflow core evaluation keeps its separate Phase 5 image. Live-model evidence remains pending.
+
 ## 7. ⬜ To do — Deliverables and final merge (Dec 9; 3-4 h plus reserved contingency)
 
 Start methods/deployment notes and the contribution record while coding; fill results on Dec 8. Li's own process log must reflect actual work and verification.
@@ -180,13 +194,13 @@ Start methods/deployment notes and the contribution record while coding; fill re
 ## 8. Scope and fallback decisions
 
 - Core first: one local app, one active job, approved bounded tools, genuine sandbox, real saved results, defects/elasticity, verifier and connected agent features.
-- Defer MD, extra potentials, two extra divacancy variants, background queues, interrupted-job recovery and presentation polish until the core works.
+- Short MD/NVE is now implemented and checked (Section 6.1); keep further MD science out of the core evaluation schedule. Continue to defer MD tensile testing, extra potentials, two extra divacancy variants, background queues and interrupted-job recovery.
 - If behind on Dec 7, freeze new scope and spend Dec 8 on integration/correctness. Reduce extra cases/plots before cutting the team's baseline comparison. Any reduced scientific/feature claim must be reflected consistently in the app, report, video and slides.
 - Measure practical numerical tolerances/limits during pilots and keep the evaluated method consistent. Never replace a failed calculation with an expected literature number.
 
 ## 9. 🔄 Working now — Phase 6 combined testing, safety and evaluation
 
-Relaxation, formation energies, elasticity, checked reuse and the tool bridge are implemented. Tian should review the [Phase 5 handoff](PHASE5_INTEGRATION.md), apply its small agent/UI patch after the science files are available, and run the live provider on the tested workflow. Keep feature branches separate until the joint feature/safety/evaluation checks pass. The next joint milestone is the live evaluation after Tian confirms provider readiness in issue #2. Independent references, four code-level safety probes, six numerical regression workflows and 212 combined tests are ready; see the [Phase 6 handoff](PHASE6_STATUS.md).
+Relaxation, formation energies, elasticity, checked reuse and the tool bridge are implemented. Tian should review the [Phase 5 handoff](PHASE5_INTEGRATION.md), apply its small agent/UI patch after the science files are available, and run the live provider on the tested workflow. Keep feature branches separate until the joint feature/safety/evaluation checks pass. The next joint milestone is the live evaluation after Tian confirms provider readiness in issue #2. Independent references, four code-level safety probes and six numerical regression workflows are ready; the approved MD extension is also complete, with 228 combined tests passing; see the [Phase 6 handoff](PHASE6_STATUS.md).
 
 To reproduce the trusted development reference from the repo root:
 

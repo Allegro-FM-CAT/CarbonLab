@@ -15,7 +15,7 @@ Updated December 5, 2026. Li and Tian's project uses **Lindsay-Broido 2010 optim
 | Units | LAMMPS `metal`: energy eV, length Å, time ps |
 | Provenance | Exact upstream revision and SHA-256 in [`../potentials/provenance.json`](../potentials/provenance.json) |
 
-The worker loads this file and records its hash, backend version and image ID for each run. Pristine/SV/two-DV energy/relaxation, formation analysis and stress-relaxed small-strain moduli are implemented. Reuse and full agent integration remain next. See [the properties roadmap](../docs/PROPERTIES_ROADMAP.md).
+The worker loads this file and records its hash, backend version and image ID for each run. Pristine/SV/two-DV energy/relaxation, formation analysis, stress-relaxed small-strain moduli, checked reuse and short MD/NVE are implemented. Live-model integration/evaluation remains open with Tian. See [the properties roadmap](../docs/PROPERTIES_ROADMAP.md).
 
 ## What each source supports
 
@@ -84,3 +84,12 @@ The pilot starts at lattice constant 2.46 Å with seeded 0.02 Å coordinate pert
 Saved starting geometry now comes only from a successful, checked relaxation with matching carbon/defect/variant, parent-cell size/shape, potential hash, rules and fixed-cell/zero-stress convention. The source arrays and metadata must still match their stored hashes and pass fresh numerical/isolation checks. The new worker receives a fixed-name copy and records the source run/hash/image; it uses no new jitter and recomputes energies/forces. This is a starting-geometry reuse, not reuse of an old property as a new result. Energy-only or strained-point snapshots are not accepted.
 
 The combined Phase 5 test used rectangular 3×3 parent cells and independent in-plane zero-stress relaxation. Its SV formation energy, 0.50267470 eV/defect, therefore has a different boundary convention from Phase 3’s fixed-cell values. Reused zigzag moduli were 354.80534356 N/m for pristine and 303.09156560 N/m for SV. A real ±5% armchair fit failed the cubic-term check; the scripted graph policy reduced it to ±1%, executed a new series and passed. Model/approval choices were scripted. These integration checks do not establish autonomous reasoning, ground-state defect topology or physical model accuracy. See [Phase 5 evidence and handoff](../docs/PHASE5_INTEGRATION.md).
+
+
+## Short MD update
+
+The approved short-MD extension uses the same pinned potential and a checked saved relaxation. The cell is fixed, including any small in-plane tilt. Recorded seeded three-dimensional velocities have zero initial center-of-mass motion. Fixed-cell NVT startup is removed before unthermostatted NVE. The nominal example uses a 300 K startup target, 0.25 fs, 100 NVT steps and 300 NVE steps; it is a short numerical demonstration, not an equilibrated 300 K property calculation.
+
+NVE peak total-energy deviation is normalized by `0.5*(3N-3)*kB*Ttarget`, with a pre-pilot 1% guard. Cohesive energy is not the denominator; thermostat-induced energy change is excluded. Peak/endpoint changes per atom and the fitted short-window drift slope are also reported. The final nominal deviation was 0.04738%; equal-duration timestep halving reduced it by about fourfold. The separate 2 fs probe failed and was retained. Static minimization-force or decreasing-potential-energy checks are not applied to MD.
+
+See [MD methods, sources, results and commands](../docs/SHORT_MD.md) for the primary LAMMPS references, explicit limitations, independent backend checks and optional scripted-agent correction evidence. This adds temperature/energy histories and a numerical conservation check; it does not add thermal conductivity, diffusion, melting or tensile-strength calculations.
