@@ -49,7 +49,10 @@ def sidebar(study) -> None:
             st.metric("LLM tokens this session", f"{t['total_tokens']:,}",
                       help=f"{t['calls']} calls · {t['input_tokens']:,} in / {t['output_tokens']:,} out")
             st.progress(min(t["total_tokens"] / study.llm.token_budget, 1.0),
-                        text=f"budget {study.llm.token_budget:,}")
+                        text=f"Model call cutoff {study.llm.token_budget:,} tokens")
+            overage = t["total_tokens"] - study.llm.token_budget
+            if overage > 0:
+                st.caption(f"The last response took this session {overage:,} tokens past the cutoff.")
             st.caption(f"Model: `{study.llm.model_name}`")
             st.caption(f"Study `{study.run.study_id}` · session `{study.run.session_id}`")
         if st.button("New study", width="stretch"):
@@ -109,12 +112,21 @@ def approval_panel(study, req: dict) -> None:
     c2.metric("Estimated time", f"{plan['estimated_minutes']:g} min")
     st.caption(f"Plan id `{plan['plan_id']}` · your decision applies to this plan only")
 
+    carried = req.get("carried_runs", {})
+    scheduled = {**plan, "specs": [s for s in plan["specs"] if s["spec_id"] not in carried]}
     st.markdown("**Calculations that will run** (exactly these settings)")
-    st.dataframe(services.plan_rows(plan, req.get("purposes")), hide_index=True, width="stretch")
+    st.dataframe(services.plan_rows(scheduled, req.get("purposes")), hide_index=True, width="stretch")
+    if carried:
+        with st.expander("Earlier runs kept for unchanged settings"):
+            st.caption("Previously failed checks remain unresolved until their settings are corrected.")
+            st.dataframe([{"calculation": spec_id, "previous run": run_id}
+                          for spec_id, run_id in carried.items()], hide_index=True, width="stretch")
 
+    st.markdown("**Planned values and sources**")
+    st.dataframe(services.provenance_rows(scheduled), hide_index=True, width="stretch")
     if req.get("rationale"):
-        st.markdown("**Agent's rationale**")
-        st.write(req["rationale"])
+        with st.expander("Agent's rationale"):
+            st.write(req["rationale"])
 
     memory = req.get("memory") or {}
     if memory.get("cited_entries") or memory.get("reused_runs") or memory.get("settings"):
@@ -136,17 +148,12 @@ def approval_panel(study, req: dict) -> None:
                 hide_index=True, width="stretch",
             )
 
-    left, right = st.columns(2)
-    with left:
-        st.markdown("**Where each setting comes from**")
-        st.dataframe(services.provenance_rows(plan), hide_index=True, width="stretch")
-    with right:
-        st.markdown(f"**Cited passages** ({len(req.get('evidence', []))})")
-        for ev in req.get("evidence", []):
-            with st.expander(f"{ev['source_id']}, PDF p. {ev['page']} · {ev['evidence_id']}"):
-                st.write(ev["passage"])
-        if not req.get("evidence"):
-            st.caption("No passages cited.")
+    st.markdown(f"**Cited passages** ({len(req.get('evidence', []))})")
+    for ev in req.get("evidence", []):
+        with st.expander(f"{ev['source_id']}, PDF p. {ev['page']} · {ev['evidence_id']}"):
+            st.write(ev["passage"])
+    if not req.get("evidence"):
+        st.caption("No passages cited.")
 
     st.divider()
     with st.form("decision"):
@@ -180,6 +187,10 @@ def outcome_panel(study) -> None:
         st.markdown(f"**Declined:** {declined.get('reason', '')}")
         if declined.get("suggestion"):
             st.markdown(f"**A question we could answer instead:** {declined['suggestion']}")
+    if outcome == "token_budget_exhausted":
+        stop = next((r["data"] for r in study.run.tracer.read() if r["step"] == "budget_stop"), None)
+        if stop:
+            st.caption(f"Model call skipped during {stop['stage']}. {stop['error']}")
     report = result.get("report")
     if report:
         st.markdown("### Report")
@@ -188,8 +199,14 @@ def outcome_panel(study) -> None:
         with st.container(border=True):
             st.markdown(report["markdown"])
         st.download_button("Download report (Markdown)", report["markdown"], file_name=Path(report["path"]).name)
+    elif checked_results := result.get("checked_results"):
+        st.markdown("### Checked results")
+        with st.container(border=True):
+            st.markdown(checked_results["markdown"])
+        st.download_button("Download checked results (Markdown)", checked_results["markdown"],
+                           file_name=Path(checked_results["path"]).name)
     elif outcome not in ("rejected", "out_of_scope", "no_valid_plan"):
-        st.caption("No report: see the trace (report_skipped / report_rejected).")
+        st.caption("No report. See the trace for details.")
     analysis = result.get("analysis", {})
     if analysis.get("artifacts"):
         from src.contracts.schemas import Artifact
@@ -201,9 +218,10 @@ def outcome_panel(study) -> None:
             except (ValueError, OSError) as error:
                 st.warning(f"Output unavailable: {error}")
                 continue
+            label = services.artifact_label(artifact, study.store)
             if artifact.kind == "plot":
-                st.image(data, caption=artifact.path)
-            st.download_button("Download " + artifact.path, data,
+                st.image(data, caption=label)
+            st.download_button("Download " + label, data,
                                file_name=artifact.run_id + "-" + artifact.path,
                                key=artifact.artifact_id)
     for error in analysis.get("errors", []):

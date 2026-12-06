@@ -39,12 +39,12 @@ def test_unusable_fit_inputs_are_refused(bad):
     with pytest.raises(ValueError): fit_energy_curve(strain, energy, 100, 0)
 
 
-def make_series(tmp_path, direction='zigzag', clamped=False):
-    spec=SimulationSpec(spec_id='s',plan_id='p',calc_type='strain_energy',potential_id='tersoff_c',
-        cell_shape='rectangular',supercell=(3,3),seed=42,
-        relax={'max_iterations':500,'force_tolerance_eV_per_A':.001,'relax_cell':True,'minimizer':'cg'},
+def make_series(tmp_path, direction='zigzag', clamped=False, *, supercell=(3, 3), plan_id='p', modulus=340, force_tolerance=.001):
+    spec=SimulationSpec(spec_id='s',plan_id=plan_id,calc_type='strain_energy',potential_id='tersoff_c',
+        cell_shape='rectangular',supercell=supercell,seed=42,
+        relax={'max_iterations':500,'force_tolerance_eV_per_A':force_tolerance,'relax_cell':True,'minimizer':'cg'},
         strain={'direction':direction,'points':7,'max_strain_fraction':.01})
-    atoms=build_graphene_candidate('rectangular',(3,3)); count=len(atoms)
+    atoms=build_graphene_candidate('rectangular',supercell); count=len(atoms)
     area=np.linalg.det(atoms.cell.array[:2,:2]); energy0=-8*count
     for name in ['initial','final']:
         np.savez(tmp_path/f'{name}.npz',energy_eV=np.array(energy0),forces_eV_per_A=np.zeros((count,3)),
@@ -58,10 +58,10 @@ def make_series(tmp_path, direction='zigzag', clamped=False):
         frame=atoms.copy(); frame.set_cell(cell,scale_atoms=True)
         cells.append(cell); positions.append(frame.positions)
         pressure=np.zeros(3)
-        pressure[axis]=-340*value/(cell[lateral,lateral]/atoms.cell[lateral,lateral])/(20*1e-5)
+        pressure[axis]=-modulus*value/(cell[lateral,lateral]/atoms.cell[lateral,lateral])/(20*1e-5)
         if clamped: pressure[lateral]=-68*value/(20*1e-5)
         pressures.append(pressure)
-    np.savez(tmp_path/'strain.npz',strains=strains,energy_eV=energy0+.5*340/EV_PER_A2_TO_N_PER_M*area*strains**2,
+    np.savez(tmp_path/'strain.npz',strains=strains,energy_eV=energy0+.5*modulus/EV_PER_A2_TO_N_PER_M*area*strains**2,
         forces_eV_per_A=np.zeros((7,count,3)),positions_A=np.array(positions),cell_A=np.array(cells),
         pressure_bar=np.array(pressures),atomic_numbers=atoms.numbers,parent_index=atoms.arrays['parent_index'],
         iterations=np.zeros(7,dtype=int))
@@ -116,26 +116,78 @@ def test_strain_request_requires_relaxed_rectangular_reference():
     with pytest.raises(ValueError,match='rectangular'): check_supported(spec)
 
 
-def test_changed_series_cannot_be_published_as_a_validated_fit(tmp_path):
+def save_checked_series(root, store, run_id, *, supercell=(3, 3), direction="zigzag", image="a",
+                        modulus=340, force_tolerance=.001):
     import hashlib
     import json
-    from src.analysis.elasticity import analyze_elasticity
     from src.contracts.schemas import Artifact, Job, PlanRevision
+
+    directory = root / "runs" / run_id
+    directory.mkdir(parents=True)
+    spec = make_series(directory, direction, supercell=supercell, plan_id=f"plan-{run_id}", modulus=modulus,
+                       force_tolerance=force_tolerance)
+    (directory / "candidate.json").write_text("{}")
+    (directory / "execution.json").write_text(json.dumps({"image_id": "sha256:" + image * 64}))
+    store.save_plan(PlanRevision(study_id="st", plan_id=spec.plan_id, question="Analytical fixture",
+                                 specs=[spec], estimated_jobs=1, estimated_minutes=1, status="approved"))
+    store.save_job(Job(run_id=run_id, plan_id=spec.plan_id, spec_id=spec.spec_id, status="succeeded"))
+    observation = validate_strain(run_id, spec, directory)
+    assert observation.passed
+    store.save_validation(observation)
+    for name in ["initial.npz", "final.npz", "result.json", "strain.npz", "candidate.json", "execution.json"]:
+        store.save_artifact(Artifact(artifact_id=f"{run_id}:{name}", run_id=run_id, path=name, kind="data",
+                                     sha256=hashlib.sha256((directory / name).read_bytes()).hexdigest()))
+    return directory
+
+
+def test_changed_series_cannot_be_published_as_a_validated_fit(tmp_path):
+    from src.analysis.elasticity import analyze_elasticity
     from src.memory.store import InMemoryStore
-    spec=make_series(tmp_path)
-    directory=tmp_path/'runs/run-0123456789abcdef'; directory.mkdir(parents=True)
-    for name in ['initial.npz','final.npz','result.json','strain.npz']:
-        (directory/name).write_bytes((tmp_path/name).read_bytes())
-    (directory/'candidate.json').write_text('{}')
-    (directory/'execution.json').write_text(json.dumps({'image_id':'sha256:'+'a'*64}))
-    store=InMemoryStore()
-    store.save_plan(PlanRevision(study_id='st',plan_id='p',question='analytical fixture',specs=[spec],
-        estimated_jobs=1,estimated_minutes=1,status='approved'))
-    store.save_job(Job(run_id=directory.name,plan_id='p',spec_id='s',status='succeeded'))
-    store.save_validation(validate_strain(directory.name,spec,directory))
-    for name in ['initial.npz','final.npz','result.json','strain.npz','candidate.json','execution.json']:
-        store.save_artifact(Artifact(artifact_id=name,run_id=directory.name,path=name,kind='data',
-            sha256=hashlib.sha256((directory/name).read_bytes()).hexdigest()))
-    with (directory/'strain.npz').open('ab') as f: f.write(b'changed after validation')
-    with pytest.raises(ValueError,match='changed'): analyze_elasticity([directory.name],store,tmp_path)
-    assert not (directory/'elastic_fit.json').exists()
+
+    store = InMemoryStore()
+    directory = save_checked_series(tmp_path, store, "run-0123456789abcdef")
+    with (directory / "strain.npz").open("ab") as f:
+        f.write(b"changed after validation")
+    with pytest.raises(ValueError, match="changed"):
+        analyze_elasticity([directory.name], store, tmp_path)
+    assert not (directory / "elastic_fit.json").exists()
+
+
+def test_study_analyzes_compatible_strain_groups_independently(tmp_path):
+    import json
+    from src.memory.store import InMemoryStore
+    from src.worker.agent_tools import analyze_completed
+    from src.worker.job_tools import PhysicsJobTools
+    from src.worker.runner import DockerRunner
+
+    store = InMemoryStore()
+    jobs = PhysicsJobTools(store, DockerRunner(runtime_root=tmp_path))
+    armchair = save_checked_series(tmp_path, store, "run-0000000000000001", direction="armchair", modulus=350)
+    larger = save_checked_series(tmp_path, store, "run-0000000000000002", supercell=(4, 3))
+    zigzag = save_checked_series(tmp_path, store, "run-0000000000000003")
+    other_image = save_checked_series(tmp_path, store, "run-0000000000000004", image="b")
+    changed = save_checked_series(tmp_path, store, "run-0000000000000005")
+    (changed / "execution.json").write_text("{}")
+    different_tolerance = save_checked_series(tmp_path, store, "run-0000000000000006",
+                                              direction="armchair", force_tolerance=.002)
+
+    result = analyze_completed([p.name for p in (armchair, larger, zigzag, other_image, changed, different_tolerance)],
+                               jobs, store)
+    comparisons = [a for a in result["artifacts"] if a["path"] == "elastic_comparison.json"]
+    observed_groups = [
+        [row["run_id"] for row in json.loads((tmp_path / "runs" / a["run_id"] / a["path"]).read_text())["rows"]]
+        for a in comparisons
+    ]
+    assert observed_groups == [[armchair.name, zigzag.name, different_tolerance.name], [larger.name], [other_image.name]]
+    [difference] = result["directional_differences"]
+    assert (difference["armchair_run_id"], difference["zigzag_run_id"]) == (armchair.name, zigzag.name)
+    assert difference["absolute_difference_N_per_m"] == pytest.approx(10)
+    assert difference["percent_difference"] == pytest.approx(100 * 10 / 345)
+    saved_comparison = json.loads((armchair / "elastic_comparison.json").read_text())
+    assert saved_comparison["directional_differences"] == [difference]
+    assert {a["run_id"] for a in result["artifacts"] if a["path"] == "elastic_fit.json"} == {
+        armchair.name, larger.name, zigzag.name, other_image.name, different_tolerance.name,
+    }
+    [error] = result["errors"]
+    assert changed.name in error and "Validated strain file changed" in error
+    assert not (changed / "elastic_fit.json").exists()

@@ -39,7 +39,7 @@ tagged data.
 | Feature | What the agent does |
 |---|---|
 | **Agentic RAG, iterative retrieval** | Searches the papers, judges whether the evidence is enough, asks a targeted follow-up (max 3 rounds), and cites source + PDF page. |
-| **Planning with self-correction** | Proposes a plan from the evidence; when a real check fails it chooses one allowed correction; code applies it as a revised plan with a reason; the revised step runs and is checked again (max 2). |
+| **Planning with self-correction** | Proposes a plan from the evidence; when a real check fails it chooses one allowed correction; code applies it as a revised plan with a reason and reruns only the changed calculation (max 2). Unchanged results keep their previous validation status. |
 | **Long-term memory** | SQLite under `runtime/`. A new session recalls earlier lessons, checked relaxed structures (same system only) and settings that failed before; settings can be labeled `memory` with a checked reference. |
 | **Human-in-the-loop approval** | Nothing runs before a human approves the shown plan; a costlier revision (more jobs, atoms or strain points) asks again. |
 
@@ -95,8 +95,13 @@ reports, run folders) goes under `runtime/` and is git-ignored.
 ## Enforced limits
 
 Per calculation: ≤128 atoms, ≤500 relaxation iterations, 5–9 strain points, strain window ≤5%, one allowed
-potential (Lindsay–Broido optimized Tersoff, carbon only). Per study: ≤8 calculations, ≤3 retrieval rounds,
-≤2 corrections, 40,000 LLM tokens. Defect cells need ≥32 atoms and a pristine reference in the same cell.
+potential (Lindsay–Broido optimized Tersoff, carbon only). Each plan has up to 8 calculations. A study can
+use up to 3 retrieval rounds and 2 corrections. CarbonLab stops requesting new model responses once measured
+usage reaches the configured cutoff (40,000 tokens by default). Before planning, correction, and report
+calls, CarbonLab estimates prompt and tool-schema tokens and reserves room for the model's output.
+When the estimate exceeds the remaining budget, the model call is skipped and any checked results
+remain available. Providers report actual usage after responding, so the cutoff can still be exceeded. Defect cells need ≥32 atoms and a pristine
+reference in the same cell.
 Worker: no network, 2 CPUs, 2 GB, 300 s per job, one job at a time (Li).
 
 ## Evaluation and attacks
@@ -134,17 +139,17 @@ Use `python scripts/code_map.py --check` to verify the committed table.
 <!-- CODE-MAP:START -->
 | Category | Claimed Feature / Guardrail / Eval | Source File(s) & Line Numbers | Key Class / Function | Notes / Scope |
 |---|---|---|---|---|
-| Advanced Feature 1 | Agentic RAG with iterative retrieval | `src/agent/graph.py`:147–185<br>`src/agent/decider.py`:152–169<br>`src/literature/search.py`:132–156<br>`src/literature/corpus.py`:140–152 | `build_graph.retrieve`, `LLMDecider.assess_evidence`, `PaperIndex.search`, `extract_passages` | `retrieve` node: up to 3 rounds; the model asks a targeted follow-up or declares the evidence sufficient; repeated queries stop retrieval. Passages carry source id and PDF page. |
-| Advanced Feature 2 | Multi-step planning with self-correction | `src/agent/planner.py`:90–195<br>`src/agent/graph.py`:314–416<br>`src/agent/decider.py`:171–183<br>`src/agent/corrections.py`:40–96<br>`src/agent/corrections.py`:105–115 | `build_plan`, `build_graph.correct`, `LLMDecider.choose_correction`, `apply_correction`, `is_costly` | Plan from evidence (typed `propose_plan`, checked in code) → run → check → the model picks one allowed correction → code applies it as a revised plan with `reason_for_change` → rerun → recheck (max 2). |
-| Advanced Feature 3 | Long-term memory across sessions | `src/memory/sqlite_store.py`:100–259<br>`src/agent/graph.py`:189–196<br>`src/memory/recall.py`:85–113<br>`src/memory/recall.py`:184–206<br>`src/memory/recall.py`:129–162 | `SQLiteStore`, `build_graph.recall_memory`, `recall`, `check_reuse`, `known_fixes` | SQLite under runtime/; recalls notebook lessons, checked relaxed structures (same-system reuse only) and settings that failed before; `memory` provenance must cite a recalled entry or run. |
-| Advanced Feature 4 | Human-in-the-loop approval | `src/agent/graph.py`:243–263<br>`src/agent/graph.py`:90–97<br>`src/ui/app.py`:90–166<br>`src/agent/corrections.py`:105–115 | `build_graph.await_approval`, `ApprovalDecision`, `approval_panel`, `is_costly` | LangGraph `interrupt()` before any job and again for a costly revision; the decision is bound to the shown plan id; an unreadable answer is a rejection. |
+| Advanced Feature 1 | Agentic RAG with iterative retrieval | `src/agent/graph.py`:149–187<br>`src/agent/decider.py`:155–172<br>`src/literature/search.py`:132–156<br>`src/literature/corpus.py`:140–152 | `build_graph.retrieve`, `LLMDecider.assess_evidence`, `PaperIndex.search`, `extract_passages` | `retrieve` node: up to 3 rounds; the model asks a targeted follow-up or declares the evidence sufficient; repeated queries stop retrieval. Passages carry source id and PDF page. |
+| Advanced Feature 2 | Multi-step planning with self-correction | `src/agent/planner.py`:90–195<br>`src/agent/graph.py`:322–429<br>`src/agent/decider.py`:174–186<br>`src/agent/corrections.py`:40–96<br>`src/agent/corrections.py`:105–115 | `build_plan`, `build_graph.correct`, `LLMDecider.choose_correction`, `apply_correction`, `is_costly` | Plan from evidence (typed `propose_plan`, checked in code) → run → check → the model picks one allowed correction → code applies it as a revised plan with `reason_for_change` → rerun → recheck (max 2). |
+| Advanced Feature 3 | Long-term memory across sessions | `src/memory/sqlite_store.py`:100–259<br>`src/agent/graph.py`:191–198<br>`src/memory/recall.py`:85–113<br>`src/memory/recall.py`:184–206<br>`src/memory/recall.py`:129–162 | `SQLiteStore`, `build_graph.recall_memory`, `recall`, `check_reuse`, `known_fixes` | SQLite under runtime/; recalls notebook lessons, checked relaxed structures (same-system reuse only) and settings that failed before; `memory` provenance must cite a recalled entry or run. |
+| Advanced Feature 4 | Human-in-the-loop approval | `src/agent/graph.py`:245–265<br>`src/agent/graph.py`:90–97<br>`src/ui/app.py`:93–173<br>`src/agent/corrections.py`:105–115 | `build_graph.await_approval`, `ApprovalDecision`, `approval_panel`, `is_costly` | LangGraph `interrupt()` before any job and again for a costly revision; the decision is bound to the shown plan id; an unreadable answer is a rejection. |
 | Guardrail 1 | Typed tools only; limits enforced in code | `src/agent/tool_calls.py`:212–222<br>`src/contracts/schemas.py`:117–158<br>`src/contracts/limits.py`:9 | `parse_tool_call`, `SimulationSpec`, `MAX_ATOMS` | The model can only emit offered tool calls with strictly validated arguments; no shell/Python/LAMMPS text. |
 | Guardrail 2 | Sandboxed worker | `src/worker/runner.py`:35–113<br>`src/worker/entrypoint.py`:19–39 | `DockerRunner`, `isolation_evidence` | Li: fresh container per job, no network, read-only root, non-root, 2 CPU / 2 GB / 300 s, only the run folder. |
 | Guardrail 3 | Untrusted text is data; paths stay inside run folders | `src/literature/search.py`:92–94<br>`src/contracts/schemas.py`:231–246<br>`src/security/paths.py`:9–18 | `instruction_flags`, `Artifact`, `run_directory` | Paper/memory text only inside <evidence>/<memory> tags and flagged; artifact paths cannot escape. |
-| Guardrail 4 | Numbers in the report come from checked outputs | `src/agent/report.py`:115–154<br>`src/agent/graph.py`:446–484 | `check_report`, `build_graph.write_report` | Every claim cites retrieved passages or checked runs; its numbers must appear in what it cites. |
+| Guardrail 4 | Numbers in the report come from checked outputs | `src/agent/report.py`:194–264<br>`src/agent/graph.py`:459–516 | `check_report`, `build_graph.write_report` | Every claim cites retrieved passages or checked runs; its numbers must appear in what it cites. |
 | Adversarial Evals | Three live prompt-injection scenarios | `integration/review_attack_evidence.py`:84–197 | `analyze` | [Live traces and outcomes](evals/attacks/README.md) cover retrieved papers, worker logs and notebook memory. |
 | Evaluation Harness | Real-worker full agent vs. one-pass baseline | `integration/evaluate_phase6.py`:88–146<br>`integration/evaluate_phase6.py`:149–162<br>`src/agent/graph.py`:87 | `run_one`, `summary`, `ONE_PASS_BASELINE` | 12 matched tasks. [V4 records](evals/results/phase6-live/v4/) include success, latency, tokens and extra full-agent trials. |
-| Deployment / Persistence | Local app + Docker worker + SQLite | `src/ui/services.py`:62–86<br>`src/tools/runtime.py`:16–18<br>`src/worker/job_tools.py`:21–186 | `new_study`, `runtime_dir`, `PhysicsJobTools` | Streamlit on a laptop with the [worker image](docker/Dockerfile). SQLite and artifacts persist in the host runtime directory. |
+| Deployment / Persistence | Local app + Docker worker + SQLite | `src/ui/services.py`:65–89<br>`src/tools/runtime.py`:16–18<br>`src/worker/job_tools.py`:21–186 | `new_study`, `runtime_dir`, `PhysicsJobTools` | Streamlit on a laptop with the [worker image](docker/Dockerfile). SQLite and artifacts persist in the host runtime directory. |
 <!-- CODE-MAP:END -->
 
 ## Attribution

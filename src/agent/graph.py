@@ -31,9 +31,9 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from src.agent.corrections import SPEC_CORRECTIONS, CorrectionNotApplicable, apply_correction, is_costly
 from src.agent.decider import Declined, ProposedPlan, Rejection, WrittenReport
-from src.agent.report import RunFacts, render_markdown, save_report
+from src.agent.report import RunFacts, render_checked_results, render_markdown, save_report
 from src.agent.llm import TokenBudgetExceeded
-from src.agent.planner import PLANNER_VERSION
+from src.agent.planner import PLANNER_VERSION, estimate_minutes
 from src.agent.tool_calls import ChooseCorrectionArgs, SearchEvidenceArgs
 from src.agent.trace import Tracer
 from src.contracts import limits
@@ -112,7 +112,7 @@ class AgentState(TypedDict, total=False):
     approved_plan_id: Optional[str]
     run_ids: list[str]
     current_run_ids: list[str]
-    passed_spec_ids: list[str]
+    validated_runs: dict[str, str]
     failed_obs: Optional[dict]
     corrections: list[str]
     lessons: list[str]
@@ -122,6 +122,7 @@ class AgentState(TypedDict, total=False):
     memory: dict
     memory_used: dict
     report: Optional[dict]
+    checked_results: dict
     flagged: dict[str, list[str]]
     tried_minimizers: dict[str, list[str]]
     purposes: dict[str, str]
@@ -139,7 +140,8 @@ def build_graph(
     fake = bool(getattr(tools, "is_fake", False))
 
     def _budget_stop(stage: str, e: Exception) -> dict:
-        tracer.write("budget_stop", stage=stage, error=str(e))
+        tracer.write("budget_stop", stage=stage, error=str(e),
+                     refused_attempts=list(getattr(decider, "last_attempt_errors", [])))
         return {"outcome": "token_budget_exhausted", "retrieval_done": True}
 
     # -- retrieval -----------------------------------------------------------
@@ -268,11 +270,11 @@ def build_graph(
         p = PlanRevision.model_validate(state["plan"])
         if p.status != "approved" or state.get("approved_plan_id") != p.plan_id:
             raise PermissionError(f"plan {p.plan_id} is not approved; refusing to submit jobs")
-        passed = set(state.get("passed_spec_ids", []))
+        validated = state.get("validated_runs", {})
         run_ids = list(state.get("run_ids", []))
         current = []
         for spec in p.specs:
-            if spec.spec_id in passed:
+            if spec.spec_id in validated:
                 continue
             job = tools.submit_job(spec)
             if job.plan_id != p.plan_id or job.spec_id != spec.spec_id:
@@ -285,8 +287,7 @@ def build_graph(
         return {"current_run_ids": current, "run_ids": run_ids}
 
     def validate(state: AgentState) -> dict:
-        passed = list(state.get("passed_spec_ids", []))
-        failed_obs = None
+        validated = dict(state.get("validated_runs", {}))
         for run_id in state.get("current_run_ids", []):
             obs = tools.validate_result(run_id)
             if obs.run_id != run_id:
@@ -296,11 +297,18 @@ def build_graph(
             tracer.write("check", run_id=run_id, passed=obs.passed, values=dict(obs.values), units=dict(obs.units),
                          failed_checks=[c.model_dump(mode="json") for c in obs.checks if not c.passed],
                          allowed_corrections=[c.value for c in obs.allowed_corrections])
-            if obs.passed:
-                passed.append(job.spec_id)
-            elif failed_obs is None:
+            validated[job.spec_id] = run_id
+        # Include earlier failures for unchanged settings when deciding whether this plan has passed.
+        failed_obs = None
+        for spec in PlanRevision.model_validate(state["plan"]).specs:
+            run_id = validated[spec.spec_id]
+            obs = store.get_validation(run_id)
+            if obs is None:
+                raise RuntimeError(f"missing stored validation for run {run_id}")
+            if not obs.passed:
                 failed_obs = obs.model_dump(mode="json")
-        update: dict = {"passed_spec_ids": passed, "failed_obs": failed_obs}
+                break
+        update: dict = {"validated_runs": validated, "failed_obs": failed_obs}
         if failed_obs is None:
             update["outcome"] = "passed_after_correction" if state.get("corrections") else "passed"
         return update
@@ -377,12 +385,16 @@ def build_graph(
 
         reason = (f"Check(s) {names} failed on run {obs.run_id} ({detail}). "
                   f"Chose {choice.correction.value}: {choice.reason}")
+        validated = state.get("validated_runs", {})
+        carried = {s.spec_id: validated[s.spec_id] for s in new_specs if s.spec_id in validated}
+        pending = [s for s in new_specs if s.spec_id not in carried]
         new = PlanRevision.model_validate({
             **old.model_dump(mode="json"),
             "plan_id": new_plan_id,
             "parent_plan_id": old.plan_id,
             "specs": [s.model_dump(mode="json") for s in new_specs],
-            "estimated_jobs": sum(1 for s in new_specs if s.spec_id not in set(state.get("passed_spec_ids", []))),
+            "estimated_jobs": len(pending),
+            "estimated_minutes": estimate_minutes(pending),
             "reason_for_change": reason,
             "status": "draft",
         })
@@ -393,14 +405,15 @@ def build_graph(
         changed_new = next(s for s in new_specs if s.spec_id == f"{job.spec_id}-r{n}")
         diff = _settings_diff(changed_old, changed_new)
         tracer.write("correction", run_id=obs.run_id, correction=choice.correction.value, reason=choice.reason,
-                     from_plan=old.plan_id, to_plan=new.plan_id, changed_settings=diff, costly_reason=costly)
+                     from_plan=old.plan_id, to_plan=new.plan_id, changed_settings=diff, costly_reason=costly,
+                     carried_runs=carried)
         lessons.append(f"Run {obs.run_id}: {detail}. Tried {choice.correction.value} ({diff}).")
 
         purposes = dict(state.get("purposes", {}))
         purposes[changed_new.spec_id] = f"{purposes.get(job.spec_id, job.spec_id)} (revised: {choice.correction.value})"
         update = {"plan_ids": list(state.get("plan_ids", [])) + [new.plan_id], "corrections": done + [choice.correction.value],
                   "purposes": purposes,
-                  "lessons": lessons, "failed_obs": None, "costly_reason": costly,
+                  "lessons": lessons, "failed_obs": None, "costly_reason": costly, "validated_runs": carried,
                   "tried_minimizers": {**state.get("tried_minimizers", {}),
                                        base_id: sorted(tried | ({changed_new.relax.minimizer} if changed_new.relax else set()))}}
         if costly:
@@ -452,7 +465,12 @@ def build_graph(
                 runs[rid].values.update(derived["values"])
                 runs[rid].units.update(derived["units"])
                 runs[rid].spec["formation_reference_run_id"] = derived["reference_run_id"]
-        if not any(rid in runs for rid in state.get("run_ids", [])):
+        for comparison in state.get("analysis", {}).get("directional_differences", []):
+            armchair, zigzag = comparison["armchair_run_id"], comparison["zigzag_run_id"]
+            if armchair in runs and zigzag in runs:
+                runs[armchair].directional_difference = comparison
+        checked_runs = [runs[rid] for rid in state.get("run_ids", []) if rid in runs]
+        if not checked_runs:
             tracer.write("report_skipped", reason="no run of this study passed its checks")
             return {}
         evidence = {e["evidence_id"]: {"source_id": e["source_id"], "page": e["page"], "passage": e["passage"]}
@@ -464,24 +482,38 @@ def build_graph(
             res = decider.write_report(state["question"], evidence, runs, state.get("outcome") or "unknown",
                                        list(state.get("lessons", [])))
         except TokenBudgetExceeded as e:
-            tracer.write("budget_stop", stage="report", error=str(e))
-            return {}
-        refused = list(getattr(decider, "last_attempt_errors", []))
-        if not isinstance(res, WrittenReport):
-            tracer.write("report_rejected", error=getattr(res, "error", repr(res)), refused_attempts=refused)
-            return {}
-        md = render_markdown(res.args, question=state["question"], evidence=evidence, fake=fake,
-                             study_id=state["study_id"])
+            tracer.write("budget_stop", stage="report", error=str(e),
+                         refused_attempts=list(getattr(decider, "last_attempt_errors", [])))
+            res = None
+        else:
+            if not isinstance(res, WrittenReport):
+                tracer.write("report_rejected", error=getattr(res, "error", repr(res)),
+                             refused_attempts=list(getattr(decider, "last_attempt_errors", [])))
+
+        generated = isinstance(res, WrittenReport)
+        study_id = state["study_id"]
+        if generated:
+            md = render_markdown(res.args, question=state["question"], evidence=evidence, fake=fake,
+                                 study_id=study_id)
+        else:
+            md = render_checked_results(study_id=study_id, outcome=state.get("outcome") or "unknown",
+                                        runs=checked_runs, fake=fake)
         analysis = state.get("analysis", {})
         if analysis.get("artifacts"):
             md += "\n\n## Saved data and plots\n\n" + "\n".join(
                 f"- `{a['run_id']}/{a['path']}` (artifact `{a['artifact_id']}`)" for a in analysis["artifacts"])
         if analysis.get("errors"):
             md += "\n\n## Incomplete analysis\n\n" + "\n".join(analysis["errors"])
-        path = save_report(md, state["study_id"], fake, report_dir=tracer.path.parent.parent / "reports")
-        tracer.write("report", path=str(path), refused_attempts=refused,
-                     claims=[c.model_dump() for c in res.args.claims])
-        return {"report": {"path": str(path), "markdown": md, "claims": len(res.args.claims)}}
+        path = save_report(md, study_id if generated else f"{study_id}-checked-results", fake,
+                           report_dir=tracer.path.parent.parent / "reports")
+        output = {"path": str(path), "markdown": md}
+        if generated:
+            claims = [c.model_dump() for c in res.args.claims]
+            tracer.write("report", path=str(path), claims=claims,
+                         refused_attempts=list(getattr(decider, "last_attempt_errors", [])))
+            return {"report": {**output, "claims": len(claims)}}
+        tracer.write("checked_results", path=str(path), run_ids=[r.run_id for r in checked_runs])
+        return {"checked_results": output}
 
     # -- memory --------------------------------------------------------------------------
 
@@ -500,6 +532,8 @@ def build_graph(
         if run_ids:
             entry_id = f"{state['study_id']}-nb-{state['session_id']}"
             prefix = "[FAKE TOOLS - example data, not results] " if fake else ""
+            report = state.get("report")
+            checked_results = state.get("checked_results")
             entry = NotebookEntry(
                 entry_id=entry_id,
                 session_id=state["session_id"],
@@ -507,7 +541,8 @@ def build_graph(
                 created_at=_now(),
                 summary=f"{prefix}{state['question']} -> outcome: {outcome}; "
                         f"{len(run_ids)} run(s), {len(state.get('corrections', []))} correction(s)."
-                        + (f" Report: {Path(state['report']['path']).name}." if state.get("report") else ""),
+                        + (f" Report: {Path(report['path']).name}." if report else "")
+                        + (f" Checked results: {Path(checked_results['path']).name}." if checked_results else ""),
                 plan_ids=state.get("plan_ids", []),
                 run_ids=run_ids,
                 evidence_ids=[e["evidence_id"] for e in state.get("evidence", [])],
@@ -574,6 +609,7 @@ def _approval_request(state: AgentState) -> dict:
         "costly_reason": state.get("costly_reason"),
         "rationale": state.get("plan_rationale"),
         "purposes": state.get("purposes", {}),
+        "carried_runs": dict(state.get("validated_runs", {})),
         "evidence": evidence,
         "memory": _memory_for_review(state),
         "flagged_passages": [

@@ -77,7 +77,7 @@ def _spec_dict(study_id: str, plan_id: str, i: int, c: CalcProposal) -> dict:
     return d
 
 
-def _minutes(specs: list[SimulationSpec]) -> float:
+def estimate_minutes(specs: list[SimulationSpec]) -> float:
     total = 0.0
     for s in specs:
         if s.calc_type.value == "strain_energy":
@@ -190,7 +190,7 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
         settings_provenance=provenance,
         evidence_ids=list(dict.fromkeys(cited + _ids_in_text(proposal.rationale, retrieved))),
         estimated_jobs=len(specs),
-        estimated_minutes=_minutes(specs),
+        estimated_minutes=estimate_minutes(specs),
         status="draft",
     )
 

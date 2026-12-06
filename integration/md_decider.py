@@ -84,6 +84,7 @@ class MDDecider(LLMDecider):
         messages = [SystemMessage(SYSTEM), HumanMessage(prompt)]
         self.last_attempt_errors = []
         for _ in range(self.plan_attempts):
+            self.llm.require_budget(messages, [schema], stage="planning")
             message = self.llm.invoke(messages, tools=[schema])
             if len(message.tool_calls) != 1 or message.tool_calls[0]["name"] != "propose_md_plan":
                 return Rejection("MD planning requires exactly the offered propose_md_plan tool")

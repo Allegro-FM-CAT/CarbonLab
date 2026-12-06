@@ -144,6 +144,22 @@ def test_token_budget_ends_the_study_cleanly(tmp_path):
     assert "budget_stop" in steps and "approval_requested" not in steps and store.jobs == {}
 
 
+def test_planning_budget_preflight_stops_a_retry_below_the_cutoff(tmp_path, monkeypatch):
+    monkeypatch.setenv("LLM_MAX_OUTPUT_TOKENS", "2000")
+    bad = reply(inp=2500, out=1500, tool_calls=[call(
+        "propose_plan", calculations=[calc(supercell_nx=12, supercell_ny=12)], rationale="A large cell."
+    )])
+    run, store, llm = _run(tmp_path, [SUFFICIENT, bad, PLAN])
+    llm.token_budget = 6500
+
+    final = run.run_with_policy(AUTO_APPROVE)
+    assert final["outcome"] == "token_budget_exhausted" and not store.jobs
+    assert llm.tokens.calls == 2 and llm.tokens.total_tokens < llm.token_budget
+    [stop] = [r["data"] for r in run.tracer.read() if r["step"] == "budget_stop"]
+    assert stop["stage"] == "planning" and len(stop["refused_attempts"]) == 1
+    assert run.pending_approval is None
+
+
 def test_defect_cell_must_be_big_enough():
     # Seen with thinking disabled: 1x1 primitive cells (2 atoms) with a vacancy.
     with pytest.raises(PlanRejected, match="at least 32 atoms"):

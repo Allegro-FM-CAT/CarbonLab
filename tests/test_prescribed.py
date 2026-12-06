@@ -18,6 +18,11 @@ S1 = ("Compute the single-vacancy formation energy of graphene with a primitive 
 G2 = "Compute the Young's modulus of a 30x30 graphene supercell using 25 strain points up to 10% strain."
 
 
+LIVE_MODULUS = ("Compute the 0 K armchair Young’s modulus of pristine graphene with a single strain-series job. "
+                "Use a rectangular 3×3 cell, seven points over ±1% strain, CG with up to 500 iterations, a force "
+                "tolerance of 0.001 eV/angstrom, in-plane relaxation and fixed vacuum.")
+
+
 def test_extract_li_task_prompts():
     p = extract(I1)
     assert (p.cell_shape, p.supercell, p.strain_points, p.max_strain_fraction) == ("rectangular", (3, 3), 7, 0.01)
@@ -54,6 +59,31 @@ def test_prescribed_settings_are_applied_by_code():
     assert i2.specs[0].strain.max_strain_fraction == 0.05  # the explicit window wins
     g2 = build_plan("st", G2, proposal([_strain(supercell_nx=4, supercell_ny=4)]), EV)
     assert tuple(g2.specs[0].supercell) == (4, 4)  # beyond-limit prescriptions are not applied
+
+
+def test_live_modulus_phrasing_overrides_conflicting_model_values():
+    plan = build_plan("st", LIVE_MODULUS, proposal([
+        _strain(strain_direction="zigzag", strain_points=9, max_strain_fraction=0.05, relax_cell=False)
+    ]), EV)
+    [spec] = plan.specs
+    assert (spec.strain.direction, spec.strain.points, spec.strain.max_strain_fraction) == ("armchair", 7, 0.01)
+    assert spec.relax.relax_cell is True
+    assert {key for key, source in plan.settings_provenance.items() if source == "user"} == {
+        "cell_shape", "supercell", "strain.direction", "strain.points", "strain.max_strain_fraction",
+        "relax.relax_cell", "relax.force_tolerance_eV_per_A", "relax.minimizer", "relax.max_iterations",
+    }
+
+
+def test_two_directions_do_not_become_one_global_setting():
+    question = ("Compare armchair using seven points over ±1% strain and zigzag using nine points over ±2% strain "
+                "in a rectangular 3×3 cell.")
+    plan = build_plan("st", question, proposal([
+        _strain(), _strain(strain_direction="zigzag", strain_points=9, max_strain_fraction=0.02),
+    ]), EV)
+    assert [(s.strain.direction, s.strain.points, s.strain.max_strain_fraction) for s in plan.specs] == [
+        ("armchair", 7, 0.01), ("zigzag", 9, 0.02),
+    ]
+    assert not extract(question).provenance_keys() & {"strain.direction", "strain.points", "strain.max_strain_fraction"}
 
 
 def test_no_prescription_no_constraint():

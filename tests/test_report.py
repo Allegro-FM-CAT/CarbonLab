@@ -6,7 +6,7 @@ import pytest
 
 from src.agent.decider import LLMDecider
 from src.agent.llm import LLMSession
-from src.agent.report import ReportRejected, RunFacts, check_report
+from src.agent.report import ReportRejected, RunFacts, check_report, render_checked_results
 from src.agent.runner import AUTO_APPROVE, StudyRun
 from src.agent.tool_calls import WriteReportArgs
 from src.memory.store import InMemoryStore
@@ -55,6 +55,47 @@ def test_unsupported_claims_are_refused(claim, match):
         check(report(claim))
 
 
+def test_directional_difference_requires_both_run_citations():
+    difference = {
+        "armchair_run_id": "run-armchair", "zigzag_run_id": "run-zigzag",
+        "absolute_difference_N_per_m": 0.087426, "percent_difference": 0.024637,
+    }
+    armchair = RunFacts("run-armchair", {"strain": {"max_strain_fraction": 0.01}},
+                        {"Y_2D_N_per_m": 354.892896, "lattice_constant_A": 2.46}, {}, difference)
+    zigzag = RunFacts("run-zigzag", {}, {"Y_2D_N_per_m": 354.805470}, {})
+    runs = {r.run_id: r for r in (armchair, zigzag)}
+    statement = "The directional moduli differ by about 0.09 N/m, or 0.025% of their mean."
+    summary = "The calculated directional difference is approximately 0.09 N/m."
+    accepted = report({"statement": statement, "run_ids": list(runs)}, summary=summary)
+    assert check_report(accepted, question="Compare the directions", evidence={}, runs=runs) == accepted
+    misplaced = report({"statement": statement, "evidence_ids": ["run-armchair"], "run_ids": ["run-zigzag"]})
+    [normalized] = check_report(misplaced, question="Compare the directions", evidence={}, runs=runs).claims
+    assert normalized.evidence_ids == [] and normalized.run_ids == ["run-zigzag", "run-armchair"]
+    wrong_percentage = report({"statement": statement.replace("0.025%", "2.46%"), "run_ids": list(runs)})
+    with pytest.raises(ReportRejected, match="2.46"):
+        check_report(wrong_percentage, question="Compare the directions", evidence={}, runs=runs)
+    correct_with_window = report({"statement": statement + " Both runs use a ±1% strain window.",
+                                  "run_ids": list(runs)})
+    assert check_report(correct_with_window, question="Compare the directions", evidence={}, runs=runs) == correct_with_window
+    wrong_summary = report({"statement": statement, "run_ids": list(runs)},
+                           summary="The moduli differ by 2.46% of their mean.")
+    with pytest.raises(ReportRejected, match="summary"):
+        check_report(wrong_summary, question="Compare the directions", evidence={}, runs=runs)
+    unknown = report({"statement": statement, "evidence_ids": ["run-other"], "run_ids": list(runs)})
+    with pytest.raises(ReportRejected, match="not retrieved"):
+        check_report(unknown, question="Compare the directions", evidence={}, runs=runs)
+    for single in runs:
+        unsupported = report({"statement": statement, "run_ids": [single]})
+        with pytest.raises(ReportRejected, match="cited sources"):
+            check_report(unsupported, question="Compare the directions", evidence={}, runs=runs)
+    unsupported_summary = report({"statement": "The checked armchair modulus is 354.893 N/m.",
+                                  "run_ids": ["run-armchair"]}, summary=summary)
+    with pytest.raises(ReportRejected, match="summary"):
+        check_report(unsupported_summary, question="Compare the directions", evidence={}, runs=runs)
+    markdown = render_checked_results(study_id="study-test", outcome="passed", runs=[armchair, zigzag], fake=False)
+    assert "Armchair `run-armchair` and zigzag `run-zigzag`: 0.08743 N/m (0.02464%" in markdown
+
+
 def test_misread_table_label_is_not_caught_by_code():
     """Documented limit: '5-9' is a configuration label in the passage, so code cannot refuse it."""
     check(report({"statement": "Banhart gives 5-9 eV for a single vacancy.", "evidence_ids": ["ev-ban"]}))
@@ -79,7 +120,7 @@ def test_out_of_scope_question_is_declined_without_running(tmp_path):
     assert "declined" in steps and "approval_requested" not in steps and store.jobs == {}
 
 
-def test_report_refused_three_times_still_saves_the_notebook(tmp_path):
+def test_report_rejected_saves_only_checked_results(tmp_path):
     bad = reply(tool_calls=[call("write_report", summary="Our computed modulus is about 1.0 TPa overall.",
                                  claims=[{"statement": "Our computed modulus is 1.0 TPa.", "evidence_ids": []}])])
     run, store, _ = _run(tmp_path, [SUFFICIENT, PLAN, REDUCE, bad, bad, bad])
@@ -87,7 +128,46 @@ def test_report_refused_three_times_still_saves_the_notebook(tmp_path):
     assert final["outcome"] == "passed_after_correction" and not final.get("report")
     rejected = next(r["data"] for r in run.tracer.read() if r["step"] == "report_rejected")
     assert "cites nothing" in rejected["error"] and len(rejected["refused_attempts"]) == 3
-    assert len(store.notebook) == 1
+    failed_run, passed_run = final["run_ids"]
+    fallback = final["checked_results"]
+    assert f"## Run `{passed_run}`" in fallback["markdown"]
+    assert f"## Run `{failed_run}`" not in fallback["markdown"]
+    assert "Our computed modulus is 1.0 TPa." not in fallback["markdown"]
+    events = [r for r in run.tracer.read() if r["step"] in {"report", "checked_results"}]
+    assert len(events) == 1 and events[0]["step"] == "checked_results"
+    assert events[0]["data"]["run_ids"] == [passed_run]
+    assert (tmp_path / "reports" / f"FAKE-{run.study_id}-checked-results.md").read_text() == fallback["markdown"]
+    assert "Checked results:" in next(iter(store.notebook.values())).summary
+
+
+@pytest.mark.parametrize("budget", [4100, 4800])
+def test_report_budget_stop_saves_checked_results(tmp_path, budget, monkeypatch):
+    monkeypatch.setenv("LLM_MAX_OUTPUT_TOKENS", "1000")
+    measured_correction = reply(inp=3000, out=860, tool_calls=REDUCE.tool_calls)
+    run, _, llm = _run(tmp_path, [SUFFICIENT, PLAN, measured_correction])
+    llm.token_budget = budget
+    final = run.run_with_policy(AUTO_APPROVE)
+    trace = run.tracer.read()
+
+    assert final["outcome"] == "passed_after_correction"
+    assert "report" not in final and "checked_results" in final
+    [stop] = [r["data"] for r in trace if r["step"] == "budget_stop"]
+    assert stop["stage"] == "report"
+    assert llm.tokens.calls == 3
+
+
+def test_report_retry_reserves_budget_again(tmp_path, monkeypatch):
+    monkeypatch.setenv("LLM_MAX_OUTPUT_TOKENS", "2000")
+    too_long = reply(inp=1750, out=1200, tool_calls=[call("write_report", summary="X" * 1501, claims=[])])
+    run, _, llm = _run(tmp_path, [SUFFICIENT, PLAN, REDUCE, too_long, REPORT])
+    llm.token_budget = 6000
+    final = run.run_with_policy(AUTO_APPROVE)
+
+    assert final["outcome"] == "passed_after_correction" and "checked_results" in final and "report" not in final
+    assert llm.tokens.calls == 4 and llm.tokens.total_tokens < llm.token_budget
+    [stop] = [r["data"] for r in run.tracer.read() if r["step"] == "budget_stop"]
+    assert stop["stage"] == "report" and "estimated" in stop["error"]
+    assert len(stop["refused_attempts"]) == 1
 
 
 def test_no_report_when_nothing_ran(tmp_path):
@@ -124,6 +204,49 @@ def test_summary_numbers_must_come_from_provided_sources():
                      summary="Our simulation found 1.05 TPa, close to experiment."))
     check(report({"statement": "Lee measured E = 1.0 TPa.", "evidence_ids": ["ev-lee"]},
                  summary="Experiment gives 1.0 TPa; our run gives 336.4 N/m in 2D."))
+
+
+def test_literature_modulus_is_converted_from_the_cited_thickness_convention():
+    evidence = {
+        "ev-summary": {"source_id": "lee2008", "page": 1, "passage": "Young’s modulus is 1.0 TPa."},
+        "ev-thickness": {"source_id": "lee2008", "page": 4,
+                         "passage": "Young’s modulus of E = 1.0 ± 0.1 TPa and third-order stiffness of "
+                                    "D = −2.0 ± 0.4 TPa, assuming an effective graphene thickness of 0:335 nm."},
+    }
+    statement = "The paper’s 1.0 TPa is equivalent to 335 ± 33.5 N m−1 under its thickness convention."
+    converted = report({"statement": statement, "evidence_ids": ["ev-thickness"]},
+                       summary="Converted using the paper’s thickness convention, the modulus is 335 N/m.")
+    assert check_report(converted, question="Compare graphene moduli.", evidence=evidence, runs={}) == converted
+
+    failures = [
+        (statement, "ev-summary"),
+        ("The converted Young’s modulus is 670 N/m.", "ev-thickness"),
+        ("The converted Young’s modulus is 335 N/m².", "ev-thickness"),
+        ("The paper directly measured 335 N/m.", "ev-thickness"),
+    ]
+    for unsupported, cited in failures:
+        with pytest.raises(ReportRejected, match="cited sources"):
+            check_report(report({"statement": unsupported, "evidence_ids": [cited]}),
+                         question="Compare graphene moduli.", evidence=evidence, runs={})
+
+
+def test_literature_conversion_does_not_combine_unlinked_passages():
+    evidence = {
+        "ev-modulus": {"source_id": "lee2008", "page": 1, "passage": "Young’s modulus is 1.0 TPa."},
+        "ev-thickness": {"source_id": "lee2008", "page": 4, "passage": "The film has a thickness of 0.335 nm."},
+    }
+    combined = report({"statement": "The converted modulus is 335 N/m.",
+                       "evidence_ids": ["ev-modulus", "ev-thickness"]})
+    with pytest.raises(ReportRejected, match="cited sources"):
+        check_report(combined, question="Compare graphene moduli.", evidence=evidence, runs={})
+
+
+def test_literature_conversion_supports_angstrom_thickness():
+    evidence = {"ev-lee": {"source_id": "lee2008", "page": 4,
+                           "passage": "Young’s modulus is 1.0 TPa using an effective thickness of 3.35 Å."}}
+    claim = report({"statement": "The paper gives an equivalent 335 N/m at its stated thickness.",
+                    "evidence_ids": ["ev-lee"]})
+    assert check_report(claim, question="Compare graphene moduli.", evidence=evidence, runs={}) == claim
 
 
 def test_unit_conversions_and_thickness_convention():

@@ -17,11 +17,14 @@ from typing import Any, Optional
 
 from src.agent.decider import LLMDecider
 from src.agent.llm import LLMSession
+from src.agent.prescribed import extract
 from src.agent.runner import StudyRun
 from src.contracts import limits
+from src.contracts.schemas import Artifact
 from src.literature.corpus import default_corpus_path
 from src.literature.search import PaperIndex
 from src.memory.sqlite_store import SQLiteStore
+from src.memory.store import ExperimentStore
 from src.tools.fakes import FakeToolbox
 from src.tools.runtime import runtime_dir
 from src.tools.toolbox import Toolbox
@@ -115,8 +118,70 @@ def plan_rows(plan: dict, purposes: Optional[dict] = None) -> list[dict]:
     return rows
 
 
+def artifact_label(artifact: Artifact, store: ExperimentStore) -> str:
+    """Identify elastic comparison groups using the plan that produced each file."""
+    if artifact.path not in {"elastic_comparison.csv", "elastic_comparison.json", "elastic_comparison.png"}:
+        return artifact.path
+    job = store.get_job(artifact.run_id)
+    plan = store.get_plan(job.plan_id) if job else None
+    spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
+    parts = [f"Elastic comparison ({Path(artifact.path).suffix[1:].upper()})"]
+    if spec is not None:
+        nx, ny = spec.supercell
+        parts.append(f"{nx}×{ny} cell")
+    parts.append(artifact.run_id)
+    return " · ".join(parts)
+
+
+_SETTING_LABELS = {
+    "cell_shape": "Cell shape",
+    "supercell": "Cell size",
+    "relax.max_iterations": "Maximum relaxation iterations",
+    "relax.force_tolerance_eV_per_A": "Force tolerance",
+    "relax.minimizer": "Minimizer",
+    "relax.relax_cell": "In-plane cell relaxation",
+    "strain.direction": "Strain direction",
+    "strain.points": "Strain points",
+    "strain.max_strain_fraction": "Strain window",
+    "potential_id": "Potential",
+}
+
+
+def _display_setting(key: str, value: Any) -> str:
+    if key == "supercell":
+        return f"{value[0]}×{value[1]}"
+    if key == "strain.max_strain_fraction":
+        return f"±{value * 100:g}%"
+    if key == "relax.force_tolerance_eV_per_A":
+        return f"{value:g} eV/Å"
+    if key == "relax.minimizer":
+        return value.upper()
+    if isinstance(value, bool):
+        return "On" if value else "Off"
+    return str(value)
+
+
 def provenance_rows(plan: dict) -> list[dict]:
-    return [{"setting": k, "source": v} for k, v in plan.get("settings_provenance", {}).items()]
+    """Show the values being approved, using the plan and explicit request as sources."""
+    requested = extract(plan.get("question", "")).values()
+    rows = []
+    for key, source in plan.get("settings_provenance", {}).items():
+        section, sep, field = key.partition(".")
+        values = [(spec.get(section) or {}).get(field) if sep else spec.get(section) for spec in plan["specs"]]
+        actual = [tuple(v) if isinstance(v, list) else v for v in values if v is not None]
+        if not actual:
+            continue
+        label = "User request" if source == "user" else source.capitalize()
+        if key in requested:
+            expected = _display_setting(key, requested[key])
+            if all(value == requested[key] for value in actual):
+                label = "User request"
+            else:
+                prefix = "Correction" if plan.get("parent_plan_id") else "Differs from request"
+                label = f"{prefix} (requested {expected})"
+        shown = sorted({_display_setting(key, value) for value in actual})
+        rows.append({"setting": _SETTING_LABELS.get(key, key), "planned value": ", ".join(shown), "source": label})
+    return sorted(rows, key=lambda row: row["source"] != "User request")
 
 
 _STEP_TEXT = {
@@ -147,11 +212,12 @@ _STEP_TEXT = {
     + (f" (costly: {d['costly_reason']})" if d.get("costly_reason") else ""),
     "correction_rejected": lambda d: f"Correction refused: {d['error'][:160]}",
     "correction_stop": lambda d: f"Stopped correcting: {d['outcome']}",
-    "budget_stop": lambda d: f"Token budget used up during {d['stage']}",
+    "budget_stop": lambda d: f"Model call stopped during {d['stage']}: {d['error']}",
     "declined": lambda d: f"Declined as out of scope: {d['reason'][:160]}",
     "report": lambda d: f"Report written: {len(d['claims'])} claim(s)"
     + (f", {len(d['refused_attempts'])} refused attempt(s) first" if d.get("refused_attempts") else ""),
-    "report_rejected": lambda d: f"No report: {d['error'][:160]}",
+    "report_rejected": lambda d: f"Generated report rejected: {d['error'][:160]}",
+    "checked_results": lambda d: f"Saved checked results from {len(d['run_ids'])} run(s)",
     "report_skipped": lambda d: f"No report: {d['reason']}",
     "notebook_saved": lambda d: f"Notebook entry {d['entry_id']} saved",
     "finish": lambda d: f"Finished: {d['outcome']}",

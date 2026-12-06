@@ -16,15 +16,17 @@ Keys are read from the environment / .env only; nothing here logs or stores them
 
 from __future__ import annotations
 
+import json
 import os
 import time
 from dataclasses import dataclass, field
+from math import ceil
 from pathlib import Path
 from typing import Any, Optional, Sequence
 
 from dotenv import load_dotenv
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.messages import AIMessage, BaseMessage, convert_to_openai_messages
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -49,7 +51,7 @@ DEFAULT_SESSION_TOKEN_BUDGET = 40_000
 
 
 class TokenBudgetExceeded(RuntimeError):
-    """Raised before an LLM call once the session's token budget is used up."""
+    """Raised when the session cannot start another model request within its token budget."""
 
 
 class ProviderNotAvailable(RuntimeError):
@@ -167,6 +169,28 @@ class LLMSession:
             load_env()
             token_budget = int(os.environ.get("LLM_SESSION_TOKEN_BUDGET") or DEFAULT_SESSION_TOKEN_BUDGET)
         self.token_budget = token_budget
+        model_kwargs = getattr(self.chat_model, "model_kwargs", None) or {}
+        configured_limits = (model_kwargs.get("max_completion_tokens"), getattr(self.chat_model, "max_tokens", None),
+                             getattr(self.chat_model, "max_output_tokens", None),
+                             getattr(self.chat_model, "num_predict", None))
+        self.output_token_reserve = next(
+            (limit for limit in configured_limits if isinstance(limit, int) and limit > 0),
+            int(os.environ.get("LLM_MAX_OUTPUT_TOKENS") or DEFAULT_MAX_OUTPUT_TOKENS),
+        )
+
+    def require_budget(self, messages: Sequence[BaseMessage], tools: Sequence[Any], *, stage: str) -> None:
+        """Reserve estimated input and output before sending a model request."""
+        payload = {"messages": convert_to_openai_messages(list(messages)), "tools": list(tools)}
+        encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        # A conservative estimate for our English/JSON prompts, plus room for provider framing.
+        # Exact usage is still counted from the response's metadata.
+        estimated_input = ceil(len(encoded) / 3) + 64
+        remaining = max(0, self.token_budget - self.tokens.total_tokens)
+        if estimated_input + self.output_token_reserve > remaining:
+            raise TokenBudgetExceeded(
+                f"{remaining:,} tokens remaining. The {stage} call needs an estimated {estimated_input:,} input "
+                f"tokens plus a reserve of {self.output_token_reserve:,} output tokens."
+            )
 
     @property
     def model_name(self) -> str:

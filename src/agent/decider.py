@@ -20,7 +20,7 @@ from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from src.agent.llm import LLMSession
 from src.agent.planner import MAX_PLAN_JOBS, MIN_DEFECT_CELL_ATOMS, build_plan
 from src.agent.prescribed import extract
-from src.agent.report import RunFacts, check_report
+from src.agent.report import RunFacts, check_report, literature_modulus_conversions
 from src.agent.tool_calls import (
     PLAN_SETTING_KEYS,
     ChooseCorrectionArgs,
@@ -111,13 +111,16 @@ class LLMDecider:
         self.last_attempt_errors: list[str] = []  # why earlier attempts of the last decision were refused
 
     def _ask(self, prompt: str, tools: list[dict], allowed: set[str],
-             check: Optional[Callable[[Any], Any]] = None, attempts: Optional[int] = None):
+             check: Optional[Callable[[Any], Any]] = None, attempts: Optional[int] = None,
+             *, budget_stage: Optional[str] = None):
         """Ask for one tool call. `check` (optional) turns valid args into the final result and
         raises ValueError when they are unacceptable; that error is shown to the model for a retry."""
         messages = [SystemMessage(SYSTEM), HumanMessage(prompt)]
         last_error = "no attempt"
         self.last_attempt_errors = []
         for _ in range(attempts or self.max_attempts):
+            if budget_stage is not None:
+                self.llm.require_budget(messages, tools, stage=budget_stage)
             msg = self.llm.invoke(messages, tools=tools)
             if (msg.response_metadata or {}).get("finish_reason") == "length":
                 # Cut off at the output-token limit: the tool call (if any) is incomplete. Retrying
@@ -180,7 +183,7 @@ class LLMDecider:
             f"{[c.value for c in allowed]}. Pick the one most likely to fix the failed check "
             "itself (correct the setup, never the answer) and explain why in `reason`."
         )
-        return self._ask(prompt, [correction_tool_schema(allowed)], {"choose_correction"})
+        return self._ask(prompt, [correction_tool_schema(allowed)], {"choose_correction"}, budget_stage="correction")
 
     def propose_plan(self, study_id: str, question: str, evidence: list[Evidence],
                      memory: Optional[MemoryContext] = None) -> PlanDecision:
@@ -213,7 +216,9 @@ class LLMDecider:
             "- if the question prescribes settings (cell shape and size, strain points or window, force tolerance, "
             "minimizer, iterations, cell relaxation), use exactly those values; code checks this;\n"
             "Use lessons from earlier studies when they apply (e.g. a strain window that failed a check) and cite "
-            "their entry_id in the rationale. Include every comparison case the question asks for (e.g. 'two "
+            "their entry_id in the rationale. Use the rationale to explain what the calculations test. "
+            "CarbonLab displays setting sources from the validated plan. "
+            "Include every comparison case the question asks for (e.g. 'two "
             "divacancy structures' means two divacancy variants), and no more. Cite evidence_ids in the rationale."
         )
         required = extract(question).describe()
@@ -228,14 +233,21 @@ class LLMDecider:
 
         return self._ask(
             prompt, [tool_schema("propose_plan"), tool_schema("decline_out_of_scope")],
-            {"propose_plan", "decline_out_of_scope"}, check=check, attempts=self.plan_attempts,
+            {"propose_plan", "decline_out_of_scope"}, check=check, attempts=self.plan_attempts, budget_stage="planning",
         )
 
     def write_report(self, question: str, evidence: dict[str, dict], runs: dict[str, RunFacts],
                      outcome: str, lessons: list[str]) -> Union[WrittenReport, Rejection]:
         ev_rows = [{"evidence_id": k, **v} for k, v in evidence.items()]
+        for row in ev_rows:
+            if conversions := literature_modulus_conversions(row["passage"]):
+                row["modulus_conversions"] = conversions
         run_rows = [{"run_id": r.run_id, "settings": r.spec, "measured": r.values, "units": r.units}
                     for r in runs.values()]
+        for row in run_rows:
+            comparison = runs[row["run_id"]].directional_difference
+            if comparison:
+                row["directional_difference"] = comparison
         prompt = (
             f"Research question: {question}\n\n"
             f"Study outcome: {outcome}\n"
@@ -244,16 +256,21 @@ class LLMDecider:
             f"\n</observation>\n\n"
             f"Lessons from this study:\n<observation>\n{json.dumps(lessons, indent=1)}\n</observation>\n\n"
             "Write the final answer with write_report. Rules enforced in code: every claim cites at least one "
-            "evidence_id and/or run_id from above; every number in a claim must appear in what that claim cites "
+            "evidence_id and/or run_id from above. Put paper passage IDs in evidence_ids and checked run IDs in "
+            "run_ids. Every number in a claim must appear in what that claim cites "
             "(passage text or the run's measured values/settings). Report our computed values only from the "
-            "runs' measured values; give literature values as literature, citing the passage. Do not read a "
+            "runs' measured values or checked directional differences. For a directional difference, cite both "
+            "run IDs in the same claim. Its percentage is relative to the mean of the two moduli. If a difference "
+            "is missing, report the individual runs without calculating a new number. Give literature values as "
+            "literature, citing the passage. Use literature modulus_conversions only as explicitly labeled "
+            "equivalents in N/m, citing the passage that supplies the thickness. Do not read a "
             "table's labels as values. If computed and literature values differ, say so and give likely causes "
             "(potential, temperature, thickness convention) in limitations; do not adjust any number."
         )
         return self._ask(prompt, [tool_schema("write_report")], {"write_report"},
                          check=lambda args: WrittenReport(check_report(args, question=question, evidence=evidence,
                                                                        runs=runs)),
-                         attempts=self.report_attempts)
+                         attempts=self.report_attempts, budget_stage="report")
 
 
 def one_pass_decider(llm: LLMSession) -> LLMDecider:

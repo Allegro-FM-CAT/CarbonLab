@@ -18,9 +18,17 @@ def analyze_completed(run_ids, jobs, store):
         spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
         if spec is not None:
             groups[spec.calc_type.value].append(rid)
-    artifacts, errors, facts = [], [], {}
+    artifacts, errors, facts, directional_differences = [], [], {}, []
     for kind, ids in groups.items():
         if not ids:
+            continue
+        if kind == CalcType.strain_energy.value:
+            from src.analysis.elasticity import analyze_elasticity_groups
+
+            produced, group_errors, differences = analyze_elasticity_groups(ids, store, jobs.runner.runtime_root)
+            artifacts.extend(produced)
+            errors.extend(group_errors)
+            directional_differences.extend(differences)
             continue
         try:
             produced = jobs.analyze_result(ids)
@@ -41,4 +49,5 @@ def analyze_completed(run_ids, jobs, store):
                 }
         except (ValueError, OSError) as error:
             errors.append(f"{kind} analysis: {error}")
-    return {"artifacts": [a.model_dump(mode="json") for a in artifacts], "errors": errors, "facts": facts}
+    return {"artifacts": [a.model_dump(mode="json") for a in artifacts], "errors": errors, "facts": facts,
+            "directional_differences": directional_differences}

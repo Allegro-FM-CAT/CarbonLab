@@ -177,6 +177,57 @@ def test_corrections_are_capped(tmp_path):
     assert "stopped at the cap" in entry.lessons[-1]
 
 
+@pytest.mark.parametrize(("third_window", "outcome"), [(0.01, "passed_after_correction"), (0.05, "correction_cap")])
+def test_correction_only_runs_changed_spec(tmp_path, third_window, outcome):
+    args = PLAN.tool_calls[0]["args"]
+    first = args["calculations"][0]
+    plan = reply(tool_calls=[call("propose_plan", **{**args, "calculations": [
+        first,
+        {**first, "supercell_nx": 5},
+        {**first, "supercell_nx": 3, "max_strain_fraction": third_window},
+    ]})])
+    run, store, _ = make_run(tmp_path, [SUFFICIENT, plan, REDUCE, REDUCE, REPORT], fail_times=99)
+    final = run.run_with_policy(AUTO_APPROVE)
+
+    assert final["outcome"] == outcome
+    original = store.get_plan(final["plan_ids"][0])
+    first_id, second_id, third_id = [s.spec_id for s in original.specs]
+    submitted = [store.get_job(run_id) for run_id in final["run_ids"]]
+    assert [job.spec_id for job in submitted] == [first_id, second_id, third_id,
+                                                    f"{first_id}-r1", f"{second_id}-r2"]
+    assert store.get_validation(submitted[2].run_id).passed == (third_window == 0.01)
+    corrections = [r["data"] for r in run.tracer.read() if r["step"] == "correction"]
+    assert [r["run_id"] for r in corrections] == [submitted[0].run_id, submitted[1].run_id]
+    for correction in corrections:
+        assert correction["carried_runs"][third_id] == submitted[2].run_id
+        revised = store.get_plan(correction["to_plan"])
+        assert revised.estimated_jobs == 1
+        assert revised.estimated_minutes * 3 == original.estimated_minutes
+    if outcome == "correction_cap":
+        assert "stopped at the cap" in final["lessons"][-1]
+        assert submitted[2].run_id in final["lessons"][-1]
+
+
+def test_correction_budget_preflight_keeps_previous_checked_results(tmp_path, monkeypatch):
+    monkeypatch.setenv("LLM_MAX_OUTPUT_TOKENS", "2000")
+    args = PLAN.tool_calls[0]["args"]
+    [wide] = args["calculations"]
+    plan = reply(inp=3100, out=1600, tool_calls=[call("propose_plan", **{
+        **args, "calculations": [wide, {**wide, "max_strain_fraction": 0.01}],
+    })])
+    run, store, llm = make_run(tmp_path, [SUFFICIENT, plan, REDUCE])
+    llm.token_budget = 6000
+    final = run.run_with_policy(AUTO_APPROVE)
+
+    failed, passed = final["run_ids"]
+    assert not store.get_validation(failed).passed and store.get_validation(passed).passed
+    assert final["outcome"] == "token_budget_exhausted" and not final.get("corrections")
+    assert llm.tokens.calls == 2 and llm.tokens.total_tokens < llm.token_budget
+    stops = [r["data"]["stage"] for r in run.tracer.read() if r["step"] == "budget_stop"]
+    assert stops == ["correction", "report"]
+    assert f"## Run `{passed}`" in final["checked_results"]["markdown"]
+
+
 def test_costly_correction_asks_again(tmp_path):
     add_points = reply(tool_calls=[call("choose_correction", correction="add_strain_points",
                                         reason="More points constrain the quadratic fit better.")])

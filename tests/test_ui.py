@@ -62,6 +62,7 @@ def test_approve_runs_the_reviewed_plan(scripted):
     [appr] = [r["data"] for r in study.run.tracer.read() if r["step"] == "approval" and r["data"]["reviewer"] == "tian"]
     assert appr["approved"] and appr["reviewed_plan_id"] == appr["plan_id"]
     assert len(study.store.find_experiments()) == 1
+    assert any(m.value == "### Checked results" for m in at.markdown)
 
 
 def test_reject_runs_nothing(scripted):
@@ -80,6 +81,68 @@ def test_decision_needs_a_name(scripted):
     _button(at, "Approve and run").click().run()
     assert any("Enter your name" in e.value for e in at.error)
     assert at.session_state["study"].run.pending_approval is not None
+
+
+
+def test_comparison_downloads_show_cell_size_and_run_id(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    from src.agent.planner import initial_plan
+    from src.contracts.schemas import Artifact, Job
+
+    monkeypatch.setattr(services, "paper_index", lambda: PaperIndex([]))
+    question = "Compare graphene strain fits across two cell sizes."
+    study = services.new_study(question, mode="fake_jobs", llm=LLMSession(StubChatModel([])),
+                               index=PaperIndex([]), db_path=tmp_path / "ui.db",
+                               trace_dir=tmp_path / "traces")
+    study.toolbox = SimpleNamespace(is_fake=False, read_artifact=lambda artifact: b"run_id,modulus\n")
+    artifacts = []
+    for nx, run_id in [(3, "run-0000000000000001"), (4, "run-0000000000000002")]:
+        plan = initial_plan(study.run.study_id, question, []).model_copy(update={"plan_id": f"plan-{nx}"})
+        spec = plan.specs[0].model_copy(update={"plan_id": plan.plan_id, "supercell": (nx, 3)})
+        study.store.save_plan(plan.model_copy(update={"specs": [spec], "status": "approved"}))
+        study.store.save_job(Job(run_id=run_id, plan_id=plan.plan_id, spec_id=spec.spec_id, status="succeeded"))
+        artifacts.append(Artifact(artifact_id=f"{run_id}:comparison", run_id=run_id,
+                                  path="elastic_comparison.csv", kind="data", check_status="passed"))
+    study.run.result = {"outcome": "passed", "analysis": {"artifacts": [a.model_dump() for a in artifacts]}}
+
+    at = AppTest.from_file(APP)
+    at.session_state["study"] = study
+    at.run()
+    assert not at.exception
+    assert [button.proto.label for button in at.get("download_button")] == [
+        "Download Elastic comparison (CSV) · 3×3 cell · run-0000000000000001",
+        "Download Elastic comparison (CSV) · 4×3 cell · run-0000000000000002",
+    ]
+    study.store.close()
+
+
+def test_approval_shows_request_values_separately_from_model_rationale(scripted):
+    from tests.test_prescribed import LIVE_MODULUS
+
+    at = AppTest.from_file(APP).run()
+    at.text_area[0].input(LIVE_MODULUS)
+    _button(at, "Search papers and plan").click().run()
+    assert not at.exception
+    [settings] = [table.value for table in at.dataframe if "planned value" in table.value.columns]
+    rows = settings.set_index("setting").to_dict(orient="index")
+    for setting, value in [("Strain direction", "armchair"), ("Strain points", "7"), ("Strain window", "±1%"),
+                           ("Cell size", "3×3"), ("In-plane cell relaxation", "On")]:
+        assert rows[setting] == {"planned value": value, "source": "User request"}
+    assert any(section.label == "Agent's rationale" for section in at.expander)
+
+
+def test_corrected_user_setting_keeps_original_request_visible():
+    from src.agent.planner import initial_plan
+    from tests.test_prescribed import LIVE_MODULUS
+
+    plan = initial_plan("study", LIVE_MODULUS, []).model_dump(mode="json")
+    plan["parent_plan_id"] = "earlier-plan"
+    plan["specs"][0]["strain"]["max_strain_fraction"] = 0.005
+    rows = {row["setting"]: row for row in services.provenance_rows(plan)}
+    assert rows["Strain window"] == {
+        "setting": "Strain window", "planned value": "±0.5%", "source": "Correction (requested ±1%)",
+    }
 
 
 # --- pure helpers -------------------------------------------------------------------------
