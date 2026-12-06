@@ -95,9 +95,17 @@ The adapter is [integration/md_decider.py](../integration/md_decider.py); [the s
 **Next:** Tian’s live provider/evaluation work remains in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2). Live MD decisions are optional follow-up evidence; the completed MD checks use a scripted model.
 
 
-## User-requested 5 fs development stress test
+## Requested 5 fs total-duration check — completed
 
-On December 5, Li requested testing **5 fs**. The normal API correctly refused it because its maximum remains **2 fs**. A separate, explicitly authorized development-only LAMMPS test used the same restricted/offline/non-root container profile; no production schema or limit was changed and no accepted agent Job was created.
+Li clarified that **5 fs is the total simulation duration**. The ordinary MD tool ran **20 steps at 0.25 fs**: 5 startup steps (**1.25 fs**) followed by 15 NVE steps (**3.75 fs**). The saved thermodynamic history records steps 0–20 and ends at exactly **0.005 ps = 5 fs**. It reused the checked 36-atom pristine relaxation, with the same potential and seed as the earlier nominal pilot.
+
+Run **`run-2fc7de4d587848d9`** completed in the restricted worker and passed all eight validation checks. Peak NVE energy deviation was **0.0534481% of the target thermal kinetic-energy scale**, below the **1%** guard; the raw peak change was **0.000725414 eV**, or **2.01504e-5 eV/atom**. This very short run is a numerical sanity check, not an equilibrated thermal-property measurement.
+
+[Result and checks](../evals/worker/md_duration_5fs.json), [CSV](../evals/worker/md_duration_5fs_thermo.csv), [plot](../evals/worker/md_duration_5fs_history.png). Full local outputs are in `runtime/runs/run-2fc7de4d587848d9/`. Reproduce from this checkout with `python integration/md_5fs_duration.py`; it uses the existing checked source and normal MD interface. No production limit was changed and no live model was used.
+
+## Earlier timestep misinterpretation — retained development data
+
+Codex initially misinterpreted Li’s **5 fs duration** request as a **5 fs timestep**. The following stress-test data are retained for audit; they do not answer the corrected duration request. The normal API refused that timestep because its maximum remains **2 fs**. A separate development-only LAMMPS test under that mistaken interpretation used the same restricted/offline/non-root container profile; no production schema or limit was changed and no accepted agent Job was created.
 
 The test reused the nominal pilot’s exact pristine source and velocity seed 43, with the same physical startup/NVE durations: **5 startup + 15 NVE steps** at 5 fs, versus **100 + 300 steps** at 0.25 fs. Both have 0.025 ps startup and 0.075 ps NVE. Thermostat damping remains 0.025 ps.
 
@@ -106,6 +114,6 @@ The test reused the nominal pilot’s exact pristine source and velocity seed 43
 | 0.25 fs | 0.04738% | Passed |
 | 5 fs, development stress test | **26.52779%** | **Failed** |
 
-LAMMPS completed the 5 fs trajectory, but completion did not establish numerical acceptance. Its peak total-energy change was **0.36004 eV**, or **0.0100012 eV/atom**. The default stays 0.25 fs; the normal maximum stays 2 fs.
+LAMMPS completed that **100 fs total trajectory at a 5 fs timestep**, but completion did not establish numerical acceptance. Its peak total-energy change was **0.36004 eV**, or **0.0100012 eV/atom**. The default stays 0.25 fs; the normal maximum stays 2 fs.
 
 [Comparison plot](../evals/worker/md_5fs_comparison.png), [raw CSV](../evals/worker/md_5fs_thermo.csv), [request/assessment/isolation evidence](../evals/worker/md_5fs_stress.json). Local files: `runtime/runs/run-00e4e4a1ad1b4938/`. The reproducible fixed development script is `integration/md_5fs_stress.py`; it is outside normal agent execution and does not register a reusable experiment.

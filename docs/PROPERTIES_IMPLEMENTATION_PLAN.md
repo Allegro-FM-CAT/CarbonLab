@@ -168,7 +168,9 @@ Li requested this optional tool while Tian handles provider setup. Keep the exis
 - [x] ✅ Run a real 300 K pilot: 0.25 fs, 100 thermostat steps + 300 NVE steps. Compare timesteps at equal physical startup/production durations; retain any failure instead of changing its result.
 - [x] ✅ Add CSV/JSON/plots, saved artifacts, focused tests and optional agent wiring; update the implementation plan and Li’s progress/process logs with actual results.
 
-- [x] ✅ User-requested 5 fs development stress test completed separately from the normal API: 26.52779% thermal-scale peak drift failed the 1% guard. Same physical duration/source as the 0.25 fs pilot; production limit stays 2 fs.
+- [x] Earlier 5 fs timestep stress test (Codex misinterpreted the requested duration) retained separately: 26.52779% thermal-scale peak drift failed the 1% guard. Same physical duration/source as the 0.25 fs pilot; production limit stays 2 fs.
+
+- [x] ✅ Corrected request completed: **5 fs total = 20 steps × 0.25 fs** (1.25 fs startup + 3.75 fs NVE), run `run-2fc7de4d587848d9`. All eight checks passed; peak NVE deviation was **0.05345%** of the thermal scale (guard 1%). Earlier timestep interpretation is corrected in the notes and log.
 
 **Completion:** [MD methods, measured results, files and commands](SHORT_MD.md). The nominal 0.25 fs case passed at 0.04738% thermal-scale deviation (guard 1%). Equal-duration timestep refinement passed; a real 2 fs stress probe failed. The optional graph reused a saved SV cell, retained failures at 2/1 fs and passed at 0.5 fs after two scripted corrections. **99 science/worker and 228 combined tests pass**. No shared schema changed.
 

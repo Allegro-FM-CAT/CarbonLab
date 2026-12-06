@@ -1,4 +1,4 @@
-"""User-requested development-only 5 fs stress test, outside the normal 2 fs API.
+"""Retained reproduction of the earlier 5 fs timestep misinterpretation, outside the normal API.
 
 Never changes the production schemas, creates an approved agent Job, or supplies a
 reusable result. Runs fixed trusted LAMMPS input in the existing restricted container.
@@ -75,9 +75,9 @@ def main():
                        timestep_fs=5., timestep_ps=.005, temperature_target_K=300., velocity_seed=43,
                        thermostat_steps=5, nve_steps=15, thermostat_damping_ps=.025,
                        startup_duration_ps=.025, nve_duration_ps=.075, potential_sha256=potential.sha256,
-                       authorization="User explicitly requested testing a 5 fs timestep in this chat")
+                       authorization="Earlier assistant interpretation; user later clarified they meant 5 fs total duration")
         (directory / "stress_request.json").write_text(json.dumps(request, indent=2) + "\n")
-        # Same fixed MD template as src/science/md.py, with only these requested
+        # Same fixed MD template as src/science/md.py, with only these retained
         # development constants. No input text from the model/papers is executable.
         (directory / "in.lammps").write_text('''units metal
 atom_style atomic

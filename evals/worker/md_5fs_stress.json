@@ -15,7 +15,7 @@
     "startup_duration_ps": 0.025,
     "nve_duration_ps": 0.075,
     "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
-    "authorization": "User explicitly requested testing a 5 fs timestep in this chat"
+    "authorization": "Assistant misinterpretation at execution; Li clarified the intended request was 5 fs total duration."
   },
   "normal_api_refusal": [
     {
@@ -260,5 +260,6 @@
     "same_physical_nve_ps": 0.075,
     "same_source_and_velocity_seed": true
   },
-  "interpretation": "LAMMPS completed, but 5 fs failed the predeclared NVE conservation guard; not an accepted agent result. Production maximum remains 2 fs."
+  "interpretation": "LAMMPS completed a 100 fs total trajectory, but its 5 fs timestep failed the predeclared NVE conservation guard; not an accepted agent result. Production maximum remains 2 fs.",
+  "request_interpretation_correction": "The assistant misinterpreted a 5 fs total-duration request as a 5 fs timestep. This retained 100 fs stress run is not the corrected requested test. Public request authorization is corrected here; original runtime files and their recorded hashes remain unchanged. Corrected run: run-2fc7de4d587848d9."
 }
