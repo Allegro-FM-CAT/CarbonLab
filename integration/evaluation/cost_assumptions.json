@@ -1,0 +1,13 @@
+{
+  "status": "Template for Tian after live evaluation; not a measured bill",
+  "sessions_per_week": 20,
+  "sessions_per_week_note": "Explicit planning scenario; update if the team chooses another usage level",
+  "input_usd_per_million_tokens": null,
+  "output_usd_per_million_tokens": null,
+  "rate_basis": "Tian records the actual provider/free-tier or a clearly labeled reasonable estimate; no unverified price is assumed",
+  "hosting": "Local app and Colima worker in the evaluated setup; no new cloud service was deployed",
+  "weekly_hosting_cost_usd": null,
+  "local_compute_note": "Record whether existing laptop/electricity costs are excluded or estimated; do not silently treat them as measured zero",
+  "formula": "weekly_API_USD = sessions_per_week * (mean_input_tokens * input_rate + mean_output_tokens * output_rate) / 1000000",
+  "setup_accounting": "Report setup-session usage separately and charge it once per common seed, not once to each cloned comparison run"
+}

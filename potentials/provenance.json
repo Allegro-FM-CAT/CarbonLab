@@ -1,0 +1,31 @@
+{
+  "potential_id": "tersoff_c",
+  "model": "Lindsay-Broido 2010 optimized Tersoff for carbon",
+  "selected_on": "2026-12-05",
+  "file": "BNC.tersoff",
+  "file_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+  "upstream_repository": "https://github.com/lammps/lammps",
+  "upstream_commit": "62b35e99e8898cf1c4a4ba4495c89ca9e4e48560",
+  "upstream_path": "potentials/BNC.tersoff",
+  "download_url": "https://raw.githubusercontent.com/lammps/lammps/62b35e99e8898cf1c4a4ba4495c89ca9e4e48560/potentials/BNC.tersoff",
+  "source_url": "https://github.com/lammps/lammps/blob/62b35e99e8898cf1c4a4ba4495c89ca9e4e48560/potentials/BNC.tersoff",
+  "upstream_header_date": "2013-03-21",
+  "modified": false,
+  "upstream_license_file": "LAMMPS_COPYING",
+  "upstream_license_url": "https://raw.githubusercontent.com/lammps/lammps/62b35e99e8898cf1c4a4ba4495c89ca9e4e48560/LICENSE",
+  "upstream_license_sha256": "be38e38d9482c2beae35408e413045b4363e0e067b0d9f31549047948637a7ed",
+  "elements_used": [
+    "C"
+  ],
+  "pair_style": "tersoff",
+  "lammps_units": "metal",
+  "lammps_pair_coeff": "* * BNC.tersoff C",
+  "parameter_source_id": "lindsay2010_tersoff",
+  "parameter_source_doi": "10.1103/PhysRevB.81.205441",
+  "verified_parameters": {
+    "h": -0.93,
+    "B_eV": 430.0
+  },
+  "verification_source": "arXiv:1003.2236v1 PDF page 10, Table 3; remaining original parameters in Table 1",
+  "scope": "Carbon-only core graphene calculations; B/N entries unused; worker implementation pending"
+}

@@ -1,0 +1,38 @@
+{
+  "E_f_SV": {
+    "value": 0.593620325235662,
+    "tol": 0.005,
+    "value_key": "formation_energy_eV",
+    "units": "eV/defect",
+    "spec_matches": {
+      "calc_type": "relax",
+      "defect": "single_vacancy",
+      "cell_shape": "primitive",
+      "supercell": [
+        4,
+        4
+      ]
+    },
+    "method": "Independent native ASE Tersoff/BFGS, fixed pristine cell, fmax 1e-5 eV/angstrom, seed 0",
+    "evidence": "independent_sv.json",
+    "scope": "Numerical agreement for this candidate; not agreement with experiment"
+  },
+  "E_2D_pristine": {
+    "value": 354.8696292412927,
+    "tol": 2.0,
+    "value_key": "Y_2D_N_per_m",
+    "units": "N/m",
+    "spec_matches": {
+      "calc_type": "strain_energy",
+      "defect": "none",
+      "cell_shape": "rectangular",
+      "supercell": [
+        3,
+        3
+      ]
+    },
+    "method": "Independent native ASE/BFGS/FrechetCellFilter, four-atom periodic cell, +/-0.1% central curvature, free lateral/shear stress",
+    "evidence": "independent_pristine_modulus.json",
+    "scope": "Finite-window numerical reference; effective TPa uses 0.335 nm, never simulation vacuum"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Independent native ASE/BFGS four-atom periodic pristine reference; trusted host development check, not an agent job",
+  "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+  "reference_energy_eV": -31.910807445358166,
+  "reference_area_A2": 10.756568846970435,
+  "strain": 0.001,
+  "directions": {
+    "zigzag": {
+      "Y_2D_N_per_m": 354.8692190695069,
+      "points": [
+        {
+          "strain": -0.001,
+          "energy_eV": -31.910688139945446,
+          "iterations": 6,
+          "max_force_eV_per_A": 2.400722732157072e-09,
+          "axial_strain_error": 1.1188966420050406e-16
+        },
+        {
+          "strain": 0.001,
+          "energy_eV": -31.910688501435228,
+          "iterations": 6,
+          "max_force_eV_per_A": 1.9656133940008636e-09,
+          "axial_strain_error": 1.1015494072452725e-16
+        }
+      ]
+    },
+    "armchair": {
+      "Y_2D_N_per_m": 354.8700394130785,
+      "points": [
+        {
+          "strain": -0.001,
+          "energy_eV": -31.91068811065535,
+          "iterations": 6,
+          "max_force_eV_per_A": 2.010864811407423e-09,
+          "axial_strain_error": 1.1015494072452725e-16
+        },
+        {
+          "strain": 0.001,
+          "energy_eV": -31.910688530174568,
+          "iterations": 6,
+          "max_force_eV_per_A": 2.3652344552416408e-09,
+          "axial_strain_error": 1.1015494072452725e-16
+        }
+      ]
+    }
+  }
+}

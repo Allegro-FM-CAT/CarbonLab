@@ -1,0 +1,149 @@
+--- a/src/tools/toolbox.py
++++ b/src/tools/toolbox.py
+@@ -3,4 +3,3 @@
+-The graph needs `search_evidence`, `submit_job` and `validate_result`. Each comes from
+-whichever implementation is ready: real paper search (Tian) can be combined with FAKE
+-jobs/checks until Li's worker is merged. The toolbox is marked fake if ANY part is fake,
+-so traces and notebook entries stay labeled.
++The original search/job/check operations are joined by Li's bounded candidate/status/
++analysis methods and checked downloads. The graph's optional analysis stage uses the same
++jobs and store. Any fake component keeps the complete toolbox labeled fake.
+@@ -33,0 +33,16 @@
++
++    def build_candidate(self, cell_shape, supercell, defect, divacancy_variant, seed):
++        return self._jobs.build_candidate(cell_shape, supercell, defect, divacancy_variant, seed)
++
++    def get_job(self, run_id):
++        return self._jobs.get_job(run_id)
++
++    def analyze_result(self, run_ids):
++        return self._jobs.analyze_result(run_ids)
++
++    def analyze_completed(self, run_ids, store):
++        from src.worker.agent_tools import analyze_completed
++        return analyze_completed(run_ids, self._jobs, store)
++
++    def read_artifact(self, artifact):
++        return self._jobs.read_artifact(artifact)
+--- a/src/agent/graph.py
++++ b/src/agent/graph.py
+@@ -4 +4 @@
+-  -> submit -> validate -> (all passed) finalize
++  -> submit -> validate -> (all passed) analyze -> write_report -> finalize
+@@ -125,0 +126 @@
++    analysis: dict
+@@ -396,0 +398,14 @@
++    # -- checked scientific analysis -----------------------------------------------------
++
++    def analyze(state: AgentState) -> dict:
++        if fake or not callable(getattr(tools, "analyze_completed", None)):
++            return {}  # Legacy fake-tool tests do not produce scientific artifacts.
++        analysis = tools.analyze_completed(state.get("run_ids", []), store)
++        tracer.write("analysis", **analysis)
++        update = {"analysis": analysis}
++        if analysis["errors"]:
++            update["lessons"] = list(state.get("lessons", [])) + analysis["errors"]
++            if state.get("outcome") in {"passed", "passed_after_correction"}:
++                update["outcome"] = "analysis_incomplete"
++        return update
++
+@@ -412,0 +428,5 @@
++        for rid, derived in state.get("analysis", {}).get("facts", {}).items():
++            if rid in runs:
++                runs[rid].values.update(derived["values"])
++                runs[rid].units.update(derived["units"])
++                runs[rid].spec["formation_reference_run_id"] = derived["reference_run_id"]
+@@ -432,0 +453,6 @@
++        analysis = state.get("analysis", {})
++        if analysis.get("artifacts"):
++            md += "\n\n## Saved data and plots\n\n" + "\n".join(
++                f"- `{a['run_id']}/{a['path']}` (artifact `{a['artifact_id']}`)" for a in analysis["artifacts"])
++        if analysis.get("errors"):
++            md += "\n\n## Incomplete analysis\n\n" + "\n".join(analysis["errors"])
+@@ -465,0 +492 @@
++                artifact_ids=[a["artifact_id"] for a in state.get("analysis", {}).get("artifacts", [])],
+@@ -484 +511 @@
+-        return "submit" if state.get("approved_plan_id") else "write_report"
++        return "submit" if state.get("approved_plan_id") else "analyze"
+@@ -487 +514 @@
+-        return "correct" if state.get("failed_obs") else "write_report"
++        return "correct" if state.get("failed_obs") else "analyze"
+@@ -491 +518 @@
+-            return "write_report"
++            return "analyze"
+@@ -497 +524 @@
+-                     ("correct", correct), ("write_report", write_report), ("finalize", finalize)]:
++                     ("correct", correct), ("analyze", analyze), ("write_report", write_report), ("finalize", finalize)]:
+@@ -504 +531 @@
+-    g.add_conditional_edges("await_approval", after_approval, ["submit", "write_report"])
++    g.add_conditional_edges("await_approval", after_approval, ["submit", "analyze"])
+@@ -506,2 +533,3 @@
+-    g.add_conditional_edges("validate", after_validate, ["correct", "write_report"])
+-    g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "write_report"])
++    g.add_conditional_edges("validate", after_validate, ["correct", "analyze"])
++    g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "analyze"])
++    g.add_edge("analyze", "write_report")
+--- a/src/ui/services.py
++++ b/src/ui/services.py
+@@ -6,3 +6,3 @@
+-Modes: only "fake_jobs" exists until Li's worker is merged. In that mode the job and check
+-results are FAKE, the database is runtime/fake/carbonlab_FAKE.db (never the real memory), and
+-traces are named FAKE-*.jsonl. The app shows a banner whenever any tool is fake.
++Modes: fake_jobs keeps labeled example data in its separate database; docker connects
++Li's restricted worker to the same real SQLite store used by the graph. CARBONLAB_JOB_MODE
++selects the default. Real mode requires a prepared paper index and configured LLM provider.
+@@ -12,0 +13 @@
++import os
+@@ -61 +62 @@
+-def new_study(question: str, *, mode: str = "fake_jobs", llm: Optional[LLMSession] = None,
++def new_study(question: str, *, mode: Optional[str] = None, llm: Optional[LLMSession] = None,
+@@ -64,2 +65,3 @@
+-    if mode != "fake_jobs":
+-        raise NotImplementedError("Only fake_jobs mode exists until the real worker (Li) is merged.")
++    mode = mode or os.environ.get("CARBONLAB_JOB_MODE", "fake_jobs")
++    if mode not in {"fake_jobs", "docker"}:
++        raise NotImplementedError("Choose fake_jobs or docker mode.")
+@@ -71,3 +73,11 @@
+-    jobs = FakeToolbox(fail_times=1)
+-    toolbox = Toolbox(search=index, jobs=jobs) if len(index) else jobs
+-    store = SQLiteStore(db_path or FAKE_DB)
++    if mode == "docker":
++        if not len(index):
++            raise ValueError("Real jobs require a prepared paper index; build it first.")
++        from src.worker.job_tools import PhysicsJobTools
++        store = SQLiteStore(db_path or runtime_dir() / "carbonlab.db")
++        jobs = PhysicsJobTools(store)
++        toolbox = Toolbox(search=index, jobs=jobs)
++    else:
++        store = SQLiteStore(db_path or FAKE_DB)
++        jobs = FakeToolbox(fail_times=1)
++        toolbox = Toolbox(search=index, jobs=jobs) if len(index) else jobs
+@@ -101,0 +112 @@
++            "saved structure": s.get("input_structure_run_id"),
+--- a/src/ui/app.py
++++ b/src/ui/app.py
+@@ -60,0 +61,5 @@
++    if study is None:
++        import os
++        if os.environ.get("CARBONLAB_JOB_MODE", "fake_jobs") == "docker":
++            st.caption("Real calculations run in restricted Docker after you approve the plan.")
++            return
+@@ -187,0 +193,18 @@
++    analysis = result.get("analysis", {})
++    if analysis.get("artifacts"):
++        from src.contracts.schemas import Artifact
++        st.markdown("### Saved data and plots")
++        for item in analysis["artifacts"]:
++            artifact = Artifact.model_validate(item)
++            try:
++                data = study.toolbox.read_artifact(artifact)
++            except (ValueError, OSError) as error:
++                st.warning(f"Output unavailable: {error}")
++                continue
++            if artifact.kind == "plot":
++                st.image(data, caption=artifact.path)
++            st.download_button("Download " + artifact.path, data,
++                               file_name=artifact.run_id + "-" + artifact.path,
++                               key=artifact.artifact_id)
++    for error in analysis.get("errors", []):
++        st.warning(error)

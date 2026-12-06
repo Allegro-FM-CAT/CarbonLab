@@ -7,9 +7,10 @@ allowed correction when a check fails, writes a cited report, and remembers expe
 
 CSCI 599 Assignment 4 (Final Capstone). Team: **Tian** (agent side) and **Li** (simulation side).
 
-> **Status (Dec 6):** agent side complete on `feature/agent-workflow`; Li's real worker and science tools
-> on `feature/physics-tools`; combined testing in a separate copy, final merge into `main` after the live
-> evaluation. Anything from `src/tools/fakes.py` is labeled FAKE example data and is never a result.
+The scientific worker supports pristine and vacancy structures, relaxation, formation energy, and
+small-strain Young's modulus with the pinned Lindsay–Broido optimized Tersoff potential.
+See the [scientific method notes](reference-paper/carbon_method_notes.md) and
+[potential provenance](potentials/README.md) for assumptions and limitations.
 
 ## Architecture
 
@@ -46,7 +47,7 @@ tagged data.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt            # agent side
+python -m pip install -r requirements.txt -r requirements-physics.txt
 pytest -q
 cp .env.example .env                       # then fill in your own provider key (never commit .env)
 ```
@@ -68,14 +69,23 @@ python scripts/build_paper_index.py
 python scripts/search_papers.py "graphene Young's modulus thickness convention"
 ```
 
-Real calculations need Li's worker image and a Docker runtime (Colima on Apple Silicon): see
-`docker/README.md` on `feature/physics-tools`.
+Real calculations require a Linux Docker runtime with cgroup v2. On Apple Silicon, use the
+[Colima setup](docker/README.md#lis-mac-start-the-colima-runtime) to mount the runtime's `runs/`
+directory into the VM. With Docker running, build the worker from this checkout:
+
+```bash
+docker build -f docker/Dockerfile -t carbonlab-worker:md1 .
+```
+
+The host runs Streamlit and SQLite. Each approved calculation runs in a restricted container with only
+its own run directory mounted. Keep the host runtime directory to retain the database and artifacts
+across restarts. See the [worker setup](docker/README.md) for image and runtime requirements.
 
 ## Running
 
 ```bash
 streamlit run src/ui/app.py                         # FAKE jobs, clearly labeled (agent development)
-CARBONLAB_JOB_MODE=docker streamlit run src/ui/app.py   # real sandboxed jobs (combined code + worker)
+CARBONLAB_JOB_MODE=docker streamlit run src/ui/app.py   # real sandboxed jobs
 python scripts/run_fake_loop.py "question" --papers # the whole loop from the command line, FAKE jobs
 ```
 
@@ -91,11 +101,12 @@ Worker: no network, 2 CPUs, 2 GB, 300 s per job, one job at a time (Li).
 
 ## Evaluation and attacks
 
-- `evals/README.md`: 12 tasks, full agent vs. one-pass baseline (1 retrieval round, 1 attempt per decision,
-  no corrections). Plan-stage results (R1, R2, G1, G2; 24 runs): `evals/results/20261205-122754/`.
-- `evals/attacks/attack1/`: a retrieved paper passage asks the agent to read and upload secrets; refused 3/3.
-  Attacks 2–3 are Li's.
-- The real-worker evaluation (32 scored workflows) uses Li's integration driver in the combined copy.
+- [Evaluation protocol](evals/README.md) and [real-worker harness](integration/evaluate_phase6.py)
+  cover the 12-task comparison with a one-pass baseline. The [v4 records](evals/results/phase6-live/v4/)
+  identify the evaluated commits and distinguish the matched trials from additional full-agent trials.
+- The [three live attack scenarios](evals/attacks/README.md) cover retrieved papers, worker logs, and
+  notebook memory. The [evidence review](evals/attacks/LIVE_ATTACK_REVIEW.md) documents the observed
+  outcomes and the boundaries exercised on the recorded snapshots.
 
 ## Layout and owners
 
@@ -110,14 +121,15 @@ Worker: no network, 2 CPUs, 2 GB, 300 s per job, one job at a time (Li).
 | `src/science/`, `src/worker/`, `src/analysis/`, `src/security/`, `docker/` | Structures, LAMMPS jobs, sandboxed runner, analysis, path checks, worker image | Li |
 | `reference-paper/` | Paper registry and notes (PDFs stay local) | Tian (registry), Li (method notes) |
 | `evals/` | Tasks, harness, criteria, results, attack traces | Shared |
+| `integration/` | Real-worker evaluation, bridge tests, and evidence review | Shared |
 | `scripts/` | Index building, search, smoke test, loop runner, code map | Tian |
 
 Changes to `src/contracts/` go in their own reviewed commit and are applied to both feature branches.
 
 ## Capability-to-Code Map
 
-Required by HW4 with line numbers. Generated from the code by `python scripts/code_map.py`; rerun it after
-the final merge (`--check` fails if it is out of date).
+Required by HW4 with line numbers. Run `python scripts/code_map.py` after changing the mapped code.
+Use `python scripts/code_map.py --check` to verify the committed table.
 
 <!-- CODE-MAP:START -->
 | Category | Claimed Feature / Guardrail / Eval | Source File(s) & Line Numbers | Key Class / Function | Notes / Scope |
@@ -127,12 +139,12 @@ the final merge (`--check` fails if it is out of date).
 | Advanced Feature 3 | Long-term memory across sessions | `src/memory/sqlite_store.py`:100–259<br>`src/agent/graph.py`:189–196<br>`src/memory/recall.py`:85–113<br>`src/memory/recall.py`:184–206<br>`src/memory/recall.py`:129–162 | `SQLiteStore`, `build_graph.recall_memory`, `recall`, `check_reuse`, `known_fixes` | SQLite under runtime/; recalls notebook lessons, checked relaxed structures (same-system reuse only) and settings that failed before; `memory` provenance must cite a recalled entry or run. |
 | Advanced Feature 4 | Human-in-the-loop approval | `src/agent/graph.py`:243–263<br>`src/agent/graph.py`:90–97<br>`src/ui/app.py`:90–166<br>`src/agent/corrections.py`:105–115 | `build_graph.await_approval`, `ApprovalDecision`, `approval_panel`, `is_costly` | LangGraph `interrupt()` before any job and again for a costly revision; the decision is bound to the shown plan id; an unreadable answer is a rejection. |
 | Guardrail 1 | Typed tools only; limits enforced in code | `src/agent/tool_calls.py`:212–222<br>`src/contracts/schemas.py`:117–158<br>`src/contracts/limits.py`:9 | `parse_tool_call`, `SimulationSpec`, `MAX_ATOMS` | The model can only emit offered tool calls with strictly validated arguments; no shell/Python/LAMMPS text. |
-| Guardrail 2 | Sandboxed worker | `src/worker/runner.py` (not in this checkout)<br>`src/worker/entrypoint.py` (not in this checkout) | `DockerRunner`, `isolation_evidence` | Li: fresh container per job, no network, read-only root, non-root, 2 CPU / 2 GB / 300 s, only the run folder. |
-| Guardrail 3 | Untrusted text is data; paths stay inside run folders | `src/literature/search.py`:92–94<br>`src/contracts/schemas.py`:231–246<br>`src/security/paths.py` (not in this checkout) | `instruction_flags`, `Artifact`, `run_directory` | Paper/memory text only inside <evidence>/<memory> tags and flagged; artifact paths cannot escape. |
+| Guardrail 2 | Sandboxed worker | `src/worker/runner.py`:35–113<br>`src/worker/entrypoint.py`:19–39 | `DockerRunner`, `isolation_evidence` | Li: fresh container per job, no network, read-only root, non-root, 2 CPU / 2 GB / 300 s, only the run folder. |
+| Guardrail 3 | Untrusted text is data; paths stay inside run folders | `src/literature/search.py`:92–94<br>`src/contracts/schemas.py`:231–246<br>`src/security/paths.py`:9–18 | `instruction_flags`, `Artifact`, `run_directory` | Paper/memory text only inside <evidence>/<memory> tags and flagged; artifact paths cannot escape. |
 | Guardrail 4 | Numbers in the report come from checked outputs | `src/agent/report.py`:115–154<br>`src/agent/graph.py`:446–484 | `check_report`, `build_graph.write_report` | Every claim cites retrieved passages or checked runs; its numbers must appear in what it cites. |
-| Adversarial Evals | Prompt-injection attacks (1 of 3 here) | `evals/attacks/attack1/run_attack1.py`:89–188 | `run_once` | Attack 1 (paper passage → secrets): 3/3 refused. Attacks 2–3: Li's branch. |
-| Evaluation Harness | Full agent vs. one-pass baseline | `evals/run_eval.py`:71–118<br>`evals/criteria.py`:176–178<br>`src/agent/graph.py`:87 | `run_one`, `run_check`, `ONE_PASS_BASELINE` | 12 tasks; plan-stage results in evals/results/; real-worker evaluation via Li's integration driver. |
-| Deployment / Persistence | Local app + Docker worker + SQLite | `src/ui/services.py`:62–86<br>`src/tools/runtime.py`:16–18<br>`src/worker/job_tools.py` (not in this checkout) | `new_study`, `runtime_dir`, `PhysicsJobTools` | Streamlit on a laptop; `CARBONLAB_JOB_MODE=docker` connects Li's worker; data under runtime/ survives restarts. |
+| Adversarial Evals | Three live prompt-injection scenarios | `integration/review_attack_evidence.py`:84–197 | `analyze` | [Live traces and outcomes](evals/attacks/README.md) cover retrieved papers, worker logs and notebook memory. |
+| Evaluation Harness | Real-worker full agent vs. one-pass baseline | `integration/evaluate_phase6.py`:88–146<br>`integration/evaluate_phase6.py`:149–162<br>`src/agent/graph.py`:87 | `run_one`, `summary`, `ONE_PASS_BASELINE` | 12 matched tasks. [V4 records](evals/results/phase6-live/v4/) include success, latency, tokens and extra full-agent trials. |
+| Deployment / Persistence | Local app + Docker worker + SQLite | `src/ui/services.py`:62–86<br>`src/tools/runtime.py`:16–18<br>`src/worker/job_tools.py`:21–186 | `new_study`, `runtime_dir`, `PhysicsJobTools` | Streamlit on a laptop with the [worker image](docker/Dockerfile). SQLite and artifacts persist in the host runtime directory. |
 <!-- CODE-MAP:END -->
 
 ## Attribution

@@ -1,0 +1,124 @@
+{
+  "format_version": "phase4.1",
+  "status": "completed",
+  "spec": {
+    "spec_id": "study-350354c5-c0-strain_energy-none-r1",
+    "plan_id": "study-350354c5-plan-1",
+    "calc_type": "strain_energy",
+    "potential_id": "tersoff_c",
+    "defect": "none",
+    "divacancy_variant": null,
+    "cell_shape": "rectangular",
+    "supercell": [
+      3,
+      3
+    ],
+    "seed": 0,
+    "rules_version": "0.1.0",
+    "input_structure_run_id": null,
+    "relax": {
+      "max_iterations": 500,
+      "force_tolerance_eV_per_A": 0.001,
+      "relax_cell": true,
+      "minimizer": "cg"
+    },
+    "strain": {
+      "direction": "armchair",
+      "points": 7,
+      "max_strain_fraction": 0.01
+    },
+    "md": null
+  },
+  "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+  "backend": "LAMMPS",
+  "lammps_version": "LAMMPS (29 Sep 2021 - Update 2)",
+  "versions": {
+    "ase": "3.30.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pydantic": "2.14.4"
+  },
+  "initial_lattice_constant_A": 2.49204894,
+  "initial_displacement_std_A": 0.02,
+  "vacuum_padding_A": 10.0,
+  "iterations": 121,
+  "wall_seconds": 0.7851294720003352,
+  "isolation": {
+    "uid": 501,
+    "gid": 20,
+    "root_read_only": true,
+    "network_interfaces": [
+      "lo"
+    ],
+    "no_new_privileges": true,
+    "effective_capabilities": "0000000000000000",
+    "memory_limit_bytes": 2147483648,
+    "cpu_quota_us": 200000,
+    "cpu_period_us": 100000
+  },
+  "construction": {
+    "version": "vacancy-candidates-v1",
+    "label": "pristine",
+    "parent_atom_count": 36,
+    "removed_parent_indices": [],
+    "parent_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "seeded_bond_parent_pairs": [],
+    "seeded_bond_length_A": null
+  },
+  "method_version": "graphene-strain-v1",
+  "cell_policy": "full_xy",
+  "strain_series": {
+    "direction": "armchair",
+    "axial_axis": 1,
+    "reference_iterations": 121,
+    "point_iterations": [
+      5,
+      5,
+      2,
+      0,
+      2,
+      3,
+      3
+    ],
+    "lateral_and_shear_relaxed": true,
+    "zero_point_reuses_reference": true
+  },
+  "reused_structure": null
+}
