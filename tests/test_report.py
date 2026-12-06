@@ -124,3 +124,21 @@ def test_summary_numbers_must_come_from_provided_sources():
                      summary="Our simulation found 1.05 TPa, close to experiment."))
     check(report({"statement": "Lee measured E = 1.0 TPa.", "evidence_ids": ["ev-lee"]},
                  summary="Experiment gives 1.0 TPa; our run gives 336.4 N/m in 2D."))
+
+
+def test_unit_conversions_and_thickness_convention():
+    # Live pilot: correct claims were refused for "3.35 Å" (passage says 0.335 nm) and for stating the
+    # 0.335 nm convention while citing a run that reports TPa.
+    ev = {"ev-lee": {"source_id": "lee2008", "page": 4, "passage": "E = 1.0 TPa assuming a thickness of 0.335 nm."}}
+    run = {"run-3d": RunFacts("run-3d", {"calc_type": "strain_energy"}, {"Y_2D_N_per_m": 354.89, "Y_3D_TPa": 1.059},
+                              {"Y_2D_N_per_m": "N/m", "Y_3D_TPa": "TPa"})}
+    ok = report(
+        {"statement": "Lee uses a thickness of 3.35 Å and reports 1000 GPa.", "evidence_ids": ["ev-lee"]},
+        {"statement": "Our run gives 354.89 N/m, i.e. 1.059 TPa with an effective thickness of 0.335 nm.",
+         "run_ids": ["run-3d"]},
+        summary="Thickness 3.35 Å convention; computed 1.059 TPa.")
+    check_report(ok, question="q", evidence=ev, runs=run)
+    # Conversions are unit-bound: a bare 3.35 or "10 eV" from a 1.0 source still fails ("10" alone would be a small count).
+    for bad in ["Lee uses a value of 3.35 for something.", "Lee reports 1.5 eV for the sheet."]:
+        with pytest.raises(ReportRejected):
+            check_report(report({"statement": bad, "evidence_ids": ["ev-lee"]}), question="q", evidence=ev, runs=run)

@@ -367,3 +367,8 @@ I2 and I3 passed; P2 failed (first proposal repeated the known failed window and
   Fixed: CG ↔ SD when `relax_cell`; planner refuses FIRE + box relaxation; plan rationale limit 1500 → 3000
   (a valid plan was refused only for length, ~10k tokens to redo). 140 tests pass.
 - Pristine armchair 2D modulus in I1 before the crash: 354.89 N/m (Li's reference 354.87 ± 2).
+- Second live pilot (fixes in): I1 and I2 both passed after a real correction (I1: CG → SD; I2: ±5% → ±1%);
+  I1 52,393 tokens / 104 s, I2 35,986 / 65 s. Report checker false refusals found and fixed: "3.35 Å" vs a
+  passage's "0.335 nm" (unit-bound conversions Å↔nm, GPa↔TPa now allowed) and the 0.335 nm convention behind
+  a run's TPa value. Correct refusals kept: citing the failed run, an unsourced derived "≈9%".
+- Evaluation budget 60,000 tokens per study (`LLM_SESSION_TOKEN_BUDGET`), both systems (Tian approved).

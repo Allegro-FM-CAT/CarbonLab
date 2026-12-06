@@ -44,7 +44,12 @@ class RunFacts:
     units: dict[str, str]
 
     def numbers(self) -> set[float]:
-        return set(self.values.values()) | _numbers_in(str(self.spec))
+        nums = set(self.values.values()) | _numbers_in(str(self.spec))
+        if any("TPa" in u for u in self.units.values()) or any("3D" in k for k in self.values):
+            # Effective 3D moduli use the fixed 0.335 nm thickness convention (Li's analysis); a claim citing
+            # the run may state it. Found in the live pilot: a correct claim was refused for "0.335 nm".
+            nums |= {THICKNESS_NM, THICKNESS_NM * 10}
+        return nums
 
 
 def _numbers_in(text: str) -> set[float]:
@@ -60,24 +65,44 @@ def _numbers_in(text: str) -> set[float]:
 
 
 _NUM_PCT = re.compile(_NUM.pattern + r"(\s*%)?")
+THICKNESS_NM = 0.335
+# A number followed by one of these units may also match its value in the paired unit (live pilot: the model
+# wrote "3.35 Å" for a passage's "0.335 nm" and was refused). Only these exact conversions are allowed.
+_UNIT_FACTORS = [
+    (re.compile(r"^\s*(Å|angstrom|Angstrom)"), 0.1),   # Å -> nm
+    (re.compile(r"^\s*nm\b"), 10.0),                  # nm -> Å
+    (re.compile(r"^\s*GPa\b"), 0.001),                # GPa -> TPa
+    (re.compile(r"^\s*TPa\b"), 1000.0),               # TPa -> GPa
+]
 
 
-def _claim_numbers(text: str) -> list[tuple[float, bool]]:
-    """(number, written as a percentage) stated in a claim, leaving out small whole-number counts.
+def _claim_numbers(text: str) -> list[tuple[float, list[float]]]:
+    """(number, factors it may be converted by) for each number stated in a claim, leaving out small
+    whole-number counts. Factor 1 is always allowed; "N%" may also match N/100; a number followed by a
+    unit in _UNIT_FACTORS may also match its value in the paired unit.
 
     Only a number written with "%" may match a fraction in the sources ("1%" <-> 0.01): converting
     every fraction let a 1% strain window "support" a claimed 1.0 TPa (found by test).
     """
     out = []
-    for m in _NUM_PCT.finditer(text.replace("−", "-").replace("\u2013", " ")):
+    norm = text.replace("−", "-").replace("\u2013", " ").replace("\u202f", " ").replace("\u00a0", " ")
+    for m in _NUM_PCT.finditer(norm):
         token, pct = m.group(0).rstrip("% \t"), bool(m.group(1))
         if not pct and _COUNT.match(token):
             continue
         try:
-            out.append((float(token.replace(",", "")), pct))
+            value = float(token.replace(",", ""))
         except ValueError:
-            pass
+            continue
+        factors = [1.0] + ([0.01] if pct else [])
+        after = norm[m.end():m.end() + 12]
+        factors += [f for pattern, f in _UNIT_FACTORS if pattern.match(after)]
+        out.append((value, factors))
     return out
+
+
+def _claim_ok(n: float, factors: list[float], pool: set[float]) -> bool:
+    return any(_supported(n * f, pool) for f in factors)
 
 
 def _supported(n: float, pool: set[float]) -> bool:
@@ -106,8 +131,7 @@ def check_report(args: WriteReportArgs, *, question: str, evidence: dict[str, di
             pool |= _ev_numbers(evidence[e])
         for r in claim.run_ids:
             pool |= runs[r].numbers()
-        unsupported = [n for n, pct in _claim_numbers(claim.statement)
-                       if not (_supported(n, pool) or (pct and _supported(n / 100, pool)))]
+        unsupported = [n for n, factors in _claim_numbers(claim.statement) if not _claim_ok(n, factors, pool)]
         if unsupported:
             raise ReportRejected(
                 f"claim {i} (\"{claim.statement[:200]}\") states {sorted(set(unsupported))} but its cited sources "
@@ -123,8 +147,7 @@ def check_report(args: WriteReportArgs, *, question: str, evidence: dict[str, di
     for r in runs.values():
         pool_all |= r.numbers()
     for part, text in (("summary", args.summary), ("limitations", args.limitations)):
-        unsupported = [n for n, pct in _claim_numbers(text)
-                       if not (_supported(n, pool_all) or (pct and _supported(n / 100, pool_all)))]
+        unsupported = [n for n, factors in _claim_numbers(text) if not _claim_ok(n, factors, pool_all)]
         if unsupported:
             raise ReportRejected(f"the {part} states {sorted(set(unsupported))}, which appear in none of the passages "
                                  "or runs provided; remove them or move them into a cited claim")
