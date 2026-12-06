@@ -209,6 +209,8 @@ class LLMDecider:
             "- reuse_run_id: a calculation may start from a run listed under reusable_relaxed_structures only if "
             "it is the same system (same defect, variant, cell_shape, supercell); then it need not be relaxed again;\n"
             "- a setting listed under settings_that_failed_and_their_fix must not be repeated for the same calc_type;\n"
+            "- if the question prescribes settings (cell shape and size, strain points or window, force tolerance, "
+            "minimizer, iterations, cell relaxation), use exactly those values; code checks this;\n"
             "Use lessons from earlier studies when they apply (e.g. a strain window that failed a check) and cite "
             "their entry_id in the rationale. Include every comparison case the question asks for (e.g. 'two "
             "divacancy structures' means two divacancy variants), and no more. Cite evidence_ids in the rationale."

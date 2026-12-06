@@ -20,6 +20,7 @@ from typing import Optional
 
 from pydantic import ValidationError
 
+from src.agent.prescribed import extract, mismatches
 from src.agent.tool_calls import CalcProposal, ProposePlanArgs
 from src.memory.recall import MemoryContext, ReuseRejected, check_reuse, repeats_known_failure
 from src.contracts import limits
@@ -100,6 +101,12 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
             msgs = "; ".join(err["msg"] for err in e.errors(include_input=False))
             raise PlanRejected(f"calculation {i} ({calc.purpose[:60]}): {msgs}") from e
     memory = memory or MemoryContext()
+    prescribed = extract(question)
+    for i, s in enumerate(specs):
+        wrong = mismatches(prescribed, s)
+        if wrong:
+            raise PlanRejected(f"calculation {i} does not use the settings the request prescribes ("
+                               + "; ".join(wrong) + "); use the requested values")
     for i, s in enumerate(specs):
         repeated = repeats_known_failure(memory, s)
         if repeated:
@@ -165,6 +172,8 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
     for key in sorted(used):
         provenance.setdefault(key, "default")
     provenance = {k: v for k, v in provenance.items() if k in used}
+    for key in prescribed.provenance_keys() & set(provenance):
+        provenance[key] = "user"  # the request itself set this value
     provenance["potential_id"] = "default"
 
     return PlanRevision(

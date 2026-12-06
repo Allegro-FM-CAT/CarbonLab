@@ -377,3 +377,7 @@ I2 and I3 passed; P2 failed (first proposal repeated the known failed window and
   counts supported/partial/unsupported/not audited for the audited denominator. Sheets stay under runtime/.
   Tried on the pilot: 5 claims. Finding: I1's prompt prescribes rectangular 3x3 cells and 0.001 eV/Å, but
   the agent planned 4x4 and 0.01 eV/Å in both pilots (claims about "4x4" were therefore true).
+- `src/agent/prescribed.py`: settings the request prescribes (cell shape/size, strain points and window, force
+  tolerance, minimizer/iterations, cell relaxation) are read by code from explicit phrasings; `build_plan` refuses
+  a first plan that contradicts them and labels them `user`. Not enforced beyond limits (G2). Corrections may
+  still change them. Not used by the running scored evaluation (that copy predates this commit).

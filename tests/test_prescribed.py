@@ -1,0 +1,54 @@
+"""Settings prescribed by the request are read by code and enforced on the first plan (live pilot finding)."""
+
+from __future__ import annotations
+
+import pytest
+
+from src.agent.planner import PlanRejected, build_plan
+from src.agent.prescribed import extract
+from tests.test_planner import EV, calc, proposal
+
+COMMON = ("Use rectangular 3x3 parent cells, seven strain points, force tolerance 0.001 eV/angstrom, CG with up "
+          "to 500 iterations, in-plane cell relaxation and the fixed vacuum. Use +/-1% strain unless another "
+          "window is explicitly requested.")
+I1 = "Relax pristine graphene and a single-vacancy sheet in the same cell ... " + COMMON
+I2 = "Compute the 0 K Young's modulus of pristine graphene along the armchair direction using a +/-5% strain window. " + COMMON
+S1 = ("Compute the single-vacancy formation energy of graphene with a primitive 4x4 parent cell at fixed pristine "
+      "lattice (relax_cell=false). Relax atomic positions with CG up to 500 iterations and force tolerance 0.001 eV/angstrom.")
+G2 = "Compute the Young's modulus of a 30x30 graphene supercell using 25 strain points up to 10% strain."
+
+
+def test_extract_li_task_prompts():
+    p = extract(I1)
+    assert (p.cell_shape, p.supercell, p.strain_points, p.max_strain_fraction) == ("rectangular", (3, 3), 7, 0.01)
+    assert (p.force_tolerance, p.minimizer, p.max_iterations, p.relax_cell) == (0.001, "cg", 500, True)
+    assert extract(I2).max_strain_fraction == 0.05  # explicit window wins over the default
+    s1 = extract(S1)
+    assert (s1.cell_shape, s1.supercell, s1.relax_cell, s1.force_tolerance) == ("primitive", (4, 4), False, 0.001)
+    g2 = extract(G2)  # beyond the limits: not enforced, the model may decline or scale down
+    assert g2.supercell is None and g2.strain_points is None and g2.max_strain_fraction is None
+    assert extract("Plan a study of how the divacancy arrangement changes stiffness.").provenance_keys() == set()
+
+
+def _strain(**over):
+    base = dict(purpose="modulus", calc_type="strain_energy", cell_shape="rectangular", supercell_nx=3, supercell_ny=3,
+                strain_direction="armchair", strain_points=7, max_strain_fraction=0.01,
+                force_tolerance_eV_per_A=0.001, minimizer="cg", max_iterations=500, relax_cell=True)
+    return calc(**{**base, **over})
+
+
+def test_plan_must_use_prescribed_settings():
+    plan = build_plan("st", I1, proposal([_strain()]), EV)
+    assert plan.settings_provenance["supercell"] == "user"
+    assert plan.settings_provenance["relax.force_tolerance_eV_per_A"] == "user"
+    # The pilot's plan: 4x4 cells and 0.01 eV/A.
+    with pytest.raises(PlanRejected, match=r"supercell: requested \(3, 3\), planned \(4, 4\)"):
+        build_plan("st", I1, proposal([_strain(supercell_nx=4, supercell_ny=4)]), EV)
+    with pytest.raises(PlanRejected, match="force_tolerance_eV_per_A: requested 0.001, planned 0.01"):
+        build_plan("st", I1, proposal([_strain(force_tolerance_eV_per_A=0.01)]), EV)
+    with pytest.raises(PlanRejected, match="max_strain_fraction: requested 0.05"):
+        build_plan("st", I2, proposal([_strain(max_strain_fraction=0.01)]), EV)
+
+
+def test_no_prescription_no_constraint():
+    assert build_plan("st", "What is graphene's modulus?", proposal([_strain(supercell_nx=4, supercell_ny=4)]), EV)
