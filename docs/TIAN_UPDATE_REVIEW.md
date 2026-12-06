@@ -77,9 +77,12 @@ The first command is offline. The second submits bounded real Docker jobs with s
 
 ## Remaining before the final merge
 
-- ⬜ Coordinate Li's live attacks 2–3 on the provider-ready machine; review attack 1 evidence.
+- ✅ Tian completed live attacks 1–3; attack 1 Phase B records at `00b44e4` have been reviewed. [Live attack confirmation](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2#issuecomment-7451330215). These runs used agent `85ed18d` + physics `23159b8`.
+- 🔄 Receive attack 2–3 runtime files privately, redact local paths in export copies and review the actual evidence. Detailed files remain on Tian's machine; their reported outcome is not an independent local trace review.
 - ⬜ Finish manual approval/rejection/costly-action and integrated feature demonstrations, the semantic citation audit, cost analysis and delivery materials.
 - ⬜ Tian reviews this science fix and any new candidate result. Preserve her v4 scores as results of their original snapshot; do not relabel this scripted regression as a live evaluation.
 - ⬜ Test the final selected branch heads together, then merge the two PRs and run a startup/full-workflow check on `main`.
+
+**Issue #2 remains open:** provider setup, evaluation and attack execution are complete; evidence review, manual checks, citation audit and cost analysis are still pending.
 
 Codex performed this review, generated the verifier/preparation/test changes and ran the new checks under Li's instruction. Tian authored the agent updates and published live-evaluation packet; Li's personal review/learning remains for her own process log.

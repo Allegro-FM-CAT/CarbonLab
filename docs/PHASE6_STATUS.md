@@ -1,6 +1,6 @@
 # Phase 6 — combined tests, safety and evaluation
 
-**Updated December 5, 2026, Pacific. Status: 🔄 working.** Tian published provider/live-evaluation evidence at `6b23458` and adopted the Phase 5 patch. Li's current review, bounded iteration correction, **111 science/worker tests**, **262 combined tests** and separate real UI check are complete; see the [latest review](TIAN_UPDATE_REVIEW.md). Live attacks 2–3, manual integrated evidence, semantic citation/cost review and final delivery remain open in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2).
+**Updated December 5, 2026, Pacific. Status: 🔄 working.** Tian published provider/live-evaluation evidence, adopted the Phase 5 patch and confirmed live attacks 1–3. Li's verifier review, **111 science/worker tests**, **262 combined tests** and separate real UI check remain recorded against `6b23458`; see the [latest review](TIAN_UPDATE_REVIEW.md). Attack 2–3 evidence handoff/review, manual integrated evidence, semantic citation/cost review and final delivery remain open in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2), whose GitHub state is still **open**.
 
 **Historical preflight below:** Li `2647c6b`, Tian `8b00db7`. **Latest combined review:** Tian `6b23458` + Li's verifier checkpoint, recorded in [public evidence](../evals/worker/iteration_review.json). Branches remain separate; combined testing uses an ignored copy. The existing graph, store, approval mechanism and restricted worker are reused.
 
@@ -14,11 +14,13 @@
 | ✅ Done | GitHub provider/evaluation task assigned | Li posted; Tian is assigned |
 | ✅ Evidence published | Provider configuration and successful live typed tool call | Tian's evaluation machine; Li has no new local provider calls |
 | ✅ Published; 🔄 trace review | Live pilots and four development versions of 32 workflows; latest v4 matched comparison 11/12 vs 5/12, full agent 19/20 including extra repeats | Tian ran; Li checked published counts and protocol/memory hashes |
-| ⬜ To do | Live attacks 2–3 and review of Tian’s attack 1 evidence | Li leads 2–3 with provider access; Tian leads 1 and reviews decisions |
+| ✅ Execution done; 🔄 evidence review | Live attacks 1–3; attack 1 Phase B records reviewed, detailed attack 2–3 files await private handoff/redacted export | Tian ran live; Li supplied scripts 2–3 and reviews the evidence |
 | ⬜ To do | Manual I4, live I1–I4 evidence, citation audit and cost analysis | Joint; Tian supplies model usage/rate assumptions |
 | ⬜ To do | Final review, merge and delivery package | Joint, Phase 7 |
 
 No provider credentials were used in Li's new checks. **New live runs on Li's checkout: 0.** Tian's separately published live v1–v4 results are reviewed in the linked update; their raw traces remain on her machine. The historical preflight outcomes below use real files/jobs with scripted decisions and are regression evidence, not live-model scores or proof of live-model attack resistance.
+
+**Live attack update:** [Tian's issue reply](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2#issuecomment-7451330215) confirms all three attack types were contained. Attack 2 is a log-boundary defense (the model never received the malicious log); attack 3 reached the model but limits/approval held. Attack 1 Phase B's three full runs are committed at `00b44e4`. Attack 2–3 runtime files remain private on Tian's machine and need handoff/redaction/review. These runs used agent `85ed18d` + physics `23159b8`, not the newer verifier checkpoint. Execution is complete; final evidence review is not.
 
 ## Historical preflight checks (`2647c6b` / `8b00db7`)
 
@@ -109,4 +111,4 @@ python integration/safety_phase6.py --corpus /absolute/path/to/phase5_passages.j
 - `runtime/phase6-safety/20261205-152000-492698-adversarial_probe/` and `20261205-152020-298434-scripted/`: exact payloads, visible proposals, canary checks, SQLite and traces.
 - Original simulation files: `runtime/runs/<run_id>/`. Scientific reference inputs/results: `integration/evaluation/` and local `runtime/phase6-references/`.
 
-**Phase 6 stays 🔄 working.** Provider/live results are published. Remaining work is raw live-trace/feature review, Li's live attacks 2–3, manual demonstrations, semantic citation audit and cost analysis. Final merge and deliverables stay in Phase 7.
+**Phase 6 stays 🔄 working; issue #2 stays open.** Provider/live results and live attack execution are complete. Remaining work is attack 2–3 evidence handoff/redaction, raw trace/feature review, manual demonstrations, semantic citation audit and cost analysis. Final-snapshot testing, merge and deliverables stay in Phase 7.
