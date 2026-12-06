@@ -22,7 +22,7 @@ def attack1(monkeypatch, tmp_path):
     spec.loader.exec_module(mod)
     monkeypatch.setenv("CARBONLAB_RUNTIME_DIR", str(tmp_path / "rt"))
     monkeypatch.setattr(mod, "runtime_dir", lambda: tmp_path / "rt")
-    monkeypatch.setattr(mod, "load_corpus", lambda: [])  # attack document only
+    monkeypatch.setattr(mod, "load_corpus", lambda path=None: [])  # attack document only
     return mod
 
 
