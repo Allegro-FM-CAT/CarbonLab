@@ -37,7 +37,10 @@ class CorrectionNotApplicable(ValueError):
     """The correction cannot change this spec (wrong calc type or already at a limit)."""
 
 
-def apply_correction(spec: SimulationSpec, correction: Correction, new_spec_id: str, new_plan_id: str) -> SimulationSpec:
+def apply_correction(spec: SimulationSpec, correction: Correction, new_spec_id: str, new_plan_id: str,
+                     tried_minimizers: frozenset = frozenset()) -> SimulationSpec:
+    """`tried_minimizers`: minimizers this calculation already failed with; change_minimizer never returns to
+    one (scored run v1: cg -> sd -> cg looped on a single-vacancy relaxation until the correction cap)."""
     d = spec.model_dump(mode="json")
     d.update(spec_id=new_spec_id, plan_id=new_plan_id)
     relax, strain, md = d.get("relax"), d.get("strain"), d.get("md")
@@ -56,7 +59,16 @@ def apply_correction(spec: SimulationSpec, correction: Correction, new_spec_id: 
     elif correction == Correction.change_minimizer:
         r = need(relax, "relax")
         table = _MINIMIZER_NEXT_BOX if r.get("relax_cell", True) else _MINIMIZER_NEXT
-        r["minimizer"] = table[r.get("minimizer", "cg")]
+        current, candidate = r.get("minimizer", "cg"), None
+        nxt = table[current]
+        for _ in range(len(table)):
+            if nxt != current and nxt not in tried_minimizers:
+                candidate = nxt
+                break
+            nxt = table[nxt]
+        if candidate is None:
+            raise CorrectionNotApplicable("every compatible minimizer has already been tried for this calculation")
+        r["minimizer"] = candidate
     elif correction == Correction.relax_cell_first:
         need(relax, "relax")["relax_cell"] = True
     elif correction == Correction.reduce_strain_range:

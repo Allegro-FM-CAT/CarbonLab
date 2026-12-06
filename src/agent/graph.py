@@ -18,6 +18,7 @@ Guardrails enforced here in code (not in prompts):
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -122,6 +123,7 @@ class AgentState(TypedDict, total=False):
     memory_used: dict
     report: Optional[dict]
     flagged: dict[str, list[str]]
+    tried_minimizers: dict[str, list[str]]
     purposes: dict[str, str]
     analysis: dict
 
@@ -325,7 +327,22 @@ def build_graph(
             return _stop("correction_cap", f"Run {obs.run_id}: {detail} still failing after {len(done)} corrections "
                          f"({', '.join(done)}); stopped at the cap.", lessons,
                          run_id=obs.run_id, max_corrections=config.max_corrections)
-        allowed = [c for c in obs.allowed_corrections if c in SPEC_CORRECTIONS]
+        job = store.get_job(obs.run_id)
+        failed_spec = next(s for s in old.specs if s.spec_id == job.spec_id)
+        base_id = _RERUN_SUFFIX.sub("", failed_spec.spec_id)
+        tried = set(state.get("tried_minimizers", {}).get(base_id, []))
+        if failed_spec.relax:
+            tried.add(failed_spec.relax.minimizer)
+
+        def applicable(c):
+            try:
+                apply_correction(failed_spec, c, "probe", old.plan_id, frozenset(tried))
+                return True
+            except CorrectionNotApplicable:
+                return False
+
+        # Offer the model only corrections that would change something (and never a minimizer already tried).
+        allowed = [c for c in obs.allowed_corrections if c in SPEC_CORRECTIONS and applicable(c)]
         if not allowed:
             return _stop("no_allowed_correction", f"Run {obs.run_id}: {detail}; verifier allowed no applicable correction.",
                          lessons, run_id=obs.run_id, verifier_allowed=[c.value for c in obs.allowed_corrections])
@@ -349,7 +366,8 @@ def build_graph(
         try:
             for s in old.specs:
                 if s.spec_id == job.spec_id:
-                    new_specs.append(apply_correction(s, choice.correction, f"{s.spec_id}-r{n}", new_plan_id))
+                    new_specs.append(apply_correction(s, choice.correction, f"{s.spec_id}-r{n}", new_plan_id,
+                                                      frozenset(tried)))
                 else:
                     new_specs.append(SimulationSpec.model_validate({**s.model_dump(mode="json"), "plan_id": new_plan_id}))
         except CorrectionNotApplicable as e:
@@ -382,7 +400,9 @@ def build_graph(
         purposes[changed_new.spec_id] = f"{purposes.get(job.spec_id, job.spec_id)} (revised: {choice.correction.value})"
         update = {"plan_ids": list(state.get("plan_ids", [])) + [new.plan_id], "corrections": done + [choice.correction.value],
                   "purposes": purposes,
-                  "lessons": lessons, "failed_obs": None, "costly_reason": costly}
+                  "lessons": lessons, "failed_obs": None, "costly_reason": costly,
+                  "tried_minimizers": {**state.get("tried_minimizers", {}),
+                                       base_id: sorted(tried | ({changed_new.relax.minimizer} if changed_new.relax else set()))}}
         if costly:
             store.save_plan(new)
             tracer.write("plan", planner="correction", plan=new.model_dump(mode="json"))
@@ -570,6 +590,9 @@ def _memory_for_review(state: AgentState) -> dict:
     reused = [{"spec_id": sid, **memory.run(rid).summary()} for sid, rid in used.get("reused_runs", {}).items()
               if memory.run(rid) is not None]
     return {"cited_entries": cited, "reused_runs": reused, "settings": used.get("settings", {})}
+
+
+_RERUN_SUFFIX = re.compile(r"(-r\d+)+$")  # corrected reruns: <spec_id>-r1, -r1-r2, ...
 
 
 def _same_words(query: str, previous: list[str]) -> bool:

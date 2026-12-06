@@ -381,3 +381,16 @@ I2 and I3 passed; P2 failed (first proposal repeated the known failed window and
   tolerance, minimizer/iterations, cell relaxation) are read by code from explicit phrasings; `build_plan` refuses
   a first plan that contradicts them and labels them `user`. Not enforced beyond limits (G2). Corrections may
   still change them. Not used by the running scored evaluation (that copy predates this commit).
+
+## 2026-12-06 — Scored evaluation v1 (32 workflows) and fixes for v2
+
+**v1 result** (real model + worker, `phase6-rc1`, agent `78c731a`): full agent 15/20, baseline 6/12; mean tokens
+28,547 vs 8,621; mean time 56 s vs 28 s; 32 workflows in ~24 min, 674,406 tokens. S1 formation energy 0.5936 eV
+(= Li's independent reference) in 4/4 runs; pristine modulus 354.81–354.89 N/m.
+Causes of full-agent failures: (1) prescribed 3x3 cells ignored → S2 reference check found no 3x3 result
+(fixed in `af4ccd0`); (2) correction loop cg → sd → cg on a 4x4 SV box relaxation (max force 0.448 → 0.0076 →
+0.448) until the cap; (3) one NIM read timeout (R1).
+**Fixes for v2:** change_minimizer never revisits a tried minimizer; corrections that change nothing are not
+offered (study stops without another model call); model calls retry twice on timeouts/429/503.
+For Li: when SD improves max force but does not converge, the verifier offers only change_minimizer —
+increase_iterations would be the natural next step.

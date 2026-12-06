@@ -321,3 +321,35 @@ def test_change_minimizer_never_picks_fire_for_box_relaxation():
     fixed = SimulationSpec.model_validate({**spec.model_dump(mode="json"),
                                            "relax": {**spec.relax.model_dump(), "relax_cell": False}})
     assert apply_correction(fixed, Correction.change_minimizer, "c", spec.plan_id).relax.minimizer == "fire"
+
+
+def test_change_minimizer_never_returns_to_a_tried_minimizer():
+    # Scored run v1: cg -> sd -> cg looped on a single-vacancy box relaxation until the correction cap.
+    from src.agent.corrections import CorrectionNotApplicable
+    from src.agent.planner import initial_plan
+
+    spec = initial_plan("s", QUESTION, []).specs[0]  # box relaxation with cg
+    sd = apply_correction(spec, Correction.change_minimizer, "a", spec.plan_id, frozenset({"cg"}))
+    assert sd.relax.minimizer == "sd"
+    with pytest.raises(CorrectionNotApplicable, match="already been tried"):
+        apply_correction(sd, Correction.change_minimizer, "b", spec.plan_id, frozenset({"cg", "sd"}))
+
+
+def test_exhausted_corrections_are_not_offered(tmp_path):
+    """Only change_minimizer is allowed and both box minimizers failed: stop without asking the model again."""
+    from src.contracts.schemas import CheckResult, FailureClass, ValidationObservation
+
+    class ForceFails(FakeToolbox):
+        def validate_result(self, run_id):
+            return ValidationObservation(run_id=run_id, checks=[CheckResult(
+                name="max_force", passed=False, measured=0.4, unit="eV/A", tolerance=0.001,
+                failure_class=FailureClass.fixable)], allowed_corrections=[Correction.change_minimizer])
+
+    to_sd = reply(tool_calls=[call("choose_correction", correction="change_minimizer",
+                                   reason="CG stalls on this relaxation; try steepest descent.")])
+    llm = LLMSession(StubChatModel([SUFFICIENT, PLAN, to_sd]))
+    run = StudyRun(QUESTION, store=InMemoryStore(), tools=ForceFails(), decider=LLMDecider(llm),
+                   tokens=llm.tokens.as_dict, trace_dir=tmp_path / "traces")
+    final = run.run_with_policy(AUTO_APPROVE)
+    assert final["corrections"] == ["change_minimizer"] and final["outcome"] == "no_allowed_correction"
+    assert len(final["run_ids"]) == 2 and llm.tokens.calls == 3  # no second correction call, no cg revisit

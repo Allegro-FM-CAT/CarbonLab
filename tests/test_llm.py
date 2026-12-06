@@ -85,3 +85,36 @@ def test_json_string_list_is_decoded_then_validated():
     with pytest.raises(ToolCallRejected):  # decoding does not bypass validation
         parse_tool_call({"name": "propose_plan", "args": {"calculations": '[{"lammps_input": "rm -rf /"}]',
                                                           "rationale": "x" * 20}})
+
+
+class _Flaky(StubChatModel):
+    def __init__(self, failures, replies):
+        super().__init__(replies)
+        self.failures = list(failures)
+
+    def invoke(self, messages):
+        if self.failures:
+            raise self.failures.pop(0)
+        return super().invoke(messages)
+
+
+def test_timeouts_are_retried_then_succeed():
+    class ReadTimeout(Exception):
+        pass
+
+    s = LLMSession(_Flaky([ReadTimeout("HTTPSConnectionPool: Read timed out. (read timeout=60)")], [_reply(10, 5)]))
+    s.retry_backoff_s = 0
+    s.invoke([HumanMessage("q")])
+    assert s.transient_retries == 1 and s.tokens.calls == 1
+
+
+def test_non_transient_errors_and_exhausted_retries_raise():
+    s = LLMSession(_Flaky([ValueError("bad request: schema")], [_reply()]))
+    s.retry_backoff_s = 0
+    with pytest.raises(ValueError):
+        s.invoke([HumanMessage("q")])
+    t = LLMSession(_Flaky([TimeoutError("t1"), TimeoutError("t2"), TimeoutError("t3")], [_reply()]))
+    t.retry_backoff_s = 0
+    with pytest.raises(TimeoutError):
+        t.invoke([HumanMessage("q")])
+    assert t.transient_retries == 2

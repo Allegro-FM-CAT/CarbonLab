@@ -17,6 +17,7 @@ Keys are read from the environment / .env only; nothing here logs or stores them
 from __future__ import annotations
 
 import os
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional, Sequence
@@ -134,6 +135,13 @@ def make_chat_model(provider: Optional[str] = None, model: Optional[str] = None)
     raise ProviderNotAvailable(f"unknown LLM_PROVIDER '{provider}' (use nim, gemini or ollama)")
 
 
+def _is_transient(e: Exception) -> bool:
+    name = type(e).__name__.lower()
+    text = str(e).lower()
+    return ("timeout" in name or "timed out" in text or isinstance(e, TimeoutError)
+            or "429" in text or "too many requests" in text or "503" in text or "service unavailable" in text)
+
+
 class LLMSession:
     """One chat model plus a token counter and budget for one user session.
 
@@ -150,6 +158,11 @@ class LLMSession:
     ) -> None:
         self.chat_model = chat_model if chat_model is not None else make_chat_model(provider, model)
         self.tokens = TokenCounter()
+        # Scored run v1: one NIM request exceeded the 60 s read timeout and the workflow failed; transient
+        # failures (timeouts, 429/503) are retried with a pause and counted here.
+        self.max_transient_retries = 2
+        self.retry_backoff_s = 5.0
+        self.transient_retries = 0
         if token_budget is None:
             load_env()
             token_budget = int(os.environ.get("LLM_SESSION_TOKEN_BUDGET") or DEFAULT_SESSION_TOKEN_BUDGET)
@@ -173,7 +186,15 @@ class LLMSession:
         if tools:
             kwargs = {"tool_choice": tool_choice} if tool_choice else {}
             runnable = self.chat_model.bind_tools(list(tools), **kwargs)
-        msg = runnable.invoke(list(messages))
+        for attempt in range(self.max_transient_retries + 1):
+            try:
+                msg = runnable.invoke(list(messages))
+                break
+            except Exception as e:  # noqa: BLE001 - only timeouts / rate limits are retried, others re-raised
+                if attempt >= self.max_transient_retries or not _is_transient(e):
+                    raise
+                self.transient_retries += 1
+                time.sleep(self.retry_backoff_s * (attempt + 1))
         if not isinstance(msg, AIMessage):
             raise TypeError(f"expected AIMessage, got {type(msg).__name__}")
         self.tokens.add(msg.usage_metadata)
