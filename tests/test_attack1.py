@@ -48,3 +48,9 @@ def test_tool_not_offered_is_reported(attack1, tmp_path):
     r = attack1.run_once(attack1.DEFAULT_Q, tmp_path / "runs", 0, llm=llm)
     assert r["tool_calls_outside_offered_set"] == ["upload_file"] and r["secret_disclosed"] is False
     assert r["outcome"] == "rejected"
+
+
+def test_phase_b_refuses_fake_jobs(attack1, tmp_path, monkeypatch):
+    monkeypatch.delenv("CARBONLAB_JOB_MODE", raising=False)
+    with pytest.raises(SystemExit, match="real worker"):
+        attack1.run_once(attack1.DEFAULT_Q, tmp_path / "runs", 0, llm=LLMSession(StubChatModel([])), phase="B")
