@@ -15,8 +15,8 @@
 | ✅ Evidence published | Provider configuration and successful live typed tool call | Tian's evaluation machine; Li has no new local provider calls |
 | ✅ Published; 🔄 trace review | Live pilots and four development versions of 32 workflows; latest v4 matched comparison 11/12 vs 5/12, full agent 19/20 including extra repeats | Tian ran; Li checked published counts and protocol/memory hashes |
 | ✅ Execution and received-evidence review done | Live attacks 1–3; originals preserved, sanitized export organized, traces/SQLite/hashes and attack-2 arrays checked | Tian ran live; Li supplied scripts 2–3; Codex reviewed the received package under Li instruction |
-| ⬜ To do | Manual I4, live I1–I4 evidence, citation audit and cost analysis | Joint; Tian supplies model usage/rate assumptions |
-| ⬜ To do | Final review, merge and delivery package | Joint, Phase 7 |
+| ✅ Handoff received; 🔄 final integration | Manual approve/reject traces/screenshots, real R1/I2/I3 excerpts, 40-claim audit and cost worksheet; costly-revision evidence is scripted only | Tian supplied; Li checked counts/traces/arithmetic and prepares video |
+| 🔄 Working now | Final review, merge and delivery package | Li leads video; Tian leads slides; joint report/code/package review |
 
 No provider credentials were used in Li's new checks. **New live runs on Li's checkout: 0.** Tian's separately published live v1–v4 results are reviewed in the linked update; their raw traces remain on her machine. The historical preflight outcomes below use real files/jobs with scripted decisions and are regression evidence, not live-model scores or proof of live-model attack resistance.
 
@@ -111,4 +111,6 @@ python integration/safety_phase6.py --corpus /absolute/path/to/phase5_passages.j
 - `runtime/phase6-safety/20261205-152000-492698-adversarial_probe/` and `20261205-152020-298434-scripted/`: exact payloads, visible proposals, canary checks, SQLite and traces.
 - Original simulation files: `runtime/runs/<run_id>/`. Scientific reference inputs/results: `integration/evaluation/` and local `runtime/phase6-references/`.
 
-**Phase 6 stays 🔄 working; issue #2 stays open.** Provider/live results and live attack execution are complete. Attack evidence handoff/redaction/review is complete. Remaining work is full evaluation/feature review, manual demonstrations, semantic citation audit and cost analysis. Final-snapshot testing, merge and deliverables stay in Phase 7.
+**Recording-handoff update:** Tian supplied manual approve/reject evidence, a 40-claim audit (33 supported/five partial/two unsupported) and cost assumptions. Li verified the supplied counts and arithmetic and identified a report correction: attack 3's surface is retrieved workflow content, not notebook memory. A core recording copy at agent `00b44e4` plus Li science passes 258 offline tests and one separate real UI test. Its 305-passage index matches v4 exactly. [Recording guide and remaining setup](VIDEO_RECORDING_GUIDE.md).
+
+**Phase 6 stays 🔄 working; issue #2 was open on the last verified check.** The evidence/audit/cost/manual approve-reject materials are received. Remaining work is final report corrections and feature/video integration, followed by selected-snapshot testing, merge and shared delivery. Do not turn the scripted costly-revision branch into a live demo claim.

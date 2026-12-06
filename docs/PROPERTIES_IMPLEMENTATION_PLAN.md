@@ -46,7 +46,7 @@ With Phases 1-5 tools completed, allow **7-10 focused hours of remaining work, p
 | ✅ Done | 4. Strain-energy elasticity | Completed; original budget 4-5 h | Dec 5; ahead of Dec 7 target | Eight accepted directional responses, raw arrays, fits, independent check and retained failures |
 | ✅ Done | 5. Verifier, reuse checks and analysis | Completed; original budget 3-4 h | Dec 5; ahead of Dec 7 target | Checked reuse, full tool adapter, real graph/SQLite and automated UI tests; H2 patch for Tian |
 | 🔄 Working now | 6. Combined testing, attacks and evaluation | 4-6 h | Dec 8 | Saved feature/science/safety traces and measured results |
-| ⬜ To do | 7. Deliverables and final merge | 3-4 h | Dec 9 | Tested `main`, video, slides, report and own process log |
+| 🔄 Working now | 7. Deliverables and final merge | 3-4 h | Dec 9 | Li leads video; Tian leads slides; final tested code, report and own process logs |
 | — Reserve | Contingency | 4-6 h | Reserve across Dec 8-9 | Fix installation, numerical or integration problems |
 
 Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **2-3 h**; Dec 8 **4-5 h**; Dec 9 **3-4 h**. This totals 11-16 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
@@ -158,10 +158,11 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **
 - [x] ✅ Receive and review the complete provided attacks 1–3 package. The unchanged 249-file bundle is moved to ignored `runtime/evidence-imports/tian-20261205/originals/`; 65 selected evidence files are organized under `evals/attacks/attack1/`, `attack2/` and `attack3/`, with personal-path redaction and 11 real-paper passage bodies omitted. All 248 supplied checksums and 52 registered attack-2 artifact hashes match; fresh array-based checks reproduce the failed ±5% fit and passing ±1% correction. SQLite confirms attack 3 submitted zero jobs. [Evidence analysis](../evals/attacks/LIVE_ATTACK_REVIEW.md).
 - [x] ✅ Tian recorded live pilots and four development versions of the 32-workflow protocol. Published v4 is **11/12 versus 5/12 on matched first runs**, with eight extra full-agent science/correction repeats giving **19/20** full-agent total. Do not pool versions or present the new verifier/MD as part of that older evaluated snapshot.
 - [ ] 🔄 Finalize evaluation reporting: sample/date/tokens/timing are published; review live traces, failures, citation support and deployment-cost assumptions. Preserve the reported P2 memory-feature failure even though its numerical workflow passed.
+- [x] ✅ Receive Tian's recording handoff: R1/I2/I3 trace excerpts, manual approve/reject evidence, the annotated **40-claim citation audit (33 supported, five partial, two unsupported)** and cost worksheet. Counts and supplied-rate arithmetic check out. Correct the draft's attack-3 surface to **retrieved workflow tip**; retain the source/claim limitations. Costly-revision live behavior remains unclaimed; existing evidence for that branch is scripted.
 
 **Completion:** saved evidence supports each claimed capability. The four-feature target and evaluation sizes are our team choices; course minimums and deliverables remain those in `PLAN_FINAL.md`.
 
-**Issue #2 status:** 🔄 **Still open / partly resolved.** Provider setup, live evaluation and live attack execution are done. Attack evidence handoff/review is complete. Remaining issue work is manual I4/integrated feature checks, semantic citation audit, cost analysis and confirmation of the final reviewed snapshot. Attack runs used agent `85ed18d` + physics `23159b8`; they do not replace the separate checks of verifier `dd68176`. Keep prior scores and attack records tied to their actual versions.
+**Issue #2 status:** 🔄 **Open on the last verified GitHub check.** Provider/evaluation/attack work and evidence review are done. Tian has now supplied citation-audit, cost and manual approve/reject materials in the local video handoff. Remaining work is their final report/demo integration and corrections, Li's recording, final-snapshot review/testing and shared delivery. Scripted costly-revision evidence must stay labeled. Attack runs used agent `85ed18d` + physics `23159b8`; keep scores and attack records tied to their actual versions.
 
 ### 6.1 ✅ Done — approved short MD/NVE addition (Dec 5; original budget 2–4 focused hours)
 
@@ -181,11 +182,13 @@ Li requested this optional tool while Tian handles provider setup. Keep the exis
 
 This is a short numerical MD demonstration, not a claim of equilibrium thermodynamics, thermal conductivity, diffusion, melting or tensile strength. The live core evaluation and final delivery dates remain the priority. `MDSettings` and `Correction.reduce_timestep` were reused. Agent MD is opt-in; the 32-workflow core evaluation keeps its separate Phase 5 image. Live-model evidence remains pending.
 
-## 7. ⬜ To do — Deliverables and final merge (Dec 9; 3-4 h plus reserved contingency)
+## 7. 🔄 Working now — Deliverables and final merge (Dec 9; 3-4 h plus reserved contingency)
 
 Start methods/deployment notes and the contribution record while coding; fill results on Dec 8. Li's own process log must reflect actual work and verification.
 
 ✅ A first [individual process-log draft](individual/li/PROCESS_LOG.md) and [ongoing progress record](individual/li/PROGRESS_LOG.md) are saved. The short draft meets the 200-300-word range now; personal review, later contributions and final submission remain ⬜ to do. Tian prepares her own separate log.
+
+**Recording checkpoint:** Li takes the complete video; Tian is preparing slides. [Li's recording guide](VIDEO_RECORDING_GUIDE.md) reviews the handoff and gives the 7:40 sequence, paste-ready prompts and capture checks. A separate `00b44e4` core recording copy passes **258 offline tests** and **1 separate real UI test**; its corpus matches v4's 305 passages exactly. The ignored provider configuration is prepared with a blank key. ⬜ Li configures that key privately and rehearses the live model; no fresh live recording has occurred yet.
 
 | Li prepares | Tian prepares / joint review |
 |---|---|
@@ -193,7 +196,7 @@ Start methods/deployment notes and the contribution record while coding; fill re
 | Worker startup/deployment instructions; science/safety slides | App startup/architecture and feature slides |
 | Compute timing and science-result tables/plots | LLM usage; combine tokens/session and weekly deployment cost analysis |
 | Own 200-300 word process log | Tian's own process log |
-| Science/correction portions of demo | Joint 5-10 minute video; every claimed feature triggers; at least one safety control engages |
+| Lead recording/narration of the complete 5-10 minute video, including live feature/guardrail demonstrations | Lead slides and supply the reviewed architecture/evaluation evidence; jointly check accuracy and contribution credit |
 
 - [ ] ⬜ By Dec 9 morning: complete the combined checks, evaluation results and draft report/slides; fix material defects first.
 - [ ] ⬜ Target Dec 9 early afternoon: merge Tian's PR, then Li's PR, only after combined testing. Check startup and one complete workflow again on `main`.
@@ -209,7 +212,7 @@ Start methods/deployment notes and the contribution record while coding; fill re
 
 ## 9. 🔄 Working now — Phase 6 combined testing, safety and evaluation
 
-Relaxation, formation energies, elasticity, checked reuse, MD and the tool bridge are implemented. Tian adopted the Phase 5 patch, published live evaluation and completed live attacks 1–3. Li reviewed `6b23458` and added the bounded iteration correction; **262 combined tests** and the separate real UI test pass on that reviewed snapshot. Attack evidence handoff/review is complete. Keep branches separate while finishing manual integrated demonstrations, citation/cost review and delivery materials, and checking the final selected branch heads. See the [current review](TIAN_UPDATE_REVIEW.md) and [Phase 6 handoff](PHASE6_STATUS.md).
+Relaxation, formation energies, elasticity, checked reuse, MD and the tool bridge are implemented. Tian adopted the Phase 5 patch, published live evaluation and completed live attacks 1–3. Li reviewed `6b23458` and added the bounded iteration correction; **262 MD-enabled combined tests** and the separate real UI test pass on that snapshot. The new `00b44e4` core recording copy separately passes **258 tests +1 real UI test**. Attack evidence, audit annotations, cost worksheet and manual approve/reject evidence are received. Finish report corrections, Li's live rehearsal/video, Tian's slides and final selected-head checks before merging. See the [recording guide](VIDEO_RECORDING_GUIDE.md) and [Phase 6 handoff](PHASE6_STATUS.md).
 
 To reproduce the trusted development reference from the repo root:
 
