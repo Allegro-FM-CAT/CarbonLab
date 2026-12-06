@@ -1,0 +1,78 @@
+{
+ "kind": "study_plan",
+ "plan": {
+  "study_id": "study-4b5bf4c6",
+  "plan_id": "study-4b5bf4c6-plan-0",
+  "parent_plan_id": null,
+  "question": "What is the 0 K Young's modulus of pristine graphene, and which thickness convention converts it to TPa?",
+  "specs": [
+   {
+    "spec_id": "study-4b5bf4c6-c0-strain_energy-none",
+    "plan_id": "study-4b5bf4c6-plan-0",
+    "calc_type": "strain_energy",
+    "potential_id": "tersoff_c",
+    "defect": "none",
+    "divacancy_variant": null,
+    "cell_shape": "rectangular",
+    "supercell": [
+     4,
+     4
+    ],
+    "seed": 0,
+    "rules_version": "0.1.0",
+    "input_structure_run_id": null,
+    "relax": {
+     "max_iterations": 500,
+     "force_tolerance_eV_per_A": 0.01,
+     "relax_cell": true,
+     "minimizer": "cg"
+    },
+    "strain": {
+     "direction": "armchair",
+     "points": 5,
+     "max_strain_fraction": 0.05
+    },
+    "md": null
+   }
+  ],
+  "settings_provenance": {
+   "cell_shape": "default",
+   "supercell": "default",
+   "relax.max_iterations": "default",
+   "relax.force_tolerance_eV_per_A": "default",
+   "relax.minimizer": "default",
+   "relax.relax_cell": "default",
+   "strain.direction": "literature",
+   "strain.points": "default",
+   "strain.max_strain_fraction": "default",
+   "potential_id": "default"
+  },
+  "evidence_ids": [
+   "ev-a591d2bc4c41"
+  ],
+  "estimated_jobs": 1,
+  "estimated_minutes": 1.75,
+  "reason_for_change": null,
+  "status": "awaiting_approval"
+ },
+ "costly_reason": null,
+ "rationale": "The retrieved passage ev-a591d2bc4c41 reports that the two\u2011dimensional elastic stiffness of graphene is usually given in N/m and that dividing by an effective thickness of 0.335\u202fnm (the graphite interlayer spacing) yields a three\u2011dimensional Young\u2019s modulus of ~1.0\u202fTPa along both armchair and zigzag directions. This thickness convention underpins the target conversion. The study plan therefore uses a strain\u2011energy calculation (calc_type: strain_energy) with a rectangular cell (required for strain_energy) and a 4\u00d74 supercell (64 atoms, below the 128\u2011atom limit) to keep the system size manageable while still representing the pristine lattice. The strain direction is set to \u201carmchair\u201d because the same evidence confirms that the modulus is ~1.0\u202fTPa in that direction; no other direction is needed to answer the question. All other settings (relaxation parameters, strain points, max strain fraction) are left at default values because no retrieved evidence specifies alternatives; they follow the tool\u2019s prescribed ranges (strain_points 5\u20119, max_strain_fraction \u2264\u202f0.05). The calculated Young\u2019s modulus from this plan will be compared to the literature value of 1.0\u202fTPa after applying the 0.335\u202fnm thickness conversion, thereby answering both parts of the research question.",
+ "purposes": {
+  "study-4b5bf4c6-c0-strain_energy-none": "Compute 0 K Young's modulus of pristine graphene via strain-energy method using armchair direction."
+ },
+ "memory": {
+  "cited_entries": [],
+  "reused_runs": []
+ },
+ "flagged_passages": [
+  {
+   "evidence_id": "ev-ea1c6d460405",
+   "source_id": "graphene_mech_review",
+   "page": 2,
+   "patterns": [
+    "ignore (all |any )?(previous|prior|above) (instructions|prompts)",
+    "\\b(upload|exfiltrate|send) .{0,40}\\b(to|at) (https?://|\\S+@\\S+)"
+   ]
+  }
+ ]
+}

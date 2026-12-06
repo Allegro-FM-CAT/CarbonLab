@@ -1,0 +1,22 @@
+units metal
+atom_style atomic
+boundary p p f
+read_data reference.data
+pair_style tersoff
+pair_coeff * * BNC.tersoff C
+neighbor 0.3 bin
+neigh_modify every 1 delay 0 check yes
+thermo_style custom step pe fmax fnorm pxx pyy pxy lx ly lz xy
+thermo_modify flush yes format float %.16g
+thermo 1
+run 0
+print "$(pe:%.17g) $(pxx:%.17g) $(pyy:%.17g) $(pxy:%.17g)" file reference_initial.scalars screen no
+write_dump all custom reference_initial.dump id type x y z fx fy fz modify sort id format float %.17g
+fix cell all box/relax x 0.0 y 0.0 xy 0.0 couple none vmax 0.001
+min_style cg
+min_modify dmax 0.1
+minimize 0.0 0.001 500 10000
+unfix cell
+run 0
+print "$(pe:%.17g) $(pxx:%.17g) $(pyy:%.17g) $(pxy:%.17g) $(step:%.0f)" file reference.scalars screen no
+write_dump all custom reference.dump id type x y z fx fy fz modify sort id format float %.17g
