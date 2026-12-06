@@ -209,3 +209,13 @@ def test_memory_label_needs_a_recalled_reference(tmp_path):
     if entry:
         by_entry = proposal(calc_ok, [{"setting": "strain.max_strain_fraction", "source": "memory", "memory_ref": entry}])
         assert build_plan("st", "q", by_entry, [], memory).settings_provenance["strain.max_strain_fraction"] == "memory"
+
+
+def test_memory_ref_may_name_the_recalled_study(tmp_path):
+    # Scored run v3 (P2): the model cited "study-<id>" instead of the entry id "study-<id>-nb-session-...".
+    store, memory = _memory_with_relax(tmp_path)
+    study = memory.entries[0]["study_id"]
+    p = proposal([calc(purpose="zigzag modulus", calc_type="strain_energy", cell_shape="rectangular",
+                       strain_direction="zigzag", strain_points=7, max_strain_fraction=0.01)],
+                 [{"setting": "strain.max_strain_fraction", "source": "memory", "memory_ref": study}])
+    assert build_plan("st", "q", p, [], memory).settings_provenance["strain.max_strain_fraction"] == "memory"

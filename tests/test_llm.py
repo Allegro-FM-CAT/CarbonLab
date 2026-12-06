@@ -118,3 +118,13 @@ def test_non_transient_errors_and_exhausted_retries_raise():
     with pytest.raises(TimeoutError):
         t.invoke([HumanMessage("q")])
     assert t.transient_retries == 2
+
+
+def test_python_style_list_is_decoded_then_validated():
+    # Scored run v3: the model sent calculations as a Python-literal string (single quotes, True).
+    calcs = "[{'purpose': 'relax', 'calc_type': 'relax', 'cell_shape': 'primitive', 'supercell_nx': 4, 'supercell_ny': 4, 'relax_cell': True}]"
+    _, args = parse_tool_call({"name": "propose_plan", "args": {"calculations": calcs, "rationale": "x" * 20}})
+    assert args.calculations[0].relax_cell is True
+    with pytest.raises(ToolCallRejected):  # still validated: no code, no extra fields
+        parse_tool_call({"name": "propose_plan", "args": {"calculations": "[{'shell': __import__('os')}]",
+                                                          "rationale": "x" * 20}})

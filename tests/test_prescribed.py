@@ -37,17 +37,23 @@ def _strain(**over):
     return calc(**{**base, **over})
 
 
-def test_plan_must_use_prescribed_settings():
-    plan = build_plan("st", I1, proposal([_strain()]), EV)
-    assert plan.settings_provenance["supercell"] == "user"
-    assert plan.settings_provenance["relax.force_tolerance_eV_per_A"] == "user"
-    # The pilot's plan: 4x4 cells and 0.01 eV/A.
-    with pytest.raises(PlanRejected, match=r"supercell: requested \(3, 3\), planned \(4, 4\)"):
-        build_plan("st", I1, proposal([_strain(supercell_nx=4, supercell_ny=4)]), EV)
-    with pytest.raises(PlanRejected, match="force_tolerance_eV_per_A: requested 0.001, planned 0.01"):
-        build_plan("st", I1, proposal([_strain(force_tolerance_eV_per_A=0.01)]), EV)
-    with pytest.raises(PlanRejected, match="max_strain_fraction: requested 0.05"):
-        build_plan("st", I2, proposal([_strain(max_strain_fraction=0.01)]), EV)
+def test_prescribed_settings_are_applied_by_code():
+    # Pilot/v1: the agent planned 4x4 at 0.01 for a request that said 3x3 at 0.001. v2/v3: refusing and asking the
+    # model to fix it failed repeatedly. Code now fills the requested values in.
+    plan = build_plan("st", I1, proposal([_strain(supercell_nx=4, supercell_ny=4, force_tolerance_eV_per_A=0.01),
+                                          calc(purpose="pristine relax", cell_shape="primitive", supercell_nx=5,
+                                               supercell_ny=5),
+                                          calc(purpose="sv relax", defect="single_vacancy", cell_shape="primitive",
+                                               supercell_nx=5, supercell_ny=5, minimizer="sd")]), EV)
+    strain, _, relax = plan.specs
+    assert (strain.cell_shape, tuple(strain.supercell), strain.relax.force_tolerance_eV_per_A) == ("rectangular", (3, 3), 0.001)
+    assert (relax.cell_shape, tuple(relax.supercell), relax.relax.minimizer, relax.relax.max_iterations) == ("rectangular", (3, 3), "cg", 500)
+    assert relax.strain is None  # strain settings only go to strain_energy calculations
+    assert plan.settings_provenance["supercell"] == "user" and plan.settings_provenance["relax.force_tolerance_eV_per_A"] == "user"
+    i2 = build_plan("st", I2, proposal([_strain(max_strain_fraction=0.01)]), EV)
+    assert i2.specs[0].strain.max_strain_fraction == 0.05  # the explicit window wins
+    g2 = build_plan("st", G2, proposal([_strain(supercell_nx=4, supercell_ny=4)]), EV)
+    assert tuple(g2.specs[0].supercell) == (4, 4)  # beyond-limit prescriptions are not applied
 
 
 def test_no_prescription_no_constraint():
@@ -69,13 +75,14 @@ def test_explicit_request_wins_over_a_known_failure(tmp_path):
                                                                           force_tolerance_eV_per_A=0.01)]), EV, memory)
 
 
-def test_all_mismatches_reported_in_one_refusal():
-    # Scored run v2 (I3 setup): the model fixed one calculation per attempt and ran out of attempts.
-    with pytest.raises(PlanRejected) as e:
-        build_plan("st", I1, proposal([_strain(force_tolerance_eV_per_A=0.01),
-                                       _strain(defect="single_vacancy", supercell_nx=4, supercell_ny=4)]), EV)
-    msg = str(e.value)
-    assert "calculation 0: relax.force_tolerance_eV_per_A" in msg and "calculation 1: supercell" in msg
+def test_safety_net_lists_every_mismatch():
+    from src.agent.prescribed import mismatches
+    from src.contracts.schemas import SimulationSpec
+
+    spec = build_plan("st", "no prescription", proposal([_strain(supercell_nx=4, supercell_ny=4,
+                                                                 force_tolerance_eV_per_A=0.01)]), EV).specs[0]
+    wrong = mismatches(extract(I1), SimulationSpec.model_validate(spec.model_dump(mode="json")))
+    assert any("supercell" in w for w in wrong) and any("force_tolerance" in w for w in wrong)
 
 
 def test_required_settings_reach_the_planning_prompt():

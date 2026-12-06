@@ -111,6 +111,25 @@ def extract(question: str) -> Prescription:
     return p
 
 
+def apply_prescription(p: Prescription, calc):
+    """Return the CalcProposal with the requested settings filled in where they apply (relax settings for relax and
+    strain_energy, strain settings for strain_energy, the cell for every calculation)."""
+    update = {}
+    if p.cell_shape is not None:
+        update.update(cell_shape=p.cell_shape, supercell_nx=p.supercell[0], supercell_ny=p.supercell[1])
+    if calc.calc_type in ("relax", "strain_energy"):
+        for field_name, value in [("force_tolerance_eV_per_A", p.force_tolerance), ("minimizer", p.minimizer),
+                                  ("max_iterations", p.max_iterations), ("relax_cell", p.relax_cell)]:
+            if value is not None:
+                update[field_name] = value
+    if calc.calc_type == "strain_energy":
+        if p.strain_points is not None:
+            update["strain_points"] = p.strain_points
+        if p.max_strain_fraction is not None:
+            update["max_strain_fraction"] = p.max_strain_fraction
+    return calc.model_copy(update=update) if update else calc
+
+
 def mismatches(p: Prescription, spec: SimulationSpec) -> list[str]:
     out = []
 

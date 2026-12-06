@@ -8,6 +8,7 @@ caller records the rejection instead of acting on it.
 
 from __future__ import annotations
 
+import ast
 import json
 from typing import Any, Literal, Optional
 
@@ -197,7 +198,12 @@ def _decode_json_strings(args: dict[str, Any]) -> dict[str, Any]:
             try:
                 decoded = json.loads(v)
             except ValueError:
-                continue
+                # Python-style literal ("[{'calc_type': 'relax', ...}]", scored run v3). literal_eval only builds
+                # plain data (no code runs); the result is validated by the same strict model.
+                try:
+                    decoded = ast.literal_eval(v)
+                except (ValueError, SyntaxError, MemoryError, RecursionError):
+                    continue
             if isinstance(decoded, (list, dict)):
                 out[k] = decoded
     return out

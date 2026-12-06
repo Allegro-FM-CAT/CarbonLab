@@ -20,7 +20,7 @@ from typing import Optional
 
 from pydantic import ValidationError
 
-from src.agent.prescribed import extract, mismatches
+from src.agent.prescribed import apply_prescription, extract, mismatches
 from src.agent.tool_calls import CalcProposal, ProposePlanArgs
 from src.memory.recall import MemoryContext, ReuseRejected, check_reuse, repeats_known_failure
 from src.contracts import limits
@@ -93,17 +93,19 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
         raise PlanRejected(f"{len(proposal.calculations)} calculations exceeds the study budget of {MAX_PLAN_JOBS}")
 
     plan_id = f"{study_id}-plan-0"
+    # Settings the request spells out are applied by code to every calculation they fit (labeled "user").
+    # Scored runs v2/v3: refusing and asking the model to fix them failed 3 times in a row on one setup.
+    prescribed = extract(question)
+    calcs = [apply_prescription(prescribed, c) for c in proposal.calculations]
     specs = []
-    for i, calc in enumerate(proposal.calculations):
+    for i, calc in enumerate(calcs):
         try:
             specs.append(SimulationSpec.model_validate(_spec_dict(study_id, plan_id, i, calc)))
         except ValidationError as e:  # limits, divacancy rules, etc.
             msgs = "; ".join(err["msg"] for err in e.errors(include_input=False))
             raise PlanRejected(f"calculation {i} ({calc.purpose[:60]}): {msgs}") from e
     memory = memory or MemoryContext()
-    prescribed = extract(question)
-    # All calculations at once, so one retry can fix every mismatch (scored run v2: the model fixed one
-    # calculation per attempt and ran out of attempts).
+    # Safety net: code applied the prescription above, so this should never trigger; it lists every mismatch.
     wrong = [f"calculation {i}: " + "; ".join(m) for i, s in enumerate(specs) if (m := mismatches(prescribed, s))]
     if wrong:
         raise PlanRejected("the plan does not use the settings the request prescribes — " + " | ".join(wrong)
@@ -159,6 +161,9 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
             cited.append(src.evidence_id)
         if src.source == "memory":
             recalled = memory.entry_ids | {r.run_id for r in memory.runs} | {f["failed_run_id"] for f in memory.fixes}
+            # A recalled study id also identifies its notebook entry (scored run v3: the model cited
+            # "study-7b9668a4" for entry "study-7b9668a4-nb-session-...").
+            recalled |= {e["study_id"] for e in memory.entries}
             if not src.memory_ref or src.memory_ref not in recalled:
                 raise PlanRejected(
                     f"setting '{src.setting}' is labeled memory but memory_ref '{src.memory_ref}' is not a recalled "

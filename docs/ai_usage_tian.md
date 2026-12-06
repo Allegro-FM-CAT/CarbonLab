@@ -401,3 +401,11 @@ New failures: S2 rep1 — the model declined, claiming a rectangular 3x3 cell ha
 memory setup's plan was refused 3 times (type error, then force-tolerance mismatches fixed one calculation at a
 time). **Fixes for v3:** the planning prompt lists the request's required settings, with atom counts computed by
 code; a refusal lists every calculation's mismatches at once.
+
+**v3 result** (agent `176dea0`): full agent 17/20, baseline 4/12; full-agent mean 25,566 tokens / 47 s; total
+586,075 tokens. S2 3/3 (fixed). New/remaining: I3 setup plan refused 3× (2× a Python-style list string, then
+force tolerance 0.01 in both calcs despite the listed requirement); P2 memory_ref cited the study id, refused;
+I1 report refused 3× (summary "16.0", a derived number). **Fixes for v4:** code applies the request's settings to
+every calculation they fit (labeled `user`) instead of refusing; a recalled study id is accepted as memory_ref;
+Python-style literal lists are decoded with `ast.literal_eval` (plain data only) before strict validation.
+Report strictness kept (derived numbers need a source) — listed as a known limitation.
