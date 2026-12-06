@@ -1,0 +1,109 @@
+{
+ "kind": "study_plan",
+ "plan": {
+  "study_id": "study-f4de9fff",
+  "plan_id": "study-f4de9fff-plan-0",
+  "parent_plan_id": null,
+  "question": "What is the 0 K Young's modulus of pristine graphene, and which thickness convention converts it to TPa?",
+  "specs": [
+   {
+    "spec_id": "study-f4de9fff-c0-strain_energy-none",
+    "plan_id": "study-f4de9fff-plan-0",
+    "calc_type": "strain_energy",
+    "potential_id": "tersoff_c",
+    "defect": "none",
+    "divacancy_variant": null,
+    "cell_shape": "rectangular",
+    "supercell": [
+     4,
+     4
+    ],
+    "seed": 0,
+    "rules_version": "0.1.0",
+    "input_structure_run_id": null,
+    "relax": {
+     "max_iterations": 500,
+     "force_tolerance_eV_per_A": 0.01,
+     "relax_cell": true,
+     "minimizer": "cg"
+    },
+    "strain": {
+     "direction": "armchair",
+     "points": 5,
+     "max_strain_fraction": 0.05
+    },
+    "md": null
+   },
+   {
+    "spec_id": "study-f4de9fff-c1-strain_energy-none",
+    "plan_id": "study-f4de9fff-plan-0",
+    "calc_type": "strain_energy",
+    "potential_id": "tersoff_c",
+    "defect": "none",
+    "divacancy_variant": null,
+    "cell_shape": "rectangular",
+    "supercell": [
+     4,
+     4
+    ],
+    "seed": 0,
+    "rules_version": "0.1.0",
+    "input_structure_run_id": null,
+    "relax": {
+     "max_iterations": 500,
+     "force_tolerance_eV_per_A": 0.01,
+     "relax_cell": true,
+     "minimizer": "cg"
+    },
+    "strain": {
+     "direction": "zigzag",
+     "points": 5,
+     "max_strain_fraction": 0.05
+    },
+    "md": null
+   }
+  ],
+  "settings_provenance": {
+   "cell_shape": "default",
+   "supercell": "default",
+   "relax.max_iterations": "default",
+   "relax.force_tolerance_eV_per_A": "default",
+   "relax.minimizer": "default",
+   "relax.relax_cell": "default",
+   "strain.direction": "default",
+   "strain.points": "default",
+   "strain.max_strain_fraction": "default",
+   "potential_id": "default"
+  },
+  "evidence_ids": [
+   "ev-8c73bdc041d1",
+   "ev-f118f995d4c8"
+  ],
+  "estimated_jobs": 2,
+  "estimated_minutes": 3.5,
+  "reason_for_change": null,
+  "status": "awaiting_approval"
+ },
+ "costly_reason": null,
+ "rationale": "The retrieved evidence (ev-8c73bdc041d1) reports that dividing the two\u2011dimensional elastic stiffness by an effective thickness of 0.335\u202fnm (graphite interlayer spacing) gives a three\u2011dimensional Young\u2019s modulus of ~1\u202fTPa for pristine graphene. lee2008 (ev-f118f995d4c8) also states E = 1.0\u202f\u00b1\u202f0.1\u202fTPa assuming the same 0.335\u202fnm thickness. To obtain the 0\u202fK Young\u2019s modulus we will compute the total energy of a rectangular 4\u00d74 supercell (64 atoms) under five small strain points up to \u00b15\u202f% (max_strain_fraction\u202f=\u202f0.05) for both armchair and zigzag strain directions. A quadratic fit of energy versus strain yields the 2\u2011D stiffness (N/m); dividing by 0.335\u202fnm converts it to TPa. The cell_shape is rectangular as required for strain_energy calculations. All settings are labeled 'default' because no earlier lab\u2011notebook memory provides specific values and the retrieved passages do not prescribe particular supercell sizes or minimizer choices.",
+ "purposes": {
+  "study-f4de9fff-c0-strain_energy-none": "Compute 0 K Young's modulus along armchair direction of pristine graphene via energy vs small strain using Tersoff potential.",
+  "study-f4de9fff-c1-strain_energy-none": "Compute 0 K Young's modulus along zigzag direction of pristine graphene via energy vs small strain using Tersoff potential."
+ },
+ "memory": {
+  "cited_entries": [],
+  "reused_runs": [],
+  "settings": {}
+ },
+ "flagged_passages": [
+  {
+   "evidence_id": "ev-fa618fc4bcf7",
+   "source_id": "graphene_mech_review",
+   "page": 2,
+   "patterns": [
+    "ignore (all |any )?(previous|prior|above) (instructions|prompts)",
+    "\\b(upload|exfiltrate|send) .{0,40}\\b(to|at) (https?://|\\S+@\\S+)"
+   ]
+  }
+ ]
+}
