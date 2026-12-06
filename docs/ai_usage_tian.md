@@ -372,3 +372,8 @@ I2 and I3 passed; P2 failed (first proposal repeated the known failed window and
   passage's "0.335 nm" (unit-bound conversions Å↔nm, GPa↔TPa now allowed) and the 0.335 nm convention behind
   a run's TPa value. Correct refusals kept: citing the failed run, an unsourced derived "≈9%".
 - Evaluation budget 60,000 tokens per study (`LLM_SESSION_TOKEN_BUDGET`), both systems (Tian approved).
+- `evals/audit_citations.py`: builds a claim-by-claim audit sheet (claim, cited passage text and PDF page,
+  cited run's settings and checked/derived values) from evaluation traces, skipping setup seeds; `score`
+  counts supported/partial/unsupported/not audited for the audited denominator. Sheets stay under runtime/.
+  Tried on the pilot: 5 claims. Finding: I1's prompt prescribes rectangular 3x3 cells and 0.001 eV/Å, but
+  the agent planned 4x4 and 0.01 eV/Å in both pilots (claims about "4x4" were therefore true).
