@@ -13746,5 +13746,13 @@
     "This does not measure equilibrium thermodynamics, diffusion, thermal conductivity, melting or tensile strength.",
     "Equal-duration pristine refinement is distinct from the graph correction, which retains 50 steps while shortening duration.",
     "Single-point backend agreement does not alone validate an integration trajectory; the conservation/refinement checks are separate."
-  ]
+  ],
+  "public_csv_export": {
+    "format": "LF line endings; numerical rows unchanged from the original runtime CSVs",
+    "runtime_hashes": "Recorded artifact hashes refer to the original run-folder artifacts",
+    "sha256": {
+      "md_nominal_thermo.csv": "54d79047972d75b239aa7badb732ff4e9547dbb514d70f98cc8c8648b7893910",
+      "md_vacancy_corrected_thermo.csv": "713f2d1e65d6ec519cb9e07211ee136a6804ca0f37f2d5e69989298b6cf19ae0"
+    }
+  }
 }
