@@ -409,3 +409,8 @@ I1 report refused 3× (summary "16.0", a derived number). **Fixes for v4:** code
 every calculation they fit (labeled `user`) instead of refusing; a recalled study id is accepted as memory_ref;
 Python-style literal lists are decoded with `ast.literal_eval` (plain data only) before strict validation.
 Report strictness kept (derived numbers need a source) — listed as a known limitation.
+
+**v4 result** (agent `553dcae`): full agent **19/20**, baseline 5/12; full-agent mean 31,570 tokens / 59 s; total
+716,630 tokens, 23 min. I1, I3, S2 pass; the only full-agent miss is P2's "first proposal avoids the known failure"
+(the first plan repeated the failed ±5% window; memory refused it and the final plan passed).
+Sanitized v1–v4 summaries in `evals/results/phase6-live/` (paths redacted; traces stay local); posted to issue #2.

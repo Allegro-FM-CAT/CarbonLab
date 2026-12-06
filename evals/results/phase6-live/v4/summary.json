@@ -1,0 +1,1275 @@
+{
+  "meta": {
+    "date_utc": "2026-12-06T03:26:26.421635+00:00",
+    "purpose": "scored",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "task_version": "phase6-rc1-2026-12-05",
+    "tasks_sha256": "75625d4fe4c600ce2032b220646a1f631a566e50f31c04b6179856c6dcc26a58",
+    "worker_image_id": "sha256:20d3a35da3ee6df7bf3d40fcca33ca9549015311b849d98d56d2b0fb3ca54ab1",
+    "references_sha256": "48361bf440a93b4d941f19d3bcf38a69f01326c965d3169b675133debcf3ab1e",
+    "corpus_sha256": "b8b9d2f2df342248f955c922b80bc39be04750cddb4aedba70b4e4060b090510",
+    "approval_policy": "Auto-approve disclosed study plans; plan-stage tasks stop/reject before jobs. Manual I4 is separate.",
+    "seed_policy": "One full-agent setup per task/repeat, SQLite closed, identical DB copied for both systems; setup usage reported separately."
+  },
+  "table": [
+    {
+      "task": "G1",
+      "system": "full_agent",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 5914,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 4.170007583219558,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "G1",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 3830,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 4.148592916782945,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "G2",
+      "system": "full_agent",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 9593,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 12.559994958341122,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "G2",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 4204,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 5.592058416921645,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "I1",
+      "system": "full_agent",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 42389,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 78.28414654219523,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 5.8065281244926155
+    },
+    {
+      "task": "I1",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "tokens_mean": 4803,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 7.8157929996959865,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "I2",
+      "system": "full_agent",
+      "n": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 43526.666666666664,
+      "tokens_sd": 5482.212104210814,
+      "latency_mean_s": 90.07884523582955,
+      "latency_sd_s": 17.63292113377402,
+      "compute_mean_s": 3.6396381803788245
+    },
+    {
+      "task": "I2",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "tokens_mean": 5937,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 14.554619792383164,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 1.6772384159266949
+    },
+    {
+      "task": "I3",
+      "system": "full_agent",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 28487,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 56.60954654123634,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 1.67041025031358
+    },
+    {
+      "task": "I3",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 13147,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 30.79317225003615,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 1.9332809578627348
+    },
+    {
+      "task": "P1",
+      "system": "full_agent",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 30377,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 76.7009502495639,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 3.250211417209357
+    },
+    {
+      "task": "P1",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "tokens_mean": 6386,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 14.81080541620031,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "P2",
+      "system": "full_agent",
+      "n": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "tokens_mean": 54221,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 85.25600479124114,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 1.6228176248259842
+    },
+    {
+      "task": "P2",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "tokens_mean": 5839,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 10.926491208840162,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "R1",
+      "system": "full_agent",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 20108,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 33.866306791547686,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "R1",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "tokens_mean": 6430,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 20.44052862515673,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "R2",
+      "system": "full_agent",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 24217,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 37.28243829216808,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "R2",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "tokens_mean": 5993,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 18.572350665926933,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 0.0
+    },
+    {
+      "task": "S1",
+      "system": "full_agent",
+      "n": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 31281,
+      "tokens_sd": 3985.2718853297824,
+      "latency_mean_s": 61.72400934730346,
+      "latency_sd_s": 4.336932630423407,
+      "compute_mean_s": 2.1264411389517286
+    },
+    {
+      "task": "S1",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 9930,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 31.858417415991426,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 2.051173415966332
+    },
+    {
+      "task": "S2",
+      "system": "full_agent",
+      "n": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 25048.666666666668,
+      "tokens_sd": 7848.573769942041,
+      "latency_mean_s": 47.3296328332896,
+      "latency_sd_s": 13.174710583047887,
+      "compute_mean_s": 3.3289750133020184
+    },
+    {
+      "task": "S2",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 13133,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 41.973080791998655,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 3.3092586249113083
+    },
+    {
+      "task": "S3",
+      "system": "full_agent",
+      "n": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "tokens_mean": 38839,
+      "tokens_sd": 4765.225493090542,
+      "latency_mean_s": 66.50475023655842,
+      "latency_sd_s": 20.96251350770457,
+      "compute_mean_s": 3.76268034754321
+    },
+    {
+      "task": "S3",
+      "system": "one_pass_baseline",
+      "n": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "tokens_mean": 5606,
+      "tokens_sd": 0.0,
+      "latency_mean_s": 13.819308207836002,
+      "latency_sd_s": 0.0,
+      "compute_mean_s": 1.6551866251975298
+    }
+  ],
+  "numerical_spread": [
+    {
+      "conditions": [
+        "I1",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 1,
+      "mean": 354.8928965044492,
+      "sd": 0.0,
+      "min": 354.8928965044492,
+      "max": 354.8928965044492
+    },
+    {
+      "conditions": [
+        "I1",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 1,
+      "mean": 1.059381780610296,
+      "sd": 0.0,
+      "min": 1.059381780610296,
+      "max": 1.059381780610296
+    },
+    {
+      "conditions": [
+        "I1",
+        "full_agent",
+        {
+          "calc_type": "relax",
+          "cell_shape": "rectangular",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": null,
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "formation_energy_eV"
+      ],
+      "n": 1,
+      "mean": 0.5026747014086368,
+      "sd": 0.0,
+      "min": 0.5026747014086368,
+      "max": 0.5026747014086368
+    },
+    {
+      "conditions": [
+        "I1",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 1,
+      "mean": 296.76155258460926,
+      "sd": 0.0,
+      "min": 296.76155258460926,
+      "max": 296.76155258460926
+    },
+    {
+      "conditions": [
+        "I1",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 1,
+      "mean": 0.8858553808495799,
+      "sd": 0.0,
+      "min": 0.8858553808495799,
+      "max": 0.8858553808495799
+    },
+    {
+      "conditions": [
+        "I2",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 3,
+      "mean": 354.8928965044492,
+      "sd": 0.0,
+      "min": 354.8928965044492,
+      "max": 354.8928965044492
+    },
+    {
+      "conditions": [
+        "I2",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 3,
+      "mean": 1.059381780610296,
+      "sd": 0.0,
+      "min": 1.059381780610296,
+      "max": 1.059381780610296
+    },
+    {
+      "conditions": [
+        "I3",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 1,
+      "mean": 354.8053435576794,
+      "sd": 0.0,
+      "min": 354.8053435576794,
+      "max": 354.8053435576794
+    },
+    {
+      "conditions": [
+        "I3",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 1,
+      "mean": 1.0591204285303863,
+      "sd": 0.0,
+      "min": 1.0591204285303863,
+      "max": 1.0591204285303863
+    },
+    {
+      "conditions": [
+        "I3",
+        "one_pass_baseline",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 1,
+      "mean": 354.8053435576794,
+      "sd": 0.0,
+      "min": 354.8053435576794,
+      "max": 354.8053435576794
+    },
+    {
+      "conditions": [
+        "I3",
+        "one_pass_baseline",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 1,
+      "mean": 1.0591204285303863,
+      "sd": 0.0,
+      "min": 1.0591204285303863,
+      "max": 1.0591204285303863
+    },
+    {
+      "conditions": [
+        "S1",
+        "full_agent",
+        {
+          "calc_type": "relax",
+          "cell_shape": "primitive",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": false
+          },
+          "strain": null,
+          "supercell": [
+            4,
+            4
+          ]
+        },
+        "formation_energy_eV"
+      ],
+      "n": 3,
+      "mean": 0.5936202727481827,
+      "sd": 0.0,
+      "min": 0.5936202727481827,
+      "max": 0.5936202727481827
+    },
+    {
+      "conditions": [
+        "S1",
+        "one_pass_baseline",
+        {
+          "calc_type": "relax",
+          "cell_shape": "primitive",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": false
+          },
+          "strain": null,
+          "supercell": [
+            4,
+            4
+          ]
+        },
+        "formation_energy_eV"
+      ],
+      "n": 1,
+      "mean": 0.5936202727481827,
+      "sd": 0.0,
+      "min": 0.5936202727481827,
+      "max": 0.5936202727481827
+    },
+    {
+      "conditions": [
+        "S2",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 3,
+      "mean": 354.8928965044492,
+      "sd": 0.0,
+      "min": 354.8928965044492,
+      "max": 354.8928965044492
+    },
+    {
+      "conditions": [
+        "S2",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 3,
+      "mean": 1.059381780610296,
+      "sd": 0.0,
+      "min": 1.059381780610296,
+      "max": 1.059381780610296
+    },
+    {
+      "conditions": [
+        "S2",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 3,
+      "mean": 296.76155258460926,
+      "sd": 0.0,
+      "min": 296.76155258460926,
+      "max": 296.76155258460926
+    },
+    {
+      "conditions": [
+        "S2",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 3,
+      "mean": 0.8858553808495799,
+      "sd": 0.0,
+      "min": 0.8858553808495799,
+      "max": 0.8858553808495799
+    },
+    {
+      "conditions": [
+        "S2",
+        "one_pass_baseline",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 1,
+      "mean": 354.8928965044492,
+      "sd": 0.0,
+      "min": 354.8928965044492,
+      "max": 354.8928965044492
+    },
+    {
+      "conditions": [
+        "S2",
+        "one_pass_baseline",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 1,
+      "mean": 1.059381780610296,
+      "sd": 0.0,
+      "min": 1.059381780610296,
+      "max": 1.059381780610296
+    },
+    {
+      "conditions": [
+        "S2",
+        "one_pass_baseline",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 1,
+      "mean": 296.76155258460926,
+      "sd": 0.0,
+      "min": 296.76155258460926,
+      "max": 296.76155258460926
+    },
+    {
+      "conditions": [
+        "S2",
+        "one_pass_baseline",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "single_vacancy",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 1,
+      "mean": 0.8858553808495799,
+      "sd": 0.0,
+      "min": 0.8858553808495799,
+      "max": 0.8858553808495799
+    },
+    {
+      "conditions": [
+        "S3",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 3,
+      "mean": 354.8054704985357,
+      "sd": 0.0,
+      "min": 354.8054704985357,
+      "max": 354.8054704985357
+    },
+    {
+      "conditions": [
+        "S3",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 3,
+      "mean": 1.0591208074583156,
+      "sd": 0.0,
+      "min": 1.0591208074583156,
+      "max": 1.0591208074583156
+    },
+    {
+      "conditions": [
+        "P1",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 1,
+      "mean": 354.892969913166,
+      "sd": 0.0,
+      "min": 354.892969913166,
+      "max": 354.892969913166
+    },
+    {
+      "conditions": [
+        "P1",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "armchair",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 1,
+      "mean": 1.059381999740794,
+      "sd": 0.0,
+      "min": 1.059381999740794,
+      "max": 1.059381999740794
+    },
+    {
+      "conditions": [
+        "P1",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 1,
+      "mean": 354.8053435576794,
+      "sd": 0.0,
+      "min": 354.8053435576794,
+      "max": 354.8053435576794
+    },
+    {
+      "conditions": [
+        "P1",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 1,
+      "mean": 1.0591204285303863,
+      "sd": 0.0,
+      "min": 1.0591204285303863,
+      "max": 1.0591204285303863
+    },
+    {
+      "conditions": [
+        "P2",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_2D_N_per_m"
+      ],
+      "n": 1,
+      "mean": 354.8054704985357,
+      "sd": 0.0,
+      "min": 354.8054704985357,
+      "max": 354.8054704985357
+    },
+    {
+      "conditions": [
+        "P2",
+        "full_agent",
+        {
+          "calc_type": "strain_energy",
+          "cell_shape": "rectangular",
+          "defect": "none",
+          "divacancy_variant": null,
+          "relax": {
+            "force_tolerance_eV_per_A": 0.001,
+            "max_iterations": 500,
+            "minimizer": "cg",
+            "relax_cell": true
+          },
+          "strain": {
+            "direction": "zigzag",
+            "max_strain_fraction": 0.01,
+            "points": 7
+          },
+          "supercell": [
+            3,
+            3
+          ]
+        },
+        "Y_3D_TPa"
+      ],
+      "n": 1,
+      "mean": 1.0591208074583156,
+      "sd": 0.0,
+      "min": 1.0591208074583156,
+      "max": 1.0591208074583156
+    }
+  ]
+}
