@@ -398,6 +398,8 @@ def build_graph(
     # -- checked scientific analysis -----------------------------------------------------
 
     def analyze(state: AgentState) -> dict:
+        if not state.get("run_ids"):
+            return {}  # rejected or declined before any run: nothing to analyze (no worker import needed)
         if fake or not callable(getattr(tools, "analyze_completed", None)):
             return {}  # Legacy fake-tool tests do not produce scientific artifacts.
         analysis = tools.analyze_completed(state.get("run_ids", []), store)
