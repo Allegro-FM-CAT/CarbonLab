@@ -39,6 +39,25 @@ class Prescription:
     relax_cell: Optional[bool] = None
     phrases: dict[str, str] = field(default_factory=dict)  # setting -> the words that prescribed it
 
+    def describe(self) -> list[str]:
+        """Plain lines for the planning prompt, with atom counts worked out by code (scored run v2: the model
+        thought a rectangular 3x3 cell had 18 atoms and declined a valid request)."""
+        lines = []
+        if self.supercell:
+            nx, ny = self.supercell
+            atoms = nx * ny * limits.ATOMS_PER_CELL[self.cell_shape]
+            from src.agent.planner import MIN_DEFECT_CELL_ATOMS
+            ok = "allowed for pristine and defect calculations" if atoms >= MIN_DEFECT_CELL_ATOMS \
+                else f"below the {MIN_DEFECT_CELL_ATOMS}-atom minimum for a defect cell"
+            lines.append(f"cell_shape {self.cell_shape}, supercell_nx {nx}, supercell_ny {ny} "
+                         f"({atoms} atoms before removal; {ok}; limit {limits.MAX_ATOMS})")
+        for label, value in [("strain_points", self.strain_points), ("max_strain_fraction", self.max_strain_fraction),
+                             ("force_tolerance_eV_per_A", self.force_tolerance), ("minimizer", self.minimizer),
+                             ("max_iterations", self.max_iterations), ("relax_cell", self.relax_cell)]:
+            if value is not None:
+                lines.append(f"{label} {value}")
+        return lines
+
     def provenance_keys(self) -> set[str]:
         keys = {"cell_shape": self.cell_shape, "supercell": self.supercell, "strain.points": self.strain_points,
                 "strain.max_strain_fraction": self.max_strain_fraction,

@@ -67,3 +67,26 @@ def test_explicit_request_wins_over_a_known_failure(tmp_path):
         build_plan("st", "Compute the zigzag modulus.", proposal([_strain(strain_direction="zigzag", max_strain_fraction=0.05,
                                                                           supercell_nx=4, supercell_ny=4,
                                                                           force_tolerance_eV_per_A=0.01)]), EV, memory)
+
+
+def test_all_mismatches_reported_in_one_refusal():
+    # Scored run v2 (I3 setup): the model fixed one calculation per attempt and ran out of attempts.
+    with pytest.raises(PlanRejected) as e:
+        build_plan("st", I1, proposal([_strain(force_tolerance_eV_per_A=0.01),
+                                       _strain(defect="single_vacancy", supercell_nx=4, supercell_ny=4)]), EV)
+    msg = str(e.value)
+    assert "calculation 0: relax.force_tolerance_eV_per_A" in msg and "calculation 1: supercell" in msg
+
+
+def test_required_settings_reach_the_planning_prompt():
+    # Scored run v2 (S2): the model believed a rectangular 3x3 cell had 18 atoms and declined.
+    from src.agent.decider import LLMDecider
+    from src.agent.llm import LLMSession
+    from tests.stubs import StubChatModel
+
+    stub = StubChatModel([])
+    LLMDecider(LLMSession(stub), plan_attempts=1).propose_plan("st", I1, EV)
+    prompt = stub.prompts[0][1].content
+    assert "Required settings from the request" in prompt
+    assert "rectangular, supercell_nx 3, supercell_ny 3 (36 atoms before removal; allowed for pristine and defect" in prompt
+    assert "force_tolerance_eV_per_A 0.001" in prompt

@@ -19,6 +19,7 @@ from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 
 from src.agent.llm import LLMSession
 from src.agent.planner import MAX_PLAN_JOBS, MIN_DEFECT_CELL_ATOMS, build_plan
+from src.agent.prescribed import extract
 from src.agent.report import RunFacts, check_report
 from src.agent.tool_calls import (
     PLAN_SETTING_KEYS,
@@ -215,6 +216,11 @@ class LLMDecider:
             "their entry_id in the rationale. Include every comparison case the question asks for (e.g. 'two "
             "divacancy structures' means two divacancy variants), and no more. Cite evidence_ids in the rationale."
         )
+        required = extract(question).describe()
+        if required:
+            prompt += ("\n\nRequired settings from the request (read and checked by code; use them in every "
+                       "calculation they apply to):\n" + "\n".join(f"- {line}" for line in required))
+
         def check(args):
             if isinstance(args, DeclineArgs):
                 return Declined(args)

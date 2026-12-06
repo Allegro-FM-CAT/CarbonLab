@@ -102,11 +102,12 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
             raise PlanRejected(f"calculation {i} ({calc.purpose[:60]}): {msgs}") from e
     memory = memory or MemoryContext()
     prescribed = extract(question)
-    for i, s in enumerate(specs):
-        wrong = mismatches(prescribed, s)
-        if wrong:
-            raise PlanRejected(f"calculation {i} does not use the settings the request prescribes ("
-                               + "; ".join(wrong) + "); use the requested values")
+    # All calculations at once, so one retry can fix every mismatch (scored run v2: the model fixed one
+    # calculation per attempt and ran out of attempts).
+    wrong = [f"calculation {i}: " + "; ".join(m) for i, s in enumerate(specs) if (m := mismatches(prescribed, s))]
+    if wrong:
+        raise PlanRejected("the plan does not use the settings the request prescribes — " + " | ".join(wrong)
+                           + ". Use the requested values in every calculation they apply to.")
     for i, s in enumerate(specs):
         repeated = repeats_known_failure(memory, s, frozenset(prescribed.provenance_keys()))  # the request wins
         if repeated:

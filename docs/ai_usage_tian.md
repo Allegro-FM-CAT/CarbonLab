@@ -394,3 +394,10 @@ Causes of full-agent failures: (1) prescribed 3x3 cells ignored → S2 reference
 offered (study stops without another model call); model calls retry twice on timeouts/429/503.
 For Li: when SD improves max force but does not converge, the verifier offers only change_minimizer —
 increase_iterations would be the natural next step.
+
+**v2 result** (agent `979350b`): full agent 18/20, baseline 7/12; full-agent mean 28,252 tokens / 48 s; total
+650,579 tokens. Fixed vs v1: I1 (no minimizer loop), R1 (no timeout), S2 2/3 (3x3 cells used, moduli match).
+New failures: S2 rep1 — the model declined, claiming a rectangular 3x3 cell has 18 atoms (it has 36); I3 — the
+memory setup's plan was refused 3 times (type error, then force-tolerance mismatches fixed one calculation at a
+time). **Fixes for v3:** the planning prompt lists the request's required settings, with atom counts computed by
+code; a refusal lists every calculation's mismatches at once.
