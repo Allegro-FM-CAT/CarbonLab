@@ -162,14 +162,15 @@ def known_fixes(store: ExperimentStore, max_fixes: int = 10) -> list[dict]:
     return fixes
 
 
-def repeats_known_failure(memory: MemoryContext, spec: SimulationSpec) -> Optional[str]:
-    """Message if `spec` uses a setting value that failed before and was fixed by changing it."""
+def repeats_known_failure(memory: MemoryContext, spec: SimulationSpec, skip: frozenset = frozenset()) -> Optional[str]:
+    """Message if `spec` uses a setting value that failed before and was fixed by changing it.
+    Settings in `skip` (e.g. explicitly requested by the user) are not checked."""
     flat = _flat(spec.model_dump(mode="json", exclude=_IDENTITY))
     for fx in memory.fixes:
         if fx["calc_type"] != spec.calc_type.value:
             continue
         for key, (failed, passed) in fx["changed"].items():
-            if key in flat and flat[key] == failed and failed is not None:
+            if key not in skip and key in flat and flat[key] == failed and failed is not None:
                 return (f"{key}={failed} failed {', '.join(fx['failed_checks'])} in earlier study {fx['study_id']} "
                         f"(run {fx['failed_run_id']}) and {key}={passed} passed after correction; use a setting "
                         "that has not already failed")

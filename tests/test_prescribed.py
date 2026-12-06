@@ -52,3 +52,18 @@ def test_plan_must_use_prescribed_settings():
 
 def test_no_prescription_no_constraint():
     assert build_plan("st", "What is graphene's modulus?", proposal([_strain(supercell_nx=4, supercell_ny=4)]), EV)
+
+
+def test_explicit_request_wins_over_a_known_failure(tmp_path):
+    from tests.test_memory_recall import _memory_with_relax
+
+    _, memory = _memory_with_relax(tmp_path)  # memory: 0.05 failed the fit, 0.01 passed
+    req = "Compute the zigzag modulus using a +/-5% strain window."
+    plan = build_plan("st", req, proposal([_strain(strain_direction="zigzag", max_strain_fraction=0.05,
+                                                   supercell_nx=4, supercell_ny=4, force_tolerance_eV_per_A=0.01)]),
+                      EV, memory)
+    assert plan.specs[0].strain.max_strain_fraction == 0.05 and plan.settings_provenance["strain.max_strain_fraction"] == "user"
+    with pytest.raises(PlanRejected, match="in earlier study"):  # not requested: memory still blocks it
+        build_plan("st", "Compute the zigzag modulus.", proposal([_strain(strain_direction="zigzag", max_strain_fraction=0.05,
+                                                                          supercell_nx=4, supercell_ny=4,
+                                                                          force_tolerance_eV_per_A=0.01)]), EV, memory)

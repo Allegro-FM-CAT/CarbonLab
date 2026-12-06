@@ -108,7 +108,7 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
             raise PlanRejected(f"calculation {i} does not use the settings the request prescribes ("
                                + "; ".join(wrong) + "); use the requested values")
     for i, s in enumerate(specs):
-        repeated = repeats_known_failure(memory, s)
+        repeated = repeats_known_failure(memory, s, frozenset(prescribed.provenance_keys()))  # the request wins
         if repeated:
             raise PlanRejected(f"calculation {i}: {repeated}")
         if s.input_structure_run_id is not None:
