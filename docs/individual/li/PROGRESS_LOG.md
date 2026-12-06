@@ -158,3 +158,9 @@ Two development problems were retained and corrected: duplicate step-zero output
 - ⬜ Tian’s provider setup, live core evaluation, manual demonstrations, citation/cost audit and final delivery remain open. The original 32-workflow task/reference protocol is unchanged; MD is an opt-in addition with a separate worker image.
 
 **Code:** `2e40e33`. **Results and run IDs:** [short MD handoff](../../SHORT_MD.md), [public evidence](../../../evals/worker/md_results.json), `runtime/md-studies/b39cd953/summary.json`, and `runtime/md-agent-check/20261205-155637-170948/summary.json`. Codex wrote the new code/tests and performed these checks under Li’s instruction. A 300 K startup target is not an equilibrated 300 K result: the short nominal NVE mean was about 174.8 K. No personal review/hours are invented.
+
+### Additional 5 fs request — December 5, 2026
+
+✅ At Li’s explicit request, Codex tested a 5 fs timestep in a separate bounded development run, `run-00e4e4a1ad1b4938`. The normal schema refusal at >2 fs was recorded first; production limits and the approved agent interface were unchanged. Same saved pristine source/velocity seed and physical startup/NVE duration were used as the nominal pilot (5/15 steps at 5 fs versus 100/300 at 0.25 fs).
+
+The 5 fs simulation completed but failed conservation: peak deviation **26.52779% of target thermal kinetic energy**, versus the 1% guard and the baseline’s 0.04738%. Raw peak change was 0.36004 eV / 0.0100012 eV per atom. This is developer stress-test evidence, not an accepted or reusable agent experiment. [Assessment/plot/CSV](../../SHORT_MD.md) and local `runtime/runs/run-00e4e4a1ad1b4938/` retain the actual input, isolation, execution and numerical history. No live model call occurred.

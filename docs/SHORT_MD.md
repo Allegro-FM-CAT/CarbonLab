@@ -93,3 +93,19 @@ In that combined copy, install both requirements files, use the original absolut
 The adapter is [integration/md_decider.py](../integration/md_decider.py); [the small service patch](../integration/tian-md.patch) is for Tian’s review. The core Phase 6 driver still selects the separate `carbonlab-worker:phase5` tag and freezes its actual image ID at evaluation start. Keep that existing image on Li’s Mac; do not retag the MD build as `phase5`. Another machine can build the historical core image from checkpoint `23159b8` when reproducing that candidate protocol. MD does not change the core task/reference JSON or add scored runs to that comparison.
 
 **Next:** Tian’s live provider/evaluation work remains in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2). Live MD decisions are optional follow-up evidence; the completed MD checks use a scripted model.
+
+
+## User-requested 5 fs development stress test
+
+On December 5, Li requested testing **5 fs**. The normal API correctly refused it because its maximum remains **2 fs**. A separate, explicitly authorized development-only LAMMPS test used the same restricted/offline/non-root container profile; no production schema or limit was changed and no accepted agent Job was created.
+
+The test reused the nominal pilot’s exact pristine source and velocity seed 43, with the same physical startup/NVE durations: **5 startup + 15 NVE steps** at 5 fs, versus **100 + 300 steps** at 0.25 fs. Both have 0.025 ps startup and 0.075 ps NVE. Thermostat damping remains 0.025 ps.
+
+| Timestep | Peak NVE deviation (% target thermal energy) | 1% guard |
+|---|---:|---|
+| 0.25 fs | 0.04738% | Passed |
+| 5 fs, development stress test | **26.52779%** | **Failed** |
+
+LAMMPS completed the 5 fs trajectory, but completion did not establish numerical acceptance. Its peak total-energy change was **0.36004 eV**, or **0.0100012 eV/atom**. The default stays 0.25 fs; the normal maximum stays 2 fs.
+
+[Comparison plot](../evals/worker/md_5fs_comparison.png), [raw CSV](../evals/worker/md_5fs_thermo.csv), [request/assessment/isolation evidence](../evals/worker/md_5fs_stress.json). Local files: `runtime/runs/run-00e4e4a1ad1b4938/`. The reproducible fixed development script is `integration/md_5fs_stress.py`; it is outside normal agent execution and does not register a reusable experiment.

@@ -168,6 +168,8 @@ Li requested this optional tool while Tian handles provider setup. Keep the exis
 - [x] ✅ Run a real 300 K pilot: 0.25 fs, 100 thermostat steps + 300 NVE steps. Compare timesteps at equal physical startup/production durations; retain any failure instead of changing its result.
 - [x] ✅ Add CSV/JSON/plots, saved artifacts, focused tests and optional agent wiring; update the implementation plan and Li’s progress/process logs with actual results.
 
+- [x] ✅ User-requested 5 fs development stress test completed separately from the normal API: 26.52779% thermal-scale peak drift failed the 1% guard. Same physical duration/source as the 0.25 fs pilot; production limit stays 2 fs.
+
 **Completion:** [MD methods, measured results, files and commands](SHORT_MD.md). The nominal 0.25 fs case passed at 0.04738% thermal-scale deviation (guard 1%). Equal-duration timestep refinement passed; a real 2 fs stress probe failed. The optional graph reused a saved SV cell, retained failures at 2/1 fs and passed at 0.5 fs after two scripted corrections. **99 science/worker and 228 combined tests pass**. No shared schema changed.
 
 This is a short numerical MD demonstration, not a claim of equilibrium thermodynamics, thermal conductivity, diffusion, melting or tensile strength. The live core evaluation and final delivery dates remain the priority. `MDSettings` and `Correction.reduce_timestep` were reused. Agent MD is opt-in; the 32-workflow core evaluation keeps its separate Phase 5 image. Live-model evidence remains pending.
