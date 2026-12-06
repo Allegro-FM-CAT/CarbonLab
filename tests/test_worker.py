@@ -82,10 +82,12 @@ def test_worker_command_is_nonroot_offline_bounded_and_mounts_only_job(tmp_path)
     assert "--privileged" not in command and "--network=host" not in command
 
 
-def result_files(directory: Path, *, force: float = 0.0, offline: bool = True):
-    calculation = spec()
+def result_files(directory: Path, *, force: float = 0.0, offline: bool = True,
+                 calculation: SimulationSpec | None = None, iterations: int = 500,
+                 final_energy: float = -255.0):
+    calculation = calculation or spec()
     atoms = build_pristine_graphene()
-    for name, energy, f in [("initial", -250.0, 1.0), ("final", -255.0, force)]:
+    for name, energy, f in [("initial", -250.0, 1.0), ("final", final_energy, force)]:
         forces = np.zeros((len(atoms), 3)); forces[0, 0] = f
         np.savez(directory / f"{name}.npz", energy_eV=np.array(energy),
                  forces_eV_per_A=forces, positions_A=atoms.positions, cell_A=atoms.cell.array,
@@ -96,7 +98,7 @@ def result_files(directory: Path, *, force: float = 0.0, offline: bool = True):
                                   memory_limit_bytes=2 * 1024**3, cpu_quota_us=200000, cpu_period_us=100000)
     result = WorkerResult(spec=calculation, potential_sha256=load_carbon_potential().sha256,
                           lammps_version="test fixture only", versions={}, initial_lattice_constant_A=2.46,
-                          initial_displacement_std_A=0.02, vacuum_padding_A=10, iterations=500,
+                          initial_displacement_std_A=0.02, vacuum_padding_A=10, iterations=iterations,
                           wall_seconds=1, isolation=isolation)
     (directory / "result.json").write_text(result.model_dump_json())
 

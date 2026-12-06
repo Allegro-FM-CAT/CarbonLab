@@ -1,6 +1,6 @@
 # Short MD and NVE conservation
 
-**✅ Implemented and checked December 5, 2026.** Code: `2e40e33`; tested agent base: `8b00db7`. This is Li’s approved optional addition while Tian configures the live provider. The original 32-workflow core evaluation remains separate and open.
+**✅ Implemented and checked December 5, 2026.** Original code: `2e40e33`; original agent base: `8b00db7`. The [latest review](TIAN_UPDATE_REVIEW.md) checks the optional adapter against Tian `6b23458` with 262 combined tests. Tian's published live core evaluation uses its separate older physics snapshot; it does not include MD.
 
 ## What the tool does
 
@@ -92,7 +92,7 @@ In that combined copy, install both requirements files, use the original absolut
 
 The adapter is [integration/md_decider.py](../integration/md_decider.py); [the small service patch](../integration/tian-md.patch) is for Tian’s review. The core Phase 6 driver still selects the separate `carbonlab-worker:phase5` tag and freezes its actual image ID at evaluation start. Keep that existing image on Li’s Mac; do not retag the MD build as `phase5`. Another machine can build the historical core image from checkpoint `23159b8` when reproducing that candidate protocol. MD does not change the core task/reference JSON or add scored runs to that comparison.
 
-**Next:** Tian’s live provider/evaluation work remains in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2). Live MD decisions are optional follow-up evidence; the completed MD checks use a scripted model.
+**Next:** finish the remaining joint work in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2); Tian's provider/core-evaluation evidence is now published. Live MD decisions are optional follow-up evidence; the completed MD checks use a scripted model.
 
 
 ## Requested 5 fs total-duration check — completed

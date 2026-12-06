@@ -14,8 +14,8 @@ I used OpenAI Codex to review requirements, organize implementation, generate su
 
 ## Verification and learning
 
-Checks include force finite differences, native ASE/LAMMPS comparisons and 99 automated science/worker tests. Phase 4 retained two failed strain trials alongside eight accepted results. Independent pristine moduli agreed within 0.02%; effective 3D values use 0.335 nm thickness.
+Checks include force finite differences, native ASE/LAMMPS comparisons and 111 automated science/worker tests. Phase 4 retained two failed strain trials alongside eight accepted results. Independent pristine moduli agreed within 0.02%; effective 3D values use 0.335 nm thickness.
 
-Combined graph, SQLite and safety checks passed 228 tests. The MD extension saved temperature/energy histories and checked NVE conservation against a thermal-energy scale. Equal-duration timestep refinement reduced error, and a saved-vacancy workflow retained two failed trials before a smaller timestep passed. The short startup does not establish equilibrium properties. Model/approval decisions were scripted; Tian’s live-provider evaluation remains open.
+Combined graph, SQLite and safety checks passed 262 tests. The MD extension saved temperature/energy histories and checked NVE conservation against a thermal-energy scale. Equal-duration timestep refinement reduced error, and a saved-vacancy workflow retained two failed trials before a smaller timestep passed. The short startup does not establish equilibrium properties. My integration checks used scripted decisions; Tian’s live evaluation is recorded separately.
 
-These checks illustrate why numerical consistency, restricted execution and physical accuracy need separate evidence. Defects remain local candidates without verified ground-state identities. I still need to review the generated code personally, record my own learning, complete joint live-model evaluation and update this account for submission.
+These checks illustrate why numerical consistency, restricted execution and physical accuracy need separate evidence. Defects remain local candidates without verified ground-state identities. I still need to review the generated code personally, record my own learning, review joint live evidence and update this account for submission.

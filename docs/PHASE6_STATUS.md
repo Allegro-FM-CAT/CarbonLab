@@ -1,8 +1,8 @@
 # Phase 6 — combined tests, safety and evaluation
 
-**Updated December 5, 2026, Pacific. Status: 🔄 working.** Li’s numerical checks and evaluation preparation are ready. Live provider access and live results remain open with Tian in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2), assigned to `tians302`. [Issue #1](https://github.com/Allegro-FM-CAT/CarbonLab/issues/1#issuecomment-7447464397) also has the current integration-review handoff.
+**Updated December 5, 2026, Pacific. Status: 🔄 working.** Tian published provider/live-evaluation evidence at `6b23458` and adopted the Phase 5 patch. Li's current review, bounded iteration correction, **111 science/worker tests**, **262 combined tests** and separate real UI check are complete; see the [latest review](TIAN_UPDATE_REVIEW.md). Live attacks 2–3, manual integrated evidence, semantic citation/cost review and final delivery remain open in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2).
 
-**Li code:** `2647c6b`. **Tian base:** `8b00db7`. The branches remain separate; combined testing uses an ignored copy. The existing agent graph, store, approval mechanism and worker are reused.
+**Historical preflight below:** Li `2647c6b`, Tian `8b00db7`. **Latest combined review:** Tian `6b23458` + Li's verifier checkpoint, recorded in [public evidence](../evals/worker/iteration_review.json). Branches remain separate; combined testing uses an ignored copy. The existing graph, store, approval mechanism and restricted worker are reused.
 
 ## Ownership and markers
 
@@ -12,15 +12,15 @@
 | ✅ Done | Combined regression suite, real-worker checks and code-level attacks 2–3 | Li, using Tian’s graph/store/UI |
 | ✅ Done | Real evaluation driver and reproducible preparation commands | Li’s integration extension of Tian’s harness; joint review |
 | ✅ Done | GitHub provider/evaluation task assigned | Li posted; Tian is assigned |
-| ⬜ To do | Provider configuration and one verified live typed tool call | Tian |
-| ⬜ To do | Live two-workflow pilot, 24 matched runs and eight additional full-agent repeats | Tian coordinates the harness/provider; Li reviews science and failures |
+| ✅ Evidence published | Provider configuration and successful live typed tool call | Tian's evaluation machine; Li has no new local provider calls |
+| ✅ Published; 🔄 trace review | Live pilots and four development versions of 32 workflows; latest v4 matched comparison 11/12 vs 5/12, full agent 19/20 including extra repeats | Tian ran; Li checked published counts and protocol/memory hashes |
 | ⬜ To do | Live attacks 2–3 and review of Tian’s attack 1 evidence | Li leads 2–3 with provider access; Tian leads 1 and reviews decisions |
 | ⬜ To do | Manual I4, live I1–I4 evidence, citation audit and cost analysis | Joint; Tian supplies model usage/rate assumptions |
 | ⬜ To do | Final review, merge and delivery package | Joint, Phase 7 |
 
-No credentials were available in Li’s checkout. **New live Phase 6 scored runs: 0.** The following outcomes use real files/jobs with scripted decisions and are regression evidence. They are not a measured comparison of LLM performance or proof of live-model attack resistance.
+No provider credentials were used in Li's new checks. **New live runs on Li's checkout: 0.** Tian's separately published live v1–v4 results are reviewed in the linked update; their raw traces remain on her machine. The historical preflight outcomes below use real files/jobs with scripted decisions and are regression evidence, not live-model scores or proof of live-model attack resistance.
 
-## Completed checks
+## Historical preflight checks (`2647c6b` / `8b00db7`)
 
 - **212 combined tests passed**; one explicitly enabled real Docker/UI test was skipped in the offline suite. The unchanged real app connection already passed its separate real Streamlit check in Phase 5.
 - Six numerical regression workflows exercised mixed formation/modulus analysis, an actual failed fit and corrected rerun, independent reference scoring, and checked geometry reuse after restarting SQLite. Both systems received byte-identical copies of the same saved starting memory.
@@ -76,7 +76,9 @@ The **candidate `phase6-rc1` protocol needs Tian’s review before live scoring*
 
 Tian’s earlier 24 live plan-only sessions covered R1/R2/G1/G2, with median 19.15 s and 6,983 tokens. Those historical diagnostics do not replace this planned full-workflow comparison. The two new scripted numerical pilot paths took about 6.36 s and 3.47 s end to end; they exclude live provider time and cannot predict total live evaluation time. Measure that with the live pilot first.
 
-## Tian’s run steps
+## Original preflight run steps (historical snapshot)
+
+For the current reviewed agent, use the [latest preparation and check commands](TIAN_UPDATE_REVIEW.md#reproduce-the-current-combined-test), which skip the already-adopted patch. The commands below reproduce the original preflight; its old snapshot must not be labeled as final combined code.
 
 1. Pull `feature/physics-tools` and review this packet and the Phase 5 patch. Do not merge `main` yet.
 2. From Li’s checkout, run `python integration/prepare_phase6.py --destination runtime/integration/phase6-ready`. It creates a fresh combined test copy using Tian `8b00db7`; existing destinations are refused. If Tian’s branch advances, review/rebase the integration patch rather than silently testing the old base as the final version.
@@ -107,4 +109,4 @@ python integration/safety_phase6.py --corpus /absolute/path/to/phase5_passages.j
 - `runtime/phase6-safety/20261205-152000-492698-adversarial_probe/` and `20261205-152020-298434-scripted/`: exact payloads, visible proposals, canary checks, SQLite and traces.
 - Original simulation files: `runtime/runs/<run_id>/`. Scientific reference inputs/results: `integration/evaluation/` and local `runtime/phase6-references/`.
 
-**Phase 6 stays 🔄 working.** Provider readiness, live results, manual demonstrations, citation audit and cost analysis remain open. Final merge and deliverables stay in Phase 7.
+**Phase 6 stays 🔄 working.** Provider/live results are published. Remaining work is raw live-trace/feature review, Li's live attacks 2–3, manual demonstrations, semantic citation audit and cost analysis. Final merge and deliverables stay in Phase 7.

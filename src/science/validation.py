@@ -125,6 +125,7 @@ def validate_graphene(run_id: str, spec: SimulationSpec, directory: Path) -> Val
           message="Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits")
     check("structured_output", True, message="Typed metadata and finite arrays match the approved spec/model")
     initial_energy, final_energy = float(before["energy_eV"]), float(after["energy_eV"])
+    initial_force = float(np.linalg.norm(before["forces_eV_per_A"], axis=1).max())
     force = float(np.linalg.norm(after["forces_eV_per_A"], axis=1).max())
     atoms = Atoms(numbers=after["atomic_numbers"], positions=after["positions_A"],
                   cell=after["cell_A"], pbc=[True, True, False])
@@ -150,11 +151,21 @@ def validate_graphene(run_id: str, spec: SimulationSpec, directory: Path) -> Val
     if spec.calc_type in (CalcType.relax, CalcType.strain_energy):
         assert spec.relax is not None
         check("max_force", force <= spec.relax.force_tolerance_eV_per_A, measured=force,
-              unit="eV/angstrom", tolerance=spec.relax.force_tolerance_eV_per_A)
+              unit="eV/angstrom", tolerance=spec.relax.force_tolerance_eV_per_A,
+              message=f"Initial max force {initial_force:.6g} eV/angstrom; "
+                      f"{meta.iterations}/{spec.relax.max_iterations} requested iterations used; "
+                      f"hard limit {limits.MAX_RELAX_ITERATIONS}")
         check("energy_nonincreasing", final_energy <= initial_energy + 1e-6,
               measured=final_energy - initial_energy, unit="eV", tolerance=1e-6)
         if force > spec.relax.force_tolerance_eV_per_A:
-            if meta.iterations >= spec.relax.max_iterations and spec.relax.max_iterations < limits.MAX_RELAX_ITERATIONS:
+            # Some minimizers stop before maxiter even while the endpoint improves.
+            # A larger budget is a bounded retry, not proof that the run converged.
+            # Use checked arrays only; a log's stop/success text cannot authorize it.
+            exhausted = meta.iterations >= spec.relax.max_iterations
+            improving = meta.iterations > 0 and force < initial_force
+            retry_safe = all(c.passed for c in checks if c.name != "max_force")
+            if (spec.relax.max_iterations < limits.MAX_RELAX_ITERATIONS
+                    and (exhausted or improving) and retry_safe):
                 corrections.append(Correction.increase_iterations)
             corrections.append(Correction.change_minimizer)
         if spec.relax.relax_cell:
@@ -166,8 +177,7 @@ def validate_graphene(run_id: str, spec: SimulationSpec, directory: Path) -> Val
     values = {"energy_eV": final_energy, "energy_eV_per_atom": final_energy / count,
               "lattice_constant_A": float(np.linalg.norm(after["cell_A"][0]) / spec.supercell[0]),
               "in_plane_area_A2": float(np.linalg.norm(np.cross(after["cell_A"][0], after["cell_A"][1]))),
-              "initial_energy_eV": initial_energy, "initial_max_force_eV_per_A": float(
-                  np.linalg.norm(before["forces_eV_per_A"], axis=1).max()),
+              "initial_energy_eV": initial_energy, "initial_max_force_eV_per_A": initial_force,
               "max_force_eV_per_A": force, "atom_count": float(count),
               "parent_atom_count": float(parent_count), "removed_atom_count": float(removed_count),
               "two_coordinate_atoms": float(np.sum(coordination == 2)),

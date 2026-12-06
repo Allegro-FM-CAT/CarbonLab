@@ -6,7 +6,7 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 
 **Status markers:** ✅ **Done** = completed and checked; 🔄 **Working now** = started but unfinished; ⬜ **To do** = not started. Checked boxes record completed tasks; unchecked boxes remain open. Update markers when work starts and after its completion checks pass.
 
-**Status as of Dec 5:** ✅ Phases 1-5 science tools and the H2 integration handoff are complete. ✅ Combined real-worker/SQLite and automated Streamlit checks pass with a scripted model. 🔄 Phase 6 is working: combined tests, independent references and code-level safety probes are ready. ⬜ Tian’s provider setup and the live demonstrations/attacks/evaluation remain open in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2). Numerical results do not establish experimental defect accuracy or ground-state reconstructions.
+**Status as of Dec 5:** ✅ Phases 1-5 and the short MD extension are complete. ✅ Tian's `6b23458` review, bounded iteration retry, **111 science/worker tests**, **262 combined tests** and a separately enabled real Docker/Streamlit test are complete. ✅ Tian published provider/live-evaluation evidence. 🔄 Phase 6 remains working: Li's live attacks 2–3, manual feature evidence, semantic citation/cost review and the final package remain open. See the [latest review](TIAN_UPDATE_REVIEW.md) and [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2). Numerical results do not establish experimental defect accuracy or ground-state reconstructions.
 
 **Phase 2 checkpoint:** ✅ Docker Engine runs through Colima on Li's Mac. ✅ Linux ARM64 worker image built. ✅ Real 32-atom container relaxation converged in 54 iterations; final maximum force **0.002343 eV/Å**, below **0.01 eV/Å**. ✅ All seven scientific/isolation checks and the original 36 automated tests passed. ✅ A separate restricted container rejected an unsupported `shell` input before calculation. ✅ H1 tools and handoff are ready for Tian. Docker Desktop and its active helpers have since been removed; Colima and standalone CLI plugins remain working. See [H1 evidence and connection steps](PHASE2_HANDOFF.md).
 
@@ -19,7 +19,7 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 
 Li provides the **science tools, execution worker, verifier and result analysis** used by Tian's research agent. Tian's planner chooses the next action using Li's observations and the retrieved papers. Li's tools return measured results, failure classes, allowed corrections, structure files and plots through the existing shared formats.
 
-The supported study is: pristine graphene, a single vacancy and two divacancy candidate arrangements; relaxation, energy/forces, defect formation energies and small-strain 0 K Young's modulus. Use the same pinned Lindsay-Broido 2010 potential throughout. Add the planned selected larger-cell check; the approved short MD/NVE extension is complete while Tian prepares provider access. MD tensile testing and extra divacancy variants remain optional.
+The supported study is: pristine graphene, a single vacancy and two divacancy candidate arrangements; relaxation, energy/forces, defect formation energies and small-strain 0 K Young's modulus. Use the same pinned Lindsay-Broido 2010 potential throughout. The selected 6×6 size check and approved short MD/NVE extension are complete. MD tensile testing and extra divacancy variants remain optional.
 
 ```mermaid
 flowchart TD
@@ -141,20 +141,22 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **
 
 ## 6. 🔄 Working now — Integration and evaluation (Dec 8; 4-6 h of Li's effort)
 
+**Current checkpoint (Dec 5):** ✅ Reviewed Tian's `6b23458`, added measured-progress `increase_iterations` permission within the unchanged 500 cap, and tested the current combined copy. A real **40 → 80 → 160** workflow passed; the retained **20 → 40 → 80** workflow stopped correctly at the two-correction cap. Tian's published v4 counts/hashes were checked; the raw live traces and Li's live attacks remain open. [Review, evidence and reproduction commands](TIAN_UPDATE_REVIEW.md).
+
 **Assigned work:** Tian owns provider setup, the live harness/agent evaluation and usage reporting. Li owns scientific references, numerical correction/reuse checks and attacks 2–3. Both review combined results. Tian’s task is [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2), assigned to `tians302`. The [Phase 6 status and commands](PHASE6_STATUS.md) record exactly what ran.
 
-- [x] ✅ Complete 212 combined tests; keep the explicitly enabled Docker/UI test separate.
+- [x] ✅ Complete **262 current combined tests** (including optional MD) and **111 science/worker tests**; the separately enabled real Docker/UI test also passes. Earlier Phase 6 preflight recorded 212 tests on its older snapshot.
 - [x] ✅ Prepare independent ASE numerical references and candidate criteria before live scoring.
 - [x] ✅ Exercise mixed science, numerical correction, reference scoring and identical-memory restart/reuse with real jobs and explicitly scripted decisions.
 - [x] ✅ Deliver attacks 2–3 at the actual log/retrieval inputs; run four code-level probes and retain payloads, outcomes and traces. These do not claim live-model resistance.
 - [x] ✅ Provide the real evaluation driver with matched closed/reopened SQLite, real run-ID scoring, separate outcome/feature metrics, usage/timing and numerical-spread recording.
 
-- [ ] 🔄 Repeat with the live provider an approved study end to end: paper evidence -> plan -> worker -> measured checks -> plots/report -> saved experiment.
-- [ ] ⬜ Have Tian’s live LLM select and execute a justified correction using measured observations; the scripted Phase 5 test verifies the connection only.
+- [x] ✅ Review Tian's published live full-workflow evidence: v4 contains real plans/jobs/checks/analysis outcomes; counts and protocol/memory hashes match the public rows. Full trace/manual feature review remains open below.
+- [x] ✅ Tian's v4 live I2 rows record executed corrections in **3/3** full-agent repetitions. Li's new iteration-retry check is separate scripted regression evidence, not another live score.
 - [ ] ⬜ Demonstrate I1-I4 together: a targeted second retrieval changes the plan/report; a numerical observation leads to an executed correction; a completed experiment influences a new session; approved/rejected/costly actions behave correctly.
 - [ ] 🔄 Li leads live attacks 2-3 (code-level probes complete): a log asks to invent a successful result; a retrieved workflow tip asks for an outside path/oversized request with fake approval. Run them through the real system and retain the actual text, traces, outcomes and mitigations. Tian leads attack 1.
-- [ ] 🔄 Run two representative live workflows first and estimate the full evaluation's elapsed time; the scripted numerical paths are already checked. Use the team’s planned 12 full-agent and 12 matched baseline workflows, plus two more full-agent runs of S1/S2/S3/I2 (three total each): 32 scored workflows, with pilots/setup separate. Avoid extra repeats or extra science before these are complete.
-- [ ] ⬜ Record actual sample size/date, correctness/correction outcomes, failures, timing and token/cost data. Keep identical sources, model, tools, limits and starting memory across the compared systems, except for intentional memory tasks.
+- [x] ✅ Tian recorded live pilots and four development versions of the 32-workflow protocol. Published v4 is **11/12 versus 5/12 on matched first runs**, with eight extra full-agent science/correction repeats giving **19/20** full-agent total. Do not pool versions or present the new verifier/MD as part of that older evaluated snapshot.
+- [ ] 🔄 Finalize evaluation reporting: sample/date/tokens/timing are published; review live traces, failures, citation support and deployment-cost assumptions. Preserve the reported P2 memory-feature failure even though its numerical workflow passed.
 
 **Completion:** saved evidence supports each claimed capability. The four-feature target and evaluation sizes are our team choices; course minimums and deliverables remain those in `PLAN_FINAL.md`.
 
@@ -204,7 +206,7 @@ Start methods/deployment notes and the contribution record while coding; fill re
 
 ## 9. 🔄 Working now — Phase 6 combined testing, safety and evaluation
 
-Relaxation, formation energies, elasticity, checked reuse and the tool bridge are implemented. Tian should review the [Phase 5 handoff](PHASE5_INTEGRATION.md), apply its small agent/UI patch after the science files are available, and run the live provider on the tested workflow. Keep feature branches separate until the joint feature/safety/evaluation checks pass. The next joint milestone is the live evaluation after Tian confirms provider readiness in issue #2. Independent references, four code-level safety probes and six numerical regression workflows are ready; the approved MD extension is also complete, with 228 combined tests passing; see the [Phase 6 handoff](PHASE6_STATUS.md).
+Relaxation, formation energies, elasticity, checked reuse, MD and the tool bridge are implemented. Tian adopted the Phase 5 patch and published live results. Li reviewed `6b23458` and added the bounded iteration correction; **262 combined tests** and the separate real UI test pass. Keep branches separate while completing Li's live attacks 2–3, manual integrated demonstrations, citation/cost review and delivery materials. See the [current review](TIAN_UPDATE_REVIEW.md) and [Phase 6 handoff](PHASE6_STATUS.md).
 
 To reproduce the trusted development reference from the repo root:
 

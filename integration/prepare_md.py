@@ -11,9 +11,13 @@ def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--destination", type=Path, required=True)
+    parser.add_argument("--agent-ref", help="Explicit agent ref for current-branch review")
     args = parser.parse_args()
     destination = args.destination.resolve()
-    subprocess.run([sys.executable, str(root / "integration/prepare_phase6.py"), "--destination", str(destination)], check=True)
+    command = [sys.executable, str(root / "integration/prepare_phase6.py"), "--destination", str(destination)]
+    if args.agent_ref:
+        command.extend(["--agent-ref", args.agent_ref])
+    subprocess.run(command, check=True)
     subprocess.run(["patch", "-p1", "-i", str(root / "integration/tian-md.patch")], cwd=destination,
                    stdin=subprocess.DEVNULL, check=True)
     shutil.copy2(root / "integration/md_bridge_tests.py", destination / "tests/test_md_bridge.py")
