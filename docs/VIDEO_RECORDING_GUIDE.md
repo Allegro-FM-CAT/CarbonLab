@@ -2,6 +2,8 @@
 
 **Owner:** Li records/narrates the video; Tian prepares the slides. **Target:** 7:40, within HW4's 5–10 minute MP4 requirement. Reviewed against Tian's `CarbonLab_Li_Handoff` and the assignment submission section on December 5, 2026, Pacific.
 
+**RECORDING ON HOLD.** This file is a future storyboard and setup reference, not confirmation that the final agent meets every requirement. Complete the [pre-recording agent acceptance checks](PRE_RECORDING_ACCEPTANCE.md) and material fixes before filming. The existing folder name `video-ready-00b44e4` is only a preparation label.
+
 ## 1. Handoff review
 
 The handoff provides a useful script, editable slides, a report draft, real R1/I2/I3 event excerpts, manual approve/reject screenshots and traces, a 40-claim citation audit, safety extracts and cost assumptions. Keep those originals unchanged.
@@ -20,26 +22,28 @@ Corrections to use in the narration/report:
 - Same-potential reference agreement shows numerical consistency. Describe the vacancy/literature gap as a limitation of the current model/setup; do not assert an unverified cause.
 - Use the study IDs, model decisions and measured values from the footage actually recorded. Old v4 IDs in Tian's script identify archival examples, not studies already installed on Li's Mac.
 
-## 2. Local recording readiness
+## 2. Prepared local environment — not agent acceptance
 
 Prepared locally, without merging branches:
 
-- Combined core app: `runtime/integration/video-ready-00b44e4/`, using Tian `00b44e4` plus Li's current science code. This is the core app; the optional MD adapter is unnecessary for this video.
+- Older combined core preparation copy: `runtime/integration/video-ready-00b44e4/`, using Tian `00b44e4` plus Li's science code before the latest worker-failure fix. This is the core app; the optional MD adapter is unnecessary for this video. Do not select this older copy as final solely because of its folder name.
 - **258 offline combined tests passed; one explicit Docker/UI test was skipped.** Enabling the real Streamlit approval/execution/download test separately also passed **1 test**. Its model/approval decisions were scripted. This core-only suite differs from the earlier 262-test MD-enabled copy; no live provider call is claimed from these tests.
 - Docker/Colima responds as Linux ARM64. Existing scientific jobs remain inside the original mounted `runtime/runs`.
 - Recording corpus: `runtime/literature/video_four_papers.jsonl`, **305 passages**, hash `b8b9d2f2df342248f955c922b80bc39be04750cddb4aedba70b4e4060b090510`, byte-identical to the recorded v4 corpus. The original 307-passage index, including the erratum, is preserved.
-- A local ignored `.env` is prepared in the combined copy with the NIM provider/model and 60,000-token budget. **The key is blank.** Add your available provider key privately before a live rehearsal; do not put it in chat, GitHub or the recording.
+- A local ignored `.env` is prepared in that older copy with the NIM provider/model and 60,000-token budget. **The key is blank.** Tian's configured machine can run acceptance; Li's private provider setup is an alternative, not a prerequisite for the team. Keep credentials out of chat, GitHub and footage.
 - A local `start_recording_app.command` launcher sets real-job mode and the correct corpus/runtime before starting Streamlit. It uses an available tested agent environment, preferring a local `.venv` if one exists. It checks key presence without printing it.
 
 The handoff contains event excerpts and screenshots, not a complete restorable app/database. The default local real-study database was absent during preparation. Create your memory seed in the app; copying the I3 trace alone cannot restore the checked source structure.
 
+The newer `runtime/integration/acceptance-00b44e4/` includes the worker fix and optional MD wiring: **268 offline combined tests + one separate real Docker/UI test pass**, with scripted decisions. Its README map was regenerated and checked. Select and live-verify the final candidate using the acceptance checklist before adapting the local launcher for recording.
+
 For a portable environment, create `.venv` inside the combined copy and install both `requirements.txt` and `requirements-physics.txt`. The prepared launcher can then use that environment. The existing test environment is a convenience for this Mac, not part of the submitted source.
 
-## 3. Rehearse before recording
+## 3. Live verification first; rehearsal/recording after acceptance
 
-1. Enter the provider key privately and start the prepared real-mode app. Resolve any existing port-8501 server deliberately rather than recording an older app by accident.
+1. On the chosen provider-ready machine, start the agreed candidate in real-job mode. If Li's Mac is chosen, configure its provider privately first. Resolve any existing port-8501 server deliberately so the selected source is being checked.
 2. Check the home-screen real-Docker caption, **305 indexed passages**, and the intended model/budget after starting a study. A FAKE-data banner means the recording setup is wrong.
-3. Rehearse R1 and I2 once. The model may choose different searches/settings or stop differently; narrate the actual trace. If a feature does not trigger, adjust/rehearse the scientific question rather than claiming an unseen decision.
+3. Verify R1 and I2 with the actual model. It may choose different searches/settings or stop differently; retain the actual trace and inspect failures. If a claimed feature does not trigger, resolve the cause or narrow the claim before acceptance; do not script an unseen decision into the narration.
 4. Complete the separate relaxation seed below. Save its study ID, checked relaxation run ID and notebook entry.
 5. Stop and restart the app with the **same runtime/database**. Start the memory follow-up and confirm the saved run is selected. Restart only after the seed is finished; pending approvals are session-local.
 6. Check one fresh rejection shows zero jobs. Check the microphone, browser zoom, readable source/run IDs and a saved report/plot download.
@@ -91,4 +95,4 @@ Live approve/reject demonstrates the core human-approval feature and a guardrail
 - Watch the final file once: four claimed features visibly trigger, at least one real guardrail engages, metrics match the stated evaluation snapshot, and captions distinguish archival material from fresh recording.
 - Record the final code commit used. The current combined copy is a rehearsal candidate; select/test the final merged version before filming the submission take, or clearly preserve the exact final tested candidate and resolve the final merge consistently.
 
-**Next action for Li:** configure the blank local provider key privately, then do the short live rehearsal. The file/evidence review and offline preparation are complete; a fresh live-model recording on Li's Mac has not yet been run.
+**Next action:** finish the [agent acceptance checklist](PRE_RECORDING_ACCEPTANCE.md) on the selected combined build, using Tian's configured machine or private local provider setup. After requirements checks and material fixes are complete, rehearse and record. No fresh live-model recording on Li's Mac has been run.

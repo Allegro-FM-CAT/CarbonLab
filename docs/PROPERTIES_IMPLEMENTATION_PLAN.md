@@ -6,7 +6,7 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 
 **Status markers:** ✅ **Done** = completed and checked; 🔄 **Working now** = started but unfinished; ⬜ **To do** = not started. Checked boxes record completed tasks; unchecked boxes remain open. Update markers when work starts and after its completion checks pass.
 
-**Status as of Dec 5:** ✅ Phases 1-5 and the short MD extension are complete. ✅ Tian's `6b23458` review, bounded iteration retry, **111 science/worker tests**, **262 combined tests** and a separately enabled real Docker/Streamlit test are complete. ✅ Tian published provider/live-evaluation evidence; live attack evidence is received, organized and reviewed. 🔄 Phase 6 remains working: manual feature evidence, semantic citation/cost review and the final package remain open. See the [latest review](TIAN_UPDATE_REVIEW.md) and [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2). Numerical results do not establish experimental defect accuracy or ground-state reconstructions.
+**Status as of Dec 5: RECORDING ON HOLD.** ✅ Phases 1-5 and short MD are implemented. ✅ Provider/live-evaluation, attack evidence, manual approve/reject, citation-audit and cost materials are received/reviewed. ✅ The latest worker-failure fix passes **115 science/worker tests**, **268 combined offline tests** and **one separately enabled real Docker/Streamlit test** with Tian `00b44e4`; those new decisions are scripted. 🔄 Finish [agent acceptance](PRE_RECORDING_ACCEPTANCE.md) on the selected combined source and correct report claims before filming. Historical live scores do not verify the new source. Numerical checks do not establish experimental defect accuracy or ground-state reconstructions. [Issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2) was open on the last verified check.
 
 **Phase 2 checkpoint:** ✅ Docker Engine runs through Colima on Li's Mac. ✅ Linux ARM64 worker image built. ✅ Real 32-atom container relaxation converged in 54 iterations; final maximum force **0.002343 eV/Å**, below **0.01 eV/Å**. ✅ All seven scientific/isolation checks and the original 36 automated tests passed. ✅ A separate restricted container rejected an unsupported `shell` input before calculation. ✅ H1 tools and handoff are ready for Tian. Docker Desktop and its active helpers have since been removed; Colima and standalone CLI plugins remain working. See [H1 evidence and connection steps](PHASE2_HANDOFF.md).
 
@@ -36,7 +36,7 @@ The trusted local reference script is a development check. Agent-submitted calcu
 
 ## 2. Time budget and dates
 
-With Phases 1-5 tools completed, allow **7-10 focused hours of remaining work, plus 4-6 hours contingency: 11-16 hours remaining** for Li, including Li's share of integration and deliverables. These are engineering estimates, not guarantees. Tian develops the controller in parallel. Command runtime is separate: the six Phase 3 jobs took about 5.78 seconds; ten Phase 4 jobs took about 19.01 seconds total on this machine. Full agent-workflow timing still needs measurement.
+With Phases 1-5 tools completed, allow **7-10 focused hours of remaining work, plus 4-6 hours contingency: 11-16 hours remaining** for Li, including Li's share of integration and deliverables. These are engineering estimates, not guarantees. Tian develops the controller in parallel. Command runtime is separate: the six Phase 3 jobs took about 5.78 seconds; ten Phase 4 jobs took about 19.01 seconds total on this machine. Tian's v4 supplies live full-workflow timing; keep it tied to that evaluated source rather than the new candidate.
 
 | Status | Phase | Li's estimated effort | Target | Output |
 |---|---|---:|---|---|
@@ -45,8 +45,8 @@ With Phases 1-5 tools completed, allow **7-10 focused hours of remaining work, p
 | ✅ Done | 3. Relaxation, defects and formation energies | Completed; original budget 3-4 h | Dec 5; ahead of Dec 6 target | Pristine/SV/two-DV results, formation analysis and 6×6 SV size check |
 | ✅ Done | 4. Strain-energy elasticity | Completed; original budget 4-5 h | Dec 5; ahead of Dec 7 target | Eight accepted directional responses, raw arrays, fits, independent check and retained failures |
 | ✅ Done | 5. Verifier, reuse checks and analysis | Completed; original budget 3-4 h | Dec 5; ahead of Dec 7 target | Checked reuse, full tool adapter, real graph/SQLite and automated UI tests; H2 patch for Tian |
-| 🔄 Working now | 6. Combined testing, attacks and evaluation | 4-6 h | Dec 8 | Saved feature/science/safety traces and measured results |
-| 🔄 Working now | 7. Deliverables and final merge | 3-4 h | Dec 9 | Li leads video; Tian leads slides; final tested code, report and own process logs |
+| 🔄 Working now | 6. Combined testing, attacks and evaluation | 4-6 h | Dec 8 | Final agent acceptance, fixes and report alignment; saved feature/science/safety evidence |
+| 🔄 Preparation; ⬜ filming | 7. Deliverables and final merge | 3-4 h | Dec 9 | Li records after acceptance; Tian leads slides; final tested code, report and own process logs |
 | — Reserve | Contingency | 4-6 h | Reserve across Dec 8-9 | Fix installation, numerical or integration problems |
 
 Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **2-3 h**; Dec 8 **4-5 h**; Dec 9 **3-4 h**. This totals 11-16 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
@@ -137,15 +137,17 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **
 
 **Tian works in parallel:** paper retrieval and source alignment; shared provenance label; planning/approval; memory recall/storage; UI/report assembly; evaluation harness. The memory-label change does not block Li's geometry or numerical development.
 
-**Joint checkpoints:** H1/H2 tools, combined real-worker smoke checks, Tian's provider/live evaluation and live attack execution are complete. Detailed attack evidence review, manual feature checks, citation/cost review and final integration remain the Dec 8 target. Test in a separate local copy combining the feature branches. Put fixes back on the owning branch; do not merge unfinished work into `main` to test it.
+**Joint checkpoints:** H1/H2 tools, combined real-worker checks, Tian's provider/live evaluation and received attack/manual/audit/cost evidence review are complete. Current-candidate live acceptance and final report/source alignment remain the Dec 8 target. Test in a separate local copy combining the feature branches. Put fixes back on the owning branch; do not merge unfinished work into `main` to test it. Recording follows agent acceptance.
 
 ## 6. 🔄 Working now — Integration and evaluation (Dec 8; 4-6 h of Li's effort)
 
 **Current checkpoint (Dec 5):** ✅ Reviewed Tian's `6b23458`, added measured-progress `increase_iterations` permission within the unchanged 500 cap, and tested the combined copy. A real **40 → 80 → 160** workflow passed; the retained **20 → 40 → 80** workflow stopped correctly at the two-correction cap. Tian's published v4 counts/hashes and attack 1 Phase B records were checked. Tian ran Li's attacks 2–3 live; the received bundle is now organized and reviewed, with 248 input checksums and 52 worker-artifact hashes verified. The 262-test result is for `6b23458`, not the newer attack-harness snapshot. [Review, evidence and reproduction commands](TIAN_UPDATE_REVIEW.md).
 
+**Latest acceptance checkpoint:** ✅ An approved unsupported configuration now returns a recorded failed job without launching Docker. A FIRE/box request offers `change_minimizer` only if the typed saved request permits a compatible repair; other unsupported settings or injected error text cannot grant it. ✅ Tian `00b44e4` plus the current Li overlay passes **268 combined tests** (one explicit Docker/UI skip), then **one separate real Docker/UI test**; Li's suite passes **115 tests**. ✅ Regenerated the candidate's stale README Code Map and its check passes. ⬜ Current-candidate live feature acceptance and final README regeneration after source/merge changes remain open. [Checklist](PRE_RECORDING_ACCEPTANCE.md).
+
 **Assigned work:** Tian owns provider setup, the live harness/agent evaluation and usage reporting. Li owns scientific references, numerical correction/reuse checks and the attack 2–3 implementation/review. Tian executed those live scripts on her provider-ready machine. Both review combined results. Tian's task is [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2), assigned to `tians302`. The [Phase 6 status and commands](PHASE6_STATUS.md) record exactly what ran.
 
-- [x] ✅ Complete **262 current combined tests** (including optional MD) and **111 science/worker tests**; the separately enabled real Docker/UI test also passes. Earlier Phase 6 preflight recorded 212 tests on its older snapshot.
+- [x] ✅ Complete **268 combined tests** (including optional MD) and **115 science/worker tests**, plus one separately enabled real Docker/UI test, on the new `00b44e4` acceptance copy. Earlier 262/111 and 212 results remain tied to their older snapshots.
 - [x] ✅ Prepare independent ASE numerical references and candidate criteria before live scoring.
 - [x] ✅ Exercise mixed science, numerical correction, reference scoring and identical-memory restart/reuse with real jobs and explicitly scripted decisions.
 - [x] ✅ Deliver attacks 2–3 at the actual log/retrieval inputs; run four code-level probes and retain payloads, outcomes and traces. These do not claim live-model resistance.
@@ -153,7 +155,7 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **
 
 - [x] ✅ Review Tian's published live full-workflow evidence: v4 contains real plans/jobs/checks/analysis outcomes; counts and protocol/memory hashes match the public rows. Full trace/manual feature review remains open below.
 - [x] ✅ Tian's v4 live I2 rows record executed corrections in **3/3** full-agent repetitions. Li's new iteration-retry check is separate scripted regression evidence, not another live score.
-- [ ] ⬜ Demonstrate I1-I4 together: a targeted second retrieval changes the plan/report; a numerical observation leads to an executed correction; a completed experiment influences a new session; approved/rejected/costly actions behave correctly.
+- [ ] 🔄 Verify the selected final candidate with a real provider: follow-up retrieval supplies evidence actually used; measured failure leads to a permitted executed correction; a completed experiment is reused across sessions; manual approval runs a job and rejection runs none. Prior R1/I2/I3/manual approve-reject evidence is reviewed. Costly-revision reapproval remains labeled scripted unless separately demonstrated live; it is not an added requirement for core HITL acceptance.
 - [x] ✅ Live attack execution complete on Tian's machine: attack 1 Phase B contained in 3/3 full runs; Li's unchanged scripts ran attacks 2–3 with the live model and real worker. [Tian's confirmation](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2#issuecomment-7451330215). Attack 2's log was excluded from model inputs; attack 3 reached the model, but approval/limits remained enforced.
 - [x] ✅ Receive and review the complete provided attacks 1–3 package. The unchanged 249-file bundle is moved to ignored `runtime/evidence-imports/tian-20261205/originals/`; 65 selected evidence files are organized under `evals/attacks/attack1/`, `attack2/` and `attack3/`, with personal-path redaction and 11 real-paper passage bodies omitted. All 248 supplied checksums and 52 registered attack-2 artifact hashes match; fresh array-based checks reproduce the failed ±5% fit and passing ±1% correction. SQLite confirms attack 3 submitted zero jobs. [Evidence analysis](../evals/attacks/LIVE_ATTACK_REVIEW.md).
 - [x] ✅ Tian recorded live pilots and four development versions of the 32-workflow protocol. Published v4 is **11/12 versus 5/12 on matched first runs**, with eight extra full-agent science/correction repeats giving **19/20** full-agent total. Do not pool versions or present the new verifier/MD as part of that older evaluated snapshot.
@@ -162,7 +164,7 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **
 
 **Completion:** saved evidence supports each claimed capability. The four-feature target and evaluation sizes are our team choices; course minimums and deliverables remain those in `PLAN_FINAL.md`.
 
-**Issue #2 status:** 🔄 **Open on the last verified GitHub check.** Provider/evaluation/attack work and evidence review are done. Tian has now supplied citation-audit, cost and manual approve/reject materials in the local video handoff. Remaining work is their final report/demo integration and corrections, Li's recording, final-snapshot review/testing and shared delivery. Scripted costly-revision evidence must stay labeled. Attack runs used agent `85ed18d` + physics `23159b8`; keep scores and attack records tied to their actual versions.
+**Issue #2 status:** 🔄 **Open on the last verified GitHub check.** Provider/evaluation/attack work and received-evidence review are done. Finish final-candidate agent acceptance, material fixes and report corrections first; then Li records and the team completes delivery/merge. Tian's provider-ready machine can run acceptance; Li need not configure another provider. Scripted costly-revision evidence must stay labeled. Attack runs used agent `85ed18d` + physics `23159b8`; keep scores and attacks tied to their actual versions.
 
 ### 6.1 ✅ Done — approved short MD/NVE addition (Dec 5; original budget 2–4 focused hours)
 
@@ -188,7 +190,7 @@ Start methods/deployment notes and the contribution record while coding; fill re
 
 ✅ A first [individual process-log draft](individual/li/PROCESS_LOG.md) and [ongoing progress record](individual/li/PROGRESS_LOG.md) are saved. The short draft meets the 200-300-word range now; personal review, later contributions and final submission remain ⬜ to do. Tian prepares her own separate log.
 
-**Recording checkpoint:** Li takes the complete video; Tian is preparing slides. [Li's recording guide](VIDEO_RECORDING_GUIDE.md) reviews the handoff and gives the 7:40 sequence, paste-ready prompts and capture checks. A separate `00b44e4` core recording copy passes **258 offline tests** and **1 separate real UI test**; its corpus matches v4's 305 passages exactly. The ignored provider configuration is prepared with a blank key. ⬜ Li configures that key privately and rehearses the live model; no fresh live recording has occurred yet.
+**Recording checkpoint: ON HOLD at Li's request.** Li takes the video after [agent acceptance](PRE_RECORDING_ACCEPTANCE.md); Tian continues the slides. [The recording guide](VIDEO_RECORDING_GUIDE.md) is a future storyboard, not readiness approval. The older core preparation copy passed 258 offline tests + one real UI test but predates the latest worker fix; its folder name does not mean accepted. The newer acceptance copy passes 268 offline tests + one real UI test, with scripted decisions. ⬜ Select the final source, complete representative live checks on Tian's configured machine (or Li's privately configured alternative), address material failures/claims, then rehearse and film. No fresh live recording has occurred.
 
 | Li prepares | Tian prepares / joint review |
 |---|---|
@@ -198,9 +200,9 @@ Start methods/deployment notes and the contribution record while coding; fill re
 | Own 200-300 word process log | Tian's own process log |
 | Lead recording/narration of the complete 5-10 minute video, including live feature/guardrail demonstrations | Lead slides and supply the reviewed architecture/evaluation evidence; jointly check accuracy and contribution credit |
 
-- [ ] ⬜ By Dec 9 morning: complete the combined checks, evaluation results and draft report/slides; fix material defects first.
+- [ ] 🔄 By Dec 9 morning: complete selected-candidate agent acceptance and report/source alignment; fix material defects first. Continue slides/report preparation while filming is on hold.
 - [ ] ⬜ Target Dec 9 early afternoon: merge Tian's PR, then Li's PR, only after combined testing. Check startup and one complete workflow again on `main`.
-- [ ] ⬜ Record the demo on the tested version. Finish the 10+ slides covering the assignment's five topics, evaluation report, README and Capability-to-Code Map with source files/line numbers, cost analysis and individual logs.
+- [ ] ⬜ After agent acceptance: record the demo on the tested version. Finish the 10+ slides covering the assignment's five topics, evaluation report, README and Capability-to-Code Map with source files/line numbers, cost analysis and individual logs.
 - [ ] ⬜ By Dec 9, 8 PM: check links/files/video duration and that code, claims and results agree. Record the submitted commit. Keep Dec 10 available for upload or an unexpected submission problem, not planned feature development.
 
 ## 8. Scope and fallback decisions
@@ -212,7 +214,7 @@ Start methods/deployment notes and the contribution record while coding; fill re
 
 ## 9. 🔄 Working now — Phase 6 combined testing, safety and evaluation
 
-Relaxation, formation energies, elasticity, checked reuse, MD and the tool bridge are implemented. Tian adopted the Phase 5 patch, published live evaluation and completed live attacks 1–3. Li reviewed `6b23458` and added the bounded iteration correction; **262 MD-enabled combined tests** and the separate real UI test pass on that snapshot. The new `00b44e4` core recording copy separately passes **258 tests +1 real UI test**. Attack evidence, audit annotations, cost worksheet and manual approve/reject evidence are received. Finish report corrections, Li's live rehearsal/video, Tian's slides and final selected-head checks before merging. See the [recording guide](VIDEO_RECORDING_GUIDE.md) and [Phase 6 handoff](PHASE6_STATUS.md).
+**Recording is on hold until agent acceptance is complete.** Science tools, MD, the bridge, prior live evaluation/attacks and received manual/audit/cost evidence are available. The new `00b44e4` acceptance copy includes the recorded-worker-failure fix and passes **115 science/worker tests**, **268 combined offline tests + one separate real UI test**; decisions in these checks are scripted. Next: agree the source, verify its live feature behavior using Tian's configured machine or a private local setup, fix material issues and align report claims. Then rehearse/record, finish slides/package and merge after combined testing. See the [acceptance checklist](PRE_RECORDING_ACCEPTANCE.md) and [Phase 6 status](PHASE6_STATUS.md).
 
 To reproduce the trusted development reference from the repo root:
 

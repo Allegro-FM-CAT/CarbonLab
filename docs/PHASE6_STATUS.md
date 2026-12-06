@@ -1,8 +1,8 @@
 # Phase 6 — combined tests, safety and evaluation
 
-**Updated December 5, 2026, Pacific. Status: 🔄 working.** Tian published provider/live-evaluation evidence, adopted the Phase 5 patch and confirmed live attacks 1–3. Li's verifier review, **111 science/worker tests**, **262 combined tests** and separate real UI check remain recorded against `6b23458`; see the [latest review](TIAN_UPDATE_REVIEW.md). Attack evidence handoff/review is complete. Manual integrated evidence, semantic citation/cost review and final delivery remain open in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2), whose GitHub state is still **open**.
+**Updated December 5, 2026, Pacific. Status: 🔄 working; RECORDING ON HOLD.** Provider/live-evaluation, attacks and the supplied manual/audit/cost evidence have been reviewed. The latest worker-failure fix passes **115 science/worker tests**, **268 combined offline tests** and **one separately enabled real Docker/UI test** with Tian `00b44e4`; these new decisions are scripted. Finish [agent acceptance](PRE_RECORDING_ACCEPTANCE.md), material fixes and report/source alignment before filming. [Issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2) was **open** on the last verified GitHub check; this local audit has not changed it.
 
-**Historical preflight below:** Li `2647c6b`, Tian `8b00db7`. **Latest combined review:** Tian `6b23458` + Li's verifier checkpoint, recorded in [public evidence](../evals/worker/iteration_review.json). Branches remain separate; combined testing uses an ignored copy. The existing graph, store, approval mechanism and restricted worker are reused.
+**Historical preflight below:** Li `2647c6b`, Tian `8b00db7`; the later 111/262 iteration checkpoint used Tian `6b23458`, recorded in [public evidence](../evals/worker/iteration_review.json). **Current acceptance candidate:** Tian `00b44e4` + Li's current worker fix, in ignored `runtime/integration/acceptance-00b44e4/`, with optional MD wiring. Branches remain separate. The existing graph, store, approval mechanism and restricted worker are reused.
 
 ## Ownership and markers
 
@@ -16,7 +16,8 @@
 | ✅ Published; 🔄 trace review | Live pilots and four development versions of 32 workflows; latest v4 matched comparison 11/12 vs 5/12, full agent 19/20 including extra repeats | Tian ran; Li checked published counts and protocol/memory hashes |
 | ✅ Execution and received-evidence review done | Live attacks 1–3; originals preserved, sanitized export organized, traces/SQLite/hashes and attack-2 arrays checked | Tian ran live; Li supplied scripts 2–3; Codex reviewed the received package under Li instruction |
 | ✅ Handoff received; 🔄 final integration | Manual approve/reject traces/screenshots, real R1/I2/I3 excerpts, 40-claim audit and cost worksheet; costly-revision evidence is scripted only | Tian supplied; Li checked counts/traces/arithmetic and prepares video |
-| 🔄 Working now | Final review, merge and delivery package | Li leads video; Tian leads slides; joint report/code/package review |
+| ✅ Offline/real-worker checks; ⬜ live acceptance | Current candidate records unsupported approved requests safely; typed compatible minimizer repair, no error-text authority; candidate Code Map regenerated | Li's branch fix and combined checks; joint live acceptance using Tian's configured machine or Li's alternative |
+| 🔄 Working now; ⬜ filming | Agent acceptance and report corrections first, then recording, merge and delivery | Li records after acceptance; Tian continues slides; joint code/report review |
 
 No provider credentials were used in Li's new checks. **New live runs on Li's checkout: 0.** Tian's separately published live v1–v4 results are reviewed in the linked update; their raw traces remain on her machine. The historical preflight outcomes below use real files/jobs with scripted decisions and are regression evidence, not live-model scores or proof of live-model attack resistance.
 
@@ -100,7 +101,7 @@ python integration/safety_phase6.py --corpus /absolute/path/to/phase5_passages.j
 ```
 
 6. Results go to ignored `runtime/phase6-evaluation/` and `runtime/phase6-safety/`. Share sanitized actual results/traces and any failure in issue #2. Do not substitute the scripted regression folders for live results. Li reviews numerical failures and leads attacks 2–3; Tian coordinates provider access/harness and reviews model decisions.
-7. Complete manual approve/reject/costly-action checks, live I1–I4 evidence and a claim-by-claim citation audit. Report an audited denominator; syntax/number checks alone do not establish semantic citation support.
+7. Check manual approve/reject, live claimed-feature behavior and claim-by-claim citation support. Report an audited denominator; syntax/number checks alone do not establish semantic support. Costly-revision reapproval is an optional stronger live claim; existing evidence for that branch is scripted and must be labeled accordingly.
 8. Finish tokens/session and weekly cost analysis. [Cost assumptions template](../integration/evaluation/cost_assumptions.json) uses an explicit 20-session/week scenario and leaves unverified rates/costs blank. Record actual provider/free-tier or reasonable estimated rates and local-compute assumptions; charge shared setup once. No new provider API call occurred in Li’s Phase 6 checks.
 
 ## Saved evidence
@@ -113,4 +114,6 @@ python integration/safety_phase6.py --corpus /absolute/path/to/phase5_passages.j
 
 **Recording-handoff update:** Tian supplied manual approve/reject evidence, a 40-claim audit (33 supported/five partial/two unsupported) and cost assumptions. Li verified the supplied counts and arithmetic and identified a report correction: attack 3's surface is retrieved workflow content, not notebook memory. A core recording copy at agent `00b44e4` plus Li science passes 258 offline tests and one separate real UI test. Its 305-passage index matches v4 exactly. [Recording guide and remaining setup](VIDEO_RECORDING_GUIDE.md).
 
-**Phase 6 stays 🔄 working; issue #2 was open on the last verified check.** The evidence/audit/cost/manual approve-reject materials are received. Remaining work is final report corrections and feature/video integration, followed by selected-snapshot testing, merge and shared delivery. Do not turn the scripted costly-revision branch into a live demo claim.
+**Latest acceptance audit — recording stays ON HOLD:** the older core preparation copy above predates the latest worker fix. The new MD-enabled `acceptance-00b44e4` copy passes **268 offline tests** (one explicit Docker/UI test skipped), then the separate real approval/job/download test passes **one test in 3.59 s**. Li's science/worker suite passes **115 tests**. The candidate's stale README Code Map was regenerated and its check passes. These are regression checks, not new live-provider scores. The narrow failure-handling change does not require rebuilding the unchanged numerical container.
+
+**Phase 6 stays 🔄 working; issue #2 was open on the last verified check.** Next: agree the final source/configuration, perform representative live feature checks, address material failures and align report/source claims. Tian's existing provider setup can be used. Only after agent acceptance should Li rehearse/record; slides/report preparation can continue now. Preserve earlier evaluation versions/failures and keep costly-revision evidence labeled scripted. [Acceptance checklist](PRE_RECORDING_ACCEPTANCE.md).
