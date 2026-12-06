@@ -307,3 +307,17 @@ def test_approval_naming_the_waiting_plan_runs_it(tmp_path):
     pending = run.pending_approval["plan"]["plan_id"]
     final = run.resume({"approved": True, "reviewer": "tian", "plan_id": pending})
     assert final["outcome"] == "passed_after_correction"
+
+
+def test_change_minimizer_never_picks_fire_for_box_relaxation():
+    # Live pilot: cg -> fire on a relax_cell job; LAMMPS FIRE cannot relax the box and the worker refused it.
+    from src.agent.planner import initial_plan
+    from src.contracts.schemas import SimulationSpec
+
+    spec = initial_plan("s", QUESTION, []).specs[0]
+    box = apply_correction(spec, Correction.change_minimizer, "a", spec.plan_id)
+    assert box.relax.relax_cell and box.relax.minimizer == "sd"
+    assert apply_correction(box, Correction.change_minimizer, "b", spec.plan_id).relax.minimizer == "cg"
+    fixed = SimulationSpec.model_validate({**spec.model_dump(mode="json"),
+                                           "relax": {**spec.relax.model_dump(), "relax_cell": False}})
+    assert apply_correction(fixed, Correction.change_minimizer, "c", spec.plan_id).relax.minimizer == "fire"

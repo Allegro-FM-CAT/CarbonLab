@@ -97,7 +97,8 @@ class ProposePlanArgs(_Args):
 
     calculations: list[CalcProposal] = Field(min_length=1, max_length=8)
     settings_sources: list[SettingSource] = Field(default_factory=list, max_length=20)
-    rationale: str = Field(min_length=10, max_length=1500, description="How the evidence shaped this plan (a few sentences)")
+    # 3000: a 1500 limit refused a valid live plan only for length and cost ~10k tokens to redo (pilot 2026-12-06).
+    rationale: str = Field(min_length=10, max_length=3000, description="How the evidence shaped this plan (a few sentences)")
 
 
 class DeclineArgs(_Args):

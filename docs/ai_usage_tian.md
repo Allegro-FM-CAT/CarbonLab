@@ -344,3 +344,26 @@ I2 and I3 passed; P2 failed (first proposal repeated the known failed window and
 - Fixed my own error: the Lindsay title I first wrote from memory omitted "carbon nanotubes and".
 - Noted, not done: Li's corpus script trims the neighbouring article on Lee's PDF pages 1 and 4; our ingester
   does not, which may explain the earlier "118–121 GPa modulus" misreading.
+
+## 2026-12-06 — Evaluation machine, live pilot, Phase 5 patch adopted
+
+**Done by AI** (Tian approved Colima/image setup and skipping the erratum)
+- This Mac set up as the evaluation machine: worktree of Li's `23159b8`, combined copy
+  `../carbonlab-phase6` via Li's `prepare_phase6.py` (base `8b00db7`), own venv, provider in its local
+  `.env`, Colima profile `carbonlab` sharing only `runtime/runs`, image `carbonlab-worker:phase5`.
+  211 tests + 3 real-Docker tests passed; Li's pristine pilot job passed; one live tool call verified.
+- Cleaned evaluation index with Li's `prepare_local_corpus.py` on the 4 available PDFs (erratum omitted,
+  agreed): 44 article pages, 305 passages. Lee page-1 neighbouring-article text removed by her trims.
+- Lee p.4 "118–121 GPa" is Lee's own sentence about the ab-initio *maximum stress*, not a modulus: the earlier
+  report claim was a model misreading (my guess that it came from the neighbouring article was wrong).
+- Adopted Li's Phase 5 patch unchanged (`8830744`), then fixed a gap it opened on our branch alone (`ecd4f99`:
+  the analysis step imported worker code after a rejection).
+- README rewritten; `scripts/code_map.py` generates the Capability-to-Code Map with line numbers.
+
+**Live pilot (2026-12-06, real model + real worker, 2 full-agent workflows)**
+- I2: passed after correction, 41,258 tokens, 103 s (compute 4.9 s).
+- I1: crashed. A real SV relaxation check failed; the model chose `change_minimizer`; my `apply_correction`
+  cycled CG → FIRE on a box relaxation, which LAMMPS FIRE cannot do; Li's worker raised and the error escaped.
+  Fixed: CG ↔ SD when `relax_cell`; planner refuses FIRE + box relaxation; plan rationale limit 1500 → 3000
+  (a valid plan was refused only for length, ~10k tokens to redo). 140 tests pass.
+- Pristine armchair 2D modulus in I1 before the crash: 354.89 N/m (Li's reference 354.87 ± 2).

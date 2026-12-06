@@ -15,6 +15,9 @@ from src.contracts import limits
 from src.contracts.schemas import Correction, PlanRevision, SimulationSpec
 
 _MINIMIZER_NEXT = {"cg": "fire", "fire": "sd", "sd": "cg"}
+# LAMMPS FIRE cannot relax the box (Li's worker refuses it). With relax_cell the cycle is cg <-> sd.
+# Found in the live pilot (2026-12-06): cg -> fire on a box relaxation crashed the workflow.
+_MINIMIZER_NEXT_BOX = {"cg": "sd", "sd": "cg", "fire": "cg"}
 
 # Corrections that change a SimulationSpec. `retrieve_convention_and_convert` is an analysis
 # revision (needs retrieval + B's analysis step) and is not handled by this loop yet.
@@ -52,7 +55,8 @@ def apply_correction(spec: SimulationSpec, correction: Correction, new_spec_id: 
         r["force_tolerance_eV_per_A"] = max(r["force_tolerance_eV_per_A"] / 10, 1e-4)
     elif correction == Correction.change_minimizer:
         r = need(relax, "relax")
-        r["minimizer"] = _MINIMIZER_NEXT[r.get("minimizer", "cg")]
+        table = _MINIMIZER_NEXT_BOX if r.get("relax_cell", True) else _MINIMIZER_NEXT
+        r["minimizer"] = table[r.get("minimizer", "cg")]
     elif correction == Correction.relax_cell_first:
         need(relax, "relax")["relax_cell"] = True
     elif correction == Correction.reduce_strain_range:

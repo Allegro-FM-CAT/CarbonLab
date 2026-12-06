@@ -110,6 +110,11 @@ def build_plan(study_id: str, question: str, proposal: ProposePlanArgs, evidence
             except ReuseRejected as e:
                 raise PlanRejected(f"calculation {i}: {e}") from e
 
+    for i, s in enumerate(specs):
+        if s.relax and s.relax.relax_cell and s.relax.minimizer == "fire":
+            raise PlanRejected(f"calculation {i}: the FIRE minimizer cannot relax the cell; use cg or sd, "
+                               "or set relax_cell to false")
+
     settings = [s.model_dump_json(exclude={"spec_id", "plan_id"}) for s in specs]
     if len(set(settings)) != len(settings):
         raise PlanRejected("two calculations have identical settings; remove the duplicate")

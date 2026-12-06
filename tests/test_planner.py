@@ -149,3 +149,9 @@ def test_defect_cell_must_be_big_enough():
     with pytest.raises(PlanRejected, match="at least 32 atoms"):
         build_plan("st", "q", proposal([calc(supercell_nx=1, supercell_ny=1),
                                         calc(defect="single_vacancy", supercell_nx=1, supercell_ny=1)]), EV)
+
+
+def test_fire_with_box_relaxation_is_refused():
+    with pytest.raises(PlanRejected, match="FIRE minimizer cannot relax the cell"):
+        build_plan("st", "q", proposal([calc(minimizer="fire", relax_cell=True)]), EV)
+    assert build_plan("st", "q", proposal([calc(minimizer="fire", relax_cell=False)]), EV).specs[0].relax.minimizer == "fire"
