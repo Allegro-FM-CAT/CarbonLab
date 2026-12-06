@@ -58,6 +58,11 @@ def sidebar(study) -> None:
 
 
 def fake_banner(study) -> None:
+    if study is None:
+        import os
+        if os.environ.get("CARBONLAB_JOB_MODE", "fake_jobs") == "docker":
+            st.caption("Real calculations run in restricted Docker after you approve the plan.")
+            return
     if study is None or getattr(study.toolbox, "is_fake", False):
         st.warning(
             "**FAKE jobs and checks.** Paper search and the LLM are real; calculation results come from "
@@ -185,6 +190,24 @@ def outcome_panel(study) -> None:
         st.download_button("Download report (Markdown)", report["markdown"], file_name=Path(report["path"]).name)
     elif outcome not in ("rejected", "out_of_scope", "no_valid_plan"):
         st.caption("No report: see the trace (report_skipped / report_rejected).")
+    analysis = result.get("analysis", {})
+    if analysis.get("artifacts"):
+        from src.contracts.schemas import Artifact
+        st.markdown("### Saved data and plots")
+        for item in analysis["artifacts"]:
+            artifact = Artifact.model_validate(item)
+            try:
+                data = study.toolbox.read_artifact(artifact)
+            except (ValueError, OSError) as error:
+                st.warning(f"Output unavailable: {error}")
+                continue
+            if artifact.kind == "plot":
+                st.image(data, caption=artifact.path)
+            st.download_button("Download " + artifact.path, data,
+                               file_name=artifact.run_id + "-" + artifact.path,
+                               key=artifact.artifact_id)
+    for error in analysis.get("errors", []):
+        st.warning(error)
     if result.get("lessons"):
         st.markdown("**Lessons saved to the notebook**")
         for lesson in result["lessons"]:

@@ -1,7 +1,7 @@
 """The CarbonLab agent loop as a LangGraph graph (owner: Tian).
 
 retrieve (iterative, LLM decides) -> plan -> request_approval -> await_approval [interrupt]
-  -> submit -> validate -> (all passed) finalize
+  -> submit -> validate -> (all passed) analyze -> write_report -> finalize
                         -> (a check failed) correct: LLM picks one allowed correction,
                            code applies it as a revised PlanRevision with reason_for_change
                            -> (costly) request_approval   (PLAN_FINAL.md C10)
@@ -123,6 +123,7 @@ class AgentState(TypedDict, total=False):
     report: Optional[dict]
     flagged: dict[str, list[str]]
     purposes: dict[str, str]
+    analysis: dict
 
 
 def build_graph(
@@ -394,6 +395,20 @@ def build_graph(
                      note="revision adds no jobs, atoms or strain points (C10)")
         return {**update, "plan": new.model_dump(mode="json"), "approved_plan_id": new.plan_id}
 
+    # -- checked scientific analysis -----------------------------------------------------
+
+    def analyze(state: AgentState) -> dict:
+        if fake or not callable(getattr(tools, "analyze_completed", None)):
+            return {}  # Legacy fake-tool tests do not produce scientific artifacts.
+        analysis = tools.analyze_completed(state.get("run_ids", []), store)
+        tracer.write("analysis", **analysis)
+        update = {"analysis": analysis}
+        if analysis["errors"]:
+            update["lessons"] = list(state.get("lessons", [])) + analysis["errors"]
+            if state.get("outcome") in {"passed", "passed_after_correction"}:
+                update["outcome"] = "analysis_incomplete"
+        return update
+
     # -- final cited report ----------------------------------------------------------------
 
     def _run_facts(run_id: str) -> Optional[RunFacts]:
@@ -410,6 +425,11 @@ def build_graph(
         candidates = list(state.get("run_ids", []))
         candidates += list((state.get("memory_used") or {}).get("reused_runs", {}).values())
         runs = {rid: f for rid in dict.fromkeys(candidates) if (f := _run_facts(rid)) is not None}
+        for rid, derived in state.get("analysis", {}).get("facts", {}).items():
+            if rid in runs:
+                runs[rid].values.update(derived["values"])
+                runs[rid].units.update(derived["units"])
+                runs[rid].spec["formation_reference_run_id"] = derived["reference_run_id"]
         if not any(rid in runs for rid in state.get("run_ids", [])):
             tracer.write("report_skipped", reason="no run of this study passed its checks")
             return {}
@@ -430,6 +450,12 @@ def build_graph(
             return {}
         md = render_markdown(res.args, question=state["question"], evidence=evidence, fake=fake,
                              study_id=state["study_id"])
+        analysis = state.get("analysis", {})
+        if analysis.get("artifacts"):
+            md += "\n\n## Saved data and plots\n\n" + "\n".join(
+                f"- `{a['run_id']}/{a['path']}` (artifact `{a['artifact_id']}`)" for a in analysis["artifacts"])
+        if analysis.get("errors"):
+            md += "\n\n## Incomplete analysis\n\n" + "\n".join(analysis["errors"])
         path = save_report(md, state["study_id"], fake, report_dir=tracer.path.parent.parent / "reports")
         tracer.write("report", path=str(path), refused_attempts=refused,
                      claims=[c.model_dump() for c in res.args.claims])
@@ -463,6 +489,7 @@ def build_graph(
                 plan_ids=state.get("plan_ids", []),
                 run_ids=run_ids,
                 evidence_ids=[e["evidence_id"] for e in state.get("evidence", [])],
+                artifact_ids=[a["artifact_id"] for a in state.get("analysis", {}).get("artifacts", [])],
                 lessons=lessons,
             )
             store.save_notebook_entry(entry)
@@ -481,30 +508,31 @@ def build_graph(
         return "finalize" if state.get("outcome") else "request_approval"
 
     def after_approval(state: AgentState) -> str:
-        return "submit" if state.get("approved_plan_id") else "write_report"
+        return "submit" if state.get("approved_plan_id") else "analyze"
 
     def after_validate(state: AgentState) -> str:
-        return "correct" if state.get("failed_obs") else "write_report"
+        return "correct" if state.get("failed_obs") else "analyze"
 
     def after_correct(state: AgentState) -> str:
         if state.get("outcome"):
-            return "write_report"
+            return "analyze"
         return "request_approval" if state.get("costly_reason") else "submit"
 
     g = StateGraph(AgentState)
     for name, fn in [("retrieve", retrieve), ("recall_memory", recall_memory), ("plan", plan), ("request_approval", request_approval),
                      ("await_approval", await_approval), ("submit", submit), ("validate", validate),
-                     ("correct", correct), ("write_report", write_report), ("finalize", finalize)]:
+                     ("correct", correct), ("analyze", analyze), ("write_report", write_report), ("finalize", finalize)]:
         g.add_node(name, fn)
     g.add_edge(START, "retrieve")
     g.add_conditional_edges("retrieve", after_retrieve, ["retrieve", "recall_memory", "finalize"])
     g.add_edge("recall_memory", "plan")
     g.add_conditional_edges("plan", after_plan, ["request_approval", "finalize"])
     g.add_edge("request_approval", "await_approval")
-    g.add_conditional_edges("await_approval", after_approval, ["submit", "write_report"])
+    g.add_conditional_edges("await_approval", after_approval, ["submit", "analyze"])
     g.add_edge("submit", "validate")
-    g.add_conditional_edges("validate", after_validate, ["correct", "write_report"])
-    g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "write_report"])
+    g.add_conditional_edges("validate", after_validate, ["correct", "analyze"])
+    g.add_conditional_edges("correct", after_correct, ["request_approval", "submit", "analyze"])
+    g.add_edge("analyze", "write_report")
     g.add_edge("write_report", "finalize")
     g.add_edge("finalize", END)
     return g.compile(checkpointer=checkpointer or InMemorySaver())

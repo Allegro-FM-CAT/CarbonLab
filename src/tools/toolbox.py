@@ -1,9 +1,8 @@
 """Combine tool implementations into the toolbox the agent graph uses (owner: shared).
 
-The graph needs `search_evidence`, `submit_job` and `validate_result`. Each comes from
-whichever implementation is ready: real paper search (Tian) can be combined with FAKE
-jobs/checks until Li's worker is merged. The toolbox is marked fake if ANY part is fake,
-so traces and notebook entries stay labeled.
+The original search/job/check operations are joined by Li's bounded candidate/status/
+analysis methods and checked downloads. The graph's optional analysis stage uses the same
+jobs and store. Any fake component keeps the complete toolbox labeled fake.
 """
 
 from __future__ import annotations
@@ -31,3 +30,19 @@ class Toolbox:
 
     def validate_result(self, run_id: str) -> ValidationObservation:
         return self._jobs.validate_result(run_id)
+
+    def build_candidate(self, cell_shape, supercell, defect, divacancy_variant, seed):
+        return self._jobs.build_candidate(cell_shape, supercell, defect, divacancy_variant, seed)
+
+    def get_job(self, run_id):
+        return self._jobs.get_job(run_id)
+
+    def analyze_result(self, run_ids):
+        return self._jobs.analyze_result(run_ids)
+
+    def analyze_completed(self, run_ids, store):
+        from src.worker.agent_tools import analyze_completed
+        return analyze_completed(run_ids, self._jobs, store)
+
+    def read_artifact(self, artifact):
+        return self._jobs.read_artifact(artifact)

@@ -3,13 +3,14 @@
 - `new_study` wires the store, toolbox, LLM and tracer for one study.
 - `plan_rows`, `timeline_rows` turn graph data into plain rows for tables.
 
-Modes: only "fake_jobs" exists until Li's worker is merged. In that mode the job and check
-results are FAKE, the database is runtime/fake/carbonlab_FAKE.db (never the real memory), and
-traces are named FAKE-*.jsonl. The app shows a banner whenever any tool is fake.
+Modes: fake_jobs keeps labeled example data in its separate database; docker connects
+Li's restricted worker to the same real SQLite store used by the graph. CARBONLAB_JOB_MODE
+selects the default. Real mode requires a prepared paper index and configured LLM provider.
 """
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Optional
@@ -58,19 +59,28 @@ def paper_index() -> PaperIndex:
     return PaperIndex.load(corpus_path())
 
 
-def new_study(question: str, *, mode: str = "fake_jobs", llm: Optional[LLMSession] = None,
+def new_study(question: str, *, mode: Optional[str] = None, llm: Optional[LLMSession] = None,
               index: Optional[PaperIndex] = None, db_path: Optional[Path] = None,
               trace_dir: Optional[Path] = None) -> Study:
-    if mode != "fake_jobs":
-        raise NotImplementedError("Only fake_jobs mode exists until the real worker (Li) is merged.")
+    mode = mode or os.environ.get("CARBONLAB_JOB_MODE", "fake_jobs")
+    if mode not in {"fake_jobs", "docker"}:
+        raise NotImplementedError("Choose fake_jobs or docker mode.")
     question = question.strip()
     if not (10 <= len(question) <= 1000):
         raise ValueError("The question must be 10-1000 characters.")
     llm = llm or LLMSession()
     index = index if index is not None else paper_index()
-    jobs = FakeToolbox(fail_times=1)
-    toolbox = Toolbox(search=index, jobs=jobs) if len(index) else jobs
-    store = SQLiteStore(db_path or FAKE_DB)
+    if mode == "docker":
+        if not len(index):
+            raise ValueError("Real jobs require a prepared paper index; build it first.")
+        from src.worker.job_tools import PhysicsJobTools
+        store = SQLiteStore(db_path or runtime_dir() / "carbonlab.db")
+        jobs = PhysicsJobTools(store)
+        toolbox = Toolbox(search=index, jobs=jobs)
+    else:
+        store = SQLiteStore(db_path or FAKE_DB)
+        jobs = FakeToolbox(fail_times=1)
+        toolbox = Toolbox(search=index, jobs=jobs) if len(index) else jobs
     run = StudyRun(question, store=store, tools=toolbox, decider=LLMDecider(llm),
                    tokens=llm.tokens.as_dict, trace_dir=trace_dir or TRACE_DIR)
     return Study(run=run, llm=llm, store=store, toolbox=toolbox)
@@ -99,6 +109,7 @@ def plan_rows(plan: dict, purposes: Optional[dict] = None) -> list[dict]:
             "strain": (f"{strain['direction']}, {strain['points']} pts, ±{strain['max_strain_fraction'] * 100:g}%"
                        if strain else ""),
             "potential": s["potential_id"],
+            "saved structure": s.get("input_structure_run_id"),
             "purpose": purposes.get(s["spec_id"], ""),
         })
     return rows
