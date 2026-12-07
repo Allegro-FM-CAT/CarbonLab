@@ -6,6 +6,8 @@ Working target: finish code and integration by December 8, merge and finish the 
 
 Status legend: ✅ **Done** · 🔄 **Working now** · ⬜ **To do**.
 
+- 🔄 **Dec 6 — live acceptance:** prepared for Tian's provider-ready machine at Li's choice. Local Docker/corpus checks are done; **283 regression tests pass, one Docker/UI skip**. New live cases remain **0**. Tian runs the [focused package](LIVE_ACCEPTANCE_RUNBOOK.md), Li reviews evidence, then the team addresses material findings before filming.
+
 - ✅ **Done:** potential/source preparation, store-interface sync, geometry builders, pristine reference and numerical checks.
 - ✅ **Done:** Phase 2 — restricted Docker worker and store adapter, with a real pristine pilot. Li uses Colima and standalone CLI plugins; Docker Desktop/helpers were removed.
 - ✅ **Done:** Phase 3 — SV/two DV candidates, relaxation, formation energies and a 6×6 SV size check. Eight actual container jobs and the then-current 55 tests passed. [Measured results and limitations](PHASE3_RESULTS.md) distinguish local candidates from verified reconstructed defects.

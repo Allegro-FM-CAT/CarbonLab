@@ -243,3 +243,15 @@ At Li’s explicit request, Codex integrated the verified worker fix `0de2188` i
 - 🔄 Agent live acceptance and material report corrections remain open. Recording stays on hold; `main` is not merged and issue #2 is not closed by this integration. Tian’s configured machine can run the live checks.
 
 Codex performed the merge/conflict resolution, documentation and checks under Li’s instruction. Tian authored the retained agent/analysis updates. No fresh model API call, video recording or personal hours are claimed.
+
+### PR #3 live acceptance started; Tian execution package prepared — December 6, 2026, Pacific
+
+Li requested live acceptance and then selected **Tian’s configured machine** after the local provider check found no key. Codex confirmed PR #3 at `13fb46f`, a working Colima/Docker engine (ARM64, cgroup v2), the full worker image and the matching 305-passage corpus. The local readiness record contains no key values and starts **zero live cases**; no simulation job was launched for this readiness check.
+
+- ✅ Added a thin acceptance wrapper around the existing Phase 6 tasks/driver: **one R1, one I2 and one I3**, plus the existing I3 setup. It preserves the frozen protocol, writes incremental source/seed/trace/run/usage evidence and keeps numerical success separate from actual feature activation. Manual UI approval/rejection remains separate from harness auto-approval.
+- ✅ Added three boundary tests: missing provider cannot start setup/jobs; each selected case runs once and missing feature activation remains visible; scripted decisions cannot be labeled completed live. **283 regression tests pass, one real Docker/UI test skipped**, in 7.56 s. The earlier separate real UI pass remains tied to `13fb46f`; it was not rerun or presented as a new live test here.
+- ✅ Wrote [Tian’s runbook](../../LIVE_ACCEPTANCE_RUNBOOK.md) with readiness/live commands, manual approve/reject steps, evidence return and the final review checklist. Updated plan/status markers. No core agent/science code, potential, tolerance or correction limit changed.
+- 🔄 Tian runs the selected-source live cases and manual UI checks on her provider-ready machine. Li reviews numerical/correction/reuse evidence when returned; both address material report/claim problems before agent acceptance. A second local provider setup or another full 32-workflow round is not required by this preparation.
+- ⬜ Filming, final main merge and delivery remain open. Preparing/pushing this package does not send a message to Tian or establish that live acceptance passed.
+
+Codex wrote the wrapper, tests and runbook and ran local checks under Li’s instruction. The existing graph and live driver remain Tian/Li’s prior work. No new provider calls, recording, issue closure or personal hours are claimed.

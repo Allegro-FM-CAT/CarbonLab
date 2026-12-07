@@ -14,6 +14,8 @@ See the [scientific method notes](reference-paper/carbon_method_notes.md) and
 
 **Integration status (December 6, 2026, Pacific):** PR #3 includes Li's safe worker-failure handling and regression tests alongside Tian's scheduling, analysis and reporting updates. [Integration checks](docs/PR3_WORKER_INTEGRATION.md) record the tested source and outcomes. **Recording remains on hold** until the [agent acceptance checks](docs/PRE_RECORDING_ACCEPTANCE.md) and material report corrections are complete; offline/scripted checks are separate from live-model evaluation.
 
+**Live-acceptance route:** Li selected Tian's configured machine. The [focused runbook](docs/LIVE_ACCEPTANCE_RUNBOOK.md) runs one R1/I2/I3 each through the existing driver, followed by manual UI approve/reject. [Readiness](evals/worker/live_acceptance_readiness.json) is recorded; preparing this package is not a new live-model result.
+
 ## Architecture
 
 ```
@@ -156,7 +158,7 @@ Use `python scripts/code_map.py --check` to verify the committed table.
 | Scientific reuse | Recheck a saved relaxation before execution | `src/science/reuse.py`:56–111<br>`src/worker/job_tools.py`:57–89 | `prepare_reuse`, `PhysicsJobTools.submit_job` | Checks status, identity, hashes and numerical data before copying fixed-name inputs into the same restricted worker. |
 | Integration | Checked analysis to reports and durable memory | `src/worker/agent_tools.py`:10–53<br>`src/agent/graph.py`:433–445 | `analyze_completed`, `build_graph.analyze` | Tian's compatible elastic groups and checked directional differences are retained; failed runs remain failed. |
 | Adversarial Evals | Three live prompt-injection scenarios | `evals/attacks/attack1/run_attack1.py`:89–189<br>`integration/safety_phase6.py`:105–183<br>`integration/review_attack_evidence.py`:84–197 | `run_once`, `run_attack`, `analyze` | [Live traces and outcomes](evals/attacks/README.md) cover retrieved paper content, worker logs and a retrieved workflow tip; historical snapshots remain identified. |
-| Evaluation Harness | Real-worker full agent vs. one-pass baseline | `integration/evaluate_phase6.py`:88–146<br>`integration/evaluate_phase6.py`:149–162<br>`src/agent/graph.py`:87 | `run_one`, `summary`, `ONE_PASS_BASELINE` | 12 matched tasks. [V4 records](evals/results/phase6-live/v4/) include success, latency, tokens and extra full-agent trials. |
+| Evaluation Harness | Real-worker full agent vs. one-pass baseline | `integration/evaluate_phase6.py`:88–146<br>`integration/evaluate_phase6.py`:149–162<br>`src/agent/graph.py`:87<br>`integration/live_acceptance.py`:86–145 | `run_one`, `summary`, `ONE_PASS_BASELINE`, `main` | 12 matched evaluation tasks retain their historical snapshots. Separate focused acceptance runs R1/I2/I3 once each; manual UI approval/rejection remains separate. |
 | Deployment / Persistence | Local app + Docker worker + SQLite | `src/ui/services.py`:65–89<br>`src/tools/runtime.py`:16–18<br>`src/worker/job_tools.py`:21–202 | `new_study`, `runtime_dir`, `PhysicsJobTools` | Streamlit on a laptop with the [worker image](docker/Dockerfile). SQLite and artifacts persist in the host runtime directory. |
 <!-- CODE-MAP:END -->
 

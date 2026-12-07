@@ -2,6 +2,8 @@
 
 **Status: 🔄 NOT YET CLEARED TO RECORD.** Updated December 6, 2026, Pacific. Li explicitly requested that agent requirements be checked before filming. Storyboards and slide preparation may continue; preparing a recording environment does not establish full agent acceptance.
 
+**Live acceptance started — preparation complete, execution pending:** Li selected Tian's provider-ready machine. ✅ Docker/image and the 305-passage reference corpus are available on Li's Mac; its provider key is absent. ✅ The [focused run package](LIVE_ACCEPTANCE_RUNBOOK.md) and its three boundary tests are prepared; **283 regression tests pass, one Docker/UI test skipped**. **No new live model case has started.** Tian runs R1/I2/I3 once each plus manual approve/reject; Li reviews returned numerical/reuse/correction evidence. [Readiness record](../evals/worker/live_acceptance_readiness.json). Recording stays on hold.
+
 **Latest PR #3 checkpoint:** ✅ Li `0de2188` integrated with Tian `fb1a1d3`, preserving Tian’s latest code/tests. **280 regression tests pass** (one explicit Docker/UI skip), plus **one separately enabled real Docker/UI test** with scripted decisions. The Code Map is regenerated/checked. [Integration record](PR3_WORKER_INTEGRATION.md). The December 5 MD-enabled copy/counts below are historical; live acceptance remains open.
 
 This checklist uses the original `Assignment_4_Description.pdf` (Sections 1–2, 4–8), the frozen team plan and actual code/evidence. The older top-level requirements audit contains historical V2 choices; those are not additional course requirements.
