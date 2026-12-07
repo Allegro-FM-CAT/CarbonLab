@@ -270,6 +270,7 @@ For agent/UI development without numerical execution, run `python -m streamlit r
 
 - **[Reviewed evaluation report](evals/EVALUATION_REPORT.md)** and **[cost appendix](evals/results/phase6-live/v4/cost_assumptions.json)**: methods, quantitative results, attacks, failures and explicitly labeled cost scenarios.
 - **[Video recording guide](docs/VIDEO_RECORDING_GUIDE.md)**: app access, exact prompts, plain-language science explanations, two-person integration, optional captions/narration, sandbox evidence and an 8:30 capture sequence.
+- **[Manual rehearsal walkthrough](docs/MANUAL_REHEARSAL.md)**: the exact questions, buttons and checkpoints for Li to practice the setup and all six video segments herself.
 - [Post-merge verification](docs/POST_MERGE_CHECK.md): startup and a complete actual-paper-search/real-worker workflow, with scripted decisions clearly labeled.
 - [Evaluation protocol](evals/README.md) and [v4 results](evals/results/phase6-live/v4/): recorded live-model comparisons, matched-trial denominators and evaluated versions.
 - [Three attack scenarios](evals/attacks/README.md) and [evidence review](evals/attacks/LIVE_ATTACK_REVIEW.md): retrieved paper content, worker logs and a retrieved workflow tip.

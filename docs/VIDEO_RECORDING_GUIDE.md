@@ -2,6 +2,8 @@
 
 **Owner:** Li records; voice narration is optional. **Updated:** December 7, 2026. **Target:** 8 minutes 30 seconds; HW4 allows 5–10 minutes in MP4. The extra explanation time introduces the science and makes the two-person integration visible. This guide uses the merged app and reviewed scientific wording. Tian's 14-slide deck, evaluation report and script have been reviewed; original evidence stays private.
 
+**For hands-on practice:** use [Li's manual rehearsal](MANUAL_REHEARSAL.md). It lists what you type/click and check in order. You operate the app; “Approve and run” authorizes that displayed simulation plan as part of the application's human-in-the-loop feature.
+
 **Requirement check:** HW4 Section 6 (pages 8–9) and Section 8 (page 12) require a 5–10-minute MP4 showing the operating app end-to-end, every claimed advanced feature triggering, and at least one implemented guardrail engaging. They do not explicitly require voice narration or audio. The rubric also assesses clear communication to a technical audience. For a silent recording, short captions or title cards are recommended to identify each feature and explain the visible result; they must accompany actual app behavior. The optional caption/voiceover text below can be shortened for readability.
 
 ## 0. Explain the task and the team integration first
