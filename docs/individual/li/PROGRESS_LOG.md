@@ -255,3 +255,17 @@ Li requested live acceptance and then selected **Tian’s configured machine** a
 - ⬜ Filming, final main merge and delivery remain open. Preparing/pushing this package does not send a message to Tian or establish that live acceptance passed.
 
 Codex wrote the wrapper, tests and runbook and ran local checks under Li’s instruction. The existing graph and live driver remain Tian/Li’s prior work. No new provider calls, recording, issue closure or personal hours are claimed.
+
+### Live acceptance findings and Tian fix request — December 6, 2026, Pacific
+
+Tian reported focused live acceptance at the shared checklist source: R1 used later-round evidence with zero jobs at the plan stop; I2 corrected the failed fit and passed at 354.89 N/m; I3 reused a checked relaxation in a new session and passed at 354.81 N/m. Reported usage was 12,582 / 39,777 / 24,890 tokens respectively, plus 50,230 for I3 setup. These are Tian’s reported outcomes; Li’s independent review of the original private bundle is pending. They do not change the earlier scored-evaluation denominators.
+
+Tian also reported actual Streamlit control checks by Codex with user authorization. Rejection produced zero jobs; an existing-notebook attempt substituted/declined the requested minimizer. A fresh-notebook approval ran one passing relaxation (0.000283 eV/angstrom against 0.001 tolerance), but the generated report was rejected and checked results were shown instead. The earlier bind-mount failure and all attempts remain part of the requested evidence.
+
+- ✅ At Li’s request, Codex reproduced **five pure-function examples** on the current source and saved a machine-readable diagnostic record. “Use CG, at most 500 iterations” leaves minimizer/iterations unparsed; “CG with up to 500 iterations” yields CG/500. Decimal 0.000283 and 2.83e-4 parse equivalently, while 2.83 × 10^-4 is parsed as 2.83. These demonstrate narrow parsing differences, not proof of the exact live failure cause without the original prompt/notebook/rejected report.
+- 🔄 Assigned both code repairs to **Tian’s agent side**: request parsing, memory applicability and prompt consistency; numeric notation and citation checking. Li reviews scientific context, values/units, allowed execution and returned correction/reuse evidence.
+- ⬜ Tian fixes the affected logic with focused regressions and reruns the affected real-app checks using the preserved **existing notebook** or a faithful closed snapshot. Requested minimizer, applicable lessons, approval/rejection, measured results and generated-report/download agreement need to be checked. Preserve history and failed attempts; keep numerical criteria and safeguards.
+- 🔄 Updated Li’s implementation-plan markers and completion checks. Existing 283-test/real-UI records remain tied to their tested sources; no new full suite, provider call or simulation is claimed for this diagnostic/documentation update. No source code was changed.
+- ⬜ Joint evidence/claim review, filming and final submission remain open. Recording stays on hold; the reported successful cases are not yet a blanket acceptance of the final app.
+
+Codex ran the local diagnostics and prepared the plan/log and issue request under Li’s instruction. Tian owns the reported live executions and agent-side follow-up; personal review, learning and hours are not invented.

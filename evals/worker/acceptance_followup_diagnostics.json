@@ -1,0 +1,51 @@
+{
+  "date_pacific": "2026-12-06",
+  "source_commit": "a19dd2a3f3af55cf7d0161f4752cc1bcde725969",
+  "status": "diagnosed_not_fixed_recording_on_hold",
+  "disclosure": "Pure-function local diagnostics by Codex under Li instruction; no live model call or simulation. Tian reports the live acceptance outcomes separately; the private acceptance bundle is not yet independently reviewed here.",
+  "request_parsing": [
+    {
+      "input": "Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom.",
+      "parsed_minimizer": null,
+      "parsed_max_iterations": null
+    },
+    {
+      "input": "Use CG with up to 500 iterations and force tolerance 0.001 eV/angstrom.",
+      "parsed_minimizer": "cg",
+      "parsed_max_iterations": 500
+    }
+  ],
+  "report_number_parsing": [
+    {
+      "input": "Maximum force 0.000283 eV/angstrom.",
+      "parsed_values": [
+        0.000283
+      ]
+    },
+    {
+      "input": "Maximum force 2.83e-4 eV/angstrom.",
+      "parsed_values": [
+        0.000283
+      ]
+    },
+    {
+      "input": "Maximum force 2.83 × 10^-4 eV/angstrom.",
+      "parsed_values": [
+        2.83
+      ]
+    }
+  ],
+  "memory_code_observation": "The remembered-failure check filters by calc_type and changed setting value; the planning prompt also prohibits repeating settings for the same calc_type. Context and explicit-user-setting precedence need review.",
+  "limits_of_diagnosis": "The formatting/request parsing differences are reproduced. These are not proof of the exact cause of the particular live decline/report rejection until the original prompt, notebook context and rejected report are reviewed.",
+  "ownership": {
+    "Tian": "Agent request parsing, memory applicability/prompt consistency, report number/citation checking and affected live/UI reruns.",
+    "Li": "Review scientific context, values/units, correction/reuse links and returned original worker evidence; joint regression review."
+  },
+  "source_sha256": {
+    "src/agent/prescribed.py": "17f03a4b7acf62e78d1e58a19cce68961e69e2e9e04222e73205f3d442b076c5",
+    "src/agent/planner.py": "f6cddf94e27f80a93f59cd37a28b7f4016830be58dda8237189e571ba3d86a0b",
+    "src/memory/recall.py": "f87dbea98b5056a6df451f8759a780bffc1de22e9db73b60bf95d19c5bdf9288",
+    "src/agent/decider.py": "f8a26acd71dacc8e80927d86d0cfac5be9aa2a26286f0c57e23b1a259e5375fa",
+    "src/agent/report.py": "8abb6c74bd7ac787d1ba60b52748bc89fb744aa86f926964e825201e1ecaca91"
+  }
+}
