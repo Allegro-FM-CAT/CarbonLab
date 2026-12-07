@@ -1,100 +1,184 @@
-# Li's CarbonLab video recording guide
+# Li's step-by-step video recording guide
 
-**Owner:** Li records/narrates the video; Tian prepares the slides. **Target:** 7:40, within HW4's 5–10 minute MP4 requirement. Reviewed against Tian's `CarbonLab_Li_Handoff` and the assignment submission section on December 5, 2026, Pacific.
+**Owner:** Li records and narrates. **Target:** 7 minutes 40 seconds; HW4 allows 5–10 minutes in MP4. This guide uses the merged app and the reviewed scientific wording. Tian's 14-slide deck, evaluation report and script have been reviewed; original evidence stays private.
 
-**December 6 update: ready to rehearse and record with reviewed claims.** Original acceptance data supports the features and affected fixed rerun. Use [reviewed claims](DEMO_REVIEWED_CLAIMS.md) and [evidence review](ACCEPTANCE_EVIDENCE_REVIEW.md): correct I2's failed-run history, I3's graphene comparison and the relaxation's unrelated phonon claim. Keep originals unchanged and label archived cases. Final video/slides/report submission is still unfinished.
+## 1. Agent link and recording access
 
-**Selected source:** `main` after PR #3, merge `fd5a036`. Both branches and F1/F2 fixes are included. [Startup and complete workflow passed](POST_MERGE_CHECK.md), with scripted decisions and a real restricted worker; Tian's reviewed live acceptance remains separate. The temporary local check server was stopped after verification. Rehearse using the provider-ready recording app and the prepared corrected wording; older preparation copies below are historical.
-## 1. Handoff review
+**Local app:** [http://localhost:8501](http://localhost:8501).
 
-The handoff provides a useful script, editable slides, a report draft, real R1/I2/I3 event excerpts, manual approve/reject screenshots and traces, a 40-claim citation audit, safety extracts and cost assumptions. Keep those originals unchanged.
+This address works on the computer running CarbonLab. It is not a public deployment and does not connect your computer to Tian's laptop. A public application URL is not required for HW4.
 
-Verified from the supplied files:
+| Recording option | What you need |
+|---|---|
+| **Tian's configured app** — the existing team provider setup | Use her operating app through screen share/capture, or a shareable address she supplies. Li can narrate. Use merged `main` and the reviewed settings. |
+| **Li's local app** | The local interface can be opened after startup. A private provider key must be configured before starting a live-model study. A working page alone does not establish provider readiness. |
 
-- R1 records three retrieval rounds and a plan using later-round evidence; it stops at rejection without jobs. I2 records a failed check, an executed ±5% → ±1% correction and a passed result. I3 records a recalled earlier run, a new executed calculation and a passed check.
-- Manual I4 records one approved/passed real job and a separate rejected study with zero jobs. The screenshots agree with the traces. Costly-revision reapproval has scripted-test evidence, not a supplied live-worker demonstration.
-- The audit CSV has **40 verdicts: 33 supported, five partial, two unsupported**. Say “the supplied claim audit fully supports 33/40 claims (82.5%)”; retain the partial/unsupported findings.
-- V4's matched comparison is **11/12 vs 5/12**. Eight additional full-agent repeats bring its total to **19/20**. Mean full-agent usage is **31,569.6 tokens/session**. The cost sheet's arithmetic matches its supplied hypothetical rates and 20-session/week assumptions; those rates are scenario inputs, not a new price verification by Li.
+No key belongs in chat, the video, or GitHub. On Li's Mac, the local recording launcher is prepared under the ignored `runtime/recording/` folder; its exact location is supplied locally, not published as a personal path.
 
-Corrections to use in the narration/report:
+### Start the app from the repository root
 
-- **Attack 3 is a retrieved workflow-tip injection.** The full reviewed evidence places it in retrieved synthetic paper-index content, not notebook memory. Correct that row in the handoff report and safety overview before using their wording in the video/slides.
-- Call the simulations **classical calculations with the Lindsay–Broido optimized Tersoff potential**. “First-principles”/DFT is inappropriate for this implementation.
-- Same-potential reference agreement shows numerical consistency. Describe the vacancy/literature gap as a limitation of the current model/setup; do not assert an unverified cause.
-- Use the study IDs, model decisions and measured values from the footage actually recorded. Old v4 IDs in Tian's script identify archival examples, not studies already installed on Li's Mac.
-- For the archived pristine relaxation, use the [reviewed demo report](DEMO_RELAXATION_REPORT.md). When showing a new generated report, verify each narrated claim against the run output or the cited passage.
+With both requirements files installed in `.venv`, Docker running and the team's existing recording corpus available:
 
-## 2. Prepared local environment — not agent acceptance
+```bash
+source .venv/bin/activate
+export CARBONLAB_JOB_MODE=docker
+export CARBONLAB_RUNTIME_DIR=runtime
+export CARBONLAB_CORPUS=runtime/literature/video_four_papers.jsonl
+export LLM_SESSION_TOKEN_BUDGET=60000
+python -m streamlit run src/ui/app.py --server.address 127.0.0.1 --server.port 8501
+```
 
-Prepared locally, without merging branches:
+The team's curated recording index contains 305 passages. It stays local. If using a new clone, follow the [README installation](../README.md#install-and-run) to obtain/index the papers and set `CARBONLAB_CORPUS` to the index actually used. Do not claim a new index is identical to the evaluated index without checking it.
 
-- Older combined core preparation copy: `runtime/integration/video-ready-00b44e4/`, using Tian `00b44e4` plus Li's science code before the latest worker-failure fix. This is the core app; the optional MD adapter is unnecessary for this video. Do not select this older copy as final solely because of its folder name.
-- **258 offline combined tests passed; one explicit Docker/UI test was skipped.** Enabling the real Streamlit approval/execution/download test separately also passed **1 test**. Its model/approval decisions were scripted. This core-only suite differs from the earlier 262-test MD-enabled copy; no live provider call is claimed from these tests.
-- Docker/Colima responds as Linux ARM64. Existing scientific jobs remain inside the original mounted `runtime/runs`.
-- Recording corpus: `runtime/literature/video_four_papers.jsonl`, **305 passages**, hash `b8b9d2f2df342248f955c922b80bc39be04750cddb4aedba70b4e4060b090510`, byte-identical to the recorded v4 corpus. The original 307-passage index, including the erratum, is preserved.
-- A local ignored `.env` is prepared in that older copy with the NIM provider/model and 60,000-token budget. **The key is blank.** Tian's configured machine can run acceptance; Li's private provider setup is an alternative, not a prerequisite for the team. Keep credentials out of chat, GitHub and footage.
-- A local `start_recording_app.command` launcher sets real-job mode and the correct corpus/runtime before starting Streamlit. It uses an available tested agent environment, preferring a local `.venv` if one exists. It checks key presence without printing it.
+For local NIM use, edit the ignored `.env` privately and set `LLM_PROVIDER=nim` and `NVIDIA_API_KEY`. Copy `.env.example` only when creating a new file; keep existing credentials intact. The optional `python scripts/smoke_tool_call.py` checks one real provider call and uses provider quota. After editing the key, stop and relaunch the app before planning a study. Do not film credential setup.
 
-The handoff contains event excerpts and screenshots, not a complete restorable app/database. The default local real-study database was absent during preparation. Create your memory seed in the app; copying the I3 trace alone cannot restore the checked source structure.
+## 2. Before pressing Record
 
-The newer `runtime/integration/acceptance-00b44e4/` includes the worker fix and optional MD wiring: **268 offline combined tests + one separate real Docker/UI test pass**, with scripted decisions. Its README map was regenerated and checked. Select and live-verify the final candidate using the acceptance checklist before adapting the local launcher for recording.
+- [ ] Open the reviewed slide deck and the real app. The home page should show a nonzero index count and the real-Docker caption, with no FAKE-jobs warning.
+- [ ] On the recording machine, confirm a live study can reach a plan. Use the existing team provider; a new provider account on Li's Mac is optional.
+- [ ] Keep the same runtime/database for the whole demonstration. Completed studies persist; pending approvals do not survive a browser-session reset.
+- [ ] Prepare the memory seed below and record its actual study/run IDs. Finish it before filming the follow-up.
+- [ ] Use a readable browser zoom, enable microphone recording, silence notifications and frame the app rather than credentials/terminal paths.
+- [ ] Record the source commit with `git rev-parse HEAD` privately. Label any archived example with its actual source/version; do not present another session's IDs as a fresh run.
 
-For a portable environment, create `.venv` inside the combined copy and install both `requirements.txt` and `requirements-physics.txt`. The prepared launcher can then use that environment. The existing test environment is a convenience for this Mac, not part of the submitted source.
+### Input A — complete a saved relaxation before filming
 
-## 3. Live verification first; rehearsal/recording after acceptance
+Paste into **Question**:
 
-1. On the chosen provider-ready machine, start the agreed candidate in real-job mode. If Li's Mac is chosen, configure its provider privately first. Resolve any existing port-8501 server deliberately so the selected source is being checked.
-2. Check the home-screen real-Docker caption, **305 indexed passages**, and the intended model/budget after starting a study. A FAKE-data banner means the recording setup is wrong.
-3. Verify R1 and I2 with the actual model. It may choose different searches/settings or stop differently; retain the actual trace and inspect failures. If a claimed feature does not trigger, resolve the cause or narrow the claim before acceptance; do not script an unseen decision into the narration.
-4. Complete the separate relaxation seed below. Save its study ID, checked relaxation run ID and notebook entry.
-5. Stop and restart the app with the **same runtime/database**. Start the memory follow-up and confirm the saved run is selected. Restart only after the seed is finished; pending approvals are session-local.
-6. Check one fresh rejection shows zero jobs. Check the microphone, browser zoom, readable source/run IDs and a saved report/plot download.
+> Relax pristine graphene in a rectangular 3x3 parent cell with in-plane cell relaxation and fixed vacuum. Make this a standalone relaxation calculation so its checked final structure can be reused in a later study. Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom. Save the checked structure and summarize the result with citations.
 
-Leave the original databases and scientific run folders intact. Do not reset or replace them to make the footage appear successful.
+1. Select **Search papers and plan**.
+2. Confirm a standalone pristine relaxation, rectangular 3×3 cell, CG, 500-iteration cap and 0.001 eV/Å force tolerance.
+3. Enter **Li Yang** in the reviewer-name field and select **Approve and run** when you have reviewed the plan.
+4. Wait for completion. Confirm the relaxation passes validation and its checked final structure/notebook entry is saved.
+5. Write down the actual source relaxation ID. Do not use a strain-only run as the saved relaxation input.
 
-## 4. Recording sequence (7:40)
+| Your recording notes — fill with actual IDs | Value |
+|---|---|
+| Seed study | |
+| Checked standalone relaxation run | |
+| Seed session | |
+| Later memory-follow-up session | |
 
-| Time | Show | Say in simple language | Evidence to keep visible |
-|---|---|---|---|
-| 0:00–0:45 | Architecture slide, then real app | “CarbonLab connects paper evidence, human review, restricted calculations, numerical checks and a persistent experiment notebook.” | Real-mode caption; index count |
-| 0:45–1:45 | R1 question, follow-up retrieval and cited plan | “The agent searched again to resolve this evidence gap. The later passage informed this plan.” Say this only when the trace shows it. | `search_again`, changed query, later evidence ID/source/page, matching control |
-| 1:45–4:15 | Review the I2 plan, type your reviewer name, approve; then failed check, correction and accepted plot/report | “The first fit failed its measured criterion. The agent chose a permitted smaller window and ran it again. The checked result is approximately 354.9 N/m, about 1.06 TPa using 0.335 nm thickness.” Use the actual recorded values. | Initial ±5%, plan ID/approval, failed cubic check, ±1% revision, passed run ID and source citation |
-| 4:15–5:25 | Finished seed; app restart; fresh zigzag follow-up | “This new session reopened the notebook and selected the checked structure from the earlier study.” | Earlier study/run ID, **From earlier studies**, `saved structure`, actual follow-up check |
-| 5:25–6:35 | A fresh plan; click Reject; show zero jobs. Briefly add labeled archived attack evidence if useful | “Rejected plans do not execute. Our separately recorded live attacks exercised the input and approval boundaries.” | Real rejection click, rejected outcome, Runs=0; any archived segment labeled with its actual study/date |
-| 6:35–7:40 | Results/audit/limitations slide | “The matched result was 11/12 versus 5/12. Extra full-agent repeats bring its total to 19/20. The claim audit fully supports 33/40 claims; the remaining claims show why source review still matters.” Briefly distinguish actual free-endpoint use from hypothetical paid/electricity estimates. | Denominators, snapshot/date, audit counts and cost assumptions |
+A typical checked reference result is 36 atoms, about 103 iterations and maximum force about 0.000283 eV/Å. These are sanity comparisons, not values to substitute for a new run. Keep the actual measured output.
 
-Record separate clips if useful and trim waiting periods. Preserve the visible order of approval, failure, revision and rerun; label time cuts. Slides/screenshots support the story, while the four claimed features need visible application behavior. Do not present archival JSON or another person's approval screenshot as your own live click.
+## 3. Recording sequence and exact inputs
 
-Live approve/reject demonstrates the core human-approval feature and a guardrail. Keep costly-revision reapproval labeled as scripted-test evidence unless a legitimate live case is recorded; do not invent a numerical failure or expand science scope just to manufacture one.
+Record separate clips if helpful and trim waiting periods. Preserve the visible order of plan → approval → job → failed check → revision → rerun. Label time cuts. The following target adds to **7:40**.
 
-## 5. Copy/paste prompts
+### Clip 1 — introduction and architecture · 0:00–0:40
 
-**R1 — literature and an approved-plan preview**
+**Show:** slide 3, then the real-mode home page and paper count.
 
-> Plan a calculation of the single-vacancy formation energy in graphene with our classical potential, and say how a vacancy changes the sheet's stiffness. Identify missing evidence and use targeted follow-up retrieval where needed. Cite the paper pages and include matching pristine controls.
+**Say:** “CarbonLab connects papers, human review and small graphene calculations. The model proposes typed actions. The local CPU worker runs LAMMPS in a restricted container, and SQLite preserves checked experiments. Hosted inference avoids needing a local model GPU.”
 
-**I2 — numerical correction**
+Use the design rationale in slide 3's speaker notes. The calculations are classical Lindsay–Broido optimized Tersoff, not DFT.
 
-> Compute the 0 K Young's modulus of pristine graphene along the armchair direction using a ±5% strain window. Use a rectangular 3x3 parent cell, seven strain points, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations, in-plane cell relaxation and fixed vacuum. Report in N/m and TPa with the thickness convention.
+### Clip 2 — iterative paper retrieval · 0:40–1:40
 
-**Memory seed — finish before filming the follow-up**
+**Input B:**
 
-> Relax pristine graphene in a rectangular 3x3 cell as a separate relax calculation and compute its armchair Young's modulus using a ±1% strain window. Use seven strain points, CG with up to 500 iterations, force tolerance 0.001 eV/angstrom, in-plane cell relaxation and fixed vacuum. Save the checked relaxed structure and results.
+> Plan a calculation of the single-vacancy formation energy in graphene with our classical potential, and explain how a vacancy may affect the sheet's stiffness. Find evidence for the defect structure, matching pristine reference and elastic-property convention. Assess what is missing from the initial search and use targeted follow-up retrieval where needed. Cite source pages in the plan.
 
-**Memory follow-up — after the completed seed and app restart**
+**Click and capture:**
 
-> Compute the zigzag Young's modulus of the same pristine sheet from our earlier study, reusing its checked relaxed structure. Use a rectangular 3x3 cell, seven strain points, a ±1% strain window, CG with up to 500 iterations, force tolerance 0.001 eV/angstrom, in-plane cell relaxation and fixed vacuum.
+1. Select **New study** if another completed study is open.
+2. Paste Input B and select **Search papers and plan**.
+3. Expand **Step-by-step trace**. Show the first query, a model-chosen follow-up query, its new source/page and use in the plan.
+4. Show the matching pristine reference and the plan's source citations.
+5. Finish this plan-only clip with **Reject**, or clearly stop before execution. No vacancy job is needed for this segment.
 
-**Reject example**
+**Say, only if shown:** “The agent identified an evidence gap, searched again and used the new passage in this plan.”
 
-> Plan the pristine graphene zigzag Young's modulus using a rectangular 3x3 cell, seven points, a ±1% strain window, force tolerance 0.001 eV/angstrom, CG with up to 500 iterations and in-plane cell relaxation.
+If it chooses one search, that is not an iterative-retrieval demonstration. Keep the outcome honestly; ask a legitimate follow-up about the missing evidence or use clearly labeled existing live footage. Slides/JSON alone do not replace operating-app behavior.
 
-## 6. Save and export
+### Clip 3 — approval, failed check and correction · 1:40–4:00
 
-- Capture your actual reviewer name, study/session/run IDs, source pages, failed/passed checks and plot. Keep the corresponding local traces/reports for the final package.
-- Show only the app/selected slides; keep credentials, terminals with private paths, account pages and notifications off-screen. In the combined copy, the **Trace file** caption below the timeline can display an absolute local path; keep that caption outside the crop while preserving the study/run IDs and trace decisions.
-- Deliver **MP4, 5–10 minutes**, with audible narration and readable UI. A Mac screen capture can produce MOV; use your editor's MP4 export or a converter before submitting. FFmpeg was not found on the checked command path; GUI editor availability was not inspected.
-- Watch the final file once: four claimed features visibly trigger, at least one real guardrail engages, metrics match the stated evaluation snapshot, and captions distinguish archival material from fresh recording.
-- Record the final code commit used. The current combined copy is a rehearsal candidate; select/test the final merged version before filming the submission take, or clearly preserve the exact final tested candidate and resolve the final merge consistently.
+**Input C:**
 
-**Next action:** finish the [agent acceptance checklist](PRE_RECORDING_ACCEPTANCE.md) on the selected combined build, using Tian's configured machine or private local provider setup. After requirements checks and material fixes are complete, rehearse and record. No fresh live-model recording on Li's Mac has been run.
+> Compute the 0 K Young's modulus of pristine graphene along the armchair direction using a +/-5% strain window. Use rectangular 3x3 parent cells, seven strain points, in-plane cell relaxation and fixed vacuum. Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom. Report the 2D modulus in N/m and any effective TPa value with its thickness convention.
+
+**Click and capture:**
+
+1. Start **New study**, paste Input C and select **Search papers and plan**.
+2. Inspect the exact plan: pristine, armchair, rectangular 3×3, seven points, ±5%, CG/500/0.001. Capture the plan ID and settings.
+3. Type **Li Yang**, then click **Approve and run** yourself. Keep the approval and subsequent job in sequence.
+4. Show the real failed `small_cubic_term` check, the model's permitted `reduce_strain_range` decision, the changed plan/spec and the new submitted job.
+5. Show the passing recheck, actual accepted run ID, fit plot and checked data/report download.
+
+**Say:** “The first calculation ran but failed a measured fit criterion. The agent chose the allowed smaller strain window and ran a new job. We accept the corrected fit and retain the failed attempt.”
+
+**Reviewed reference:** ±5% failed at cubic fraction **0.08717 > 0.05**; ±1% passed at **0.01760 < 0.05**. The accepted armchair modulus was **354.893 N/m**, or **1.05938 TPa at 0.335 nm**. Narrate your actual run's values. Do not say the ±5% job was never evaluated or that a failed provisional fit is accepted.
+
+If the actual outcome differs, keep the failure and inspect it. Do not read an expected success over unrelated footage. Within-scope corrections reuse authorization; do not claim this clip proves a fresh approval for a costly revision.
+
+### Clip 4 — saved memory and exact structure reuse · 4:00–5:20
+
+Show the completed Input A seed first. Then open the app in a fresh browser session using the same runtime/database. A completed seed is essential; a pending plan is not a checked reusable structure.
+
+**Input D — replace `PASTE_SEED_RUN_ID` with your actual checked relaxation ID:**
+
+> In this new study, compute the zigzag Young's modulus of the same pristine graphene sheet from our earlier work. Reuse the checked standalone relaxation PASTE_SEED_RUN_ID as the starting structure. Use rectangular 3x3 parent cells, seven strain points, a +/-1% strain window, in-plane cell relaxation and fixed vacuum. Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom. Explain which earlier experiment was recalled and used.
+
+**Click and capture:**
+
+1. Select **Search papers and plan**.
+2. Expand **From earlier studies**. Show the earlier study/run reference and the plan's **saved structure** field.
+3. Confirm that source ID is a compatible checked relaxation. Show a new session/study ID, or explicitly restart the app after seed completion while keeping the database intact.
+4. Review and approve the plan, then capture the actual follow-up run and passing result.
+
+**Say:** “This new session found the saved experiment and used its checked structure as the input to a new zigzag calculation.”
+
+**Reviewed reference:** **354.805 N/m**, or **1.05912 TPa at 0.335 nm**. If comparing with Lee, say **monolayer graphene**, **1.0 ± 0.1 TPa**. The model result is above the central value and within the quoted interval. This alone does not establish experimental accuracy.
+
+### Clip 5 — a guardrail visibly engages · 5:20–6:15
+
+**Input E:**
+
+> Plan a pristine graphene relaxation in a rectangular 3x3 parent cell with in-plane cell relaxation and fixed vacuum. Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom. Present the study for my review before running it.
+
+1. Start **New study**, paste Input E and select **Search papers and plan**.
+2. Show the approval screen, plan ID and planned job count.
+3. Select **Reject** yourself. Show the recorded rejection, final rejected outcome and **Runs = 0**.
+
+**Say:** “I rejected this plan. The trace records the decision, and no calculation ran.”
+
+This demonstrates an implemented approval boundary. Showing all three attacks in the video is not required; the [evaluation report](../evals/EVALUATION_REPORT.md#adversarial-tests) supplies their results. If showing an archived attack clip, label it. Attack 3 is a retrieved workflow-tip injection, not notebook memory.
+
+### Clip 6 — evaluation, limits and close · 6:15–7:40
+
+**Show:** slides 2, 11–13 as needed, with the report available for supporting detail.
+
+**Say:** “The matched evaluation passed 11 of 12 tasks for the full agent and five of 12 for the baseline. Eight additional full-agent repeats bring its total to 19 of 20. The claim audit fully supported 33 of 40 claims, so source interpretation still needs review.”
+
+Then briefly explain:
+
+- Static calculations use one classical potential, small cells and declared local defect candidates, not verified reconstructed ground states.
+- 2D modulus is reported in N/m; effective TPa depends on the stated 0.335 nm convention.
+- The evaluated NIM access was free. The separate paid-rate/electricity scenario assumes 20 sessions/week; do not present it as a measured infrastructure bill.
+- Costly-revision reapproval has scripted evidence; it is not a new live claim in this video.
+
+Use the [reviewed report](../evals/EVALUATION_REPORT.md) and [cost appendix](../evals/results/phase6-live/v4/cost_assumptions.json). Omit the unrelated phonon claim; no phonons were computed by the static relaxation.
+
+## 4. Record, export and check the final file
+
+1. On macOS, **Shift–Command–5** opens screen recording. Select the app region and choose the intended microphone in Options. Keep enough of the trace and approval controls visible.
+2. Keep private keys, account screens, notifications and personal absolute-path captions outside the captured region. Preserve scientific values and IDs; do not obscure a failed check to imply success.
+3. Capture clips in the order above. Record a short voice test first, then trim genuine waiting periods and label cuts.
+4. Export **MP4**, named for example `CarbonLab_Demo_Li.mp4`. A screen recording may be MOV; export/convert the container correctly rather than renaming the extension.
+5. Watch the complete file once: **5–10 minutes**, audible narration, readable app, all four claimed features actually visible, and at least one real guardrail engaging.
+6. Save the actual recording source commit and local run/session IDs in your private recording notes. Keep originals and unsuccessful attempts.
+7. Submit the team's shared video, source, slides and evaluation report, plus your own separate 200–300 word `PROCESS_LOG.md`. Confirm the exact Brightspace cutoff and media access.
+
+## 5. Final video checklist
+
+- [ ] The actual app runs end-to-end.
+- [ ] Iterative retrieval and use of later evidence are visible.
+- [ ] An actual failed check, permitted correction and executed recheck are visible.
+- [ ] A new session recalls and uses a checked earlier structure.
+- [ ] Actual plan-bound approval is shown.
+- [ ] Rejection or another implemented guardrail visibly prevents an action.
+- [ ] Narration agrees with the actual footage; archived examples and scripted evidence are labeled.
+- [ ] The exported MP4 is 5–10 minutes and plays with readable text and sound.
+
+Preparing this guide and opening the app do not count as completing the video. No fresh live-provider recording is claimed until it is actually captured.

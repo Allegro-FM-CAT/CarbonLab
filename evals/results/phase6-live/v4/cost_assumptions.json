@@ -1,0 +1,69 @@
+{
+  "status": "Planning scenario based on v4 measured usage, not a measured infrastructure bill",
+  "evaluation_date_local": "2026-12-05",
+  "sessions_per_week": 20,
+  "sessions_per_week_note": "Independent full-agent and baseline scenarios, each using the observed v4 task mix for that system",
+  "actual_provider": "NVIDIA NIM free tier",
+  "actual_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "input_usd_per_million_tokens": 0,
+  "output_usd_per_million_tokens": 0,
+  "rate_basis": "The v4 evaluation used the configured free NIM endpoint. The DeepInfra rates below are a separate what-if scenario.",
+  "paid_rate_scenario": {
+    "provider": "DeepInfra",
+    "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning",
+    "source": "https://deepinfra.com/pricing",
+    "rate_checked_date_local": "2026-12-05",
+    "input_usd_per_million_tokens": 0.06,
+    "output_usd_per_million_tokens": 0.16,
+    "cached_input_discount_applied": false
+  },
+  "hosting": "Existing laptop, local Streamlit and SQLite, and LAMMPS isolated in Colima Docker. No paid host or storage service.",
+  "weekly_hosting_cost_usd": 0,
+  "local_compute_note": "Electricity scenario applies an assumed 30 W draw across end-to-end session wall time and USD 0.30/kWh. No meter readings were taken. Existing hardware, idle time outside sessions, and depreciation are excluded.",
+  "assumed_active_laptop_watts": 30,
+  "assumed_electricity_usd_per_kwh": 0.3,
+  "storage_note": "Expected on-disk growth from the summed file sizes of recorded worker run directories, including failed runs. Excludes fixed images, app and corpus, plus SQLite and trace overhead. No paid storage.",
+  "formula": "weekly_API_USD = sessions_per_week * (mean_input_tokens * input_rate + mean_output_tokens * output_rate) / 1000000",
+  "electricity_formula": "weekly_electricity_USD = sessions_per_week * mean_session_seconds / 3600 * assumed_active_laptop_watts / 1000 * assumed_electricity_usd_per_kwh",
+  "setup_accounting": "Three unique full-agent seeds, each recorded once before the matched comparison. Excluded from scored-session means and weekly projections.",
+  "setup_sessions": {
+    "count": 3,
+    "input_tokens": 72908,
+    "output_tokens": 23402,
+    "total_tokens": 96310,
+    "actual_api_usd": 0,
+    "paid_rate_api_usd": 0.0081188
+  },
+  "systems": {
+    "full_agent": {
+      "scored_sessions": 20,
+      "input_tokens_total": 480504,
+      "output_tokens_total": 150888,
+      "total_tokens": 631392,
+      "mean_tokens": 31569.6,
+      "sample_sd_tokens": 12718.983,
+      "min_tokens": 5914,
+      "max_tokens": 54221,
+      "mean_session_seconds": 59.082055,
+      "worker_output_mib_per_week": 13.586,
+      "weekly_api_usd_actual": 0,
+      "weekly_api_usd_paid_rate": 0.05297232,
+      "weekly_electricity_usd_estimated": 0.0029541
+    },
+    "one_pass_baseline": {
+      "scored_sessions": 12,
+      "input_tokens_total": 56465,
+      "output_tokens_total": 28773,
+      "total_tokens": 85238,
+      "mean_tokens": 7103.166667,
+      "sample_sd_tokens": 3200.666,
+      "min_tokens": 3830,
+      "max_tokens": 13147,
+      "mean_session_seconds": 17.942102,
+      "worker_output_mib_per_week": 4.536,
+      "weekly_api_usd_actual": 0,
+      "weekly_api_usd_paid_rate": 0.0133193,
+      "weekly_electricity_usd_estimated": 0.0008971
+    }
+  }
+}

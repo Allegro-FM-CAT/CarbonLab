@@ -41,7 +41,7 @@ The [reviewed excerpts](DEMO_REVIEWED_CLAIMS.md) supply correct wording. Preserv
 | Task | Owner | Status |
 |---|---|---|
 | Review original numerical, correction, reuse and affected fixed-rerun evidence | Codex under Li's instruction; Tian supplied runs | ✅ Complete with documented capture limits |
-| Use corrected scientific wording and archive labels | Li narration; Tian slides/report | 🔄 Reviewed text ready; use it in the final artifacts |
+| Use corrected scientific wording and archive labels | Li narration; Tian slides/report | ✅ Received revised slides/report/script reviewed; carry this wording into the actual footage |
 | Merged-source startup and complete workflow | Codex under Li instruction | ✅ [Passed on main](POST_MERGE_CHECK.md); scripted decisions with actual corpus and restricted worker |
 | Rehearse the recording environment with the selected provider-ready app | Both | ⬜ Tian's configured app can provide capture/screen share; a second key on Li's Mac is optional |
 | Show the actual operating app, all four claimed features and a real guardrail | Li records; joint technical review | ⬜ Recording remains to do |
@@ -52,9 +52,9 @@ Capture limits: no separate fixed-source Reject/browser-download capture; full r
 
 - ✅ Both branches merged; source README/map and post-merge startup/workflow checked. Recheck locations if further source edits occur.
 - ⬜ One 5–10 minute MP4 or accessible hosted video, showing every claimed feature and at least one real guardrail.
-- 🔄 Tian's 10+ slide presentation: architecture/design, capabilities/limits, safety/guards, evaluation/metrics and future improvements.
-- 🔄 Shared PDF/Markdown evaluation report: metrics, three attacks with traces/mitigations, failures and token/weekly cost analysis.
+- ✅ Received 14-slide presentation reviewed; all five topics covered. Final submission/access still needs checking.
+- ✅ Reviewed Markdown report and cost appendix included in publication; metrics, attack links, failures and estimates checked.
 - ⬜ Each student's separate, personally checked 200–300 word process log and AI/code attribution.
 - ⬜ Brightspace cutoff, final uploaded files and access checks.
 
-These are the original HW4 obligations, not added requirements for extra features, cloud hosting, perfect scores or another provider account. PR #3 is merged and post-merge verification passed; issue #2 and final deliverables remain open. Personal reviewer columns remain for Li and Tian to fill themselves.
+These are the original HW4 obligations, not added requirements for extra features, cloud hosting, perfect scores or another provider account. PR #3 is merged and post-merge verification passed; issue #2’s evaluation/review scope is resolved pending recorded closure; video, personal logs and submission remain open. Personal reviewer columns remain for Li and Tian to fill themselves.

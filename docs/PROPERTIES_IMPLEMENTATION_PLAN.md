@@ -6,15 +6,15 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 
 **Status markers:** ✅ **Done** = completed and checked; 🔄 **Working now** = started but unfinished; ⬜ **To do** = not started. Checked boxes record completed tasks; unchecked boxes remain open. Update markers when work starts and after its completion checks pass.
 
-**Current checkpoint — December 6: ✅ both branches merged; startup and complete workflow checked.** Sanitized documentation was pushed at `8960abf`; PR #3 merged into `main` at `fd5a036`. ✅ Streamlit startup, actual 305-passage search, plan-bound approval, one real restricted Docker relaxation, validation, analysis/report/plot, nine checked downloads and SQLite reopen all pass. Model decisions/UI approval were scripted, with no provider call. Full private evidence and complete editorial copies remain local. [Verified result](POST_MERGE_CHECK.md). 🔄 Next: Tian applies the final slide/report wording; Li rehearses and records with the same corrections. Personal process-log sign-offs and submission remain open.
+**Current checkpoint — December 6: ✅ implementation, merge, evidence review and final wording review complete.** Tian's revised 14-slide deck, report and script pass review. The [evaluation report](../evals/EVALUATION_REPORT.md), [cost appendix](../evals/results/phase6-live/v4/cost_assumptions.json) and [detailed recording guide](VIDEO_RECORDING_GUIDE.md) are prepared for publication. The local project app environment is installed and passes **290 tests, one optional Docker/UI skip**. 🔄 Issue #2 publication/closure and recording preparation are in progress. ⬜ Li still needs a provider-ready recording session, the final video and her personally finalized process log. Tian's configured app remains the existing live-model option; Li's local page can open but its key is blank. [Current review status](REVIEWED_DELIVERABLES_STATUS.md).
 
 | Task | Lead | Result | Status |
 |---|---|---|---|
 | F1. Request parsing and remembered-failure scope | Tian; Li-assisted science review | Published fix honors CG/500/0.001 in the original question; rerun retained the same earlier notebook context | ✅ Done for observed case; broader language coverage remains a limitation |
 | F2. Report scientific notation | Tian; Li-assisted numerical review | Original rejection messages confirm parser errors; fixed generated report passes on first submission; focused regressions retained | ✅ Done for observed case; semantic citation interpretation still requires review |
-| F3. Final scientific wording | Both | Rechecked exact errors; short public wording and private complete editorial copies are ready. I3 central-value ordering is true; fix the label and qualify uncertainty. Apply reviewed copies to final artifacts | 🔄 Text ready; final artifact use remains |
+| F3. Final scientific wording | Both; assisted review under Li instruction | I2 history, I3 label/uncertainty and static-relaxation scope corrected in received slides/report/script; metrics and references checked | ✅ Reviewed; use these words in the actual recording |
 
-**Recording status:** functional/numerical evidence supports rehearsal and recording with the reviewed wording and honest archive labels. This is Codex-assisted evidence review, not personal student sign-off or completion of HW4 submission. Tian's configured machine can provide the app; no second provider setup is required. PR #3 is merged; issue #2 remains open for final artifact follow-up. Earlier test counts below remain historical.
+**Recording status:** functional/numerical evidence supports rehearsal and recording with the reviewed wording and honest archive labels. This is Codex-assisted evidence review, not personal student sign-off or completion of HW4 submission. Tian's configured machine can provide the app; no second provider setup is required. PR #3 is merged; issue #2’s evaluation/review work is resolved and closure is being recorded after report publication. Earlier test counts below remain historical.
 
 **Phase 2 checkpoint:** ✅ Docker Engine runs through Colima on Li's Mac. ✅ Linux ARM64 worker image built. ✅ Real 32-atom container relaxation converged in 54 iterations; final maximum force **0.002343 eV/Å**, below **0.01 eV/Å**. ✅ All seven scientific/isolation checks and the original 36 automated tests passed. ✅ A separate restricted container rejected an unsupported `shell` input before calculation. ✅ H1 tools and handoff are ready for Tian. Docker Desktop and its active helpers have since been removed; Colima and standalone CLI plugins remain working. See [H1 evidence and connection steps](PHASE2_HANDOFF.md).
 
@@ -53,7 +53,7 @@ The earlier **11–16 hour remaining budget** covered integration, deliverables 
 | ✅ Done | 3. Relaxation, defects and formation energies | Completed; original budget 3-4 h | Dec 5; ahead of Dec 6 target | Pristine/SV/two-DV results, formation analysis and 6×6 SV size check |
 | ✅ Done | 4. Strain-energy elasticity | Completed; original budget 4-5 h | Dec 5; ahead of Dec 7 target | Eight accepted directional responses, raw arrays, fits, independent check and retained failures |
 | ✅ Done | 5. Verifier, reuse checks and analysis | Completed; original budget 3-4 h | Dec 5; ahead of Dec 7 target | Checked reuse, full tool adapter, real graph/SQLite and automated UI tests; H2 patch for Tian |
-| ✅ Functional/evidence checks done; 🔄 final report packaging | 6. Combined testing, attacks and evaluation | 4-6 h | Dec 8 | Final agent acceptance, fixes and report alignment; saved feature/science/safety evidence |
+| ✅ Done | 6. Combined testing, attacks and evaluation | 4-6 h | Dec 8 | Final agent acceptance, fixes and report alignment; saved feature/science/safety evidence |
 | 🔄 Deliverables; ✅ merge; ⬜ filming | 7. Deliverables and final merge | 3-4 h | Dec 9 | Li records after acceptance; Tian leads slides; final tested code, report and own process logs |
 | — Reserve | Contingency | 4-6 h | Reserve across Dec 8-9 | Fix installation, numerical or integration problems |
 
@@ -179,7 +179,7 @@ Historical daily allocation before integration completion: Dec 5 **0-1 h**; Dec 
 
 **Completion:** saved evidence supports each claimed capability. The four-feature target and evaluation sizes are our team choices; course minimums and deliverables remain those in `PLAN_FINAL.md`.
 
-**Issue #2 status:** open on the last verified check; PR #3 is merged and the post-merge workflow passes; issue #2 remains for final artifact follow-up. Provider/live evaluation, attacks, private focused acceptance evidence and the observed F1/F2 fix/rerun are reviewed. Remaining work is final wording/artifact alignment, rehearsal/recording and final delivery; merge/startup/workflow checks are done. Keep all historical scores and attacks tied to their actual versions.
+**Issue #2 status:** ✅ provider, live evaluation, attacks, F1/F2 fixes, original-evidence review and revised-material review are complete. Report/cost publication and GitHub closure are being recorded. Filming, each personal log and final submission remain separate tasks; they do not require keeping the resolved evaluation issue open. Issue #1’s paper follow-ups are unchanged.
 
 ### 6.1 ✅ Done — approved short MD/NVE addition (Dec 5; original budget 2–4 focused hours)
 
@@ -205,7 +205,7 @@ Start methods/deployment notes and the contribution record while coding; fill re
 
 ✅ A first [individual process-log draft](individual/li/PROCESS_LOG.md) and [ongoing progress record](individual/li/PROGRESS_LOG.md) are saved. The short draft meets the 200-300-word range now; personal review, later contributions and final submission remain ⬜ to do. Tian prepares her own separate log.
 
-**Recording checkpoint:** ✅ Original numerical/workflow review supports rehearsal and recording. Use [reviewed narration](DEMO_REVIEWED_CLAIMS.md), the fixed source and actual app/run evidence; label archived cases. Tian's configured machine can supply the app. 🔄 Li rehearses/records, Tian finalizes slides/report, both review final claims. No completed video is claimed.
+**Recording checkpoint:** ✅ Original numerical/workflow review supports rehearsal and recording. Use [reviewed narration](DEMO_REVIEWED_CLAIMS.md), the fixed source and actual app/run evidence; label archived cases. Tian's configured machine can supply the app. ✅ Received revised slides/report/script reviewed; 🔄 Li arranges provider-ready capture, rehearses and records. No completed video is claimed.
 
 | Li prepares | Tian prepares / joint review |
 |---|---|
@@ -219,7 +219,11 @@ Start methods/deployment notes and the contribution record while coding; fill re
 - [ ] 🔄 Before filming: read/use the prepared reviewed claims, rehearse the chosen source and arrange capture from Tian’s configured app or Li’s optional private setup.
 - [x] ✅ Dec 6: sanitized docs pushed at `8960abf`; PR #3 merged at `fd5a036`. Startup and one complete scripted-decision/real-Docker workflow pass on `main`; [results](POST_MERGE_CHECK.md).
 - [x] ✅ README onboarding refreshed: functions and workflow, fresh-install steps, provider/PDF/Docker setup, first study, saved outputs and troubleshooting. Shell examples, links, code map and isolated indexing/search checks pass; no application code changed.
-- [ ] ⬜ After agent acceptance: record the demo on the tested version. Finish the 10+ slides covering the assignment's five topics, evaluation report, README and Capability-to-Code Map with source files/line numbers, cost analysis and individual logs.
+- [x] ✅ Receive and review Tian's revised 14-slide deck/report/script; verify metrics and cost arithmetic, repair report references and include the aggregate cost appendix.
+- [x] ✅ Prepare the detailed recording guide with exact inputs, clicks, narration, memory seed, source/session notes and MP4 checks; local launcher stays ignored.
+- [ ] 🔄 Publish report/cost/runbook, record issue #2 closure and finish local app-link checks.
+- [ ] ⬜ Capture the actual provider-ready video, then personally finalize Li's short process log and complete final submission checks.
+- [ ] ⬜ Record the demo on the tested source and use the reviewed slides/report. Final video, individual logs and submission/access checks remain; the scientific implementation and report review are complete.
 - [ ] ⬜ By Dec 9, 8 PM: check links/files/video duration and that code, claims and results agree. Record the submitted commit. Keep Dec 10 available for upload or an unexpected submission problem, not planned feature development.
 
 ## 8. Scope and fallback decisions
