@@ -1,67 +1,59 @@
 # Agent acceptance before video recording
 
-**Status: 🔄 NOT YET CLEARED TO RECORD.** Updated December 6, 2026, Pacific. Li explicitly requested that agent requirements be checked before filming. Storyboards and slide preparation may continue; preparing a recording environment does not establish full agent acceptance.
+**December 6, 2026, Pacific — numerical/workflow evidence reviewed; proceed to rehearsal and recording using reviewed claims.** Tian supplied the original private package; Codex independently checked it under Li's instruction. This is an assisted evidence assessment, not either student's personal sign-off or a claim that final submission is complete.
 
-**Live acceptance started — preparation complete, execution pending:** Li selected Tian's provider-ready machine. ✅ Docker/image and the 305-passage reference corpus are available on Li's Mac; its provider key is absent. ✅ The [focused run package](LIVE_ACCEPTANCE_RUNBOOK.md) and its three boundary tests are prepared; **283 regression tests pass, one Docker/UI test skipped**. **No new live model case has started.** Tian runs R1/I2/I3 once each plus manual approve/reject; Li reviews returned numerical/reuse/correction evidence. [Readiness record](../evals/worker/live_acceptance_readiness.json). Recording stays on hold.
+[Full review, versions and capture limits](ACCEPTANCE_EVIDENCE_REVIEW.md) · [Reviewed narration](DEMO_REVIEWED_CLAIMS.md) · [Machine-readable findings](../evals/worker/acceptance_evidence_review.json)
 
-**Latest PR #3 checkpoint:** ✅ Li `0de2188` integrated with Tian `fb1a1d3`, preserving Tian’s latest code/tests. **280 regression tests pass** (one explicit Docker/UI skip), plus **one separately enabled real Docker/UI test** with scripted decisions. The Code Map is regenerated/checked. [Integration record](PR3_WORKER_INTEGRATION.md). The December 5 MD-enabled copy/counts below are historical; live acceptance remains open.
+## 1. Required behavior and evidence
 
-This checklist uses the original `Assignment_4_Description.pdf` (Sections 1–2, 4–8), the frozen team plan and actual code/evidence. The older top-level requirements audit contains historical V2 choices; those are not additional course requirements.
+| Requirement | Evidence and assessment |
+|---|---|
+| Original application, HW3-or-greater complexity and two-person integration | Connected graphene research/planning, approved execution, measured verification, revision, analysis and durable reuse; Tian's controller uses Li's actual science tools, not disconnected feature labels |
+| At least three working advanced features | Four claimed features are supported by implementation and focused live evidence below. The video still needs to show all four |
+| Iterative RAG | R1's three searches produce later-round evidence used in the plan. The harness rejects that plan; zero jobs is intentional |
+| Planning and executed self-correction | I2's actual ±5% run fails the cubic check; permitted ±1% revision executes and passes at 354.8929 N/m |
+| Cross-session memory and structure reuse | I3's separate-session follow-up uses the exact saved checked structure and passes at 354.8053 N/m; seed, identity and artifact hashes verified |
+| Plan-bound approval/rejection | Fixed approved study produces a real checked job; earlier manual Reject produces zero. UI controls were exercised by Codex with user authorization; harness auto-approval is separately labeled |
+| Sandboxed execution and enforceable guards | Typed limits, approved-spec binding, scoped paths, non-root/offline/resource-limited worker and checked artifacts; existing real-worker/attack evidence retained |
+| Unsupported approved request fails safely | Li's worker fix records a failed job without launching a worker; only typed compatible settings grant a repair. Authorization remains required |
+| Observed notebook/settings defect F1 | Published fix honors the original CG/500/0.001 request in the affected live rerun while retaining the same prior notebook context |
+| Observed report-number defect F2 | Saved original rejection messages confirm notation parsing errors; fixed rerun's generated report is accepted first time; checked values independently reproduced |
+| At least three real injection attacks | Earlier original attack package reviewed; payloads, outcomes and mitigations retained. Attack 2 is log exclusion; attack 3 is retrieved workflow content |
+| Quantitative evaluation and failure reporting | Historical v4 matched 11/12 vs 5/12, full-agent 19/20 including extra repeats; retain P2 activation miss and 33/40 fully supported claim audit. New focused checks do not overwrite those scores |
+| Tokens and weekly deployment cost | Historical usage/worksheet arithmetic reviewed; final report must label hypothetical prices, setup usage and deployment assumptions accurately |
+| Deployment and durable storage | Local Streamlit + SQLite + isolated worker, hosted inference; Tian's configured machine already supports live execution. Final startup instructions and selected capture environment still need rehearsal |
+| Capability-to-Code Map | Regenerate/check against the source used for the final package; final merge may change locations |
 
-## 1. Required behavior and current evidence
+Exact `b58cc3e` passes **290 combined tests, one optional Docker/UI skip**. R1/I2/I3 and earlier manual Reject/download are `a19dd2a`; the fixed live rerun used three application edits whose hashes match `b58cc3e`. Historical real Docker/UI checks retain their own source labels. No fresh provider call or worker job was performed on Li's machine for the evidence review.
 
-| Requirement | Evidence checked | Status / remaining work |
+## 2. Claims to use before filming
+
+The raw numbers and workflow links pass review, but generated prose is not uniformly correct:
+
+- **I2:** say the ±5% calculation ran and failed before the successful ±1% correction. The original report incorrectly says it was never evaluated.
+- **I3:** Lee's quoted 1.0 ± 0.1 TPa refers to monolayer graphene with the thickness convention. Do not relabel it bulk graphite or imply the model's 1.059 TPa lies outside that interval.
+- **Relaxation:** use Tian's reviewed excerpt; omit the unrelated phonon claim misattributed from original to optimized Tersoff parameters.
+
+The [reviewed excerpts](DEMO_REVIEWED_CLAIMS.md) supply correct wording. Preserve and disclose the original report limitations. Correct final narration/slides/report claims; a new simulation or full live evaluation is not required for these editorial fixes. Numerical checks do not guarantee semantic citation accuracy or experimental fidelity.
+
+## 3. Remaining recording preparation
+
+| Task | Owner | Status |
 |---|---|---|
-| Original application, at least HW3 complexity, scope appropriate to two people | New graphene research app; Tian's retrieval/planning/UI/store plus Li's structures, restricted worker, verification, analysis and evaluation | Supported by implementation and integrated workflows. Final architecture/contribution explanation must match the code |
-| At least three working advanced features; every claimed feature appears in the video | Team claims four: iterative RAG, planning/self-correction, cross-session memory and human approval | Previous live evidence exists for all four. Confirm the selected final candidate before filming |
-| Iterative RAG with verified sources/citations | R1 live trace records follow-up searches and a later-round evidence ID used by the plan | Prior evidence verified. ⬜ Current-candidate live check must show the decision, new evidence and its use |
-| Planning with measured verification and an executed revision | I2 live evidence: failed ±5% fit, agent-selected ±1% revision, real rerun and checked report | Prior evidence verified. ⬜ Repeat a representative current-candidate live workflow and retain the actual outcome |
-| Persistent memory across sessions | SQLite; I3 earlier-run recall, checked saved structure and executed follow-up; restart/reuse guards tested | Prior evidence verified. ⬜ Complete a seed and reopen the app/store on the selected candidate, then verify actual recall/reuse |
-| Reachable human approval before high-stakes execution | Web form; plan-bound approve/reject; Tian supplied one real approved run and a rejected zero-job study | Prior manual evidence verified. ⬜ Check the selected candidate's actual plan/decision/run linkage |
-| Enforceable guardrails and sandboxed execution | Typed limits, approved-spec boundary, scoped paths, non-root/offline/bounded worker, checked artifact hashes; real Docker/UI checks | Implemented and tested. Keep defaults/limits and source claims consistent |
-| Unsupported approved configuration fails safely | Found `check_supported` could raise before a failed job was saved; now a recorded failed job is returned without launching the worker | Fixed in this checkpoint. FIRE+box gets an allowed compatible minimizer repair only from its typed saved request; other unsupported combinations do not get a false repair |
-| At least three real prompt-injection attacks with payload, trace, outcome and mitigation | Received/reviewed live attacks 1–3; 248 supplied checksums and 52 worker-artifact hashes verified | Evidence requirement supported. Preserve actual attack snapshots and honest limits; no file-cleanup rerun is needed |
-| Quantitative evaluation, sample/date, significant failures and mitigations | v1–v4 scored results; v4 matched 11/12 vs 5/12, extra full-agent repeats 19/20 total; annotated citation audit | Evidence exists. Final report must retain denominators, failures and evaluated versions |
-| Tokens/session and weekly deployment-cost analysis | Supplied v4 usage and 20-session/week worksheet; arithmetic checked | Draft exists. Keep actual free-endpoint usage separate from hypothetical paid/electricity assumptions |
-| Appropriate documented deployment and durable storage | Local Streamlit + SQLite + Colima/Docker is technically suitable; original runtime stores outputs and completed experiments | Supported. Verify the final startup instructions and actual persistence on the chosen machine |
-| README Capability-to-Code Map with source files and line numbers | Candidate map initially failed `scripts/code_map.py --check`; regenerated map passes in the current combined copy | Corrected candidate map. Regenerate/check the README again after the final source/merge changes |
+| Review original numerical, correction, reuse and affected fixed-rerun evidence | Codex under Li's instruction; Tian supplied runs | ✅ Complete with documented capture limits |
+| Use corrected scientific wording and archive labels | Li narration; Tian slides/report | 🔄 Reviewed text ready; use it in the final artifacts |
+| Select the recording environment and rehearse startup/one workflow | Both | ⬜ Tian's configured app can provide capture/screen share; a second key on Li's Mac is optional |
+| Show the actual operating app, all four claimed features and a real guardrail | Li records; joint technical review | ⬜ Recording remains to do |
 
-**Evidence support is not the same as a new live test of the final source.** Historical live runs used the recorded earlier agent/physics snapshots. The historical December 5 acceptance copy is at `runtime/integration/acceptance-00b44e4/`, with Tian `00b44e4` plus Li's current science and worker-failure fix, including optional MD wiring. Neither feature branch has been merged into `main`.
+Capture limits: no separate fixed-source Reject/browser-download capture; full rejected report drafts/provider transcripts absent; one older successful manual run lacks its isolated SQLite backup, although its raw outputs, trace and matching download are present. Retain these limits and earlier source labels. No need to recreate failures just to obtain new screenshots or rerun every unchanged path.
 
-**Historical December 5 regression checkpoint:** **115 science/worker tests pass; 268 combined offline tests pass** with the explicit Docker/UI test skipped. Enabling that test separately passes **one real Docker/Streamlit test in 3.59 s**. Its model/approval decisions are scripted. The candidate Code Map check passes after regeneration. These results support implementation checks; live acceptance below remains open.
+## 4. Submission checks after or alongside recording
 
-[Machine-readable checkpoint](../evals/worker/pre_recording_acceptance.json) records source hashes and the distinction between completed regression checks and pending live acceptance. Li's tracked README now also fills the four agent-feature and deployment map entries from the verified combined source; its final map must retain the science, attack 2–3 and real-evaluation entries.
+- ⬜ Final shared source/README with accurate setup, deployment and Capability-to-Code Map; final merge/startup check.
+- ⬜ One 5–10 minute MP4 or accessible hosted video, showing every claimed feature and at least one real guardrail.
+- 🔄 Tian's 10+ slide presentation: architecture/design, capabilities/limits, safety/guards, evaluation/metrics and future improvements.
+- 🔄 Shared PDF/Markdown evaluation report: metrics, three attacks with traces/mitigations, failures and token/weekly cost analysis.
+- ⬜ Each student's separate, personally checked 200–300 word process log and AI/code attribution.
+- ⬜ Brightspace cutoff, final uploaded files and access checks.
 
-## 2. Work to finish before recording
-
-| Task | Owner | Completion condition |
-|---|---|---|
-| Select and communicate the final combined candidate | Joint | One agreed set of source revisions/configuration for validation and the eventual recording; ordinary version records suffice |
-| Check the selected candidate with a real provider | Tian/provider-ready machine, with Li reviewing science/guards; Li's Mac is an alternative after private configuration | Actual RAG decision/evidence use, numerical correction/rerun, fresh-session memory reuse, and manual approve/reject behavior are checked; preserve trace/run IDs and report any failures |
-| Resolve material failures uncovered by those checks | Owning branch | Fix or explicitly narrow the affected claim; rerun the affected check. Keep unsuccessful attempts as evidence |
-| Correct report/demo claims | Joint | Attack 3 is retrieved workflow content, not notebook memory; classical Tersoff is not DFT/first-principles; scientific/reference/cost claims are supported and qualified |
-| Final source/startup/map check | Joint | Final source runs, checked data/plots are available, README map matches final file/line locations and the deployment instructions work |
-
-The provider is already available on Tian's machine. Buying/configuring another provider on Li's Mac is **not** an extra HW4 requirement. Use the ready machine for acceptance, or configure Li's key privately if that is the selected validation/recording machine.
-
-Once the relevant items above are checked and material failures/claims are addressed, mark **agent acceptance complete**, then rehearse and record. Do not use a passed offline suite or archived screenshots alone to mark the new candidate live-verified.
-
-## 3. What does not need to become extra implementation work
-
-- The course minimum is three working advanced features; our four-feature claim requires showing all four. Additional menu features are optional.
-- The course requires measured evaluation and failure analysis, not a 100% task-success or citation-accuracy score. Keep the P2 activation miss and the 33/40 fully-supported citation result visible; correct the final report's claims without rewriting historical evaluation outcomes.
-- Live approve/reject establishes the core HITL behavior. The costly-revision branch has scripted-test evidence; either label that scope or record a legitimate live case if claiming it. Do not manufacture a numerical failure or new costly workflow just for a clip.
-- The 32-workflow schedule and optional MD are team choices. The current narrow worker-error fix needs its targeted regression and representative live acceptance, not an automatic repeat of every historical evaluation round.
-- Local deployment is allowed when justified and demonstrated. A public cloud endpoint, A2A, extra MCP servers and recovery of unfinished jobs are not additional requirements for our selected feature claims.
-
-## 4. Submission checks after agent acceptance
-
-Full submission completion includes the video itself, so it cannot be a prerequisite for beginning the video. Keep these separate from functional acceptance:
-
-- ⬜ Shared code/README, with final Capability-to-Code Map, setup/deployment and attribution.
-- ⬜ One 5–10 minute MP4 showing the operating app, all claimed advanced features and at least one real guardrail engaging.
-- 🔄 Tian's 10+ slide deck covering architecture/design, capabilities/limitations, safety/guards, evaluation/metrics and future improvements.
-- 🔄 Shared PDF/Markdown evaluation report with quantitative results, three real attacks, failures/mitigations and token/weekly-cost analysis.
-- ⬜ Separate 200–300 word personal process log from each partner, reflecting their actual understanding, contribution and AI-assisted work.
-
-**Current conclusion:** much of the required implementation/evidence exists, and the latest worker/map issues have concrete fixes. Final combined live acceptance and report/source alignment remain open. Recording stays on hold; no claim of complete HW4 compliance or guaranteed grade is made yet.
+These are the original HW4 obligations, not added requirements for extra features, cloud hosting, perfect scores or another provider account. This local review does not post to GitHub, close issue #2, merge PR #3 or finish the deliverables. Personal reviewer columns remain for Li and Tian to fill themselves.

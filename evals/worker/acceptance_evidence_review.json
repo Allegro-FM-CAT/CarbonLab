@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "reviewer": "Codex under Li instruction; Tian executed the live acceptance studies; personal sign-off not implied",
+  "outcome": "focused_numerical_and_workflow_acceptance_supported",
+  "source": {
+    "earlier_cases": "a19dd2a",
+    "fixed_application": "b58cc3e",
+    "fixed_application_source_hashes_matched": true
+  },
+  "checks": {
+    "R1_later_evidence_used": true,
+    "I2_failed_run_and_executed_correction": true,
+    "I3_cross_session_exact_saved_structure_reuse": true,
+    "F1_original_explicit_settings_honored_with_preserved_context": true,
+    "F2_original_notation_and_first_report_submission_passed": true,
+    "independent_strain_fits": 4,
+    "independent_ase_configurations": 42
+  },
+  "regressions": {
+    "source": "b58cc3e",
+    "combined_passed": 290,
+    "optional_docker_ui_skipped": 1,
+    "focused_passed": 38,
+    "focused_is_subset_of_combined": true
+  },
+  "scientific_wording": [
+    "I2: preserve the executed failed +/-5% run before the accepted +/-1% correction.",
+    "I3: correct the monolayer-graphene label; 1.059 > 1.0 is true and within the quoted interval.",
+    "Relaxation: use the reviewed static result; no phonons were calculated."
+  ],
+  "capture_limits": [
+    "Earlier-source Reject/download; no separate fixed-source capture.",
+    "Full rejected drafts/raw provider transcripts not captured.",
+    "One earlier successful manual run lacks an isolated database backup; its numerical outputs and trace were reviewed."
+  ],
+  "new_provider_calls_for_evidence_review": 0,
+  "new_worker_jobs_for_evidence_review": 0,
+  "private_evidence_included": false,
+  "final_slide_report_narration_corrections_pending": true
+}

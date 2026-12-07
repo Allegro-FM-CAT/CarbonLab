@@ -27,7 +27,7 @@ The worker loads this file and records its hash, backend version and image ID fo
 - **Manuscript PDF p. 15:** the improved lattice-dynamics fit comes with a worse graphite cohesive-energy fit. The parameterization is a tradeoff, not a general accuracy guarantee for carbon structures.
 - **`lindsay2010_erratum`, PDF p. 1 / 209903-1:** corrects the experimental phonon-data references in Figures 1 and 2. It does not give revised potential parameters.
 
-**Implementation consequence:** use the same pinned carbon parameters for pristine, single-vacancy and divacancy calculations. Compare implementation checks with independently checked calculations using this potential. Keep experimental and mixed-method review values as context. The equilibrium lattice constant, force consistency and strain response still need to be tested before evaluation.
+**Implementation consequence:** use the same pinned carbon parameters for pristine, single-vacancy and divacancy calculations. Compare implementation checks with independently checked calculations using this potential. Keep experimental and mixed-method review values as context. The equilibrium lattice constant, force consistency and strain response have been tested; see `docs/PHASE3_RESULTS.md`, `docs/PHASE4_RESULTS.md` and `docs/ACCEPTANCE_EVIDENCE_REVIEW.md`. These checks establish implementation consistency for the stated model and configurations, not universal physical accuracy.
 
 ### `tersoff1988_carbon` - original model background, not our selected parameters
 

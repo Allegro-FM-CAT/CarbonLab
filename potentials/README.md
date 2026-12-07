@@ -4,7 +4,7 @@
 
 `BNC.tersoff` is an unchanged copy from the official LAMMPS repository. Its header explicitly attributes the carbon interactions to Lindsay and Broido, Phys. Rev. B 81, 205441 (2010), DOI: [10.1103/PhysRevB.81.205441](https://doi.org/10.1103/PhysRevB.81.205441). Preserve the upstream header and accompanying `LAMMPS_COPYING`.
 
-[Provenance](provenance.json) records the exact upstream revision, download URL and file SHA-256. The worker implementation must resolve `tersoff_c` to this file and save the potential identity with run results. That runtime loading/checking is not implemented yet.
+[Provenance](provenance.json) records the exact upstream revision, download URL and file SHA-256. `src/science/potential.py` resolves `tersoff_c` to this pinned file and checks its SHA-256. The restricted worker records the potential identity with its run results. Runtime loading/checking and independent ASE/LAMMPS consistency checks are implemented; see the method notes for scientific limits.
 
 For one carbon atom type in LAMMPS:
 

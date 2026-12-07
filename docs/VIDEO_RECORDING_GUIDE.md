@@ -2,10 +2,9 @@
 
 **Owner:** Li records/narrates the video; Tian prepares the slides. **Target:** 7:40, within HW4's 5–10 minute MP4 requirement. Reviewed against Tian's `CarbonLab_Li_Handoff` and the assignment submission section on December 5, 2026, Pacific.
 
-**RECORDING ON HOLD.** This file is a future storyboard and setup reference, not confirmation that the final agent meets every requirement. Complete the [pre-recording agent acceptance checks](PRE_RECORDING_ACCEPTANCE.md) and material fixes before filming. The existing folder name `video-ready-00b44e4` is only a preparation label.
+**December 6 update: ready to rehearse and record with reviewed claims.** Original acceptance data supports the features and affected fixed rerun. Use [reviewed claims](DEMO_REVIEWED_CLAIMS.md) and [evidence review](ACCEPTANCE_EVIDENCE_REVIEW.md): correct I2's failed-run history, I3's graphene comparison and the relaxation's unrelated phonon claim. Keep originals unchanged and label archived cases. Final video/slides/report submission is still unfinished.
 
-**Latest source checkpoint — Dec 6:** PR #3 now combines Li’s worker fix with Tian `fb1a1d3`. **280 regression tests + one separate real Docker/UI check pass**, with scripted decisions. Use that integrated source for the next live acceptance review; the preparation copies below are historical. [Integration record](PR3_WORKER_INTEGRATION.md). Recording remains on hold.
-
+**Selected source:** published `b58cc3e` includes Li's worker fix and Tian's F1/F2 fixes; **290 combined tests pass, one opt-in Docker/UI skip**. The fixed live rerun's three application hashes match it. Tian's configured machine can provide the operating app for capture/screen share. The older preparation copies below are historical; no new provider setup on Li's Mac is required.
 ## 1. Handoff review
 
 The handoff provides a useful script, editable slides, a report draft, real R1/I2/I3 event excerpts, manual approve/reject screenshots and traces, a 40-claim citation audit, safety extracts and cost assumptions. Keep those originals unchanged.

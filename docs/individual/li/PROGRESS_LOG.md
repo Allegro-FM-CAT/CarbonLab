@@ -269,3 +269,37 @@ Tian also reported actual Streamlit control checks by Codex with user authorizat
 - ⬜ Joint evidence/claim review, filming and final submission remain open. Recording stays on hold; the reported successful cases are not yet a blanket acceptance of the final app.
 
 Codex ran the local diagnostics and prepared the plan/log and issue request under Li’s instruction. Tian owns the reported live executions and agent-side follow-up; personal review, learning and hours are not invented.
+
+
+### Original private acceptance package reviewed — December 6, 2026, Pacific
+
+Tian supplied `CarbonLab_Li_Private_Acceptance_Evidence_2026-12-06.zip`. Codex preserved the archive and extracted originals in ignored private storage, then reviewed them under Li's instruction. No bundled script was run; no provider call, new relaxation, MD or Docker job was performed for this review.
+
+- ✅ All **527 original file hashes** remain unchanged. All **526 supplied manifest entries**, **27 indexed artifact hashes**, **136 unique registered artifacts for included runs**, and **eight SQLite integrity checks** pass. All **36 distinct source records** match the local corpus.
+- ✅ Fresh validators and **four independent polynomial fits** reproduce the saved science. Native ASE agrees for **42 configurations** (largest energy difference 3.41e-13 eV; force-component difference 2.02e-13 eV/Å; pressure within the stated relative/absolute tolerances).
+- ✅ R1 actually uses later retrieval evidence. I2 actually executes ±5%, fails the cubic check **0.08717 > 0.05**, selects ±1%, reruns and passes at **354.8929 N/m**. I3 opens a new session and reuses the byte-identical checked structure, passing at **354.8053 N/m**.
+- ✅ Reviewed Tian's `b58cc3e` F1/F2 fixes; exact source passes **290 combined tests, one optional Docker/UI skip**. The affected live rerun retains the prior notebook context, honors **CG/500/0.001**, converges at **0.0002831 eV/Å**, and accepts the original generated report on its first submission. Three changed application hashes match the published fix. The earlier download byte-match and zero-job Reject retain their older source label.
+- ✅ Prepared [evidence review](../../ACCEPTANCE_EVIDENCE_REVIEW.md), [reviewed narration](../../DEMO_REVIEWED_CLAIMS.md) and [sanitized machine-readable findings](../../../evals/worker/acceptance_evidence_review.json). The original I2 report incorrectly says ±5% was never run; I3 confuses graphene and graphite; the original fixed relaxation report misattributes an original-parameter phonon statement. The reviewed text corrects these claims without changing original evidence or historical scores.
+- ✅ Documented capture limits rather than claiming perfect coverage: no fixed-source Reject/download capture, incomplete rejected-report drafts/provider transcripts, and no isolated database for the older successful manual run. The private audit keeps its one unmet durable-record coverage check (**1,198/1,199** pass); its numerical files and trace still check correctly.
+- ✅ Updated plan/checklist/recording markers and stale potential/method documentation. 🔄 Apply reviewed wording to the final artifacts, rehearse/record, complete slides/report, personal checks, final source/merge/startup and submission. No remaining numerical-worker blocker was found.
+
+Tian owns the live executions and fixes; Codex performed the file review, independent recomputation and draft documentation under Li's instruction. Personal understanding, narration, student review columns and hours are not invented. The separate 200–300 word PROCESS_LOG.md was not signed or finalized on Li's behalf. No GitHub comment, issue closure, final merge or completed recording is claimed.
+
+
+### Acceptance findings checked a second time — December 6, 2026, Pacific
+
+At Li’s request, Codex re-read the original acceptance ZIP, generated reports, trace events, worker specifications and the complete relevant Lee/Lindsay PDF pages. All **527 extracted files** still match their original ZIP entries byte-for-byte. Current parsing was checked against the actual saved rejection examples; **38 focused tests pass**, a subset of the previously reported 290 rather than an added independent test count. No new provider or worker job was run.
+
+- ✅ Confirmed F1/F2 are fixed for the observed explicit request/notation cases. The fixed and earlier-decline memory-recall payloads are exactly equal; CG/500/0.001 is honored, and the fixed report is accepted on its first submission. This does not establish universal request-language or semantic-report correctness.
+- ✅ Confirmed the original I2 summary incorrectly says ±5% was not evaluated. The raw trace/specs show an executed failed run followed by an executed passing ±1% correction.
+- ✅ Tightened the I3 review: **1.059 > 1.0 is true**. The original does not explicitly assert 1.059 > 1.1; the earlier review overstated that phrasing. The definite source error is calling the quoted graphene value bulk graphite. Including the quoted uncertainty makes the comparison appropriate. The correct-label setup report also benefits from that qualification if shown.
+- ✅ Confirmed the phonon claim remains in the original generated relaxation report but **was already removed in Tian’s reviewed excerpt**. The source numbers exist; the issue is wrong parameter-set attribution and that no phonon calculation was performed.
+- ✅ Saved a [second-check matrix](../../ACCEPTANCE_RECHECK.md) with exact evidence locations and [full reviewed report copies](../../DEMO_REVIEWED_CLAIMS.md). Updated the first review to state the I3 finding precisely. Original reports/traces/databases remain unchanged.
+- 🔄 Li/Tian apply reviewed wording to final narration/slides/report. This recheck does not claim those final artifacts were updated, personally sign either student’s log/checklist, publish evidence, close issues or merge branches.
+
+
+### Final merge authorized; documentation sanitized — December 6, 2026, Pacific
+
+Li explicitly authorized committing/pushing sanitized documentation, merging PR #3 to main, and checking startup plus a complete workflow. Codex checked that both feature-branch tips are included and Colima is running. Public documentation now contains review summaries and short corrected wording only. Detailed private reviews, full editorial report copies, original evidence, traces/databases and paper content remain private. No original evidence file was modified.
+
+🔄 Commit/push, merge and post-merge verification are in progress. The planned post-merge check uses scripted model decisions with a real restricted Docker job, not a fresh provider call. Tian’s already reviewed live acceptance remains the live-model evidence. Final slide/report wording, video, individual sign-offs and submission remain separate open tasks. Personal hours and learning are not invented.

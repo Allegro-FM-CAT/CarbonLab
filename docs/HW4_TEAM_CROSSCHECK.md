@@ -1,8 +1,8 @@
 # CarbonLab - HW4 team cross-check
 
-**Prepared December 6, 2026, Pacific. Reviewers: Li and Tian. Recording status: ON HOLD pending agent acceptance.**
+**Updated December 6, 2026, Pacific. Reviewers: Li and Tian. Recording status: numerical/workflow evidence reviewed; rehearse and record using reviewed claims.**
 
-This is a standalone checklist to share with Tian. It covers HW4 requirements, grading and Papa's rules. The starting assessments come from the currently shared implementation, evidence and draft deliverables. Tian may have newer material; add that evidence before changing a status.
+This is a standalone checklist to share with Tian. It covers HW4 requirements, grading and Papa's rules. The current assessments include Tian’s private original acceptance package and Codex-assisted scientific review under Li’s instruction. See the [evidence review](ACCEPTANCE_EVIDENCE_REVIEW.md) and [reviewed narration](DEMO_REVIEWED_CLAIMS.md). Final slide/report/video artifacts remain unfinished; personal review columns remain yours to fill.
 
 **How to use:** each person fills their own review column. Use **✅ checked**, **🔄 reviewing / action open**, **⬜ to check**, or **❓ evidence needed**. Record findings in Section 4 using the item number. The blank personal-review columns do not mean implementation is missing, and neither person's review has been completed on their behalf. These columns are a team coordination aid, not extra course requirements.
 
@@ -15,11 +15,11 @@ The **current status** column describes the work: ✅ supported by available evi
 | 01 | Original application built from scratch; not a continuation of the HW3 personal assistant | ✅ New graphene research/simulation application supported | Both | ⬜ | ⬜ |
 | 02 | Complexity at least equal to HW3; connected workflow rather than feature labels | ✅ Research, execution, verification, revision, analysis and reuse implemented | Both | ⬜ | ⬜ |
 | 03 | At most two team members; scope appropriate to two people; explain individual contributions and subsystem integration | ✅ Scope supported; explain dependencies clearly in presentation | Both | ⬜ | ⬜ |
-| 04 | At least three advanced menu features work end-to-end; video shows every claimed feature | 🔄 Four are claimed; final operating/video evidence remains | Both | ⬜ | ⬜ |
-| 05 | Iterative RAG: model assesses evidence, chooses a follow-up search and uses verified source/page citations | 🔄 Earlier live evidence exists; selected-app live check pending | Tian; Li reviews evidence | ⬜ | ⬜ |
-| 06 | Planning/self-correction: measured failure, model-selected permitted revision, executed rerun and recheck | 🔄 Earlier live evidence exists; selected-app live check pending | Tian runs; Li reviews numbers | ⬜ | ⬜ |
-| 07 | Durable memory survives a session/restart boundary and affects a new study | 🔄 SQLite/reuse implemented; selected-app live check pending | Tian runs; Li reviews reuse | ⬜ | ⬜ |
-| 08 | Reachable human approval before execution; plan-bound approval runs a job, rejection runs none | 🔄 Prior manual evidence exists; selected-app manual checks pending | Tian | ⬜ | ⬜ |
+| 04 | At least three advanced menu features work end-to-end; video shows every claimed feature | ✅ Four features have operating evidence; final video still needs to show all four | Both | ⬜ | ⬜ |
+| 05 | Iterative RAG: model assesses evidence, chooses a follow-up search and uses verified source/page citations | ✅ R1 uses later-round evidence; source/version and zero-job harness rejection recorded | Tian; Li reviews evidence | ⬜ | ⬜ |
+| 06 | Planning/self-correction: measured failure, model-selected permitted revision, executed rerun and recheck | ✅ I2 actually executes ±5% failure → ±1% correction → passing recheck; fix the original report’s wording | Tian runs; Li reviews numbers | ⬜ | ⬜ |
+| 07 | Durable memory survives a session/restart boundary and affects a new study | ✅ I3 seed/session boundary, exact saved structure and executed follow-up verified | Tian runs; Li reviews reuse | ⬜ | ⬜ |
+| 08 | Reachable human approval before execution; plan-bound approval runs a job, rejection runs none | ✅ Fixed approved job and earlier zero-job manual Reject reviewed; source labels/capture limits retained | Tian | ⬜ | ⬜ |
 | 09 | Model/framework choices fit the app and course; document actual model/settings | ✅ NIM/LangGraph are allowed; confirm actual execution configuration | Tian | ⬜ | ⬜ |
 | 10 | Deployment is appropriate; alternative local topology is technically justified in README AND presentation | 🔄 Add explicit WHY rationale for local app, hosted model, isolated worker and durable SQLite | Both | ⬜ | ⬜ |
 | 11 | Enforceable input/resource/permission/output boundaries and sandboxed execution | ✅ Implemented; video must show at least one real guard engaging | Li; Tian reviews UI/model boundary | ⬜ | ⬜ |
@@ -27,11 +27,11 @@ The **current status** column describes the work: ✅ supported by available evi
 | 13 | Final report gives each attack's exact text, injection location, actual trace/outcome and mitigation or justified deferral | 🔄 Evidence exists; package clear references and correct attack 3's surface | Tian; Li cross-checks | ⬜ | ⬜ |
 | 14 | Custom evaluation or allowed benchmark/platform: defined tasks, criteria and measured quantitative results | ✅ Custom evaluation exists; final report packaging remains | Tian; Li checks science criteria | ⬜ | ⬜ |
 | 15 | Metrics include sample size/date and fair interpretation; keep matched trials and extra repeats distinct | 🔄 Draft has figures; clarify slide labels and final comparisons | Tian | ⬜ | ⬜ |
-| 16 | Significant failures name trigger, outcome, mitigation or reason for deferral | ✅ Recorded; add any material final-acceptance findings | Both | ⬜ | ⬜ |
+| 16 | Significant failures name trigger, outcome, mitigation or reason for deferral | ✅ Failures retained; original report wording/capture limits added in the acceptance review | Both | ⬜ | ⬜ |
 | 17 | Report measured tokens/session and deployment cost/week; disclose reasonable estimates and assumptions | ✅ Draft/worksheet exist; confirm final labels and setup accounting | Tian; Li checks compute assumptions | ⬜ | ⬜ |
-| 18 | Complete source and README explain setup, running and deployment; instructions match implemented behavior | 🔄 Present; remove stale statements that completed functions are unfinished | Both; Li handles method notes | ⬜ | ⬜ |
-| 19 | README Capability-to-Code Map covers features, guards, evaluation and deployment/persistence, with source locations/line numbers/functions | ✅ Present/checkable; verify after final edits | Both | ⬜ | ⬜ |
-| 20 | One 5-10 minute MP4 or accessible hosted video: actual end-to-end app, all four claimed features and one real guardrail | ⬜ Record after agent acceptance | Li; Tian checks technical accuracy | ⬜ | ⬜ |
+| 18 | Complete source and README explain setup, running and deployment; instructions match implemented behavior | 🔄 Li’s stale potential/method notes corrected; final setup/merge/startup check remains | Both; Li handles method notes | ⬜ | ⬜ |
+| 19 | README Capability-to-Code Map covers features, guards, evaluation and deployment/persistence, with source locations/line numbers/functions | ✅ Source map regenerated/checked after b58cc3e; recheck after final merge | Both | ⬜ | ⬜ |
+| 20 | One 5-10 minute MP4 or accessible hosted video: actual end-to-end app, all four claimed features and one real guardrail | ⬜ Rehearse/record using reviewed wording; final MP4 remains to do | Li; Tian checks technical accuracy | ⬜ | ⬜ |
 | 21 | One 10+ slide technical presentation covers architecture/design, capabilities/limits, safety, evaluation and future improvements | 🔄 Shared draft has 14 slides; corrections/depth review remain | Tian; Li checks science | ⬜ | ⬜ |
 | 22 | One final PDF/Markdown evaluation report includes metrics, three attacks, failures/mitigations and cost | 🔄 Substantial draft; finalize corrections and evidence references | Tian; joint review | ⬜ | ⬜ |
 | 23 | Each member submits a separate 200-300 word PROCESS_LOG.md with contribution, AI use, attribution, verification and learning | 🔄 Li draft is within range; Tian's separate short log unverified here | Each person | ⬜ | ⬜ |
@@ -41,23 +41,23 @@ The **current status** column describes the work: ✅ supported by available evi
 
 ## 2. Concrete corrections and tasks
 
-These starting statuses reflect the shared drafts, not a claim about work Tian may have completed privately.
+These current statuses include the private evidence review. Final draft corrections are still open unless the corrected artifact has actually been checked.
 
 | Task | Action | Lead | Status / evidence to add |
 |---|---|---|---|
-| A1 | Run/review current live retrieval, correction and cross-session reuse checks; preserve actual traces, run IDs, setup usage and failed attempts | Tian runs; Li reviews | 🔄 Package prepared; new live cases not yet received |
-| A2 | Check current real-mode UI: manual Approve leads to actual job/check/download; fresh Reject leads to zero jobs | Tian | 🔄 Current-app evidence pending; harness auto-approval is separate |
+| A1 | Run/review current live retrieval, correction and cross-session reuse checks; preserve actual traces, run IDs, setup usage and failed attempts | Tian runs; Li reviews | ✅ Original package reviewed: hashes, raw arrays, correction, reuse, setup and failed attempts; capture limits recorded |
+| A2 | Check current real-mode UI: manual Approve leads to actual job/check/download; fresh Reject leads to zero jobs | Tian | ✅ Fixed approval/run/report reviewed; earlier Reject and byte-matching download retain their source labels; no separate fixed-source capture claimed |
 | A3 | Correct attack 3 in report, safety summary and slide 8: **retrieved workflow content**, not notebook memory | Tian; Li checks | 🔄 Correction needed in supplied drafts |
 | A4 | Explain WHY the topology suits bounded CPU simulations, hosted inference, execution isolation and durable experiment storage | Both | 🔄 Add short rationale to README and slides |
 | A5 | Lead with the matched **11/12 vs 5/12** comparison; label **19/20** as including extra full-agent repeats; keep development versions separate | Tian | 🔄 Clarify final report/slide labels |
-| A6 | Preserve the **33/40 fully supported** citation-audit outcome and significant failures; review material claims used in final narration | Both | 🔄 No requirement to turn the historical audit into 100% |
-| A7 | Keep classical Tersoff, local defect candidates, thickness convention and physical-accuracy limitations accurate; distinguish checked-results downloads from completed generated reports | Both | 🔄 Final claim consistency check |
-| A8 | Replace obsolete method/provenance wording such as runtime potential loading/checking being "not implemented yet" | Li | 🔄 Documentation cleanup; the numerical capability exists |
+| A6 | Preserve the **33/40 fully supported** citation-audit outcome and significant failures; review material claims used in final narration | Both | 🔄 Review complete; use prepared corrections in final artifacts and retain the historical 33/40 result |
+| A7 | Keep classical Tersoff, local defect candidates, thickness convention and physical-accuracy limitations accurate; distinguish checked-results downloads from completed generated reports | Both | 🔄 Short reviewed wording ready; complete editorial copies stay private; exact errors rechecked. I3 central-value ordering is true; correct its label/uncertainty context. Final artifact use remains |
+| A8 | Replace obsolete method/provenance wording such as runtime potential loading/checking being "not implemented yet" | Li | ✅ Runtime-loading and completed reference-check wording updated in potential/method notes |
 | A9 | Finish the final report with exact attack payload/trace references, measured metrics and clearly labeled cost estimates | Tian; joint review | 🔄 Draft exists |
 | A10 | Personally finalize Li's own 200-300 word log; update contribution/verification/learning without inventing personal work | Li | 🔄 Draft exists; 253 narrative words in reviewed copy |
 | A11 | Supply/confirm Tian's own 200-300 word log; long development notes do not replace it | Tian | ❓ Not confirmed in shared files |
-| A12 | After agent acceptance, record the actual 5-10 minute demo and review the completed file | Li; joint review | ⬜ To do |
-| A13 | Check final source instructions/map, slide/report evidence references, media accessibility, submission cutoff and both personal logs | Both | ⬜ Final delivery |
+| A12 | After agent acceptance, record the actual 5-10 minute demo and review the completed file | Li; joint review | ⬜ Evidence supports recording; rehearse, use reviewed claims and review the finished 5–10 minute file |
+| A13 | Check final source instructions/map, slide/report evidence references, media accessibility, submission cutoff and both personal logs | Both | 🔄 Final merge and startup/workflow checks authorized; remaining delivery checks open |
 
 ## 3. Papa's rules and grading
 
@@ -90,6 +90,7 @@ Add one entry per issue or confirmation. Use a shareable evidence filename, slid
 
 | Item/task ID | Reviewer | Date | Finding or confirmation | Evidence / location | Action owner | Status |
 |---|---|---|---|---|---|---|
+| 05–08, A1/A2/A6–A8 | Codex under Li instruction | Dec 6 | Original numerical/workflow evidence reviewed; corrected narration prepared; capture limits retained | ACCEPTANCE_EVIDENCE_REVIEW.md; DEMO_REVIEWED_CLAIMS.md | Both use corrections in final artifacts | ✅ Assisted review; personal sign-off blank |
 | | Li | | | | | ⬜ |
 | | Tian | | | | | ⬜ |
 
@@ -99,11 +100,14 @@ If newer evidence resolves an item, record it here and update the current status
 
 **Agent acceptance before filming** - complete the relevant checks and address material problems; final submission artifacts need not all be finished before recording can begin:
 
-- [ ] Actual retrieval/evidence use, executed correction and cross-session reuse are supported on the selected app.
-- [ ] Actual manual approval/rejection and the execution boundary are checked.
-- [ ] Material findings are fixed or the affected claim is narrowed; any affected check is repeated and failures retained.
+- [x] Actual retrieval/evidence use, executed correction and cross-session reuse are supported; versions recorded.
+- [x] Actual approval/rejection and the execution boundary are checked, with earlier/fixed source labels.
+- [x] Observed F1/F2 fixed and affected live rerun reviewed; original failures retained.
+- [ ] Use the reviewed narration to correct the remaining final-artifact claims; original reports remain unchanged.
 - [ ] App startup and checked results/plots are available; planned narration agrees with the evidence and scientific limits.
-- [ ] The selected app/version and remaining limitations are recorded for the eventual video.
+- [x] Selected source, evidence versions and capture/report limitations are recorded.
+
+Evidence review is complete. Read/use the prepared corrected claims and rehearse the recording environment; final submission artifacts need not be finished before filming. This is assisted review, not an automatic personal student sign-off.
 
 **Final submission** - finish after/alongside the accepted agent; recording itself is not a prerequisite for beginning recording:
 
