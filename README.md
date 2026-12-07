@@ -16,6 +16,8 @@ See the [scientific method notes](reference-paper/carbon_method_notes.md) and
 
 **Live-acceptance route:** Li selected Tian's configured machine. The [focused runbook](docs/LIVE_ACCEPTANCE_RUNBOOK.md) runs one R1/I2/I3 each through the existing driver, followed by manual UI approve/reject. [Readiness](evals/worker/live_acceptance_readiness.json) is recorded; preparing this package is not a new live-model result.
 
+**Team requirements review:** use the [HW4 team cross-check](docs/HW4_TEAM_CROSSCHECK.md) for the 26 requirements, grading/Papa's rules, action owners and separate Li/Tian review columns. Each reviewer records their own findings and evidence; personal review is not pre-signed.
+
 ## Architecture
 
 ```
