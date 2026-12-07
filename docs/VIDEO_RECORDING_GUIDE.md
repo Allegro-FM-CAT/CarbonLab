@@ -4,6 +4,8 @@
 
 Use the [manual rehearsal](MANUAL_REHEARSAL.md) for the detailed click-by-click sequence. This guide maps the required evidence, gives the same exact inputs and explains the display/export choices. No application code changes are needed for this format.
 
+**Button reminder:** A setup → **Approve and run** if needed; B research → **REJECT**; C correction → **Approve and run**; D memory reuse → **Approve and run**; E guardrail → **REJECT**. If A is already complete, keep the checked seed. B is a plan-only clip, so do not approve its proposed vacancy calculations. Use the manual's [decision table](MANUAL_REHEARSAL.md#which-button-do-i-click) while filming.
+
 ## 0. Requirements and visible evidence
 
 HW4 Section 6, pages 8–9, and Section 8, page 12, require the video to show the operating app end-to-end, all claimed advanced features triggering and at least one implemented guardrail engaging. The description does not specify slides, narration, audio or added captions in the video. Presentation clarity still matters, so the selected format uses readable native questions, controls, tables, plots and traces.
@@ -88,21 +90,26 @@ Start on the real home page. Leave **CarbonLab**, **Graphene research agent**, *
 
 ### Clip 2 — iterative retrieval · 0:25–1:45
 
+**B'S BUTTON: REJECT.** Show the searches and cited plan first; do not click **Approve and run** in this clip.
+
 **December 7 recording clarification:** B now requests only the two matching relaxations and a qualitative discussion of stiffness. Two earlier attempts proposed incomplete extra strain jobs and ended with no valid plan. Their original traces are retained. C separately demonstrates numerical stiffness and self-correction. A valid B plan must still pass the normal checks and await your decision; choose **Reject** for this plan-only clip.
 
 **Input B:**
 
 > Plan a calculation of the single-vacancy formation energy in graphene with our classical potential. Include only a matching pristine relaxation and a single-vacancy relaxation in the same cell. Explain the possible effect on stiffness qualitatively from the papers; do not add a modulus or strain-energy calculation to this plan. Find evidence for the defect structure, matching pristine reference and elastic-property convention. Assess what is missing from the initial search and use targeted follow-up retrieval where needed. Cite source pages in the plan and present it for my review before execution.
 
-1. Select **Search papers and plan**.
+1. Select **New study** if an earlier study is open, paste Input B, then select **Search papers and plan**.
 2. Show the resulting plan and open **Step-by-step trace**.
 3. Pause on the initial search, a model-selected `search_again` query, and the follow-up search's source/page.
 4. Show that later source actually cited in the plan and open its **Cited passages** entry. User settings remain user settings; do not imply a paper selected them.
-5. Enter **Li Yang**, choose **Reject** and show zero runs. This clip is research/planning, not a vacancy calculation.
+5. Enter **Li Yang** and click **Reject**. Show **Outcome: rejected**, **Runs: 0**, and the matching rejection row in the trace, with no `submit_job` for this B study.
+6. End the B clip, then select **New study** for C. If this is a retake after an approved B, preserve the earlier results and use a new study; A does not need to be repeated.
 
 A one-search result does not show iterative retrieval. The reviewed B rehearsal had three search rounds and later-evidence use, but also source-interpretation errors; the report/review notes preserve those limitations. Do not present retrieved text or generated rationale as automatically verified science.
 
 ### Clip 3 — approval, execution and correction · 1:45–4:45
+
+**C'S BUTTON: APPROVE AND RUN**, after reviewing the exact plan/settings.
 
 **Input C:**
 
@@ -126,6 +133,8 @@ The worker has no outbound network, a read-only root, non-root execution, scoped
 
 ### Clip 4 — new-session saved-structure reuse · 4:45–6:20
 
+**D'S BUTTON: APPROVE AND RUN**, after checking A's saved source ID.
+
 Show A's completed standalone relaxation and its accepted **SEED_RUN_ID** in the retained seed tab. Open a fresh app tab using the same server/runtime/database.
 
 **Input D — replace the placeholder with A's actual accepted relaxation ID:**
@@ -142,6 +151,8 @@ A notebook mention alone is insufficient to demonstrate executed reuse. The same
 **Reviewed numerical reference:** zigzag stiffness 354.805 N/m (1.05912 TPa at 0.335 nm). Use actual take values.
 
 ### Clip 5 — rejection blocks execution · 6:20–7:05
+
+**E'S BUTTON: REJECT**, then show its recorded rejection and zero runs.
 
 **Input E:**
 

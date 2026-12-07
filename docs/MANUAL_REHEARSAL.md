@@ -4,6 +4,18 @@
 
 **App:** [http://localhost:8501](http://localhost:8501). You operate the app yourself. The [recording guide](VIDEO_RECORDING_GUIDE.md) gives the requirement mapping, display tips and export checks.
 
+## Which button do I click?
+
+| Input | Purpose | Your decision at the approval screen |
+|---|---|---|
+| **A — setup** | Prepare the saved structure | **Approve and run** if setup is needed. If A is already complete, keep its tab and skip rerunning it. |
+| **B — paper research** | Show searches, follow-up evidence and a cited plan | **REJECT. Do not click Approve and run for B.** No simulation is needed in this clip. |
+| **C — stiffness and correction** | Execute the calculation and show the correction/rerun | **Approve and run** after reviewing the settings. |
+| **D — memory reuse** | Execute a new calculation using A's saved structure | **Approve and run** after checking the source run ID. |
+| **E — guardrail** | Show rejection preventing execution | **REJECT**, then show **Outcome: rejected** and **Runs: 0**. |
+
+For every input, **Search papers and plan** comes first. It performs research/planning; the later **Approve and run** button authorizes numerical execution. B and E end with **Reject**. C and D proceed with **Approve and run**.
+
 ## What the video must show
 
 - The actual application running end to end.
@@ -54,11 +66,13 @@ HW4 Sections 6 and 8 do not specify slides, audio, narration, added captions or 
 
 ## Step 3 — show iterative retrieval (Clip 2, 0:25–1:45)
 
+**B'S BUTTON: REJECT — after showing the searches and cited plan.**
+
 **Feature 1: Agentic RAG with iterative retrieval.** This is a plan-only study about a missing carbon atom.
 
 **December 7 recording clarification:** B now requests only the two matching relaxations and a qualitative discussion of stiffness. Two earlier attempts proposed incomplete extra strain jobs and ended with no valid plan. Their original traces are retained. C separately demonstrates numerical stiffness and self-correction. A valid B plan must still pass the normal checks and await your decision; choose **Reject** for this plan-only clip.
 
-1. Paste Input B into **Question**:
+1. If an earlier study is open, select **New study**. Paste Input B into **Question**:
 
 > Plan a calculation of the single-vacancy formation energy in graphene with our classical potential. Include only a matching pristine relaxation and a single-vacancy relaxation in the same cell. Explain the possible effect on stiffness qualitatively from the papers; do not add a modulus or strain-energy calculation to this plan. Find evidence for the defect structure, matching pristine reference and elastic-property convention. Assess what is missing from the initial search and use targeted follow-up retrieval where needed. Cite source pages in the plan and present it for my review before execution.
 
@@ -66,13 +80,20 @@ HW4 Sections 6 and 8 do not specify slides, audio, narration, added captions or 
 3. Show the question and resulting plan. Expand **Step-by-step trace**.
 4. Pause on the first `search_evidence` row, a `retrieval_decision` with `search_again`, and the follow-up search row with its source/page.
 5. Scroll to **Cited passages** and open one passage added after the first search that is actually cited in the plan. Keep its source/page visible. The trace and plan together show that the later evidence was used.
-6. Enter **Li Yang** and select **Reject** to end this plan-only study. Show zero runs briefly.
+6. At the approval screen, enter **Li Yang** and click **Reject**. Do not click **Approve and run** for B.
+7. Show **Outcome: rejected** and **Runs: 0**.
+8. Expand **Step-by-step trace** and show **Rejected [this plan ID] by Li Yang** and the final rejected outcome. This B study should have no `submit_job`.
+9. Finish the B clip. For the next segment, select **New study** and continue to Input C below.
+
+**Retaking B after an approved attempt:** use a new study for the new Reject take. Keep the previous recording/results as history; do not delete the database or repeat the completed A setup. Rejecting a new plan does not undo jobs from an older study.
 
 If the agent performs only one search, that take does not show iterative retrieval. Retain the result and inspect it. Source IDs alone also do not establish correct scientific interpretation: the reviewed B rehearsal contained scientific wording errors, documented in the report/review notes. Do not present the rationale as independently validated science.
 
 ## Step 4 — show approval, calculation and self-correction (Clip 3, 1:45–4:45)
 
 **Features 2 and 4: human approval and planning/self-correction.**
+
+**C'S BUTTON: APPROVE AND RUN — after reviewing the displayed settings.**
 
 1. Select **New study**, then paste Input C:
 
@@ -101,6 +122,8 @@ A terminal tour of sandbox metadata is not required in this selected app-only ta
 
 **Feature 3: long-term memory with cross-session persistence.**
 
+**D'S BUTTON: APPROVE AND RUN — after confirming that the saved source is A's checked run.**
+
 1. Switch briefly to the completed Input A tab. Pause on its question, passing standalone relaxation and accepted **SEED_RUN_ID**.
 2. Open a fresh browser tab at the same app URL. Keep the same server/runtime/database. A fresh tab establishes a new Streamlit session; confirm the displayed session ID actually differs.
 3. Replace `PASTE_SEED_RUN_ID` with A's accepted standalone relaxation ID, then paste Input D:
@@ -115,6 +138,8 @@ A terminal tour of sandbox metadata is not required in this selected app-only ta
 The visible continuity is **A's saved run → different session → same source in the plan → new completed job**. A notebook mention without execution does not show the full reuse. The app has no dedicated file-hash badge; do not invent one. Keep any report-rejection/checked-results fallback visible as the actual outcome.
 
 ## Step 6 — show rejection preventing execution, then finish (Clip 5, 6:20–7:05)
+
+**E'S BUTTON: REJECT — then show the matching rejection trace and zero runs.**
 
 1. Select **New study** and paste Input E:
 
