@@ -218,6 +218,7 @@ Start methods/deployment notes and the contribution record while coding; fill re
 - [x] ✅ Dec 6: review focused original acceptance data and the observed F1/F2 fixed rerun.
 - [ ] 🔄 Before filming: read/use the prepared reviewed claims, rehearse the chosen source and arrange capture from Tian’s configured app or Li’s optional private setup.
 - [x] ✅ Dec 6: sanitized docs pushed at `8960abf`; PR #3 merged at `fd5a036`. Startup and one complete scripted-decision/real-Docker workflow pass on `main`; [results](POST_MERGE_CHECK.md).
+- [x] ✅ README onboarding refreshed: functions and workflow, fresh-install steps, provider/PDF/Docker setup, first study, saved outputs and troubleshooting. Shell examples, links, code map and isolated indexing/search checks pass; no application code changed.
 - [ ] ⬜ After agent acceptance: record the demo on the tested version. Finish the 10+ slides covering the assignment's five topics, evaluation report, README and Capability-to-Code Map with source files/line numbers, cost analysis and individual logs.
 - [ ] ⬜ By Dec 9, 8 PM: check links/files/video duration and that code, claims and results agree. Record the submitted commit. Keep Dec 10 available for upload or an unexpected submission problem, not planned feature development.
 
