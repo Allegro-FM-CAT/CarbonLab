@@ -33,7 +33,7 @@ The **current status** column describes the work: ✅ supported by available evi
 | 19 | README Capability-to-Code Map covers features, guards, evaluation and deployment/persistence, with source locations/line numbers/functions | ✅ Source map checked on merged main; recheck after future source edits | Both | ⬜ | ⬜ |
 | 20 | One 5-10 minute MP4 or accessible hosted video: actual end-to-end app, all four claimed features and one real guardrail | ⬜ Rehearse/record using reviewed wording; final MP4 remains to do | Li; Tian checks technical accuracy | ⬜ | ⬜ |
 | 21 | One 10+ slide technical presentation covers architecture/design, capabilities/limits, safety, evaluation and future improvements | ✅ Received 14-slide deck reviewed/rendered; five topics covered. Final shared submission/access remains | Tian; Li checks science | ⬜ | ⬜ |
-| 22 | One final PDF/Markdown evaluation report includes metrics, three attacks, failures/mitigations and cost | ✅ Reviewed Markdown report and cost appendix prepared for publication; quantitative/reference checks pass | Tian; joint review | ⬜ | ⬜ |
+| 22 | One final PDF/Markdown evaluation report includes metrics, three attacks, failures/mitigations and cost | ✅ Reviewed Markdown report and cost appendix published; quantitative/reference checks pass | Tian; joint review | ⬜ | ⬜ |
 | 23 | Each member submits a separate 200-300 word PROCESS_LOG.md with contribution, AI use, attribution, verification and learning | 🔄 Li draft is within range; Tian's separate short log unverified here | Each person | ⬜ | ⬜ |
 | 24 | AI assistance is disclosed and personally understood; externally copied/adapted code is credited in comments AND personal log | 🔄 Each person checks own understanding and provenance; imports suffice for ordinary library use | Each person | ⬜ | ⬜ |
 | 25 | Submit four shared deliverables plus each person's own log through Brightspace; confirm exact cutoff and accessible files | ⬜ Final submission check | Both; each submits own log | ⬜ | ⬜ |
@@ -53,7 +53,7 @@ These current statuses include the private evidence review. Final draft correcti
 | A6 | Preserve the **33/40 fully supported** citation-audit outcome and significant failures; review material claims used in final narration | Both | ✅ Reviewed final wording and retained the historical 33/40 result and limitations |
 | A7 | Keep classical Tersoff, local defect candidates, thickness convention and physical-accuracy limitations accurate; distinguish checked-results downloads from completed generated reports | Both | ✅ Received revised wording checked; Li uses the same accurate scope/units in actual footage |
 | A8 | Replace obsolete method/provenance wording such as runtime potential loading/checking being "not implemented yet" | Li | ✅ Runtime-loading and completed reference-check wording updated in potential/method notes |
-| A9 | Finish the final report with exact attack payload/trace references, measured metrics and clearly labeled cost estimates | Tian; joint review | ✅ Reviewed report and cost appendix prepared for publication; evidence links and math checked |
+| A9 | Finish the final report with exact attack payload/trace references, measured metrics and clearly labeled cost estimates | Tian; joint review | ✅ Reviewed report and cost appendix published; evidence links and math checked |
 | A10 | Personally finalize Li's own 200-300 word log; update contribution/verification/learning without inventing personal work | Li | 🔄 Draft exists; 253 narrative words in reviewed copy |
 | A11 | Supply/confirm Tian's own 200-300 word log; long development notes do not replace it | Tian | ❓ Not confirmed in shared files |
 | A12 | After agent acceptance, record the actual 5-10 minute demo and review the completed file | Li; joint review | ⬜ Evidence supports recording; rehearse, use reviewed claims and review the finished 5–10 minute file |
@@ -115,7 +115,7 @@ Evidence review is complete. Read/use the prepared corrected claims and rehearse
 - [x] Both branches merged; README/map and startup/workflow checked. Final submission still needs the agreed source snapshot.
 - [ ] Shared 5-10 minute MP4 or accessible hosted video showing all four claimed features and one guardrail.
 - [x] Reviewed 14-slide deck covers all five topics; retain the actual PPTX for shared submission.
-- [x] Reviewed Markdown evaluation report with metrics, attacks, failures and included cost appendix; publication/access checked as part of release.
+- [x] Reviewed Markdown evaluation report with metrics, attacks, failures and included cost appendix; publication/access verified on GitHub; issue #2 closed for the resolved evaluation scope.
 - [ ] Li's personal 200-300 word PROCESS_LOG.md, personally checked and submitted.
 - [ ] Tian's personal 200-300 word PROCESS_LOG.md, personally checked and submitted.
 - [ ] Brightspace cutoff, uploaded files and access checked.

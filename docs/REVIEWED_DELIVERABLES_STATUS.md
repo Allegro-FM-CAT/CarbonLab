@@ -24,4 +24,4 @@ Li's local provider key is not configured. Opening the page is not a live-model 
 
 ## Remaining work
 
-Issue #2's provider/evaluation/fix/review work is resolved; its closure is being recorded after these links are published. Recording the actual 5–10 minute MP4, each person's own process log and final upload/access checks remain separate delivery tasks. Issue #1's paper-ingestion follow-ups are unchanged.
+Issue #2's provider/evaluation/fix/review work is [closed as completed](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2#issuecomment-7472935586) after report/cost publication. Recording the actual 5–10 minute MP4, each person's own process log and final upload/access checks remain separate delivery tasks. Issue #1's paper-ingestion follow-ups are unchanged.

@@ -57,4 +57,4 @@ Capture limits: no separate fixed-source Reject/browser-download capture; full r
 - ⬜ Each student's separate, personally checked 200–300 word process log and AI/code attribution.
 - ⬜ Brightspace cutoff, final uploaded files and access checks.
 
-These are the original HW4 obligations, not added requirements for extra features, cloud hosting, perfect scores or another provider account. PR #3 is merged and post-merge verification passed; issue #2’s evaluation/review scope is resolved pending recorded closure; video, personal logs and submission remain open. Personal reviewer columns remain for Li and Tian to fill themselves.
+These are the original HW4 obligations, not added requirements for extra features, cloud hosting, perfect scores or another provider account. PR #3 is merged and post-merge verification passed; issue #2 is closed as completed for evaluation/review; video, personal logs and submission remain open. Personal reviewer columns remain for Li and Tian to fill themselves.
