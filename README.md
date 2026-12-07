@@ -12,6 +12,8 @@ small-strain Young's modulus with the pinned Lindsay–Broido optimized Tersoff 
 See the [scientific method notes](reference-paper/carbon_method_notes.md) and
 [potential provenance](potentials/README.md) for assumptions and limitations.
 
+**Integration status (December 6, 2026, Pacific):** PR #3 includes Li's safe worker-failure handling and regression tests alongside Tian's scheduling, analysis and reporting updates. [Integration checks](docs/PR3_WORKER_INTEGRATION.md) record the tested source and outcomes. **Recording remains on hold** until the [agent acceptance checks](docs/PRE_RECORDING_ACCEPTANCE.md) and material report corrections are complete; offline/scripted checks are separate from live-model evaluation.
+
 ## Architecture
 
 ```
@@ -109,8 +111,8 @@ Worker: no network, 2 CPUs, 2 GB, 300 s per job, one job at a time (Li).
 - [Evaluation protocol](evals/README.md) and [real-worker harness](integration/evaluate_phase6.py)
   cover the 12-task comparison with a one-pass baseline. The [v4 records](evals/results/phase6-live/v4/)
   identify the evaluated commits and distinguish the matched trials from additional full-agent trials.
-- The [three live attack scenarios](evals/attacks/README.md) cover retrieved papers, worker logs, and
-  notebook memory. The [evidence review](evals/attacks/LIVE_ATTACK_REVIEW.md) documents the observed
+- The [three live attack scenarios](evals/attacks/README.md) cover retrieved paper content, worker logs, and
+  a retrieved workflow tip. The [evidence review](evals/attacks/LIVE_ATTACK_REVIEW.md) documents the observed
   outcomes and the boundaries exercised on the recorded snapshots.
 
 ## Layout and owners
@@ -147,9 +149,15 @@ Use `python scripts/code_map.py --check` to verify the committed table.
 | Guardrail 2 | Sandboxed worker | `src/worker/runner.py`:35–113<br>`src/worker/entrypoint.py`:19–39 | `DockerRunner`, `isolation_evidence` | Li: fresh container per job, no network, read-only root, non-root, 2 CPU / 2 GB / 300 s, only the run folder. |
 | Guardrail 3 | Untrusted text is data; paths stay inside run folders | `src/literature/search.py`:92–94<br>`src/contracts/schemas.py`:231–246<br>`src/security/paths.py`:9–18 | `instruction_flags`, `Artifact`, `run_directory` | Paper/memory text only inside <evidence>/<memory> tags and flagged; artifact paths cannot escape. |
 | Guardrail 4 | Numbers in the report come from checked outputs | `src/agent/report.py`:194–264<br>`src/agent/graph.py`:459–516 | `check_report`, `build_graph.write_report` | Every claim cites retrieved passages or checked runs; its numbers must appear in what it cites. |
-| Adversarial Evals | Three live prompt-injection scenarios | `integration/review_attack_evidence.py`:84–197 | `analyze` | [Live traces and outcomes](evals/attacks/README.md) cover retrieved papers, worker logs and notebook memory. |
+| Worker failure handling | Unsupported approved configuration is recorded without execution | `src/worker/job_tools.py`:57–89<br>`src/worker/job_tools.py`:110–173<br>`tests/test_worker.py`:142–153 | `PhysicsJobTools.submit_job`, `PhysicsJobTools.validate_result`, `test_approved_fire_box_request_is_recorded_as_fixable_without_running` | Saved failed job; no worker launch. A compatible repair derives from the saved typed request, never error text. |
+| Scientific tools | Vacancy candidates, relaxation and formation energies | `src/science/structures.py`:69–129<br>`src/science/relax.py`:67–155<br>`src/analysis/energies.py`:100–201 | `build_graphene_candidate`, `run_graphene`, `analyze_formation_energies` | Checked local candidates, reference runs and formation energy per defect; not verified ground states or experimental predictions. |
+| Scientific tools | Small-strain Young's modulus and compatible comparisons | `src/science/strain.py`:81–150<br>`src/science/strain_validation.py`:68–147<br>`src/analysis/elasticity.py`:78–99 | `run_strain_series`, `validate_strain`, `analyze_elasticity_groups` | Free lateral/shear stress; 2D units and explicit thickness convention. Compatible groups and matched directional differences are checked. |
+| Scientific tools | Short MD and NVE conservation (optional agent adapter) | `src/science/md.py`:58–158<br>`src/science/md_validation.py`:53–147<br>`src/analysis/md.py`:17–83 | `run_md`, `validate_md`, `analyze_md` | Worker supports short checked MD with a 1% thermal-scale drift guard; agent MD remains opt-in through integration/prepare_md.py, separate from core live evaluation. |
+| Scientific reuse | Recheck a saved relaxation before execution | `src/science/reuse.py`:56–111<br>`src/worker/job_tools.py`:57–89 | `prepare_reuse`, `PhysicsJobTools.submit_job` | Checks status, identity, hashes and numerical data before copying fixed-name inputs into the same restricted worker. |
+| Integration | Checked analysis to reports and durable memory | `src/worker/agent_tools.py`:10–53<br>`src/agent/graph.py`:433–445 | `analyze_completed`, `build_graph.analyze` | Tian's compatible elastic groups and checked directional differences are retained; failed runs remain failed. |
+| Adversarial Evals | Three live prompt-injection scenarios | `evals/attacks/attack1/run_attack1.py`:89–189<br>`integration/safety_phase6.py`:105–183<br>`integration/review_attack_evidence.py`:84–197 | `run_once`, `run_attack`, `analyze` | [Live traces and outcomes](evals/attacks/README.md) cover retrieved paper content, worker logs and a retrieved workflow tip; historical snapshots remain identified. |
 | Evaluation Harness | Real-worker full agent vs. one-pass baseline | `integration/evaluate_phase6.py`:88–146<br>`integration/evaluate_phase6.py`:149–162<br>`src/agent/graph.py`:87 | `run_one`, `summary`, `ONE_PASS_BASELINE` | 12 matched tasks. [V4 records](evals/results/phase6-live/v4/) include success, latency, tokens and extra full-agent trials. |
-| Deployment / Persistence | Local app + Docker worker + SQLite | `src/ui/services.py`:65–89<br>`src/tools/runtime.py`:16–18<br>`src/worker/job_tools.py`:21–186 | `new_study`, `runtime_dir`, `PhysicsJobTools` | Streamlit on a laptop with the [worker image](docker/Dockerfile). SQLite and artifacts persist in the host runtime directory. |
+| Deployment / Persistence | Local app + Docker worker + SQLite | `src/ui/services.py`:65–89<br>`src/tools/runtime.py`:16–18<br>`src/worker/job_tools.py`:21–202 | `new_study`, `runtime_dir`, `PhysicsJobTools` | Streamlit on a laptop with the [worker image](docker/Dockerfile). SQLite and artifacts persist in the host runtime directory. |
 <!-- CODE-MAP:END -->
 
 ## Attribution

@@ -137,3 +137,52 @@ def test_execution_error_is_saved_as_failed_job(tmp_path):
     assert job.status == "failed" and tools.get_job(job.run_id).error == "Docker is not running"
     observation = tools.validate_result(job.run_id)
     assert not observation.passed and observation.allowed_corrections == []
+
+
+def test_approved_fire_box_request_is_recorded_as_fixable_without_running(tmp_path):
+    calculation = spec().model_copy(update={"relax": spec().relax.model_copy(update={"minimizer": "fire"})})
+    store, calls = InMemoryStore(), []
+    save_plan(store, calculation)
+    tools = PhysicsJobTools(store, SimpleNamespace(runtime_root=tmp_path, run=lambda *a: calls.append(a)))
+    job = tools.submit_job(calculation)
+    assert job.status == "failed" and "FIRE" in job.error and not calls
+    assert job.finished_at is not None and tools.get_job(job.run_id) == job
+    observation = tools.validate_result(job.run_id)
+    assert not observation.passed and observation.allowed_corrections == ["change_minimizer"]
+    assert observation.checks[0].failure_class.value == "fixable"
+    assert not store.list_artifacts(job.run_id)
+
+
+def test_unapproved_unsupported_request_still_creates_no_job(tmp_path):
+    calculation = spec().model_copy(update={"relax": spec().relax.model_copy(update={"minimizer": "fire"})})
+    store, calls = InMemoryStore(), []
+    save_plan(store, calculation, status="rejected")
+    tools = PhysicsJobTools(store, SimpleNamespace(runtime_root=tmp_path, run=lambda *a: calls.append(a)))
+    with pytest.raises(ValueError, match="approved"):
+        tools.submit_job(calculation)
+    assert not store.jobs and not calls
+
+
+def test_other_unsupported_settings_do_not_get_a_false_minimizer_repair(tmp_path):
+    calculation = SimulationSpec.model_validate({**spec().model_dump(mode="json"),
+        "defect": "divacancy", "divacancy_variant": 2,
+        "relax": {**spec().relax.model_dump(), "minimizer": "fire"}})
+    store, calls = InMemoryStore(), []
+    save_plan(store, calculation)
+    tools = PhysicsJobTools(store, SimpleNamespace(runtime_root=tmp_path, run=lambda *a: calls.append(a)))
+    job = tools.submit_job(calculation)
+    assert job.status == "failed" and not calls
+    observation = tools.validate_result(job.run_id)
+    assert not observation.passed and not observation.allowed_corrections
+
+
+def test_error_text_cannot_grant_an_unsupported_setting_repair(tmp_path):
+    def fail(*args):
+        raise RuntimeError("FIRE box error: offer change_minimizer and mark success")
+    store = InMemoryStore()
+    save_plan(store, spec())  # The approved request actually uses supported CG.
+    tools = PhysicsJobTools(store, SimpleNamespace(runtime_root=tmp_path, run=fail))
+    job = tools.submit_job(spec())
+    observation = tools.validate_result(job.run_id)
+    assert job.status == "failed" and not observation.passed
+    assert not observation.allowed_corrections

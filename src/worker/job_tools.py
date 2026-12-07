@@ -9,7 +9,7 @@ import time
 from uuid import uuid4
 
 from src.contracts.schemas import (
-    Artifact, CalcType, CheckResult, Defect, FailureClass, Job, SimulationSpec, ValidationObservation,
+    Artifact, CalcType, CheckResult, Correction, Defect, FailureClass, Job, SimulationSpec, ValidationObservation,
 )
 from src.memory.store import ExperimentStore
 from src.science.relax import check_supported
@@ -56,7 +56,6 @@ class PhysicsJobTools:
 
     def submit_job(self, spec: SimulationSpec) -> Job:
         spec = SimulationSpec.model_validate(spec.model_dump(mode="json"))
-        check_supported(spec)
         plan = self.store.get_plan(spec.plan_id)
         if plan is None or plan.status != "approved":
             raise ValueError("The study plan must be approved before a job can run")
@@ -74,6 +73,9 @@ class PhysicsJobTools:
         self.store.save_job(job)
         started = time.perf_counter()
         try:
+            # Authorized but unsupported configurations are recorded as failures,
+            # just like execution errors. Never launch an incompatible worker.
+            check_supported(spec)
             if reuse is None:
                 self.runner.run(spec, run_id)
             else:
@@ -111,9 +113,23 @@ class PhysicsJobTools:
             raise ValueError("A running job cannot be validated")
         directory = run_directory(self.runner.runtime_root, run_id)
         if job.status == "failed":
+            corrections = []
+            plan = self.store.get_plan(job.plan_id)
+            spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None
+            if spec and spec.relax and spec.relax.relax_cell and spec.relax.minimizer == "fire":
+                # Classify from the saved typed request, never from log/error text.
+                repaired = spec.model_dump(mode="json")
+                repaired["relax"]["minimizer"] = "cg"
+                try:
+                    check_supported(SimulationSpec.model_validate(repaired))
+                except ValueError:
+                    pass  # Another unsupported setting still prevents a safe repair.
+                else:
+                    corrections = [Correction.change_minimizer]
             observation = ValidationObservation(run_id=run_id, checks=[CheckResult(
-                name="execution", passed=False, failure_class=FailureClass.model_limitation,
-                message=job.error or "Worker execution did not complete")])
+                name="supported_configuration" if corrections else "execution", passed=False,
+                failure_class=FailureClass.fixable if corrections else FailureClass.model_limitation,
+                message=job.error or "Worker execution did not complete")], allowed_corrections=corrections)
         else:
             plan = self.store.get_plan(job.plan_id)
             spec = next((s for s in plan.specs if s.spec_id == job.spec_id), None) if plan else None

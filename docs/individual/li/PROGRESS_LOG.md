@@ -220,3 +220,26 @@ Li is taking the video recording/narration; Tian is preparing the slides. Codex 
 - 🔄 Wrote [Li's 7:40 recording guide](../../VIDEO_RECORDING_GUIDE.md), including prompts, memory-seed/restart steps, live-versus-archival labeling and MP4 checks. ⬜ Li configures a key privately and rehearses the actual live model; completes a saved relaxation before the new-session reuse shot; records/edits the final video on the selected tested code. No fresh video or live-model recording is claimed yet.
 
 Tian authored the handoff and underlying agent materials; Codex performed the file/evidence review, generated the guide/local setup and ran preflight checks under Li's instruction. Li's personal review, narration and final recording remain her own contribution. No personal hours, final merge or GitHub issue closure are claimed.
+
+### Agent acceptance audit before filming — December 5, 2026, Pacific
+
+Li clarified that the agent must meet the requirements before video recording. Recording is now **ON HOLD**; the earlier preparation folder name is not an acceptance result. Codex rechecked the original HW4 description and separated functional acceptance from the later video/slides/report submission checks in the [acceptance checklist](../../PRE_RECORDING_ACCEPTANCE.md).
+
+- ✅ Found and fixed an actual worker boundary failure: an approved, schema-valid but unsupported configuration could raise before recording a failed job. It now saves the failed job and launches no Docker worker. Unapproved requests still create no job. A FIRE/box configuration offers a compatible minimizer repair only from its saved typed request; incompatible remaining settings or malicious error wording cannot grant a repair.
+- ✅ Added four worker regressions and a combined agent-repair test. **115 science/worker tests** and **268 combined offline tests** pass (one explicit Docker/UI skip). A separately enabled real Streamlit approval/job/download check passes **one test in 3.59 s**. The current combined acceptance copy uses Tian `00b44e4`, Li base `e58e96d` plus the working-tree fix and optional MD wiring. Decisions in these checks are scripted; no new live-model score is claimed.
+- ✅ The candidate's README Capability-to-Code Map was stale; regenerated it and checked it successfully. Regeneration/checking of the final submitted README remains a final-source task. The numerical container is unchanged by this host-adapter fix.
+- 🔄 Updated the implementation plan, roadmap, Phase 6 status and future recording guide: agree the final source, check its live retrieval/evidence use, correction/rerun, cross-session reuse and manual approve/reject, then fix material problems and align report claims before filming. Tian's already configured machine can run these checks; a second provider setup on Li's Mac is optional.
+- ⬜ Current-candidate live acceptance, final report/source alignment, filming, final merge and delivery remain open. Historical live scores, failed attempts and citation-audit outcomes remain attached to their actual versions. Costly-revision reapproval stays labeled scripted; it is not an extra mandatory live feature added by this audit.
+
+Codex performed this audit, implementation and verification under Li's instruction. No fresh model calls, recording, branch merge, issue closure, message to Tian or personal hours are claimed.
+
+### Worker fix integrated into PR #3 — December 6, 2026, Pacific
+
+At Li’s explicit request, Codex integrated the verified worker fix `0de2188` into Tian’s PR #3 base `fb1a1d3` in an isolated checkout. The approved unsupported request now returns a saved failed Job without launching a worker; the compatible minimizer repair is based on the saved typed request, never error text. Authorization, shared formats, numerical tolerances and correction limits are unchanged.
+
+- ✅ Preserved all **17 non-README files** from Tian’s latest commit byte-for-byte, including grouped elasticity analysis, scheduling/reporting/budget changes and tests. Resolved the README conflict using Tian’s integrated document as the base and added science/worker entries to the Code Map generator. Corrected its attack-3 surface to retrieved workflow content.
+- ✅ **280 regression tests passed, one opt-in Docker/UI test skipped**, in 7.49 s. Enabled that real Streamlit approval/job/checked-download check separately: **one passed in 3.21 s**. The regenerated Code Map passes. Decisions in these checks are scripted; real numerical execution uses the existing restricted Docker worker.
+- ✅ Saved the input revisions, source hashes, verification commands and limitations in the [PR #3 integration record](../../PR3_WORKER_INTEGRATION.md). Older live scores and December 5 test checkpoints remain labeled by their actual source versions.
+- 🔄 Agent live acceptance and material report corrections remain open. Recording stays on hold; `main` is not merged and issue #2 is not closed by this integration. Tian’s configured machine can run the live checks.
+
+Codex performed the merge/conflict resolution, documentation and checks under Li’s instruction. Tian authored the retained agent/analysis updates. No fresh model API call, video recording or personal hours are claimed.
