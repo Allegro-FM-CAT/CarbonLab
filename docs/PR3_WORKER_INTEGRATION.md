@@ -1,8 +1,8 @@
 # PR #3 — worker-failure integration
 
-**December 6, 2026, Pacific. Worker integration and focused acceptance evidence: ✅ checked. Final merge/post-merge verification: 🔄 in progress at Li’s request.**
+**December 6, 2026, Pacific. Worker integration and focused acceptance evidence: ✅ checked. Final merge/post-merge verification: ✅ complete at Li’s request.**
 
-This combines Tian's `fb1a1d3` on `integration/capstone` with Li's `0de2188` on `feature/physics-tools`. The historical worker checks below describe that integration. Later `b58cc3e` fixes and focused acceptance are reviewed in the [public summary](ACCEPTANCE_EVIDENCE_REVIEW.md). Current merge/startup status is tracked in Li’s plan.
+This combines Tian's `fb1a1d3` on `integration/capstone` with Li's `0de2188` on `feature/physics-tools`. The historical worker checks below describe that integration. Later `b58cc3e` fixes and focused acceptance are reviewed in the [public summary](ACCEPTANCE_EVIDENCE_REVIEW.md). PR #3 is now merged; the [post-merge check](POST_MERGE_CHECK.md) records actual startup and a complete real-worker workflow with scripted decisions.
 
 ## Worker fix
 
@@ -37,4 +37,4 @@ CARBONLAB_TEST_DOCKER=1 CARBONLAB_RUNTIME_DIR=/absolute/path/to/CarbonLab/runtim
 
 ## Before filming
 
-The [focused acceptance evidence](ACCEPTANCE_EVIDENCE_REVIEW.md) is now reviewed. Use the [corrected claims](DEMO_REVIEWED_CLAIMS.md) in the final narration/slides/report and retain historical scores/failures. Final merge/startup checks are being performed separately and do not constitute new live-model evaluation. The historical checks above retain their actual versions and counts.
+The [focused acceptance evidence](ACCEPTANCE_EVIDENCE_REVIEW.md) is now reviewed. Use the [corrected claims](DEMO_REVIEWED_CLAIMS.md) in the final narration/slides/report and retain historical scores/failures. Final merge/startup checks passed and do not constitute new live-model evaluation. The historical checks above retain their actual versions and counts.

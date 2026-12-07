@@ -36,24 +36,25 @@ The raw numbers and workflow links pass review, but generated prose is not unifo
 
 The [reviewed excerpts](DEMO_REVIEWED_CLAIMS.md) supply correct wording. Preserve and disclose the original report limitations. Correct final narration/slides/report claims; a new simulation or full live evaluation is not required for these editorial fixes. Numerical checks do not guarantee semantic citation accuracy or experimental fidelity.
 
-## 3. Remaining recording preparation
+## 3. Recording preparation and completed source check
 
 | Task | Owner | Status |
 |---|---|---|
 | Review original numerical, correction, reuse and affected fixed-rerun evidence | Codex under Li's instruction; Tian supplied runs | ✅ Complete with documented capture limits |
 | Use corrected scientific wording and archive labels | Li narration; Tian slides/report | 🔄 Reviewed text ready; use it in the final artifacts |
-| Select the recording environment and rehearse startup/one workflow | Both | ⬜ Tian's configured app can provide capture/screen share; a second key on Li's Mac is optional |
+| Merged-source startup and complete workflow | Codex under Li instruction | ✅ [Passed on main](POST_MERGE_CHECK.md); scripted decisions with actual corpus and restricted worker |
+| Rehearse the recording environment with the selected provider-ready app | Both | ⬜ Tian's configured app can provide capture/screen share; a second key on Li's Mac is optional |
 | Show the actual operating app, all four claimed features and a real guardrail | Li records; joint technical review | ⬜ Recording remains to do |
 
 Capture limits: no separate fixed-source Reject/browser-download capture; full rejected report drafts/provider transcripts absent; one older successful manual run lacks its isolated SQLite backup, although its raw outputs, trace and matching download are present. Retain these limits and earlier source labels. No need to recreate failures just to obtain new screenshots or rerun every unchanged path.
 
 ## 4. Submission checks after or alongside recording
 
-- ⬜ Final shared source/README with accurate setup, deployment and Capability-to-Code Map; final merge/startup check.
+- ✅ Both branches merged; source README/map and post-merge startup/workflow checked. Recheck locations if further source edits occur.
 - ⬜ One 5–10 minute MP4 or accessible hosted video, showing every claimed feature and at least one real guardrail.
 - 🔄 Tian's 10+ slide presentation: architecture/design, capabilities/limits, safety/guards, evaluation/metrics and future improvements.
 - 🔄 Shared PDF/Markdown evaluation report: metrics, three attacks with traces/mitigations, failures and token/weekly cost analysis.
 - ⬜ Each student's separate, personally checked 200–300 word process log and AI/code attribution.
 - ⬜ Brightspace cutoff, final uploaded files and access checks.
 
-These are the original HW4 obligations, not added requirements for extra features, cloud hosting, perfect scores or another provider account. This local review does not post to GitHub, close issue #2, merge PR #3 or finish the deliverables. Personal reviewer columns remain for Li and Tian to fill themselves.
+These are the original HW4 obligations, not added requirements for extra features, cloud hosting, perfect scores or another provider account. PR #3 is merged and post-merge verification passed; issue #2 and final deliverables remain open. Personal reviewer columns remain for Li and Tian to fill themselves.

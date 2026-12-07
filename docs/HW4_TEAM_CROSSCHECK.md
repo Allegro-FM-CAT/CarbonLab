@@ -29,8 +29,8 @@ The **current status** column describes the work: ✅ supported by available evi
 | 15 | Metrics include sample size/date and fair interpretation; keep matched trials and extra repeats distinct | 🔄 Draft has figures; clarify slide labels and final comparisons | Tian | ⬜ | ⬜ |
 | 16 | Significant failures name trigger, outcome, mitigation or reason for deferral | ✅ Failures retained; original report wording/capture limits added in the acceptance review | Both | ⬜ | ⬜ |
 | 17 | Report measured tokens/session and deployment cost/week; disclose reasonable estimates and assumptions | ✅ Draft/worksheet exist; confirm final labels and setup accounting | Tian; Li checks compute assumptions | ⬜ | ⬜ |
-| 18 | Complete source and README explain setup, running and deployment; instructions match implemented behavior | 🔄 Li’s stale potential/method notes corrected; final setup/merge/startup check remains | Both; Li handles method notes | ⬜ | ⬜ |
-| 19 | README Capability-to-Code Map covers features, guards, evaluation and deployment/persistence, with source locations/line numbers/functions | ✅ Source map regenerated/checked after b58cc3e; recheck after final merge | Both | ⬜ | ⬜ |
+| 18 | Complete source and README explain setup, running and deployment; instructions match implemented behavior | ✅ Method notes corrected; both branches merged and startup/complete workflow checked | Both; Li handles method notes | ⬜ | ⬜ |
+| 19 | README Capability-to-Code Map covers features, guards, evaluation and deployment/persistence, with source locations/line numbers/functions | ✅ Source map checked on merged main; recheck after future source edits | Both | ⬜ | ⬜ |
 | 20 | One 5-10 minute MP4 or accessible hosted video: actual end-to-end app, all four claimed features and one real guardrail | ⬜ Rehearse/record using reviewed wording; final MP4 remains to do | Li; Tian checks technical accuracy | ⬜ | ⬜ |
 | 21 | One 10+ slide technical presentation covers architecture/design, capabilities/limits, safety, evaluation and future improvements | 🔄 Shared draft has 14 slides; corrections/depth review remain | Tian; Li checks science | ⬜ | ⬜ |
 | 22 | One final PDF/Markdown evaluation report includes metrics, three attacks, failures/mitigations and cost | 🔄 Substantial draft; finalize corrections and evidence references | Tian; joint review | ⬜ | ⬜ |
@@ -57,7 +57,7 @@ These current statuses include the private evidence review. Final draft correcti
 | A10 | Personally finalize Li's own 200-300 word log; update contribution/verification/learning without inventing personal work | Li | 🔄 Draft exists; 253 narrative words in reviewed copy |
 | A11 | Supply/confirm Tian's own 200-300 word log; long development notes do not replace it | Tian | ❓ Not confirmed in shared files |
 | A12 | After agent acceptance, record the actual 5-10 minute demo and review the completed file | Li; joint review | ⬜ Evidence supports recording; rehearse, use reviewed claims and review the finished 5–10 minute file |
-| A13 | Check final source instructions/map, slide/report evidence references, media accessibility, submission cutoff and both personal logs | Both | 🔄 Final merge and startup/workflow checks authorized; remaining delivery checks open |
+| A13 | Check final source instructions/map, slide/report evidence references, media accessibility, submission cutoff and both personal logs | Both | ✅ Merge/startup/workflow done; 🔄 final media/report/log/submission checks open |
 
 ## 3. Papa's rules and grading
 
@@ -104,14 +104,15 @@ If newer evidence resolves an item, record it here and update the current status
 - [x] Actual approval/rejection and the execution boundary are checked, with earlier/fixed source labels.
 - [x] Observed F1/F2 fixed and affected live rerun reviewed; original failures retained.
 - [ ] Use the reviewed narration to correct the remaining final-artifact claims; original reports remain unchanged.
-- [ ] App startup and checked results/plots are available; planned narration agrees with the evidence and scientific limits.
+- [x] Merged-source startup and complete real-worker workflow pass; checked results/plots/downloads available.
+- [ ] Apply reviewed narration to the actual recording and final artifacts.
 - [x] Selected source, evidence versions and capture/report limitations are recorded.
 
 Evidence review is complete. Read/use the prepared corrected claims and rehearse the recording environment; final submission artifacts need not be finished before filming. This is assisted review, not an automatic personal student sign-off.
 
 **Final submission** - finish after/alongside the accepted agent; recording itself is not a prerequisite for beginning recording:
 
-- [ ] Shared source package with accurate setup/run/deployment README and Capability-to-Code Map.
+- [x] Both branches merged; README/map and startup/workflow checked. Final submission still needs the agreed source snapshot.
 - [ ] Shared 5-10 minute MP4 or accessible hosted video showing all four claimed features and one guardrail.
 - [ ] Shared 10+ slide deck with all five mandatory topics and corrections completed.
 - [ ] Shared PDF/Markdown evaluation report with metrics, attacks, failures and cost.

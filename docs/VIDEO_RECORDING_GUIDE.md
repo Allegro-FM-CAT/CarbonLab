@@ -4,7 +4,7 @@
 
 **December 6 update: ready to rehearse and record with reviewed claims.** Original acceptance data supports the features and affected fixed rerun. Use [reviewed claims](DEMO_REVIEWED_CLAIMS.md) and [evidence review](ACCEPTANCE_EVIDENCE_REVIEW.md): correct I2's failed-run history, I3's graphene comparison and the relaxation's unrelated phonon claim. Keep originals unchanged and label archived cases. Final video/slides/report submission is still unfinished.
 
-**Selected source:** published `b58cc3e` includes Li's worker fix and Tian's F1/F2 fixes; **290 combined tests pass, one opt-in Docker/UI skip**. The fixed live rerun's three application hashes match it. Tian's configured machine can provide the operating app for capture/screen share. The older preparation copies below are historical; no new provider setup on Li's Mac is required.
+**Selected source:** `main` after PR #3, merge `fd5a036`. Both branches and F1/F2 fixes are included. [Startup and complete workflow passed](POST_MERGE_CHECK.md), with scripted decisions and a real restricted worker; Tian's reviewed live acceptance remains separate. The temporary local check server was stopped after verification. Rehearse using the provider-ready recording app and the prepared corrected wording; older preparation copies below are historical.
 ## 1. Handoff review
 
 The handoff provides a useful script, editable slides, a report draft, real R1/I2/I3 event excerpts, manual approve/reject screenshots and traces, a 40-claim citation audit, safety extracts and cost assumptions. Keep those originals unchanged.

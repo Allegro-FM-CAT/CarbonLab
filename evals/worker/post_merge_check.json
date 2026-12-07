@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "tested_main_commit": "fd5a03660f911e1018f2f23867141d32967da851",
+  "startup": {
+    "health_http_status": 200,
+    "health_body": "ok",
+    "page_http_status": 200,
+    "loopback_only": true,
+    "temporary_server_stopped_after_check": true
+  },
+  "ui_initialization": {
+    "passed": true,
+    "indexed_passages": 305,
+    "real_job_mode": true
+  },
+  "workflow": {
+    "passed": true,
+    "decisions": "scripted model and scripted UI approval; no provider API call",
+    "actual_paper_search": true,
+    "approval_preceded_job": true,
+    "job_count": 1,
+    "restricted_docker": true,
+    "validation_passed": true,
+    "analysis_generated": true,
+    "report_generated": true,
+    "plot_available": true,
+    "checked_downloads_verified": 9,
+    "notebook_persisted_after_reopen": true,
+    "metrics": {
+      "atom_count": 36.0,
+      "iterations": 103.0,
+      "max_force_eV_per_A": 0.00028311563607145236,
+      "lattice_constant_A": 2.4920491973828125,
+      "in_plane_area_A2": 96.80913961993735,
+      "residual_stress_2D_N_per_m": 5.5105162006329374e-05
+    }
+  },
+  "live_provider_calls": 0,
+  "private_raw_material_published": false,
+  "elapsed_seconds": 4.766
+}

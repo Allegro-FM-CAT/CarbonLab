@@ -12,9 +12,9 @@ small-strain Young's modulus with the pinned Lindsay–Broido optimized Tersoff 
 See the [scientific method notes](reference-paper/carbon_method_notes.md) and
 [potential provenance](potentials/README.md) for assumptions and limitations.
 
-**Integration status (December 6, 2026, Pacific):** PR #3 combines both feature branches, Li's safe worker-failure handling and Tian's F1/F2 fixes. Focused numerical/live-workflow evidence has been reviewed; [findings and limits](docs/ACCEPTANCE_EVIDENCE_REVIEW.md) distinguish it from offline/scripted regression checks. Li has authorized the final merge and post-merge startup/workflow checks; those checks are in progress.
+**Integration status (December 6, 2026, Pacific):** PR #3 is merged into `main` at `fd5a036`, including both feature branches and the observed F1/F2 fixes. **Startup and a complete post-merge workflow passed**: real paper search, plan-bound approval, one restricted Docker job, checked analysis/report/plot/downloads and SQLite persistence. Model decisions and UI approval were scripted; this is not a new live-provider evaluation. [Post-merge check](docs/POST_MERGE_CHECK.md).
 
-**Before recording:** apply the [reviewed wording](docs/DEMO_REVIEWED_CLAIMS.md) to the slides, final report and narration, then rehearse. Tian's configured machine supplies live-model execution; a second provider setup on Li's Mac is optional. Raw acceptance evidence stays private. The [focused runbook](docs/LIVE_ACCEPTANCE_RUNBOOK.md) and its earlier readiness record remain historical preparation, not new live results.
+**Before recording:** apply the [reviewed wording](docs/DEMO_REVIEWED_CLAIMS.md) to the slides, final report and narration, then rehearse. Tian's reviewed live runs remain the live-model evidence and her configured machine can supply the app. [Acceptance findings and limits](docs/ACCEPTANCE_EVIDENCE_REVIEW.md) are public summaries; original evidence remains private.
 
 **Team requirements review:** use the [HW4 team cross-check](docs/HW4_TEAM_CROSSCHECK.md) for the 26 requirements, grading/Papa's rules, action owners and separate Li/Tian review columns. Each reviewer records their own findings and evidence; personal review is not pre-signed.
 

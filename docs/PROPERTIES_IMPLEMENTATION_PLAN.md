@@ -6,7 +6,7 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 
 **Status markers:** ✅ **Done** = completed and checked; 🔄 **Working now** = started but unfinished; ⬜ **To do** = not started. Checked boxes record completed tasks; unchecked boxes remain open. Update markers when work starts and after its completion checks pass.
 
-**Current checkpoint — December 6: 🔄 final merge and post-merge verification.** Li authorized committing/pushing sanitized documentation, merging PR #3 into `main`, then checking startup and one complete workflow. ✅ Both feature branches and the observed F1/F2 fixes are included in the reviewed candidate. ✅ Focused evidence review is complete. 🔄 Publish reviewed summaries only; retain full original evidence and complete editorial copies privately. ⬜ Merge and record the actual startup/workflow outcome. The post-merge workflow will use scripted model decisions with the real restricted worker; Tian's reviewed runs remain the live-model evidence. [Acceptance summary](ACCEPTANCE_EVIDENCE_REVIEW.md).
+**Current checkpoint — December 6: ✅ both branches merged; startup and complete workflow checked.** Sanitized documentation was pushed at `8960abf`; PR #3 merged into `main` at `fd5a036`. ✅ Streamlit startup, actual 305-passage search, plan-bound approval, one real restricted Docker relaxation, validation, analysis/report/plot, nine checked downloads and SQLite reopen all pass. Model decisions/UI approval were scripted, with no provider call. Full private evidence and complete editorial copies remain local. [Verified result](POST_MERGE_CHECK.md). 🔄 Next: Tian applies the final slide/report wording; Li rehearses and records with the same corrections. Personal process-log sign-offs and submission remain open.
 
 | Task | Lead | Result | Status |
 |---|---|---|---|
@@ -14,7 +14,7 @@ This is the detailed execution plan for Li's part of the frozen `PLAN_FINAL.md`.
 | F2. Report scientific notation | Tian; Li-assisted numerical review | Original rejection messages confirm parser errors; fixed generated report passes on first submission; focused regressions retained | ✅ Done for observed case; semantic citation interpretation still requires review |
 | F3. Final scientific wording | Both | Rechecked exact errors; short public wording and private complete editorial copies are ready. I3 central-value ordering is true; fix the label and qualify uncertainty. Apply reviewed copies to final artifacts | 🔄 Text ready; final artifact use remains |
 
-**Recording status:** functional/numerical evidence supports rehearsal and recording with the reviewed wording and honest archive labels. This is Codex-assisted evidence review, not personal student sign-off or completion of HW4 submission. Tian's configured machine can provide the app; no second provider setup is required. PR #3 and issue #2 are not merged/closed by this local update. Earlier test counts below remain historical.
+**Recording status:** functional/numerical evidence supports rehearsal and recording with the reviewed wording and honest archive labels. This is Codex-assisted evidence review, not personal student sign-off or completion of HW4 submission. Tian's configured machine can provide the app; no second provider setup is required. PR #3 is merged; issue #2 remains open for final artifact follow-up. Earlier test counts below remain historical.
 
 **Phase 2 checkpoint:** ✅ Docker Engine runs through Colima on Li's Mac. ✅ Linux ARM64 worker image built. ✅ Real 32-atom container relaxation converged in 54 iterations; final maximum force **0.002343 eV/Å**, below **0.01 eV/Å**. ✅ All seven scientific/isolation checks and the original 36 automated tests passed. ✅ A separate restricted container rejected an unsupported `shell` input before calculation. ✅ H1 tools and handoff are ready for Tian. Docker Desktop and its active helpers have since been removed; Colima and standalone CLI plugins remain working. See [H1 evidence and connection steps](PHASE2_HANDOFF.md).
 
@@ -44,7 +44,7 @@ The trusted local reference script is a development check. Agent-submitted calcu
 
 ## 2. Time budget and dates
 
-With Phases 1-5 tools completed, allow **7-10 focused hours of remaining work, plus 4-6 hours contingency: 11-16 hours remaining** for Li, including Li's share of integration and deliverables. These are engineering estimates, not guarantees. Tian develops the controller in parallel. Command runtime is separate: the six Phase 3 jobs took about 5.78 seconds; ten Phase 4 jobs took about 19.01 seconds total on this machine. Tian's v4 supplies live full-workflow timing; keep it tied to that evaluated source rather than the new candidate.
+The earlier **11–16 hour remaining budget** covered integration, deliverables and contingency before the work below was finished. **Functional testing and the final merge are now complete.** Li’s remaining planned work is Phase 7’s original **3–4 focused-hour budget** for rehearsal/recording and final delivery checks, plus contingency if needed. These are planning budgets, not logged personal hours. Tian finalizes the slides/report in parallel. Keep the December 9 internal finish target.
 
 | Status | Phase | Li's estimated effort | Target | Output |
 |---|---|---:|---|---|
@@ -53,15 +53,15 @@ With Phases 1-5 tools completed, allow **7-10 focused hours of remaining work, p
 | ✅ Done | 3. Relaxation, defects and formation energies | Completed; original budget 3-4 h | Dec 5; ahead of Dec 6 target | Pristine/SV/two-DV results, formation analysis and 6×6 SV size check |
 | ✅ Done | 4. Strain-energy elasticity | Completed; original budget 4-5 h | Dec 5; ahead of Dec 7 target | Eight accepted directional responses, raw arrays, fits, independent check and retained failures |
 | ✅ Done | 5. Verifier, reuse checks and analysis | Completed; original budget 3-4 h | Dec 5; ahead of Dec 7 target | Checked reuse, full tool adapter, real graph/SQLite and automated UI tests; H2 patch for Tian |
-| 🔄 Working now | 6. Combined testing, attacks and evaluation | 4-6 h | Dec 8 | Final agent acceptance, fixes and report alignment; saved feature/science/safety evidence |
-| 🔄 Preparation; ⬜ filming | 7. Deliverables and final merge | 3-4 h | Dec 9 | Li records after acceptance; Tian leads slides; final tested code, report and own process logs |
+| ✅ Functional/evidence checks done; 🔄 final report packaging | 6. Combined testing, attacks and evaluation | 4-6 h | Dec 8 | Final agent acceptance, fixes and report alignment; saved feature/science/safety evidence |
+| 🔄 Deliverables; ✅ merge; ⬜ filming | 7. Deliverables and final merge | 3-4 h | Dec 9 | Li records after acceptance; Tian leads slides; final tested code, report and own process logs |
 | — Reserve | Contingency | 4-6 h | Reserve across Dec 8-9 | Fix installation, numerical or integration problems |
 
-Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **2-3 h**; Dec 8 **4-5 h**; Dec 9 **3-4 h**. This totals 11-16 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
+Historical daily allocation before integration completion: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **2-3 h**; Dec 8 **4-5 h**; Dec 9 **3-4 h**. This totals 11-16 h including contingency. If less time is available, reduce extra variants, optional calculations and polish early; protect correctness, connected feature demonstrations, safety and required deliverables.
 
 ## 3. Current starting point
 
-- ✅ **Done — both branch tips included:** `feature/physics-tools` and `feature/agent-workflow` are combined in PR #3. 🔄 Final merge to `main` and post-merge startup/workflow check are authorized and in progress.
+- ✅ **Done — both branches merged:** PR #3 brought `feature/physics-tools` and `feature/agent-workflow` into `main`; startup and one complete real-worker workflow passed on the merged source.
 - ✅ **Done — potential and sources:** selected, downloaded and recorded. `tersoff_c` resolves to the saved carbon parameters in `potentials/BNC.tersoff`.
 - ✅ **Done — store interface:** synced with Tian's `c511dc9`; `InMemoryStore` is the test stand-in, not durable app memory.
 - ✅ **Done — shared memory label reviewed/synced:** Tian's isolated `d71c534` is applied as `827ed1b`. Li's 42 tests and Tian's 137 tests pass in separate checkouts. The [issue #1 review](ISSUE1_REVIEW.md) records resolved items and the remaining erratum/Lee-page cleanup.
@@ -179,7 +179,7 @@ Suggested remaining daily allocation: Dec 5 **0-1 h**; Dec 6 **2-3 h**; Dec 7 **
 
 **Completion:** saved evidence supports each claimed capability. The four-feature target and evaluation sizes are our team choices; course minimums and deliverables remain those in `PLAN_FINAL.md`.
 
-**Issue #2 status:** open on the last verified check; this local review does not post or close it. Provider/live evaluation, attacks, private focused acceptance evidence and the observed F1/F2 fix/rerun are reviewed. Remaining work is final wording/artifact alignment, rehearsal/recording, final source/merge/startup and delivery. Keep all historical scores and attacks tied to their actual versions.
+**Issue #2 status:** open on the last verified check; PR #3 is merged and the post-merge workflow passes; issue #2 remains for final artifact follow-up. Provider/live evaluation, attacks, private focused acceptance evidence and the observed F1/F2 fix/rerun are reviewed. Remaining work is final wording/artifact alignment, rehearsal/recording and final delivery; merge/startup/workflow checks are done. Keep all historical scores and attacks tied to their actual versions.
 
 ### 6.1 ✅ Done — approved short MD/NVE addition (Dec 5; original budget 2–4 focused hours)
 
@@ -217,7 +217,7 @@ Start methods/deployment notes and the contribution record while coding; fill re
 
 - [x] ✅ Dec 6: review focused original acceptance data and the observed F1/F2 fixed rerun.
 - [ ] 🔄 Before filming: read/use the prepared reviewed claims, rehearse the chosen source and arrange capture from Tian’s configured app or Li’s optional private setup.
-- [ ] 🔄 Dec 6: commit/push sanitized documentation and merge PR #3, which already contains both feature branches. Then check startup and one complete workflow on `main`; record the actual result before marking this done.
+- [x] ✅ Dec 6: sanitized docs pushed at `8960abf`; PR #3 merged at `fd5a036`. Startup and one complete scripted-decision/real-Docker workflow pass on `main`; [results](POST_MERGE_CHECK.md).
 - [ ] ⬜ After agent acceptance: record the demo on the tested version. Finish the 10+ slides covering the assignment's five topics, evaluation report, README and Capability-to-Code Map with source files/line numbers, cost analysis and individual logs.
 - [ ] ⬜ By Dec 9, 8 PM: check links/files/video duration and that code, claims and results agree. Record the submitted commit. Keep Dec 10 available for upload or an unexpected submission problem, not planned feature development.
 
