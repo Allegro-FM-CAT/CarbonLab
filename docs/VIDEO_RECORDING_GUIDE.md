@@ -23,6 +23,7 @@ Corrections to use in the narration/report:
 - Call the simulations **classical calculations with the Lindsay–Broido optimized Tersoff potential**. “First-principles”/DFT is inappropriate for this implementation.
 - Same-potential reference agreement shows numerical consistency. Describe the vacancy/literature gap as a limitation of the current model/setup; do not assert an unverified cause.
 - Use the study IDs, model decisions and measured values from the footage actually recorded. Old v4 IDs in Tian's script identify archival examples, not studies already installed on Li's Mac.
+- For the archived pristine relaxation, use the [reviewed demo report](DEMO_RELAXATION_REPORT.md). When showing a new generated report, verify each narrated claim against the run output or the cited passage.
 
 ## 2. Prepared local environment — not agent acceptance
 

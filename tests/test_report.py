@@ -265,3 +265,20 @@ def test_unit_conversions_and_thickness_convention():
     for bad in ["Lee uses a value of 3.35 for something.", "Lee reports 1.5 eV for the sheet."]:
         with pytest.raises(ReportRejected):
             check_report(report({"statement": bad, "evidence_ids": ["ev-lee"]}), question="q", evidence=ev, runs=run)
+
+
+@pytest.mark.parametrize("token", ["2.83e-4", "2.83e‑4", "2.83×10⁻⁴", "2.83 × 10^−4"])
+def test_scientific_notation_checks_the_whole_quantity(token):
+    run = RunFacts("run-relax", {}, {"max_force_eV_per_A": 0.000283115636}, {})
+    claim = {"statement": f"The maximum residual force is {token} eV/Å.", "run_ids": [run.run_id]}
+    check_report(report(claim), question="Relax graphene", evidence={}, runs={run.run_id: run})
+    wrong = {**claim, "statement": claim["statement"].replace("2.83", "3.83")}
+    with pytest.raises(ReportRejected, match="cited sources"):
+        check_report(report(wrong), question="Relax graphene", evidence={}, runs={run.run_id: run})
+
+
+def test_scientific_notation_is_read_from_cited_passages():
+    evidence = {"ev-force": {"source_id": "reference", "page": 1,
+                             "passage": "The residual force was 2.83 × 10⁻⁴ eV/Å."}}
+    claim = {"statement": "The paper reports 0.000283 eV/Å.", "evidence_ids": ["ev-force"]}
+    check_report(report(claim), question="Relax graphene", evidence=evidence, runs={})

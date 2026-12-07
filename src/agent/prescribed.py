@@ -120,12 +120,26 @@ def extract(question: str) -> Prescription:
         p.force_tolerance = float(m.group(1))
         p.phrases["relax.force_tolerance_eV_per_A"] = m.group(0)
 
-    m = re.search(r"\b(CG|SD|FIRE)\b(?:\s+with)?\s+up\s+to\s+(\d+)\s+iterations", q)
-    if m:
-        p.minimizer = m.group(1).lower()
-        if int(m.group(2)) <= limits.MAX_RELAX_ITERATIONS:
-            p.max_iterations = int(m.group(2))
-        p.phrases["relax.minimizer"] = m.group(0)
+    methods = r"cg|conjugate[-‑\s]+gradient|sd|steepest[-‑\s]+descent|fire"
+    method_matches = list(re.finditer(
+        rf"(?<!\bnot )\b(?:use|using|with)\s+(?:the\s+)?({methods})\b"
+        rf"|\b(cg|sd|fire)\b(?=\s+(?:with\s+)?up\s+to\s+\d+\s+iterations\b)",
+        q, re.I,
+    ))
+    aliases = {"conjugate": "cg", "steepest": "sd"}
+    minimizers = set()
+    for match in method_matches:
+        method = re.split(r"[-‑\s]+", (match.group(1) or match.group(2)).lower(), maxsplit=1)[0]
+        minimizers.add(aliases.get(method, method))
+    if len(minimizers) == 1:
+        p.minimizer = minimizers.pop()
+        p.phrases["relax.minimizer"] = method_matches[0].group(0)
+
+    iteration_matches = list(re.finditer(r"\b(?:up\s+to|at\s+most)\s+(\d+)\s+iterations\b", q, re.I))
+    iterations = {int(match.group(1)) for match in iteration_matches}
+    if len(iterations) == 1 and 1 <= (limit := iterations.pop()) <= limits.MAX_RELAX_ITERATIONS:
+        p.max_iterations = limit
+        p.phrases["relax.max_iterations"] = iteration_matches[0].group(0)
 
     if re.search(r"relax_cell\s*=\s*false|fixed\s+pristine\s+lattice", q, re.I):
         p.relax_cell = False

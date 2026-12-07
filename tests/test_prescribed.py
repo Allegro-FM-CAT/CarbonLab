@@ -127,3 +127,33 @@ def test_required_settings_reach_the_planning_prompt():
     assert "Required settings from the request" in prompt
     assert "rectangular, supercell_nx 3, supercell_ny 3 (36 atoms before removal; allowed for pristine and defect" in prompt
     assert "force_tolerance_eV_per_A 0.001" in prompt
+
+
+def test_live_relax_acceptance_preserves_requested_minimizer_with_old_failure():
+    from src.agent.decider import LLMDecider
+    from src.agent.llm import LLMSession
+    from src.memory.recall import MemoryContext
+    from tests.stubs import StubChatModel
+
+    question = ("Relax pristine graphene in a rectangular 3x3 parent cell with in-plane cell relaxation and "
+                "fixed vacuum. Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom. "
+                "Explain the result with citations.")
+    memory = MemoryContext(fixes=[{"calc_type": "relax", "changed": {"relax.minimizer": ["cg", "sd"]},
+                                   "failed_checks": ["max_force"], "study_id": "previous", "failed_run_id": "old"}])
+    plan = build_plan("st", question, proposal([calc(minimizer="sd", max_iterations=200)]), EV, memory)
+    [spec] = plan.specs
+    assert (spec.relax.minimizer, spec.relax.max_iterations) == ("cg", 500)
+    assert plan.settings_provenance["relax.minimizer"] == plan.settings_provenance["relax.max_iterations"] == "user"
+
+    stub = StubChatModel([])
+    LLMDecider(LLMSession(stub), plan_attempts=1).propose_plan("st", question, EV, memory)
+    prompt = stub.prompts[0][1].content
+    assert "minimizer cg" in prompt and "max_iterations 500" in prompt
+    assert "If the user explicitly asks for that value, honor it" in prompt
+
+
+def test_explicit_minimizer_names_and_iteration_limit():
+    assert extract("Relax using the conjugate-gradient minimizer.").minimizer == "cg"
+    assert extract("Relax using steepest descent.").minimizer == "sd"
+    assert extract("Compare two relaxations, one with CG and one with SD.").minimizer is None
+    assert extract("Relax with CG, at most 501 iterations.").max_iterations is None

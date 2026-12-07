@@ -26,6 +26,9 @@ from src.agent.tool_calls import ReportClaim, WriteReportArgs
 # A number must stand alone: not glued to letters/digits on either side, so ids such as
 # "study-fd6923eb" or "ev-113f34c67032" do not yield 923 or 113 (found in a real report, 2026-12-05).
 _NUM = re.compile(r"(?<![\w.])[-−]?\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?(?![\w])")
+_EXPONENT_DASH = re.compile(r"(?<=\d)([eE])[‐‑−](?=\d)")
+_TIMES_TEN = re.compile(r"(?<=\d)\s*×\s*10(?:\s*\^\s*([+\-‐‑−]?\d+)|([⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))(?!\w)")
+_EXPONENT_CHARS = str.maketrans("⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹‐‑−", "+-0123456789---")
 # Whole numbers 0-10 written without a decimal point ("two divacancies", "4x4", "7 points") are counts,
 # allowed without a source. "1.0" is a value, not a count (found by test: "1.0 TPa" slipped through).
 _COUNT = re.compile(r"^-?(?:[0-9]|10)$")
@@ -60,11 +63,18 @@ class RunFacts:
         return nums
 
 
+def _normalize_numbers(text: str) -> str:
+    """Write scientific notation as one numeric token before scanning text."""
+    text = _EXPONENT_DASH.sub(r"\1-", text)
+    text = _TIMES_TEN.sub(lambda m: "e" + (m[1] or m[2]).translate(_EXPONENT_CHARS), text)
+    return text.replace("−", "-").replace("–", " ").replace("\u202f", " ").replace("\u00a0", " ")
+
+
 def _numbers_in(text: str) -> set[float]:
     # pypdf renders lee2008's "0.335" as "0:335" (same fix as the search tokenizer).
     text = re.sub(r"(\d):(\d{3})\b", r"\1.\2", text)
     out = set()
-    for m in _NUM.findall(text.replace("−", "-").replace("–", " ")):
+    for m in _NUM.findall(_normalize_numbers(text)):
         try:
             out.add(float(m.replace(",", "")))
         except ValueError:
@@ -147,7 +157,7 @@ def _claim_numbers(text: str) -> list[tuple[float, list[float], bool, bool]]:
     every fraction let a 1% strain window "support" a claimed 1.0 TPa (found by test).
     """
     out = []
-    norm = text.replace("−", "-").replace("\u2013", " ").replace("\u202f", " ").replace("\u00a0", " ")
+    norm = _normalize_numbers(text)
     for m in _NUM_PCT.finditer(norm):
         token, pct = m.group(0).rstrip("% \t"), bool(m.group(1))
         after = norm[m.end():]
