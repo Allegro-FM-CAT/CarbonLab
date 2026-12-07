@@ -69,7 +69,17 @@ def _spec_dict(study_id: str, plan_id: str, i: int, c: CalcProposal) -> dict:
     strain_fields = (c.strain_direction, c.strain_points, c.max_strain_fraction)
     if c.calc_type == "strain_energy":
         if None in strain_fields:
-            raise PlanRejected(f"calculation {i}: strain_energy needs strain_direction, strain_points and max_strain_fraction")
+            names = ("strain_direction", "strain_points", "max_strain_fraction")
+            missing = [name for name, value in zip(names, strain_fields) if value is None]
+            raise PlanRejected(
+                f"calculation {i}: strain_energy needs strain_direction, strain_points and max_strain_fraction; "
+                f"missing or null: {', '.join(missing)}. Put each value directly in calculations[{i}], "
+                "not only in settings_sources: strain_direction is 'armchair' or 'zigzag', "
+                f"strain_points is {limits.MIN_STRAIN_POINTS}-{limits.MAX_STRAIN_POINTS}, and "
+                f"0 < max_strain_fraction <= {limits.MAX_STRAIN_FRACTION} (0.01 means +/-1%). "
+                "Use the requested values when specified. If stiffness is only discussed qualitatively "
+                "from papers, omit this unrequested strain calculation instead."
+            )
         d["strain"] = {"direction": c.strain_direction, "points": c.strain_points,
                        "max_strain_fraction": c.max_strain_fraction}
     elif any(v is not None for v in strain_fields):

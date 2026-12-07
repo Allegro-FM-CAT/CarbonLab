@@ -140,10 +140,15 @@ def test_report_rejected_saves_only_checked_results(tmp_path):
     assert "Checked results:" in next(iter(store.notebook.values())).summary
 
 
-@pytest.mark.parametrize("budget", [4100, 4800])
-def test_report_budget_stop_saves_checked_results(tmp_path, budget, monkeypatch):
+@pytest.mark.parametrize("remaining", [0, 700])
+def test_report_budget_stop_saves_checked_results(tmp_path, remaining, monkeypatch):
     monkeypatch.setenv("LLM_MAX_OUTPUT_TOKENS", "1000")
-    measured_correction = reply(inp=3000, out=860, tool_calls=REDUCE.tool_calls)
+    # Leave room for planning preflight as its prompt/schema evolve, then consume the
+    # budget in the measured correction response. This test targets report-stage stopping.
+    budget = 10_000
+    earlier_usage = sum(msg.usage_metadata["total_tokens"] for msg in (SUFFICIENT, PLAN))
+    measured_correction = reply(inp=budget - earlier_usage - remaining - 860, out=860,
+                                tool_calls=REDUCE.tool_calls)
     run, _, llm = _run(tmp_path, [SUFFICIENT, PLAN, measured_correction])
     llm.token_budget = budget
     final = run.run_with_policy(AUTO_APPROVE)
@@ -154,6 +159,7 @@ def test_report_budget_stop_saves_checked_results(tmp_path, budget, monkeypatch)
     [stop] = [r["data"] for r in trace if r["step"] == "budget_stop"]
     assert stop["stage"] == "report"
     assert llm.tokens.calls == 3
+    assert llm.tokens.total_tokens == budget - remaining
 
 
 def test_report_retry_reserves_budget_again(tmp_path, monkeypatch):

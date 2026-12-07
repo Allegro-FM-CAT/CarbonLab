@@ -74,9 +74,18 @@ class CalcProposal(_Args):
         "force_tolerance_eV_per_A", "relax_force_tolerance_eV_per_A"))
     relax_cell: bool = Field(default=True, validation_alias=AliasChoices("relax_cell", "relax_relax_cell"))
     minimizer: Literal["cg", "fire", "sd"] = Field(default="cg", validation_alias=AliasChoices("minimizer", "relax_minimizer"))
-    strain_direction: Optional[Literal["armchair", "zigzag"]] = Field(default=None, description="strain_energy only")
-    strain_points: Optional[int] = Field(default=None, ge=limits.MIN_STRAIN_POINTS, le=limits.MAX_STRAIN_POINTS)
-    max_strain_fraction: Optional[float] = Field(default=None, gt=0, le=limits.MAX_STRAIN_FRACTION)
+    strain_direction: Optional[Literal["armchair", "zigzag"]] = Field(
+        default=None, description="Required and non-null for strain_energy: armchair or zigzag. "
+        "Set this flat field in the calculation, not in settings_sources. Omit for relax/energy.")
+    strain_points: Optional[int] = Field(
+        default=None, ge=limits.MIN_STRAIN_POINTS, le=limits.MAX_STRAIN_POINTS,
+        description="Required and non-null for strain_energy: number of strain points. "
+        "Set this flat field in the calculation, not in settings_sources. Omit for relax/energy.")
+    max_strain_fraction: Optional[float] = Field(
+        default=None, gt=0, le=limits.MAX_STRAIN_FRACTION,
+        description="Required and non-null for strain_energy: fractional strain window "
+        "(0.01 means +/-1%). Set this flat field in the calculation, not in settings_sources. "
+        "Omit for relax/energy.")
     reuse_run_id: Optional[str] = Field(
         default=None, max_length=120,
         description="Start from this earlier checked relaxed structure (a run_id from <memory>); same system only")

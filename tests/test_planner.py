@@ -102,6 +102,43 @@ def test_no_valid_plan_runs_nothing_and_asks_nothing(tmp_path):
     assert store.jobs == {} and store.notebook == {}
 
 
+def test_incomplete_strain_plan_can_be_repaired_after_specific_feedback():
+    incomplete = calc(calc_type="strain_energy", cell_shape="rectangular",
+                      strain_direction=None, strain_points=None, max_strain_fraction=None)
+    complete = {**incomplete, "strain_direction": "zigzag", "strain_points": 7,
+                "max_strain_fraction": 0.01}
+    llm = LLMSession(StubChatModel([
+        reply(tool_calls=[call("propose_plan", calculations=[incomplete],
+                               rationale="Estimate stiffness from an energy-strain series.")]),
+        reply(tool_calls=[call("propose_plan", calculations=[complete],
+                               rationale="Supply the missing strain settings in the calculation.")]),
+    ]))
+    decider = LLMDecider(llm)
+    result = decider.propose_plan("st", "Estimate the stiffness of pristine graphene.", EV)
+
+    assert result.plan.specs[0].strain.direction == "zigzag"
+    assert result.plan.specs[0].strain.points == 7
+    assert result.plan.specs[0].strain.max_strain_fraction == 0.01
+    assert llm.tokens.calls == 2 and len(decider.last_attempt_errors) == 1
+    feedback = llm.chat_model.prompts[1][-1].content
+    assert "missing or null: strain_direction, strain_points, max_strain_fraction" in feedback
+    assert "directly in calculations[0]" in feedback
+
+
+def test_incomplete_strain_after_retries_still_submits_no_jobs(tmp_path):
+    bad = reply(tool_calls=[call(
+        "propose_plan", calculations=[calc(calc_type="strain_energy", cell_shape="rectangular")],
+        rationale="An incomplete stiffness calculation must not execute.",
+    )])
+    run, store, _ = _run(tmp_path, [SUFFICIENT, bad, bad, bad])
+    final = run.run_with_policy(AUTO_APPROVE)
+
+    assert final["outcome"] == "no_valid_plan" and store.jobs == {}
+    assert run.pending_approval is None
+    assert not any(r["step"] == "tool_call" and r["data"].get("tool") == "submit_job"
+                   for r in run.tracer.read())
+
+
 def test_cut_off_output_is_reported_not_retried(tmp_path):
     cut = reply(tool_calls=[call("propose_plan")])
     cut.response_metadata = {"finish_reason": "length"}

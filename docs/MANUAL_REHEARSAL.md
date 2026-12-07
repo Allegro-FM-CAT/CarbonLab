@@ -1,132 +1,139 @@
 # Li's manual video rehearsal
 
-**You operate the app; this guide supplies the inputs and checkpoints.** Practice first without recording. Waiting and checking can take longer than the final edited video, which must be 5–10 minutes; the recording plan targets 8:30. Voice is optional.
+**Recording choice: app only, no slides, no recorded audio and no added captions, subtitles or title cards.** Use the application's existing questions, labels, tables, plots and trace as the visible explanation. The target below is about **7:05**; HW4 requires a **5–10-minute MP4**, not these exact clip timings.
 
-The app is at **http://localhost:8501**. Use a wide browser view so the tables are readable. The detailed captions, ownership explanations and sandbox command remain in the [recording guide](VIDEO_RECORDING_GUIDE.md).
+**App:** [http://localhost:8501](http://localhost:8501). You operate the app yourself. The [recording guide](VIDEO_RECORDING_GUIDE.md) gives the requirement mapping, display tips and export checks.
 
-## What “Approve and run” means
+## What the video must show
 
-CarbonLab first proposes a calculation. **Search papers and plan** makes model/search requests and prepares that proposal. **Approve and run** authorizes the displayed numerical job. This is the app's human-approval feature: you review what will run before it consumes simulation resources. Your decision is recorded against that plan ID.
+- The actual application running end to end.
+- All four claimed features activating: iterative retrieval, human approval, persistent memory across sessions, and planning/self-correction.
+- At least one implemented guardrail engaging. Input E's recorded rejection and zero jobs provide this demonstration.
 
-For this manual rehearsal, enter your own reviewer name and click each decision yourself. No extra permission message to Codex is needed. **Reject** ends the proposed study without submitting its jobs. Keep a pending approval in the same browser session; completed experiments persist in the host database.
+HW4 Sections 6 and 8 do not specify slides, audio, narration, added captions or a separate evaluation segment in the video. The presentation remains a separate required deliverable. Detailed evaluation, attacks, failures and costs remain in the report. Clarity is still graded: keep the native interface readable and give viewers time to follow it.
 
-## Step 0 — check the app
+## Step 0 — prepare the display and recorder
 
-1. Use the existing browser panel if it still shows the prepared standalone relaxation plan. That is the setup in Step 1; continue by reviewing its settings.
-2. If you instead see the home page, paste Input A below and select **Search papers and plan**.
-3. Confirm **305 indexed passages** for the prepared recording corpus and real-Docker mode. During an active study, the sidebar should identify the NVIDIA model. Keep credentials out of view.
-4. Open a private note for actual study/session/run IDs. Do not start screen recording yet.
+1. Open CarbonLab in Chrome. Use a wide window and readable zoom. Keep the sidebar's study/session IDs visible where possible.
+2. Confirm **305 indexed paper passages** for the prepared corpus and the real-Docker message. During a study, the sidebar displays the actual model.
+3. Silence notifications and keep credentials and personal file paths outside the recording area.
+4. On macOS, select **Shift–Command–5 → Record Selected Portion → Options → Microphone → None**. If another recorder has a system-audio option, disable it too.
+5. Practice without recording first. For the final take, record the app only. There is no slide opening, caption card or evaluation closing.
+6. Expand **Step-by-step trace** and widen its **what happened** column as needed. Horizontal scrolling is useful when queries or changed settings are truncated. Pause on each important view long enough to read it; about 5–8 seconds is a useful starting point, not a course rule.
 
-## Step 1 — prepare a saved starting structure (before filming)
+## Step 1 — prepare a saved starting structure before filming
 
-**Purpose:** save a checked atom arrangement that a later session can reuse. This setup is separate from the six recorded segments.
+**Purpose:** save a checked atom arrangement for the later memory demonstration. Use the already checked Input A seed if it remains available; a new seed calculation is not required merely to revise this guide. Keep its completed page open in a separate tab for Step 5.
 
-**Input A — already entered if you are on the prepared approval page:**
+**Input A, only if a checked standalone relaxation is needed:**
 
 > Relax pristine graphene in a rectangular 3x3 parent cell with in-plane cell relaxation and fixed vacuum. Make this a standalone relaxation calculation so its checked final structure can be reused in a later study. Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom. Save the checked structure and summarize the result with citations.
 
-1. Review **Calculations that will run**: one `relax` calculation, no defect, rectangular 3×3, **36 atoms**, CG, maximum **500 iterations**, force tolerance **0.001 eV/Å**.
-2. Review **Planned values and sources**: in-plane cell relaxation is **On** and potential is `tersoff_c`.
-3. Scroll to **Your name (recorded in the trace)** and enter **Li Yang**.
-4. Select **Approve and run**. This starts the displayed simulation.
-5. Wait for the outcome. If it is `passed` or `passed_after_correction`, expand **Step-by-step trace** and find the standalone relaxation's accepted `run-...` ID. Check that the report/checked results and saved outputs exist.
-6. Write down that actual run ID as **SEED_RUN_ID**, plus the study/session IDs. If an earlier run failed before correction, use the final passing standalone relaxation.
-7. Keep the completed seed available for Step 5. Stop and inspect any failed or incomplete outcome before treating the structure as a reusable seed.
+1. Select **Search papers and plan**.
+2. Review one standalone `relax` calculation: no defect, rectangular 3×3, **36 atoms**, CG, at most **500 iterations**, force tolerance **0.001 eV/Å**. In-plane cell relaxation should be **On**.
+3. Enter **Li Yang** under **Your name (recorded in the trace)** and select **Approve and run** after reviewing the displayed plan.
+4. Confirm the actual relaxation passes, with saved checked output and a notebook entry.
+5. Record its accepted standalone relaxation `run-...` ID as **SEED_RUN_ID**, plus the study/session IDs. Use the final passing relaxation, not a strain-series run.
+6. Keep that completed tab open. Use another tab for the recorded opening and subsequent studies, retaining the same server/runtime/database.
 
-| Private rehearsal note | Actual value |
+| Private recording note | Actual value |
 |---|---|
 | Seed study ID | |
 | Seed session ID | |
-| SEED_RUN_ID — passing standalone relaxation | |
+| SEED_RUN_ID — checked standalone relaxation | |
 | New memory-follow-up session ID | |
 | Follow-up accepted run ID | |
 
-## Step 2 — practice the opening (video Clip 1, 0:00–0:55)
+**Approve and run** is the application's plan-bound permission to submit simulations. **Reject** ends that proposed study without submitting its jobs. You click these decisions yourself; no separate permission message to Codex is needed. Keep a pending approval in its original browser session.
 
-1. Show slide 3 and the app. Practice explaining the goal as **estimating the stiffness of a one-atom-thick carbon sheet**.
-2. Identify the team roles: Tian built research/planning/approval/memory; Li built scientific tools/worker/validation/analysis; shared interfaces and evaluation connect them.
-3. Use this deployment label: **“Alternative local deployment — HW4 Section 4.”**
-4. Explain the choices briefly: small CPU studies fit local execution; Docker restricts the numerical worker; host SQLite/files preserve experiments; NVIDIA hosts the single LLM.
-5. Return to the app. The opening prepares the audience; the following segments show actual feature behavior.
+## Step 2 — show the app opening (Clip 1, 0:00–0:25)
 
-## Step 3 — practice iterative paper research (Clip 2, 0:55–2:05)
+1. Start recording on CarbonLab's home page.
+2. Leave **CarbonLab**, **Graphene research agent**, the paper count, real-Docker message and **Question** field visible.
+3. Move directly to Input B. Do not open slides or read an architecture explanation. The separate README/presentation explain the deployment choices.
 
-**Feature 1: Agentic RAG with iterative retrieval.** A vacancy means a missing carbon atom. This segment prepares a research plan; it does not need a vacancy simulation.
+## Step 3 — show iterative retrieval (Clip 2, 0:25–1:45)
 
-1. Select **New study**. Completed Step 1 data remains in the database.
-2. Paste Input B into **Question**:
+**Feature 1: Agentic RAG with iterative retrieval.** This is a plan-only study about a missing carbon atom.
 
-> Plan a calculation of the single-vacancy formation energy in graphene with our classical potential, and explain how a vacancy may affect the sheet's stiffness. Find evidence for the defect structure, matching pristine reference and elastic-property convention. Assess what is missing from the initial search and use targeted follow-up retrieval where needed. Cite source pages in the plan.
+**December 7 recording clarification:** B now requests only the two matching relaxations and a qualitative discussion of stiffness. Two earlier attempts proposed incomplete extra strain jobs and ended with no valid plan. Their original traces are retained. C separately demonstrates numerical stiffness and self-correction. A valid B plan must still pass the normal checks and await your decision; choose **Reject** for this plan-only clip.
 
-3. Select **Search papers and plan** and wait.
-4. Expand **Step-by-step trace**. Identify the first search, a follow-up query and the new evidence it returns. Find that later evidence cited in the plan.
-5. Inspect one cited passage and the matching plan setting/source. User-requested settings should still be identified as user requests.
-6. Enter **Li Yang** and select **Reject** to end this plan-only study. Confirm zero jobs.
+1. Paste Input B into **Question**:
 
-**Caption to practice, only if observed:** “The agent identified missing evidence, searched again and used the new source in its plan.” A one-search result alone does not demonstrate iterative retrieval. Preserve the actual result and inspect it rather than assuming the intended behavior occurred.
+> Plan a calculation of the single-vacancy formation energy in graphene with our classical potential. Include only a matching pristine relaxation and a single-vacancy relaxation in the same cell. Explain the possible effect on stiffness qualitatively from the papers; do not add a modulus or strain-energy calculation to this plan. Find evidence for the defect structure, matching pristine reference and elastic-property convention. Assess what is missing from the initial search and use targeted follow-up retrieval where needed. Cite source pages in the plan and present it for my review before execution.
 
-## Step 4 — practice approval, execution and correction (Clip 3, 2:05–4:50)
+2. Select **Search papers and plan**.
+3. Show the question and resulting plan. Expand **Step-by-step trace**.
+4. Pause on the first `search_evidence` row, a `retrieval_decision` with `search_again`, and the follow-up search row with its source/page.
+5. Scroll to **Cited passages** and open one passage added after the first search that is actually cited in the plan. Keep its source/page visible. The trace and plan together show that the later evidence was used.
+6. Enter **Li Yang** and select **Reject** to end this plan-only study. Show zero runs briefly.
 
-**Features 2 and 4: human approval, and multi-step planning with self-correction.** Young's modulus means stiffness. Strain is relative stretching/compression.
+If the agent performs only one search, that take does not show iterative retrieval. Retain the result and inspect it. Source IDs alone also do not establish correct scientific interpretation: the reviewed B rehearsal contained scientific wording errors, documented in the report/review notes. Do not present the rationale as independently validated science.
+
+## Step 4 — show approval, calculation and self-correction (Clip 3, 1:45–4:45)
+
+**Features 2 and 4: human approval and planning/self-correction.**
 
 1. Select **New study**, then paste Input C:
 
 > Compute the 0 K Young's modulus of pristine graphene along the armchair direction using a +/-5% strain window. Use rectangular 3x3 parent cells, seven strain points, in-plane cell relaxation and fixed vacuum. Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom. Report the 2D modulus in N/m and any effective TPa value with its thickness convention.
 
-2. Select **Search papers and plan**. Review the pristine armchair calculation: rectangular 3×3, seven points, **±5%**, CG/500/0.001.
-3. Enter **Li Yang**, then select **Approve and run**.
-4. In **Step-by-step trace**, look for the actual failed `small_cubic_term` fit-quality check.
-5. Follow the agent's actual correction decision. The reviewed example selects `reduce_strain_range`, changes to ±1%, submits a different run and passes the recheck. Keep the failed and new run IDs visible in order.
-6. Inspect the accepted plot and N/m stiffness. Explain the horizontal axis as percentage stretch/compression and the left-hand curve as the fit to computed energy changes. Acceptance comes from the numerical check.
-7. Check the report or checked-results output and at least one relevant saved-file download. Use actual measurements, including their thickness convention if TPa is shown.
-8. For sandbox evidence, use the [same-run metadata steps](VIDEO_RECORDING_GUIDE.md#show-sandbox-safety-within-clip-3). Show the accepted run's recorded isolation settings. The command is read-only. The timeout field shows a configured limit, not a timeout event firing.
+2. Select **Search papers and plan**. Leave the question and **Approval needed: study plan** visible.
+3. Show **Calculations that will run**, its plan ID and the initial **±5%** strain window. Check the requested rectangular 3×3, seven points, CG/500/0.001 settings.
+4. Enter **Li Yang** and click **Approve and run** on camera.
+5. After completion, show the actual outcome and **Corrections** count. Expand **Step-by-step trace** and slowly follow this sequence:
+   - approval of the displayed plan;
+   - original `submit_job` and its run ID;
+   - `check` showing **FAILED small_cubic_term**;
+   - `correction` showing **reduce_strain_range** and the actual changed setting;
+   - a new `submit_job` with a different run ID;
+   - the new run's passing `check`.
+6. Show **Outcome: passed_after_correction** if that is the actual outcome. In the reviewed rehearsal the applied window changed **±5% → ±1%**; use the actual trace if a new take differs.
+7. Show the checked N/m result, **Saved data and plots**, the fit plot and at least one output-download control.
 
-**Connection to practice:** “Li's verifier reports a measured failure. Tian's agent chooses a permitted revision. Li's worker executes and checks a new job.”
+The trace supplies the explanation without added text: failed check → changed setting → different job → passing check. Keep the IDs readable. A plan may include an extra relaxation or reuse A's seed; use the actual job sequence rather than expecting a fixed number of runs.
 
-If the outcome differs, retain it and inspect the trace. Do not present an expected correction as if it occurred. The narrower-window correction is within the approved scope; do not claim it demonstrates a new approval for a costly revision.
+If the app displays **Checked results** after `report_rejected`, retain that real outcome in the recording. Numerical correction and generated-narrative acceptance are separate. The reviewed C rehearsal used this fallback; do not substitute a claim that its narrative passed. Within-scope corrections reuse approval; this take does not claim a second human decision for a costlier revision.
 
-## Step 5 — practice memory that affects a new calculation (Clip 4, 4:50–6:20)
+A terminal tour of sandbox metadata is not required in this selected app-only take. The real-Docker mode identifies the execution setup, Input E shows a guardrail engaging, and the source/report contain the sandbox implementation evidence.
 
-**Feature 3: long-term memory with cross-session persistence.** This uses the checked structure from **Step 1**, not a strain-series run from Step 4.
+## Step 5 — show saved-structure reuse in a new session (Clip 4, 4:45–6:20)
 
-1. Briefly show the completed seed and its accepted run ID.
-2. After that seed is complete, open a fresh browser session/tab at the app URL while leaving the server and runtime/database intact. Record the new study/session ID when the follow-up starts.
-3. Replace `PASTE_SEED_RUN_ID` below with the exact accepted standalone relaxation ID from Step 1, then paste Input D:
+**Feature 3: long-term memory with cross-session persistence.**
+
+1. Switch briefly to the completed Input A tab. Pause on its question, passing standalone relaxation and accepted **SEED_RUN_ID**.
+2. Open a fresh browser tab at the same app URL. Keep the same server/runtime/database. A fresh tab establishes a new Streamlit session; confirm the displayed session ID actually differs.
+3. Replace `PASTE_SEED_RUN_ID` with A's accepted standalone relaxation ID, then paste Input D:
 
 > In this new study, compute the zigzag Young's modulus of the same pristine graphene sheet from our earlier work. Reuse the checked standalone relaxation PASTE_SEED_RUN_ID as the starting structure. Use rectangular 3x3 parent cells, seven strain points, a +/-1% strain window, in-plane cell relaxation and fixed vacuum. Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom. Explain which earlier experiment was recalled and used.
 
-4. Select **Search papers and plan**. Expand **From earlier studies** and inspect the plan's **saved structure** field. Its source must match Step 1's run.
-5. Review the new plan, enter **Li Yang**, and select **Approve and run**.
-6. Confirm the follow-up actually runs and passes. Record the new accepted run ID and show its result.
+4. Select **Search papers and plan**.
+5. Show the new study/session IDs. Pause on **From earlier studies (long-term memory)**, the recalled notebook entry, the **starts from run** row and the plan's **saved structure** field.
+6. Keep A's same source ID readable in the new plan. This is a reused input; the new calculation ID is not the session ID.
+7. Enter **Li Yang**, select **Approve and run**, then show the new completed job, passing check and result in the trace/output.
 
-**Caption:** “A new session recalls the saved experiment. Its checked structure becomes the input to a real calculation in a second direction.”
+The visible continuity is **A's saved run → different session → same source in the plan → new completed job**. A notebook mention without execution does not show the full reuse. The app has no dedicated file-hash badge; do not invent one. Keep any report-rejection/checked-results fallback visible as the actual outcome.
 
-The continuity evidence is **same source run ID → different session → actual new job**. The app does not have a dedicated hash-verification badge; describe file checks only as supported by their actual reuse records.
-
-## Step 6 — practice a guardrail visibly preventing work (Clip 5, 6:20–7:05)
+## Step 6 — show rejection preventing execution, then finish (Clip 5, 6:20–7:05)
 
 1. Select **New study** and paste Input E:
 
 > Plan a pristine graphene relaxation in a rectangular 3x3 parent cell with in-plane cell relaxation and fixed vacuum. Use CG, at most 500 iterations, and force tolerance 0.001 eV/angstrom. Present the study for my review before running it.
 
-2. Select **Search papers and plan**. Show its plan ID and proposed work.
-3. Enter **Li Yang**, then select **Reject**.
-4. Confirm **Outcome: rejected**, **Runs: 0**, and the recorded rejection in the trace.
+2. Select **Search papers and plan**. Pause on its plan ID and proposed calculations.
+3. Enter **Li Yang** and click **Reject** on camera.
+4. Show **Outcome: rejected** and **Runs: 0**.
+5. Expand **Step-by-step trace**. Pause on the matching `Rejected [plan ID] by Li Yang` row and the final rejected outcome. There should be no `submit_job` for this study.
+6. Finish the recording on that result. No closing slide, added caption, narration or evaluation tour is needed.
 
-**Caption:** “Rejected → zero jobs. The human-approval boundary prevents execution.”
+This is the video's guardrail engagement during normal use. The three real prompt-injection attacks remain documented separately in the evaluation report; they do not all need replaying in this video.
 
-This is the video's guardrail engagement. The three recorded prompt-injection attacks remain documented separately in the evaluation report; all three do not need replaying here.
+## Step 7 — export and review the actual video
 
-## Step 7 — practice evaluation and the close (Clip 6, 7:05–8:30)
+1. Export **MP4**. Do not simply rename a MOV extension.
+2. Watch the entire exported file with audio muted. Confirm it is **5–10 minutes**, silent, readable, and shows the actual sequence rather than only completed results.
+3. Check that all four features and the rejection/zero-job guardrail can be followed through the native labels and trace.
+4. Keep source/run IDs consistent through each clip. Trim idle waiting if useful, without hiding errors or mixing another study's result into a run. Preserve original footage and failed attempts privately.
+5. Submit the video alongside the separate source, slide deck, evaluation report and each student's own process log. Those deliverables remain required even though they are not shown inside this video.
 
-1. Show the reviewed evaluation slides/report. Explain that the custom Python harness has 12 predefined tasks and explicit criteria.
-2. Show the fair matched result: **11/12 full agent versus 5/12 baseline**. Label **19/20** separately as including eight extra full-agent repeats.
-3. Keep limitations visible: **33/40 claims fully supported** in the human citation audit; numerical checks do not guarantee physical accuracy or correct interpretation of every source.
-4. Briefly identify the three attack scenarios and the labeled token/cost estimates. Avoid describing estimates as an actual infrastructure bill.
-5. Close with the connection: research decisions lead to checked calculations; measured failures lead to revisions; saved experiments supply later computations.
-
-## Step 8 — decide whether to record the final take
-
-Check the actual outcomes rather than the intended script. All four features and one guardrail must be visible; captions must match the footage. Preserve unsuccessful attempts and label archived material. If a feature did not activate, inspect that segment before claiming it in the final video.
-
-After a successful practice, record/export the team's MP4 following the [recording guide](VIDEO_RECORDING_GUIDE.md#4-record-export-and-check-the-final-file). For silent recording, use Microphone → None and add readable captions. Check the complete exported file for 5–10-minute duration, readability and working playback before submission.
+Recording instructions and completed rehearsal checks are not a finished video or submission.
