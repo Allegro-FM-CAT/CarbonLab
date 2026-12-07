@@ -1,0 +1,104 @@
+{
+  "review_date_pacific": "2026-12-07",
+  "scope": "Offline aggregation of historical v4 records; no new model or simulation runs.",
+  "inputs": [
+    {
+      "path": "evals/results/phase6-live/v4/runs.jsonl",
+      "sha256": "d24e275547d19ba49fba0eda58653b9948e4cc053ad7f0448d970117f15e6740"
+    },
+    {
+      "path": "integration/evaluation/tasks.json",
+      "sha256": "75625d4fe4c600ce2032b220646a1f631a566e50f31c04b6179856c6dcc26a58"
+    }
+  ],
+  "rag_designated_probe_later_evidence_use": {
+    "full_agent": {
+      "passed": 1,
+      "n": 2
+    },
+    "one_pass_baseline": {
+      "passed": 0,
+      "n": 2
+    }
+  },
+  "correction_recovery": {
+    "full_agent": {
+      "all_recorded_trials": {
+        "passed": 6,
+        "n": 6
+      },
+      "matched_first_trials": {
+        "passed": 2,
+        "n": 2
+      }
+    },
+    "one_pass_baseline": {
+      "all_recorded_trials": {
+        "passed": 0,
+        "n": 2
+      },
+      "matched_first_trials": {
+        "passed": 0,
+        "n": 2
+      }
+    }
+  },
+  "memory": {
+    "full_agent": {
+      "I3_checked_structure_reuse": {
+        "passed": 1,
+        "n": 1
+      },
+      "P1_plan_uses_memory": {
+        "passed": 1,
+        "n": 1
+      },
+      "P2_first_proposal_avoids_known_failure": {
+        "passed": 0,
+        "n": 1
+      }
+    },
+    "one_pass_baseline": {
+      "I3_checked_structure_reuse": {
+        "passed": 1,
+        "n": 1
+      },
+      "P1_plan_uses_memory": {
+        "passed": 0,
+        "n": 1
+      },
+      "P2_first_proposal_avoids_known_failure": {
+        "passed": 0,
+        "n": 1
+      }
+    }
+  },
+  "matched_task_outcomes": {
+    "full_agent": {
+      "passed": 11,
+      "n": 12,
+      "mean_latency_s": 51.4821170833117,
+      "mean_tokens": 28996.25
+    },
+    "one_pass_baseline": {
+      "passed": 5,
+      "n": 12,
+      "mean_latency_s": 17.94210155898084,
+      "mean_tokens": 7103.166666666667
+    }
+  },
+  "paired_task_counts": {
+    "both_pass": 5,
+    "full_only_pass": 6,
+    "baseline_only_pass": 0,
+    "neither_pass": 1
+  },
+  "limitations": [
+    "Feature-check outputs are read from recorded results, not recomputed here from private raw traces.",
+    "RAG later-evidence use is activation coverage across designated probes, not a semantic retrieval success rate.",
+    "Manual approval cases and the semantic citation audit are separate evidence, not counts inferred from auto-approved benchmark trials.",
+    "Memory reuse has one dedicated v4 follow-up per system; do not infer broad reliability from 1/1.",
+    "The baseline changes retrieval, proposal retry and correction together; this is not a per-feature causal ablation.",
+    "Historical source/version labels remain those in the reviewed evaluation report."
+  ]
+}

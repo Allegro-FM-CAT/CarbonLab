@@ -3,6 +3,7 @@
 ## Reviewed report and results
 
 - **[Evaluation report](EVALUATION_REPORT.md):** methods, quantitative metrics, feature activation, three attacks, failures and cost analysis.
+- **[Four-feature depth review](FEATURE_DEPTH_REVIEW.md):** per-feature metrics, counts derived from the existing v4 records, gaps and a rehearsal verification checklist. This is an offline review, not new live evaluation.
 - **[Cost appendix](results/phase6-live/v4/cost_assumptions.json):** measured v4 usage, separately counted setup sessions and explicit paid-rate/electricity assumptions.
 - **[V4 records](results/phase6-live/v4/):** the historical live-model comparison, including source revisions and configuration.
 - **[Attack evidence](attacks/README.md):** exact sanitized payloads, actual responses/traces and mitigations for the three attack types.

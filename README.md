@@ -6,19 +6,19 @@ Ask a question, review a study plan, approve the calculations, and inspect check
 
 Built by **Tian** (agent workflow, retrieval, memory and UI) and **Li** (simulation tools, worker, scientific checks and analysis) for CSCI 599 HW4.
 
-[Capabilities](#what-you-can-do) · [Workflow](#workflow) · [Installation](#install-and-run) · [First study](#first-study) · [Results](#results-and-memory) · [Troubleshooting](#troubleshooting)
+[Capabilities](#what-you-can-do) · [Workflow](#workflow) · [Deployment](#deployment-choice-and-rationale) · [Installation](#install-and-run) · [First study](#first-study) · [Results](#results-and-memory) · [Troubleshooting](#troubleshooting)
 
 ## What you can do
 
 | Function | What happens |
 |---|---|
 | **Research papers** | Search local PDFs, make follow-up searches when needed, and cite the source and PDF page. |
-| **Plan and correct a study** | Turn the question into bounded calculations. If a measured check fails, choose a permitted revision and rerun the affected calculation, up to two corrections. |
 | **Approve execution** | Review the exact settings before a job runs. More jobs, atoms or strain points require approval again. |
 | **Reuse earlier experiments** | Recall saved results and lessons across sessions; reuse a compatible relaxed structure after checking its identity and files. |
+| **Plan and correct a study** | Turn the question into bounded calculations. If a measured check fails, choose a permitted revision and rerun the affected calculation, up to two corrections. |
 | **Analyze and plot** | Produce checked numerical summaries, CSV/JSON tables, structure files, plots and a cited Markdown report. |
 
-The first four rows are the project's four advanced agent features: iterative RAG, planning/self-correction, human approval and long-term memory. They operate through the same study workflow.
+The first four rows are the project's four advanced agent features, in claim order: **1. Agentic RAG with iterative retrieval; 2. Human-in-the-loop approval workflows; 3. Long-term memory with cross-session persistence; 4. Multi-step planning with self-correction.** They operate through the same study workflow.
 
 ### Scientific scope
 
@@ -51,9 +51,22 @@ flowchart TD
 
 A higher-cost revision adds jobs, atoms or strain points and requires approval again. When no permitted correction remains, the study stops and preserves its failed attempts.
 
-The **host** runs Streamlit, the LangGraph controller, paper search, SQLite and analysis. The **LLM** proposes typed actions. The **worker** executes fixed simulation code inside a restricted container; the model does not submit Python, shell or LAMMPS code.
+### Deployment choice and rationale
 
-This local deployment keeps the experiment database and scientific files on the host while isolating numerical execution. Hosted inference avoids needing a local model GPU; the Ollama adapter is available for local inference. Paper/notebook text is treated as untrusted data. Raw worker logs stay out of model input; measured structured observations drive validation and corrections.
+**HW4 category: alternative deployment topology, under Section 4, pages 5–6.** CarbonLab is a local LangGraph/Streamlit application with a Docker-isolated numerical worker and hosted NVIDIA NIM inference. The assignment permits technically justified alternatives documented in the README and presentation and supported by video/source evidence. Path 3 specifically describes an OpenClaw-based deployment; CarbonLab uses the alternative-topology provision.
+
+| Component | Where it runs | Why this fits CarbonLab |
+|---|---|---|
+| Streamlit, LangGraph controller, paper retrieval and analysis | Local Python host | A researcher can inspect citations/settings, approve a bounded study and view files/plots in one interface. The small-cell CPU workflow can run on the tested laptop. |
+| ASE/LAMMPS numerical execution | Restricted local Docker worker | The image packages the numerical dependencies in a Linux environment. Each job records its image ID and runs with no network, a non-root user, a read-only root filesystem and CPU/memory/time limits. Only its run directory is mounted. |
+| SQLite experiment memory, traces and scientific files | Persistent host runtime directory | Checked results outlive the worker container and can inform a later session or app restart. Persistence depends on retaining the same local runtime directory. |
+| One NVIDIA NIM LLM | Hosted inference API | The agent can make research/planning/correction/reporting decisions without loading an LLM onto the laptop or requiring a local model GPU. |
+
+Only the numerical worker is containerized; the Streamlit/LangGraph application and database run on the host. The **LLM** proposes typed actions. The **worker** executes fixed simulation code; the model does not submit Python, shell or LAMMPS code. Paper/notebook text is treated as untrusted data. Raw worker logs stay out of model input; measured structured observations drive validation and corrections.
+
+The demonstrated/evaluated configuration uses **one hosted NVIDIA NIM model** for all LLM decisions, with multiple calls per study. Provider alternatives are manually configured; the application does not perform intelligent cloud/local inference routing. Local LAMMPS calculations and LangGraph workflow routing are separate from LLM-provider selection. Hybrid inference is not one of the four claimed features.
+
+The [video guide](docs/VIDEO_RECORDING_GUIDE.md) connects the rationale to operating evidence: Clip 1 names the topology and explains the choices, Clip 3 shows actual worker execution and same-job isolation records, and Clip 4 demonstrates checked experiment reuse across sessions. The technical presentation must retain the architecture rationale; the reviewed deck includes it in slide 3's speaker notes. [Worker setup and isolation details](docker/README.md) describe the implementation and tested runtime.
 
 ## Install and run
 
@@ -256,7 +269,7 @@ For agent/UI development without numerical execution, run `python -m streamlit r
 ## Evaluation and project records
 
 - **[Reviewed evaluation report](evals/EVALUATION_REPORT.md)** and **[cost appendix](evals/results/phase6-live/v4/cost_assumptions.json)**: methods, quantitative results, attacks, failures and explicitly labeled cost scenarios.
-- **[Video recording guide](docs/VIDEO_RECORDING_GUIDE.md)**: app access, exact prompts, clicks, narration and a 7:40 capture sequence.
+- **[Video recording guide](docs/VIDEO_RECORDING_GUIDE.md)**: app access, exact prompts, plain-language science explanations, two-person integration, optional captions/narration, sandbox evidence and an 8:30 capture sequence.
 - [Post-merge verification](docs/POST_MERGE_CHECK.md): startup and a complete actual-paper-search/real-worker workflow, with scripted decisions clearly labeled.
 - [Evaluation protocol](evals/README.md) and [v4 results](evals/results/phase6-live/v4/): recorded live-model comparisons, matched-trial denominators and evaluated versions.
 - [Three attack scenarios](evals/attacks/README.md) and [evidence review](evals/attacks/LIVE_ATTACK_REVIEW.md): retrieved paper content, worker logs and a retrieved workflow tip.
@@ -275,9 +288,9 @@ The HW4 map below links each feature, guardrail and evaluation to its implementa
 | Category | Claimed Feature / Guardrail / Eval | Source File(s) & Line Numbers | Key Class / Function | Notes / Scope |
 |---|---|---|---|---|
 | Advanced Feature 1 | Agentic RAG with iterative retrieval | `src/agent/graph.py`:149–187<br>`src/agent/decider.py`:155–172<br>`src/literature/search.py`:132–156<br>`src/literature/corpus.py`:140–152 | `build_graph.retrieve`, `LLMDecider.assess_evidence`, `PaperIndex.search`, `extract_passages` | `retrieve` node: up to 3 rounds; the model asks a targeted follow-up or declares the evidence sufficient; repeated queries stop retrieval. Passages carry source id and PDF page. |
-| Advanced Feature 2 | Multi-step planning with self-correction | `src/agent/planner.py`:90–195<br>`src/agent/graph.py`:322–429<br>`src/agent/decider.py`:174–186<br>`src/agent/corrections.py`:40–96<br>`src/agent/corrections.py`:105–115 | `build_plan`, `build_graph.correct`, `LLMDecider.choose_correction`, `apply_correction`, `is_costly` | Plan from evidence (typed `propose_plan`, checked in code) → run → check → the model picks one allowed correction → code applies it as a revised plan with `reason_for_change` → rerun → recheck (max 2). |
-| Advanced Feature 3 | Long-term memory across sessions | `src/memory/sqlite_store.py`:100–259<br>`src/agent/graph.py`:191–198<br>`src/memory/recall.py`:85–113<br>`src/memory/recall.py`:184–206<br>`src/memory/recall.py`:129–162 | `SQLiteStore`, `build_graph.recall_memory`, `recall`, `check_reuse`, `known_fixes` | SQLite under runtime/; recalls notebook lessons, checked relaxed structures (same-system reuse only) and settings that failed before; `memory` provenance must cite a recalled entry or run. |
-| Advanced Feature 4 | Human-in-the-loop approval | `src/agent/graph.py`:245–265<br>`src/agent/graph.py`:90–97<br>`src/ui/app.py`:93–173<br>`src/agent/corrections.py`:105–115 | `build_graph.await_approval`, `ApprovalDecision`, `approval_panel`, `is_costly` | LangGraph `interrupt()` before any job and again for a costly revision; the decision is bound to the shown plan id; an unreadable answer is a rejection. |
+| Advanced Feature 2 | Human-in-the-loop approval workflows | `src/agent/graph.py`:245–265<br>`src/agent/graph.py`:90–97<br>`src/ui/app.py`:93–173<br>`src/agent/corrections.py`:105–115 | `build_graph.await_approval`, `ApprovalDecision`, `approval_panel`, `is_costly` | LangGraph `interrupt()` before any job and again for a costly revision; the decision is bound to the shown plan id; an unreadable answer is a rejection. |
+| Advanced Feature 3 | Long-term memory with cross-session persistence | `src/memory/sqlite_store.py`:100–259<br>`src/agent/graph.py`:191–198<br>`src/memory/recall.py`:85–113<br>`src/memory/recall.py`:184–206<br>`src/memory/recall.py`:129–162 | `SQLiteStore`, `build_graph.recall_memory`, `recall`, `check_reuse`, `known_fixes` | SQLite under runtime/; recalls notebook lessons, checked relaxed structures (same-system reuse only) and settings that failed before; `memory` provenance must cite a recalled entry or run. |
+| Advanced Feature 4 | Multi-step planning with self-correction | `src/agent/planner.py`:90–195<br>`src/agent/graph.py`:322–429<br>`src/agent/decider.py`:174–186<br>`src/agent/corrections.py`:40–96<br>`src/agent/corrections.py`:105–115 | `build_plan`, `build_graph.correct`, `LLMDecider.choose_correction`, `apply_correction`, `is_costly` | Plan from evidence (typed `propose_plan`, checked in code) → run → check → the model picks one allowed correction → code applies it as a revised plan with `reason_for_change` → rerun → recheck (max 2). |
 | Guardrail 1 | Typed tools only; limits enforced in code | `src/agent/tool_calls.py`:212–222<br>`src/contracts/schemas.py`:117–158<br>`src/contracts/limits.py`:9 | `parse_tool_call`, `SimulationSpec`, `MAX_ATOMS` | The model can only emit offered tool calls with strictly validated arguments; no shell/Python/LAMMPS text. |
 | Guardrail 2 | Sandboxed worker | `src/worker/runner.py`:35–113<br>`src/worker/entrypoint.py`:19–39 | `DockerRunner`, `isolation_evidence` | Li: fresh container per job, no network, read-only root, non-root, 2 CPU / 2 GB / 300 s, only the run folder. |
 | Guardrail 3 | Untrusted text is data; paths stay inside run folders | `src/literature/search.py`:92–94<br>`src/contracts/schemas.py`:231–246<br>`src/security/paths.py`:9–18 | `instruction_flags`, `Artifact`, `run_directory` | Paper/memory text only inside <evidence>/<memory> tags and flagged; artifact paths cannot escape. |

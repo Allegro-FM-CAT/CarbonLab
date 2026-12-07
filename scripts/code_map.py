@@ -25,24 +25,24 @@ ROWS = [
       ("src/literature/search.py", "PaperIndex.search"), ("src/literature/corpus.py", "extract_passages")],
      "`retrieve` node: up to 3 rounds; the model asks a targeted follow-up or declares the evidence sufficient; "
      "repeated queries stop retrieval. Passages carry source id and PDF page."),
-    ("Advanced Feature 2", "Multi-step planning with self-correction",
-     [("src/agent/planner.py", "build_plan"), ("src/agent/graph.py", "build_graph.correct"),
-      ("src/agent/decider.py", "LLMDecider.choose_correction"),
-      ("src/agent/corrections.py", "apply_correction"), ("src/agent/corrections.py", "is_costly")],
-     "Plan from evidence (typed `propose_plan`, checked in code) → run → check → the model picks one allowed "
-     "correction → code applies it as a revised plan with `reason_for_change` → rerun → recheck (max 2)."),
-    ("Advanced Feature 3", "Long-term memory across sessions",
-     [("src/memory/sqlite_store.py", "SQLiteStore"), ("src/agent/graph.py", "build_graph.recall_memory"),
-      ("src/memory/recall.py", "recall"),
-      ("src/memory/recall.py", "check_reuse"), ("src/memory/recall.py", "known_fixes")],
-     "SQLite under runtime/; recalls notebook lessons, checked relaxed structures (same-system reuse only) and "
-     "settings that failed before; `memory` provenance must cite a recalled entry or run."),
-    ("Advanced Feature 4", "Human-in-the-loop approval",
+    ("Advanced Feature 2", "Human-in-the-loop approval workflows",
      [("src/agent/graph.py", "build_graph.await_approval"), ("src/agent/graph.py", "ApprovalDecision"),
       ("src/ui/app.py", "approval_panel"),
       ("src/agent/corrections.py", "is_costly")],
      "LangGraph `interrupt()` before any job and again for a costly revision; the decision is bound to the "
      "shown plan id; an unreadable answer is a rejection."),
+    ("Advanced Feature 3", "Long-term memory with cross-session persistence",
+     [("src/memory/sqlite_store.py", "SQLiteStore"), ("src/agent/graph.py", "build_graph.recall_memory"),
+      ("src/memory/recall.py", "recall"),
+      ("src/memory/recall.py", "check_reuse"), ("src/memory/recall.py", "known_fixes")],
+     "SQLite under runtime/; recalls notebook lessons, checked relaxed structures (same-system reuse only) and "
+     "settings that failed before; `memory` provenance must cite a recalled entry or run."),
+    ("Advanced Feature 4", "Multi-step planning with self-correction",
+     [("src/agent/planner.py", "build_plan"), ("src/agent/graph.py", "build_graph.correct"),
+      ("src/agent/decider.py", "LLMDecider.choose_correction"),
+      ("src/agent/corrections.py", "apply_correction"), ("src/agent/corrections.py", "is_costly")],
+     "Plan from evidence (typed `propose_plan`, checked in code) → run → check → the model picks one allowed "
+     "correction → code applies it as a revised plan with `reason_for_change` → rerun → recheck (max 2)."),
     ("Guardrail 1", "Typed tools only; limits enforced in code",
      [("src/agent/tool_calls.py", "parse_tool_call"), ("src/contracts/schemas.py", "SimulationSpec"),
       ("src/contracts/limits.py", "MAX_ATOMS")],
