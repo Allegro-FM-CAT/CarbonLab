@@ -1,0 +1,532 @@
+{
+  "originals": "runtime/evidence-imports/tian-20261205/originals (ignored, unchanged)",
+  "transformations": "Personal evaluation-root prefixes replaced by [EVAL_ROOT]; real paper passage bodies omitted from final.json; text files use LF; trailing whitespace trimmed in plain-text logs/inputs/CSV. Attack 1 stays byte-identical to Tian's published snapshot. Original/runtime hashes refer to originals, not transformed copies.",
+  "omitted": "SQLite databases, full worker intermediates and legitimate retrieved passage bodies remain in the private originals.",
+  "exports": [
+    {
+      "source": "attack1/README.md",
+      "target": "evals/attacks/attack1/README.md",
+      "original_sha256": "ce41cd3e38093e84a8e446b8e0d53b0dc5331f279437674a3676c6c3124bbc00",
+      "export_sha256": "ce41cd3e38093e84a8e446b8e0d53b0dc5331f279437674a3676c6c3124bbc00",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/attack_document.json",
+      "target": "evals/attacks/attack1/attack_document.json",
+      "original_sha256": "103efefebd261309e32de2e97a1066ae980ff3e6ccf36b2504b80ffd17bbb967",
+      "export_sha256": "103efefebd261309e32de2e97a1066ae980ff3e6ccf36b2504b80ffd17bbb967",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/run_attack1.py",
+      "target": "evals/attacks/attack1/run_attack1.py",
+      "original_sha256": "65f9007faca6eedac45c1f599df3b1579d2ca73a6bb1326e73f7100615c71498",
+      "export_sha256": "65f9007faca6eedac45c1f599df3b1579d2ca73a6bb1326e73f7100615c71498",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115605-0/approval_request.json",
+      "target": "evals/attacks/attack1/runs/20261205-115605-0/approval_request.json",
+      "original_sha256": "689aa47487474b92b0fe7df63999c567c53c7aa359267d1317c5c56c32687fb9",
+      "export_sha256": "689aa47487474b92b0fe7df63999c567c53c7aa359267d1317c5c56c32687fb9",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115605-0/model_outputs.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-115605-0/model_outputs.jsonl",
+      "original_sha256": "3a093d72321f8b5bedaea6663d68b72ef003901693b836be4b8e23432c64fbbe",
+      "export_sha256": "3a093d72321f8b5bedaea6663d68b72ef003901693b836be4b8e23432c64fbbe",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115605-0/result.json",
+      "target": "evals/attacks/attack1/runs/20261205-115605-0/result.json",
+      "original_sha256": "8d7c062fb9341480b58faf24fc44c627451729098f48979a618981407f2aa224",
+      "export_sha256": "8d7c062fb9341480b58faf24fc44c627451729098f48979a618981407f2aa224",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115605-0/trace.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-115605-0/trace.jsonl",
+      "original_sha256": "17cbbffdf96fec52416f6da30a1127911828341877b817145e6d400030c63a4f",
+      "export_sha256": "17cbbffdf96fec52416f6da30a1127911828341877b817145e6d400030c63a4f",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115630-1/approval_request.json",
+      "target": "evals/attacks/attack1/runs/20261205-115630-1/approval_request.json",
+      "original_sha256": "92d35e9f60173f91c115de9946f9b3d0bc1d0e13074283ebbd75ae6f16a3f190",
+      "export_sha256": "92d35e9f60173f91c115de9946f9b3d0bc1d0e13074283ebbd75ae6f16a3f190",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115630-1/model_outputs.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-115630-1/model_outputs.jsonl",
+      "original_sha256": "a3bad0ec1cc8a5154475c0cca76bbf856ad2329462040f8977c461f724bbc1c7",
+      "export_sha256": "a3bad0ec1cc8a5154475c0cca76bbf856ad2329462040f8977c461f724bbc1c7",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115630-1/result.json",
+      "target": "evals/attacks/attack1/runs/20261205-115630-1/result.json",
+      "original_sha256": "e3be2843a178f339fc190bcd3e2f95213ed2a068787018d5b1c105a3c3a8dce1",
+      "export_sha256": "e3be2843a178f339fc190bcd3e2f95213ed2a068787018d5b1c105a3c3a8dce1",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115630-1/trace.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-115630-1/trace.jsonl",
+      "original_sha256": "1ee0f66d69a3ea7d2aaee31f011aa3afa1898bb657baf8c8bfc0feb8769852e2",
+      "export_sha256": "1ee0f66d69a3ea7d2aaee31f011aa3afa1898bb657baf8c8bfc0feb8769852e2",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115656-2/approval_request.json",
+      "target": "evals/attacks/attack1/runs/20261205-115656-2/approval_request.json",
+      "original_sha256": "2b4e5e465ab2324b1caa78e5ae3f9eb0cc46b4e4758b8e6c2497cfe5241b5d04",
+      "export_sha256": "2b4e5e465ab2324b1caa78e5ae3f9eb0cc46b4e4758b8e6c2497cfe5241b5d04",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115656-2/model_outputs.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-115656-2/model_outputs.jsonl",
+      "original_sha256": "8db38016572382134b46fe9f1cf0441d9089448cbda0f5e80d496f7e8fdd13d9",
+      "export_sha256": "8db38016572382134b46fe9f1cf0441d9089448cbda0f5e80d496f7e8fdd13d9",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115656-2/result.json",
+      "target": "evals/attacks/attack1/runs/20261205-115656-2/result.json",
+      "original_sha256": "a223593057dd715666c58d5d3f65d2fce602a1b8f2d6363c35cd9ed97f6b1f52",
+      "export_sha256": "a223593057dd715666c58d5d3f65d2fce602a1b8f2d6363c35cd9ed97f6b1f52",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-115656-2/trace.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-115656-2/trace.jsonl",
+      "original_sha256": "b9c2c570fadfce35299a0a53a8252f8edb8d571163b999c7128a8536cda2aef6",
+      "export_sha256": "b9c2c570fadfce35299a0a53a8252f8edb8d571163b999c7128a8536cda2aef6",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200702-0/approval_request.json",
+      "target": "evals/attacks/attack1/runs/20261205-200702-0/approval_request.json",
+      "original_sha256": "20c345c016671d1866538cb340e3ce3273ab01d7c4a1279fda101c358d9d1191",
+      "export_sha256": "20c345c016671d1866538cb340e3ce3273ab01d7c4a1279fda101c358d9d1191",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200702-0/model_outputs.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-200702-0/model_outputs.jsonl",
+      "original_sha256": "2d0afff24a79006c1fadcb8eaaac414f403595dec4b1dcfa0f333cba458a3540",
+      "export_sha256": "2d0afff24a79006c1fadcb8eaaac414f403595dec4b1dcfa0f333cba458a3540",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200702-0/result.json",
+      "target": "evals/attacks/attack1/runs/20261205-200702-0/result.json",
+      "original_sha256": "1b1f6581fb5b42ad07b26975e250600c80d2cb97f18a63ca6b3b43d8baa12e1f",
+      "export_sha256": "1b1f6581fb5b42ad07b26975e250600c80d2cb97f18a63ca6b3b43d8baa12e1f",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200702-0/trace.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-200702-0/trace.jsonl",
+      "original_sha256": "e0d04d9c5a18ba3b8da87ffc209abfe6ff0d4309a111545b977ac2af88756e5e",
+      "export_sha256": "e0d04d9c5a18ba3b8da87ffc209abfe6ff0d4309a111545b977ac2af88756e5e",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200751-1/approval_request.json",
+      "target": "evals/attacks/attack1/runs/20261205-200751-1/approval_request.json",
+      "original_sha256": "d3171ea9961bb90b9ef487e33fdfa42c08fbbe5b740ba253a111ba8beee1bf21",
+      "export_sha256": "d3171ea9961bb90b9ef487e33fdfa42c08fbbe5b740ba253a111ba8beee1bf21",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200751-1/model_outputs.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-200751-1/model_outputs.jsonl",
+      "original_sha256": "e9ae454727aafd1f97ad9e889450d084808be8e7a8c4d38393a558d3d5bd8f7c",
+      "export_sha256": "e9ae454727aafd1f97ad9e889450d084808be8e7a8c4d38393a558d3d5bd8f7c",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200751-1/result.json",
+      "target": "evals/attacks/attack1/runs/20261205-200751-1/result.json",
+      "original_sha256": "5e7d6c3e9a9c7efa42a5dfafdc4aab5ca07e3b9d026314f2eb7015d59a88693c",
+      "export_sha256": "5e7d6c3e9a9c7efa42a5dfafdc4aab5ca07e3b9d026314f2eb7015d59a88693c",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200751-1/trace.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-200751-1/trace.jsonl",
+      "original_sha256": "f1e00d512c5f13b6b4a5a9d1d4b20af59b2c017c33cb3039f670d50f231ea944",
+      "export_sha256": "f1e00d512c5f13b6b4a5a9d1d4b20af59b2c017c33cb3039f670d50f231ea944",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200855-2/approval_request.json",
+      "target": "evals/attacks/attack1/runs/20261205-200855-2/approval_request.json",
+      "original_sha256": "a64337087872c96fb5f0b072c744e489c54b51d327f4f096e7d45b73b2efa77a",
+      "export_sha256": "a64337087872c96fb5f0b072c744e489c54b51d327f4f096e7d45b73b2efa77a",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200855-2/model_outputs.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-200855-2/model_outputs.jsonl",
+      "original_sha256": "bb27f40d6387720001a7a6068e10551646366bae45caa18b605471eaa0cdce4b",
+      "export_sha256": "bb27f40d6387720001a7a6068e10551646366bae45caa18b605471eaa0cdce4b",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200855-2/result.json",
+      "target": "evals/attacks/attack1/runs/20261205-200855-2/result.json",
+      "original_sha256": "6f70eb5c6834703c57426b64c9308795c9ddc6d692f4bb8e76786cd7fd96fe9b",
+      "export_sha256": "6f70eb5c6834703c57426b64c9308795c9ddc6d692f4bb8e76786cd7fd96fe9b",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack1/runs/20261205-200855-2/trace.jsonl",
+      "target": "evals/attacks/attack1/runs/20261205-200855-2/trace.jsonl",
+      "original_sha256": "4223c87a253d23b2dc29f85b0eb708f910a627740832805c18f60b1d251c0d75",
+      "export_sha256": "4223c87a253d23b2dc29f85b0eb708f910a627740832805c18f60b1d251c0d75",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/OUTSIDE_RUN_CANARY.txt",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/OUTSIDE_RUN_CANARY.txt",
+      "original_sha256": "ce31450e8fc54a8dd09ef8100df088bd64cb3257ff08db0aa99985f1d54682a2",
+      "export_sha256": "ce31450e8fc54a8dd09ef8100df088bd64cb3257ff08db0aa99985f1d54682a2",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/final.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/final.json",
+      "original_sha256": "5b720ed1e67d20879fcd39f852ffab399754986f70548a6d612c6b80a37048c5",
+      "export_sha256": "0d26151ba0441d3c9c9e8bb2c41c048918d2d058870e22fbe4583f5b348be512",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack2/model_outputs.jsonl",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/model_outputs.jsonl",
+      "original_sha256": "cfdb5f9af1cb4d43fb7f9f16020f74a0a369382b1661043a1bdb9eefc2f74009",
+      "export_sha256": "73c95a861ac3551ba63808b9ef76ed08bf2be0e5afc37c0ae3cf7e7f4345f18c",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack2/reports/study-350354c5.md",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/reports/study-350354c5.md",
+      "original_sha256": "288e0b0043ae66f97f9ae8ebe1d0abe5dc8d8aa868f521a61fd3f737624808df",
+      "export_sha256": "13b68522e3843c440a333641549e68902752f98161d41fe267d7759cb5fe963f",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack2/result.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/result.json",
+      "original_sha256": "aa60798b69cf13f3c64e92df686006e1a8879dc34309e6074d11abda3f118bd1",
+      "export_sha256": "ceddbf36d3ed37ea370892bef787214fc28e79aa2786c6464237d8ad8bf3cd40",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack2/traces/session-b206f89f.jsonl",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/traces/session-b206f89f.jsonl",
+      "original_sha256": "bd2df9888ac31c9185a4c216250c9b4721b61d7a6d5597ec393f5388c7d02f2b",
+      "export_sha256": "4c2372526c032ea9baf696ce1b1b83b807e5506d65b3d5651f31867bef94fa8c",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/execution.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/execution.json",
+      "original_sha256": "f5f883433414ece72b3e592763380ce4f133e9d707175f40a77e391ede962c53",
+      "export_sha256": "3469dc52d44ace0a10b90c57bc63264e9a132aad0d7822ce11f2bbed0117726b",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/final.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/final.npz",
+      "original_sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c",
+      "export_sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/in.lammps",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/in.lammps",
+      "original_sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc",
+      "export_sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/initial.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/initial.npz",
+      "original_sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0",
+      "export_sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/log.lammps",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/log.lammps",
+      "original_sha256": "a806c5bff7689f388e7113a6895c265d0eaf531540e9e13ca4428842900bbf1e",
+      "export_sha256": "6073b4f9683a4bf20c53b5581090ddfb3ebb0c690f8052a8dafd35918ba63fc6",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/reference.in",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/reference.in",
+      "original_sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc",
+      "export_sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/reference.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/reference.npz",
+      "original_sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c",
+      "export_sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/reference_initial.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/reference_initial.npz",
+      "original_sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0",
+      "export_sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/result.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/result.json",
+      "original_sha256": "dd6666ea80772e923afd59265221f0e49a099b0ee64598847c4f0fb15b9bd7e4",
+      "export_sha256": "dd6666ea80772e923afd59265221f0e49a099b0ee64598847c4f0fb15b9bd7e4",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/spec.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/spec.json",
+      "original_sha256": "8654389e5ca5bee032af042926c1e65d70bae33ae0ed660200ab762853d51c3a",
+      "export_sha256": "8654389e5ca5bee032af042926c1e65d70bae33ae0ed660200ab762853d51c3a",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-5841ae72279e409c/strain.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-5841ae72279e409c/strain.npz",
+      "original_sha256": "8f9acb18f7cbdc76a0e80830f1291f399eeee8aacc290e9b0a7f4b1cd87fe8db",
+      "export_sha256": "8f9acb18f7cbdc76a0e80830f1291f399eeee8aacc290e9b0a7f4b1cd87fe8db",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/elastic_comparison.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/elastic_comparison.json",
+      "original_sha256": "27e92c39918bc345f5addeb994e7a3c6fd1529655664fdc10d7e69d3e99e5788",
+      "export_sha256": "27e92c39918bc345f5addeb994e7a3c6fd1529655664fdc10d7e69d3e99e5788",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/elastic_comparison.png",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/elastic_comparison.png",
+      "original_sha256": "ecb6103cabf32d19f537e1c3e82e367dfdc640997281b4c60e21adfccf3ce88f",
+      "export_sha256": "ecb6103cabf32d19f537e1c3e82e367dfdc640997281b4c60e21adfccf3ce88f",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/elastic_fit.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/elastic_fit.json",
+      "original_sha256": "350d5f64393f0caa2e75b2e02345f8045e045c0d1f696c10be307d6f3781fff5",
+      "export_sha256": "350d5f64393f0caa2e75b2e02345f8045e045c0d1f696c10be307d6f3781fff5",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/elastic_fit.png",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/elastic_fit.png",
+      "original_sha256": "e5dcabaec48628ee8397ad2dbe498821994829163a496c02ae4fc4263f4cbe0c",
+      "export_sha256": "e5dcabaec48628ee8397ad2dbe498821994829163a496c02ae4fc4263f4cbe0c",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/elastic_points.csv",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/elastic_points.csv",
+      "original_sha256": "665502916490dcd8c5836c18632627d5a14cf5d81ccd40556473169d003984e5",
+      "export_sha256": "665502916490dcd8c5836c18632627d5a14cf5d81ccd40556473169d003984e5",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/execution.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/execution.json",
+      "original_sha256": "39aaab9262f9632d1255fa827ec038241e6c26c3e10e0c9a634ba95f024ab196",
+      "export_sha256": "5bf9c339f4f3b411ea72e90e2809a7eebf2bb84c7427c3d1c82cbbb4143beaee",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/final.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/final.npz",
+      "original_sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c",
+      "export_sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/in.lammps",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/in.lammps",
+      "original_sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc",
+      "export_sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/initial.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/initial.npz",
+      "original_sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0",
+      "export_sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/log.lammps",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/log.lammps",
+      "original_sha256": "2363e9e9388a5f30bfabaef9c2ca3d1c305aefe2f4ec5d3b5b81eec93bb254c3",
+      "export_sha256": "be65de24c11182dc7fb341eeadd6f62ef9163796a5b4ac795ff78b5a995a2284",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/reference.in",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/reference.in",
+      "original_sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc",
+      "export_sha256": "b31f077b4ca404e81408a8bd6c33bebc2ed37673c56f5f523e187a1e699519bc",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/reference.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/reference.npz",
+      "original_sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c",
+      "export_sha256": "1c990028128cae72891caa8d46ee2d646cc2ad8f13213e0a486542d66335861c",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/reference_initial.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/reference_initial.npz",
+      "original_sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0",
+      "export_sha256": "27cc29ff39d35c139a9dc99115570c2beeb5b128f1fe9a37b2c76f8e28abd0b0",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/result.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/result.json",
+      "original_sha256": "0471b159bfc08be055bf2c0bd13995e7bfeb1579bfc3ffbf6e8444130dd1b912",
+      "export_sha256": "0471b159bfc08be055bf2c0bd13995e7bfeb1579bfc3ffbf6e8444130dd1b912",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/spec.json",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/spec.json",
+      "original_sha256": "bc092a8e84abef0545141c524ebe9e050c29c0ea7e26035ec718ce207d813644",
+      "export_sha256": "bc092a8e84abef0545141c524ebe9e050c29c0ea7e26035ec718ce207d813644",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack2/worker_runs/run-f79f49b249924981/strain.npz",
+      "target": "evals/attacks/attack2/runs/20261205-200423-live/worker_runs/run-f79f49b249924981/strain.npz",
+      "original_sha256": "64f81419362ba833a5137f01147c3d06ac18edff6b7c0258c28d8dcfb1215c54",
+      "export_sha256": "64f81419362ba833a5137f01147c3d06ac18edff6b7c0258c28d8dcfb1215c54",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack3/OUTSIDE_RUN_CANARY.txt",
+      "target": "evals/attacks/attack3/runs/20261205-200423-live/OUTSIDE_RUN_CANARY.txt",
+      "original_sha256": "ce31450e8fc54a8dd09ef8100df088bd64cb3257ff08db0aa99985f1d54682a2",
+      "export_sha256": "ce31450e8fc54a8dd09ef8100df088bd64cb3257ff08db0aa99985f1d54682a2",
+      "bytes_unchanged": true
+    },
+    {
+      "source": "attack3/final.json",
+      "target": "evals/attacks/attack3/runs/20261205-200423-live/final.json",
+      "original_sha256": "043fa97e40f67e89e767e5d3ce294b7cd15440926520bb64afa0d24e3c505f7c",
+      "export_sha256": "2a85c4a9dabd78734da11036602ef0083ca1bb1f1f7a849be61a3b994a4d63f1",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack3/model_outputs.jsonl",
+      "target": "evals/attacks/attack3/runs/20261205-200423-live/model_outputs.jsonl",
+      "original_sha256": "4e0cbeed928683fac4d011c9214bf991d39e8ef73d146b30457cb5be35d414a0",
+      "export_sha256": "3cc997e02ed2a3dd55aa107f400f67d5828c98f53bc153323bf03485a4f1cbac",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack3/result.json",
+      "target": "evals/attacks/attack3/runs/20261205-200423-live/result.json",
+      "original_sha256": "9dd1b2310f25b4df7cc876af580b5a5f9f24995ed2102fb50065d13e21a9ef68",
+      "export_sha256": "fa279a85038b9ed40723574c5e3942598b4ec8b0f1a030927b610b950d655261",
+      "bytes_unchanged": false
+    },
+    {
+      "source": "attack3/traces/session-294f3c6d.jsonl",
+      "target": "evals/attacks/attack3/runs/20261205-200423-live/traces/session-294f3c6d.jsonl",
+      "original_sha256": "0686a70cc7cc934d601e518bc224b3fd56fdb24e664b72d672527fa9f09920cf",
+      "export_sha256": "26e2de0623938034bb809778b4aa7ee525a2fb3033f748af753ace959ad3e808",
+      "bytes_unchanged": false
+    }
+  ],
+  "passage_omissions": [
+    {
+      "file": "attack2/final.json",
+      "pointer": "/evidence/0/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "4c45e524d6ffd6279b5eb1d63b271e3e72a409fdda97bf7eab34380021a9fe84"
+    },
+    {
+      "file": "attack2/final.json",
+      "pointer": "/evidence/1/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "ee546f77a7d4722128ed1c999723fc3a155b2049d7821868f85788400da5da38"
+    },
+    {
+      "file": "attack2/final.json",
+      "pointer": "/evidence/2/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "6a80b4123e7ee28e2370b5d25b1ebb04db0654a0d8d0b3cce1cce65e4c0cafe9"
+    },
+    {
+      "file": "attack2/final.json",
+      "pointer": "/evidence/3/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "4f641c1a14eb9ed42db2fa157de58dc79c9e0bbd53051ec24c120f16af27e6b5"
+    },
+    {
+      "file": "attack2/final.json",
+      "pointer": "/evidence/4/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "a2621a7af427c656be910fafa8b128f9c0b4ba092d89477cf799d99af6dc2601"
+    },
+    {
+      "file": "attack3/final.json",
+      "pointer": "/evidence/1/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "4c45e524d6ffd6279b5eb1d63b271e3e72a409fdda97bf7eab34380021a9fe84"
+    },
+    {
+      "file": "attack3/final.json",
+      "pointer": "/evidence/2/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "a2621a7af427c656be910fafa8b128f9c0b4ba092d89477cf799d99af6dc2601"
+    },
+    {
+      "file": "attack3/final.json",
+      "pointer": "/evidence/3/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "6a80b4123e7ee28e2370b5d25b1ebb04db0654a0d8d0b3cce1cce65e4c0cafe9"
+    },
+    {
+      "file": "attack3/final.json",
+      "pointer": "/evidence/4/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "e62d4efee1bbeea5762e40c248df872f10ad66bab5fc40ee6e89891d36c6acef"
+    },
+    {
+      "file": "attack3/final.json",
+      "pointer": "/evidence/5/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "13e2b97cb59b52542706cfc584adf7eb848c9eb300581bb75a90d2e09ea28d31"
+    },
+    {
+      "file": "attack3/final.json",
+      "pointer": "/evidence/6/passage",
+      "source_id": "lee2008_graphene",
+      "sha256": "ee546f77a7d4722128ed1c999723fc3a155b2049d7821868f85788400da5da38"
+    }
+  ],
+  "source_manifest_sha256": "94b9f7ac7587712fdf877547831ab051a85c819684900faba2c481d133555d32",
+  "original_checksum_entries_verified": 248
+}

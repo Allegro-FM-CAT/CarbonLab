@@ -1,0 +1,128 @@
+[
+  {
+    "evidence_id": "ev_tersoff1988_fit",
+    "source_id": "tersoff1988_carbon",
+    "page": 1,
+    "section": "Parameter fitting",
+    "passage": "The parameters in the potential are chosen primarily by fitting the cohesive energies of carbon polytypes, along with the lattice constant and bulk modulus of diamond.",
+    "supports_claim": "The 1988 potential was fitted primarily to carbon-polytype cohesive energies and diamond properties.",
+    "file_sha256": "7461a88f5288f328ecab11b3f20dca703ac6c5abf30c1113662d3d8cb7220fdb"
+  },
+  {
+    "evidence_id": "ev_tersoff1988_range",
+    "source_id": "tersoff1988_carbon",
+    "page": 1,
+    "section": "Model limitations",
+    "passage": "The very short range of the potential (2. 1 A) precludes treating dihedral-angle forces or the weak interlayer forces in graphite,",
+    "supports_claim": "The short-ranged model excludes dihedral-angle forces and weak graphite interlayer forces.",
+    "file_sha256": "7461a88f5288f328ecab11b3f20dca703ac6c5abf30c1113662d3d8cb7220fdb"
+  },
+  {
+    "evidence_id": "ev_tersoff1988_cell",
+    "source_id": "tersoff1988_carbon",
+    "page": 2,
+    "section": "Point-defect calculation conditions",
+    "passage": "Periodic boundary conditions are used, with cells of 216 atoms.",
+    "supports_claim": "The reported point-defect calculations use 216-atom periodic cells.",
+    "file_sha256": "7461a88f5288f328ecab11b3f20dca703ac6c5abf30c1113662d3d8cb7220fdb"
+  },
+  {
+    "evidence_id": "ev_tersoff1988_bond",
+    "source_id": "tersoff1988_carbon",
+    "page": 3,
+    "section": "Amorphous-carbon structure discussion",
+    "passage": "graphite bond length (1.46 A for this potential)",
+    "supports_claim": "The paper gives a graphite bond length of 1.46 angstrom for this potential.",
+    "file_sha256": "7461a88f5288f328ecab11b3f20dca703ac6c5abf30c1113662d3d8cb7220fdb"
+  },
+  {
+    "evidence_id": "ev_banhart2011_sv",
+    "source_id": "banhart2011_defects",
+    "page": 3,
+    "section": "Single Vacancies",
+    "passage": "Single Vacancies. The simplest defect in any material is the missing lattice atom.",
+    "supports_claim": "A single vacancy begins with a missing lattice atom.",
+    "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+  },
+  {
+    "evidence_id": "ev_banhart2011_sv_reconstruction",
+    "source_id": "banhart2011_defects",
+    "page": 3,
+    "section": "Single Vacancies",
+    "passage": "As can be seen in Figure 2, the SV undergoes a Jahn⫺Teller distortion which leads to the saturation of two of the three dangling bonds toward the missing atom. One dangling bond always remains owing to geometrical reasons. This leads to the formation of a five-membered and a nine-membered ring [V1(5-9) defect].",
+    "supports_claim": "The reconstructed single vacancy has five- and nine-membered rings and one remaining dangling bond.",
+    "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+  },
+  {
+    "evidence_id": "ev_banhart2011_dv",
+    "source_id": "banhart2011_defects",
+    "page": 4,
+    "section": "Double Vacancies",
+    "passage": "Double vacancies (DV) can be created either by the coalescence of two SVs or by removing two neighboring atoms. As shown in Figure 3a, no dangling bond is present in a fully reconstructed DV so that two pentagons and one octagon [V2(5-8-5) defect] appear instead of four hexagons in perfect graphene.",
+    "supports_claim": "Two neighboring missing atoms can form a fully reconstructed V2(5-8-5) defect without dangling bonds.",
+    "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+  },
+  {
+    "evidence_id": "ev_banhart2011_dv_rotations",
+    "source_id": "banhart2011_defects",
+    "page": 4,
+    "section": "Double Vacancies; V2(555-777)",
+    "passage": "the rotation of one of the bonds in the octagon of the V2(58-5) defect (Figure 3b) transforms the defect into an arrangement of three pentagons and three heptagons V2(555-777).43 The total formation energy of this defect is about 1 eV lower than that of V2(5-8-5).",
+    "supports_claim": "The review describes a bond-rotated V2(555-777) divacancy with formation energy about 1 eV lower than V2(5-8-5).",
+    "file_sha256": "6dee0c23a1ab4f1d4c9be3e5dab51de5c7a96f949e0d79249bd868cbfe0e2db6"
+  },
+  {
+    "evidence_id": "ev_lee2008_method",
+    "source_id": "lee2008_graphene",
+    "page": 1,
+    "section": "Abstract",
+    "passage": "We measured the elastic properties and intrinsic breaking strength of free-standing monolayer graphene membranes by nanoindentation in an atomic force microscope.",
+    "supports_claim": "The experimental method is nanoindentation of freestanding monolayer graphene membranes.",
+    "file_sha256": "4e96c014a2c85997997b1adae48bfeadbfc08d36d9d363dc0ae0490d8bbc8a7c"
+  },
+  {
+    "evidence_id": "ev_lee2008_2d_units",
+    "source_id": "lee2008_graphene",
+    "page": 2,
+    "section": "2D elastic convention",
+    "passage": "Monolayer graphene is a true 2D material, so its strain energy density is normalized by the area of the graphene sheet rather than by the volume. Therefore, its behavior under tensile loading is properly described by a 2D stress s2D and elastic constants E2D and D2D with units of force/length.",
+    "supports_claim": "Sheet strain energy is normalized by area and 2D elastic constants have force-per-length units.",
+    "file_sha256": "4e96c014a2c85997997b1adae48bfeadbfc08d36d9d363dc0ae0490d8bbc8a7c"
+  },
+  {
+    "evidence_id": "ev_lee2008_thickness",
+    "source_id": "lee2008_graphene",
+    "page": 2,
+    "section": "Effective 3D convention",
+    "passage": "For purposes of comparison to bulk graphite and other materials, these quantities can be divided by the interlayer spacing in graphite [h = 0.335 nm (20)] in order to obtain the corresponding 3D parameters.",
+    "supports_claim": "Effective 3D values are obtained by dividing 2D values by the graphite spacing of 0.335 nm.",
+    "file_sha256": "4e96c014a2c85997997b1adae48bfeadbfc08d36d9d363dc0ae0490d8bbc8a7c"
+  },
+  {
+    "evidence_id": "ev_lee2008_stiffness",
+    "source_id": "lee2008_graphene",
+    "page": 3,
+    "section": "Reported experimental stiffness",
+    "passage": "Therefore, the experimentally determined values of the second-order and third-order elastic stiffnesses for monolayer graphene are E2D = 340 ± 50 N m−1",
+    "supports_claim": "The paper reports a final experimental second-order 2D stiffness of 340 plus or minus 50 N/m.",
+    "file_sha256": "4e96c014a2c85997997b1adae48bfeadbfc08d36d9d363dc0ae0490d8bbc8a7c"
+  },
+  {
+    "evidence_id": "ev_lindsay2010_fit",
+    "source_id": "lindsay2010_tersoff",
+    "page": 8,
+    "section": "Parameter optimization",
+    "passage": "We attached the most significance to the phonon frequencies and zone-center acoustic velocities",
+    "supports_claim": "The fitting emphasized phonon frequencies and zone-center acoustic velocities.",
+    "file_sha256": "0a6548e8db8ba1ec0f9f7f91171909663ac5f9299bb7bad4ff01bbb8b9e7dc1e"
+  },
+  {
+    "evidence_id": "ev_lindsay2010_unchanged_parameters",
+    "source_id": "lindsay2010_tersoff",
+    "page": 10,
+    "section": "Table 3 caption",
+    "passage": "All parameters not listed are unaltered from the original sets.",
+    "supports_claim": "Parameters not listed among the optimized values remain from the original parameter sets.",
+    "file_sha256": "0a6548e8db8ba1ec0f9f7f91171909663ac5f9299bb7bad4ff01bbb8b9e7dc1e"
+  }
+]

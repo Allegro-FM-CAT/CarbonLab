@@ -1,0 +1,64 @@
+{
+  "date_pacific": "2026-12-06",
+  "pull_request": "https://github.com/Allegro-FM-CAT/CarbonLab/pull/3",
+  "integration_base": "fb1a1d313dacc907a84b4bd1e02ed8c6b6e2ed04",
+  "worker_fix_input": "0de2188e83e823d9960f6c6b619b0360c83cddd5",
+  "status": "worker_integration_verified_agent_live_acceptance_pending_recording_on_hold",
+  "disclosure": "Codex integration and checks under Li instruction. Real restricted Docker worker; scripted model/approval decisions. No fresh provider call or video. Historical live scores retain their actual evaluated snapshots.",
+  "source_sha256": {
+    "src/worker/job_tools.py": "9abcbe8a465ac77a3f816d42a14b54e0c099a0be9bbbbda18c365e71e34ca9cf",
+    "tests/test_worker.py": "f42e36d59d10ae984bb50d36279036a8c2219ddee7c19755fd308eb0360a6dc3",
+    "integration/iteration_bridge_tests.py": "cd110804862b69db0dda6f44069ed97641381cc57df36a488921b051b0aa1dfc",
+    "scripts/code_map.py": "d2910c4c0b2a4d6884265dc9daf3ff4aede8dc674419684d3d14d9c23de53ed4"
+  },
+  "Tian_updated_files_preserved_sha256": {
+    "integration/md_decider.py": "a6d6c5c27fcbdb03733e0de81d7a898a32359c7dc7bbff94967289b5e093da5f",
+    "src/agent/decider.py": "f8a26acd71dacc8e80927d86d0cfac5be9aa2a26286f0c57e23b1a259e5375fa",
+    "src/agent/graph.py": "4e6f329a4290c2524944a3bcdf99008fcfd3048171355733998545a9d1988f0e",
+    "src/agent/llm.py": "13edff864f31fb88a591465d734c70d4d5fe4b7266a9d41024e74da150726666",
+    "src/agent/planner.py": "f6cddf94e27f80a93f59cd37a28b7f4016830be58dda8237189e571ba3d86a0b",
+    "src/agent/prescribed.py": "17f03a4b7acf62e78d1e58a19cce68961e69e2e9e04222e73205f3d442b076c5",
+    "src/agent/report.py": "8abb6c74bd7ac787d1ba60b52748bc89fb744aa86f926964e825201e1ecaca91",
+    "src/analysis/elasticity.py": "4da1388a2b02d0ef6b1cc95aa2a91a1b804ccdfcc7c47eda0ef58d998e708c77",
+    "src/ui/app.py": "93eeeb642698f0d89d6afb51b7c4ea7004e8d5e5025b94ba6da3bef8b85a6c5f",
+    "src/ui/services.py": "f566d8f8d266804c8a285c29667603f918cf8afc46ff5fa4f80be396c68f3630",
+    "src/worker/agent_tools.py": "56f6977b79d2f9a2be441e486c50e91354165d22c37bf067f3ee7e73187fb2b6",
+    "tests/test_agent_loop.py": "1a93a7bc250f7b4bf6ae57bb997d86dce63d90df2476d17fc2a4d5df412a5555",
+    "tests/test_elasticity.py": "e125e93c84b3b53962db52c5484741b6e58159f5694398ed618a7f773394bf32",
+    "tests/test_planner.py": "f9bfe1316278c50a5b6633e272afb07b1c7b3234a08af76282544f10a4fd8c47",
+    "tests/test_prescribed.py": "a30816eed625e446d1de1672c4155f129e905b572c01354497c7d4f0ed1c4345",
+    "tests/test_report.py": "6e75b6209011dc6d2aa8659a5e692b688d6b2a3531d2456c13227b7fa9f5c7e2",
+    "tests/test_ui.py": "f581a7fefea54d245231dabb7176c77a9b4af56160aa012644ad3241b9e21f55"
+  },
+  "tests": {
+    "regression_suite": {
+      "passed": 280,
+      "skipped": 1,
+      "seconds": 7.49,
+      "skip_reason": "Explicit real Docker/UI test",
+      "command": "PYTHONPATH=.:tests pytest -q tests integration/phase5_bridge_tests.py integration/phase6_bridge_tests.py integration/iteration_bridge_tests.py"
+    },
+    "real_docker_ui": {
+      "passed": 1,
+      "seconds": 3.21,
+      "node": "integration/phase5_bridge_tests.py::test_streamlit_approval_runs_real_job_and_exposes_checked_downloads",
+      "model_and_approval_decisions": "scripted",
+      "worker_execution": "real restricted Docker"
+    },
+    "code_map": {
+      "result": "passed_after_regeneration",
+      "readme_sha256": "86cc74ef9118398207c4423a2cc265fc7c431cc3ebd8f3fce298c4d9e72fa699"
+    }
+  },
+  "boundaries": {
+    "scientific_worker_image_rebuild_required": false,
+    "shared_schemas_changed": false,
+    "Tian_latest_code_and_tests_changed": false,
+    "optional_MD_adapter_newly_enabled": false,
+    "main_merge_authorized_by_this_step": false
+  },
+  "remaining": [
+    "Live acceptance of selected source: retrieval/evidence use, executed correction, cross-session reuse, manual approval/rejection.",
+    "Material report/source claim corrections before filming."
+  ]
+}

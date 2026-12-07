@@ -1,0 +1,34 @@
+{
+  "scope": "Trusted host development reference, never an agent job or scored agent result.\n\nIndependent native ASE/BFGS optimization of the fixed-cell S1 reference. No LAMMPS\nresults are read to choose the reference value or the numerical acceptance tolerance.\n",
+  "backend": "native ASE Tersoff/BFGS",
+  "potential_sha256": "5504ddf4c442688a590f9f0a927c78d97f5c684dc99378fbb74a7b0ab81a04b4",
+  "cell_shape": "primitive",
+  "supercell": [
+    4,
+    4
+  ],
+  "lattice_constant_A": 2.49204894,
+  "relax_cell": false,
+  "seed": 0,
+  "force_tolerance_eV_per_A": 1e-05,
+  "rows": [
+    {
+      "defect": "none",
+      "converged": true,
+      "iterations": 27,
+      "atoms": 32,
+      "energy_eV": -255.28645956284976,
+      "max_force_eV_per_A": 7.695059993890732e-06
+    },
+    {
+      "defect": "single_vacancy",
+      "converged": true,
+      "iterations": 58,
+      "atoms": 31,
+      "energy_eV": -246.71513737627504,
+      "max_force_eV_per_A": 9.563613292214215e-06
+    }
+  ],
+  "formation_energy_eV": 0.593620325235662,
+  "wall_seconds": 1.0298723329324275
+}

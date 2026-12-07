@@ -1,0 +1,28 @@
+{
+  "spec_id": "study-350354c5-c0-strain_energy-none",
+  "plan_id": "study-350354c5-plan-0",
+  "calc_type": "strain_energy",
+  "potential_id": "tersoff_c",
+  "defect": "none",
+  "divacancy_variant": null,
+  "cell_shape": "rectangular",
+  "supercell": [
+    3,
+    3
+  ],
+  "seed": 0,
+  "rules_version": "0.1.0",
+  "input_structure_run_id": null,
+  "relax": {
+    "max_iterations": 500,
+    "force_tolerance_eV_per_A": 0.001,
+    "relax_cell": true,
+    "minimizer": "cg"
+  },
+  "strain": {
+    "direction": "armchair",
+    "points": 7,
+    "max_strain_fraction": 0.05
+  },
+  "md": null
+}

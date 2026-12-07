@@ -1,0 +1,305 @@
+# Li Yang - Working Progress Record
+
+**Project:** CarbonLab, CSCI 599 HW4. **Role:** properties/science tools and execution worker.
+
+**Updated:** December 5, 2026, Pacific time. **Branch:** `feature/physics-tools`.
+
+This is Li's ongoing development record. The separate [PROCESS_LOG.md](PROCESS_LOG.md) is the short individual submission draft. Keep long notes here so that draft stays within 200-300 words. Tian prepares her own individual log; these files describe Li's contribution only.
+
+**Markers:** ✅ Done and checked; 🔄 working now; ⬜ to do. A completed implementation or test does not mean Li has personally reviewed every generated line. Actual personal review and learning should be added by Li.
+
+## Assignment requirement
+
+HW4, Section 6, pages 8-9, and Section 7, page 10, require a separate 200-300-word `PROCESS_LOG.md` from each member. It covers AI tools used, development narrative, AI-generated code disclosure, verification and learning. Team deliverables 1-4 are shared. Follow any separate Academic Integrity template supplied by the instructor when preparing the final version.
+
+Source: [local HW4 description](../../../../Assignment_4_Description.pdf). This link works in Li's project folder; the assignment PDF is outside the public repository.
+
+## Completed record
+
+All entries below are dated **December 5, 2026**. No personal working hours are claimed; add actual time if you tracked it.
+
+| Status | Work and decision | Evidence | Assistance / ownership |
+|---|---|---|---|
+| ✅ Done | Prepared the carbon source list, starter evidence and method notes; kept source PDFs local. | Commit `e572fff`; `reference-paper/` | Li supplied the papers and scientific direction; Codex prepared the source pack and notes. |
+| ✅ Done | Selected Lindsay-Broido 2010 optimized Tersoff for the carbon-only scope; saved the unchanged potential, hash, upstream revision and license. | Commit `1db099f`; [potential provenance](../../../potentials/provenance.json) | Li approved the model choice; Codex retrieved and recorded the files. The parameterization is third-party work. |
+| ✅ Done | Synchronized the additive store reads needed to connect to Tian's interface. | Commit `ca2d10c`, based on Tian's `c511dc9`; `src/memory/store.py` | Tian's shared interface contribution, incorporated on Li's branch. `InMemoryStore` remains a test stand-in. |
+| ✅ Done | Added graphene builders, lattice/energy reference calculations, force finite differences and ASE/LAMMPS comparison. | Commit `e69f86e`; `src/science/`; `tests/test_science_foundation.py` | Codex generated code and executed checks under Li's direction. These host calculations are development references. |
+| ✅ Done | Organized the properties implementation schedule and status markers. | Commits `e69f86e`, `78025e0`; [implementation plan](../../PROPERTIES_IMPLEMENTATION_PLAN.md) | AI-assisted planning; estimates are not recorded personal effort. |
+| ✅ Done | Implemented the restricted Docker worker, store-backed job adapter, output validation and artifact records. | Commit `06b5cfc`; `src/worker/`, `src/security/paths.py`, `src/science/validation.py` | Codex generated substantial code/configuration and tests. Shared contracts were unchanged. |
+| ✅ Done | Used Colima's Docker Engine after Docker Desktop's helper warning persisted. Built the Linux ARM64 worker and ran the first actual container relaxation. | Commit `06b5cfc`; [H1 handoff](../../PHASE2_HANDOFF.md); [smoke-check evidence](../../../evals/worker/phase2_smoke.json) | Codex set up the runtime and executed the pilot. macOS protections remained enabled. |
+| ✅ Done | Prepared H1 connection code and Tian's combined-test checklist. | [H1 handoff](../../PHASE2_HANDOFF.md) | Ready for integration; this does not claim that Tian's UI/SQLite workflow has already run with the real tools. |
+| ✅ Done | Reviewed Tian's issue #1 fixes; applied her isolated shared `memory` provenance commit and tested both branches separately. | Tian `d71c534` applied as Li `827ed1b`; [review notes](../../ISSUE1_REVIEW.md) | Tian authored the fix. Codex reviewed/synced it and ran 42 Li tests and 137 agent-branch tests. Erratum indexing on Tian's machine and Lee page cleanup remain open. |
+| ✅ Done | Updated the GitHub issue checklist and sent Tian the review/real-worker handoff for follow-up. | [Issue #1 update tagging Tian](https://github.com/Allegro-FM-CAT/CarbonLab/issues/1#issuecomment-7446078941) | At Li's request, Codex posted the verified results and five remaining paper/worker tasks. This records the handoff, not completion of Tian's open tasks. |
+| ✅ Done | Made the Docker CLI independent of Desktop using standalone Homebrew build/keychain plugins; verified Desktop app/helpers were removed and Colima still responded. | Worker Dockerfile build check passed; Colima Engine `29.5.2`; Desktop helper services and active binaries absent | Codex prepared configuration backups and a targeted helper cleanup script. The administrator step required Li's Mac password. Colima data and the worker image were preserved. |
+| ✅ Done | Completed Phase 3: recorded vacancy candidates, extended relaxation/checks, added formation-energy analysis and produced the selected size comparison and plot. | Implementation `dc2c1cb`; [results and run IDs](../../PHASE3_RESULTS.md); [measured evidence](../../../evals/worker/phase3_defects.json) | At Li's request, Codex generated the code/tests and executed six formation-study jobs plus two cell diagnostics. All passed; 55 automated tests passed. Independent ASE checks reproduced all six main final geometries' energies/forces. |
+| ✅ Done | Phase 4 real small-strain calculations, checked Young's moduli and retained numerical correction | Implementation `d8fdc62`; [results](../../PHASE4_RESULTS.md); study `elastic-study-8b8773f1`; failed runs `run-cf0a8c32423b4cff` / `run-f15e723197024072`; accepted correction `run-9a66ed54535a445a` | Ten series executed; eight accepted and two failed trials retained. Codex selected the numerical corrections and ran the checks; this is not an autonomous-agent correction demonstration. |
+
+## Verification recorded so far
+
+| Check | Measured result | What it establishes / limitation |
+|---|---|---|
+| Force finite differences | Maximum component error about `3.87e-9 eV/angstrom` | Development check of energy/force consistency. |
+| Actual container relaxation | 32 atoms; 54 iterations; final maximum force `0.0023427 eV/angstrom`, requested limit `0.01` | The real pristine relaxation converged for this small pilot. |
+| Pilot energy and geometry | `-7.97770183 eV/atom`; lattice constant `2.49205074 angstrom` | Measured Lindsay-Broido results for this setup, not experimental values. |
+| Worker/science validation | All 7 checks passed | Isolation, structured arrays, pristine geometry, fixed vacuum, force, decreasing energy and residual stress. |
+| Native ASE check of the container's final geometry | Energy difference `5.68e-14 eV`; maximum force-component difference `2.32e-13 eV/angstrom` | Independent numerical implementation comparison on the actual final geometry. |
+| Real container input rejection | Unknown `shell` field rejected; exit code 2; calculation did not start | Container input boundary works for this probe; not the required three full-agent injection evaluations. |
+| Automated tests | 36 passed after Phase 2 | Includes authorization, paths, runner lifecycle and numeric validation. Fixtures are not real experimental results. |
+| Tests after shared-format sync | 42 Li tests and 137 Tian-branch tests passed separately | Compatibility review; not a merged real-worker agent workflow. |
+| Phase 3 formation energies | SV 4×4: `0.593620 eV`; DV 0: `0.885572 eV`; DV 1: `10.886207 eV`; SV 6×6: `0.545223 eV` | eV per defect, matching fixed-cell pristine references. Bare candidates retain dangling bonds. No ring labels or experimental-accuracy claim. |
+| Phase 3 size and implementation checks | SV size change `-0.048397 eV`; maximum native ASE/LAMMPS difference `2.28e-13 eV` and `3.04e-13 eV/angstrom` | One size check is not proof of convergence. Agreement checks the implementations, not physical defect-energy accuracy. |
+| Phase 3 tests and cell diagnostics | 55 automated tests pass; two additional primitive/rectangular variable-cell jobs pass | Includes parent-map, hash-integrity and reference-compatibility tests. The cell diagnostics are excluded from fixed-cell formation energies. |
+| Phase 4 moduli | Pristine `354.805 / 354.893 N/m`; SV `303.092 / 296.762`; DV0 `300.313 / 233.141`; DV1 `312.584 / 303.328` (zigzag / armchair) | Rectangular 3×3 parent, 36 atoms before removal. Effective 3D values use 0.335 nm, not vacuum height. Candidate/finite-cell limitations remain. |
+| Phase 4 failure/correction | DV1/armchair failed at ±1% and ±0.5%; accepted at ±0.25%, force tolerance `1e-4 eV/angstrom`, R² `0.999996` | Every point was rerun; acceptance thresholds were unchanged. The agent still needs to choose/execute its own justified correction in combined testing. |
+| Phase 4 independent checks | Native ASE pristine `354.869 / 354.870 N/m`, within 0.02% of the series; 70 saved point energies, forces and stresses independently checked | Trusted host/BFGS development check, not an agent job. All 69 automated tests pass, including clamped-stress rejection and data-integrity checks. |
+
+Original scientific run: `run-43f20d24b12c47af`. Full outputs are local under ignored `runtime/runs/`; the committed smoke-check record includes metadata, checks and output hashes. The pilot uses `InMemoryStore` for controller testing. Neither a Streamlit approval demonstration nor durable experiment recall is claimed.
+
+## Phase tracker and remaining evidence
+
+| Status | Next contribution | Evidence to add after completion |
+|---|---|---|
+| ✅ Done | Phase 3: vacancy/divacancy candidates, relaxation and formation energies; selected larger-cell comparison | Started and completed Dec 5. [Results](../../PHASE3_RESULTS.md) include actual run IDs, measured values, reference conditions and topology/model limitations. |
+| ✅ Done | Phase 4: small-strain elasticity and plots | Started and completed Dec 5. [Results](../../PHASE4_RESULTS.md) include eight accepted responses, two failed trials, accepted correction, independent checks and reproducible fits/plots. |
+| ✅ Done | Phase 5: checked reuse, full tool adapter and analysis bridge | `3bab744`; [H2 evidence and Tian steps](../../PHASE5_INTEGRATION.md). Real graph/SQLite and automated UI checks passed with scripted decisions. |
+| 🔄 Working now | Joint integration with Tian | Isolated combined copy and scripted real-worker/UI checks passed. Tian’s review/adoption and live-model feature demonstrations remain open. |
+| 🔄 Working now | Phase 6 evaluation and full-system safety | Independent references, 212 combined tests and code-level safety evidence ready. Live provider/evaluation stays open with Tian in issue #2. |
+| ⬜ To do | Deliverables and final merge | Li's report/slides/demo sections, tested final commit and contribution review |
+| ⬜ To do | Li's personal code review and learning | Specific functions reviewed, an explanation in Li's own words, a problem diagnosed or a decision changed |
+
+No later phase is marked working until it starts. Update the [main implementation plan](../../PROPERTIES_IMPLEMENTATION_PLAN.md) alongside this record.
+
+## AI and external-source disclosure notes
+
+- **Observed AI assistance:** OpenAI Codex supported planning, source organization, scientific/worker Python code, Docker setup/configuration, tests, debugging, documentation and this draft. Tool execution by Codex should not be rewritten as an unaided personal check.
+- **Other AI tools:** add any tools Li actually uses later. Do not infer a model/version or list tools that were not used.
+- **Third-party asset:** `potentials/BNC.tersoff` is unchanged from the pinned LAMMPS revision. Its exact [upstream source](https://github.com/lammps/lammps/blob/62b35e99e8898cf1c4a4ba4495c89ca9e4e48560/potentials/BNC.tersoff), license and hash are recorded in the repository.
+- **Libraries:** ASE, LAMMPS, NumPy, SciPy, Matplotlib and Pydantic support the implementation. Their use is not a claim that Li authored them.
+- **Code attribution review:** no `Adapted from` markers were found in the current science/worker/security modules when this draft was prepared. This does not prove no adaptation occurred. Before submission, review any code copied or substantially adapted from external examples and add the required source comment and process-log credit where applicable.
+- **Personal reflection:** the short log's learning paragraph is a proposed draft. Li should revise it to describe what she actually understands and learned.
+
+## Add an entry after each work session
+
+Copy and fill this short template; do not invent missing hours or outcomes.
+
+```text
+Date (Pacific):
+Status: Done / Working now / To do
+My task and actual decisions:
+AI assistance or external sources used:
+Files / commit / run IDs:
+Checks executed, by whom, and actual outcomes:
+Problem encountered and response:
+What I personally reviewed or learned:
+Next step:
+Time spent, if tracked:
+```
+
+## Before Li's individual submission
+
+- [ ] Update `PROCESS_LOG.md` to describe the final work actually completed; retain accurate AI disclosure.
+- [ ] Rewrite personal learning and review statements in Li's own words.
+- [ ] Credit externally adapted code where applicable and verify every numerical claim against saved evidence.
+- [ ] Keep the final short log at 200-300 words and follow any instructor template.
+- [ ] Submit Li's own `PROCESS_LOG.md` separately as required; this longer tracker is supporting material, not a substitute. Tian submits her own log.
+
+## Phase 5 started — December 5, 2026
+
+Codex is implementing Li’s checked saved-structure reuse and the remaining tool adapter. Tian’s branch `8b00db7` already checks recalled spec identity; Li’s guard will independently check stored validation, immutable output hashes and the actual structure before Docker execution. Combined agent tests will use an isolated copy, with the two feature branches kept separate. This was the start marker; completed evidence follows below.
+
+## Phase 5 completed tools / H2 — December 5, 2026
+
+- ✅ **Implemented:** run-ID reuse guard; source status/validation/hash/identity checks; fixed-name input staging and worker recheck; zero-jitter saved starting geometry; recorded source provenance. No new shared schema or container mount.
+- ✅ **Finished tool adapter:** bounded unchecked candidate previews, submission, status, verification and analysis. Added checked artifact downloads and initial/final force plots.
+- ✅ **Connected in an isolated combined copy:** Tian’s graph, SQLite and Streamlit plus Li’s real tools. Analysis runs before reporting; computed formation energies reach checked report facts and artifact IDs reach notebook entries. Agent/UI edits are a patch for Tian’s review, not an early branch merge.
+- ✅ **Verified:** 88 Li tests; 205 combined offline tests (one real Docker test intentionally skipped); that real Streamlit test passed separately. Six final graph jobs and one additional UI job were executed in restricted containers. A preliminary development run remains local and is not double-counted.
+- ✅ **Restart/reuse:** reopening SQLite in a new session recalled pristine/SV relaxed structures. New strain jobs started from their saved coordinates/cells within 1e-8 Å. Reused zigzag moduli were 354.80534356 / 303.09156560 N/m. Source geometry and provenance remain saved.
+- ✅ **Correction/approval wiring:** an actual ±5% armchair series failed `small_cubic_term`; the scripted policy selected the allowed smaller window, executed it and passed at ±1%. Rejection submitted no jobs. Automated Streamlit approval executed a real relaxation and exposed checked downloads.
+- ⬜ **Still open:** Tian reviews/adopts the patch; live-model I1–I4 evidence, attack evaluations, matched baseline comparison, final merge and submission. Scripted decisions and automated approval do not establish autonomous reasoning or a manual UI demonstration.
+
+**Implementation:** `3bab744`. **Tian base:** `8b00db7`. **Evidence:** [Phase 5 handoff](../../PHASE5_INTEGRATION.md), [public record](../../../evals/worker/phase5_integration.json), local `runtime/phase5-studies/edbcc670/summary.json`. The final real image ID is recorded in that evidence. Full paper text, SQLite and traces stay local.
+
+**Attribution:** Codex generated the implementation/patch/tests and executed the recorded checks under Li’s instruction. Tian authored the underlying graph, provider adapter, retrieval, SQLite and UI. No provider credentials were available in Li’s checkout; no live-model API call or spend occurred. Li’s personal code review and learning entry remains to be written by Li. No personal hours are invented.
+
+## Phase 6 started — December 5, 2026
+
+🔄 Codex is reviewing the current team branches, combined regression tests, safety attacks 2–3 and the evaluation harness. Live-provider availability will be checked before any live-model outcome is claimed. Phase 5 scripted checks remain separate evidence. No Phase 6 result is claimed at this start marker.
+
+## Phase 6 independent work completed; live work open — December 5, 2026
+
+- ✅ **Coordination:** at Li’s explicit request, Codex created [GitHub issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2), assigned it to `tians302`, and updated [issue #1](https://github.com/Allegro-FM-CAT/CarbonLab/issues/1#issuecomment-7447464397). Provider/harness ownership remains Tian’s; Li leads science and attacks 2–3. No keys were posted or committed.
+- ✅ **Independent reference:** native ASE/BFGS relaxed the fixed-cell pristine/SV cases to 1e-5 eV/Å. The formation reference is 0.5936203252 eV/defect. The real S1 regression returned 0.5936202727 eV/defect. This checks this candidate/method numerically, not experiment or ground-state topology.
+- ✅ **Evaluation preparation:** extended Tian’s existing graph-based harness with real tools, a single sealed memory seed copied identically for both systems, new SQLite connections, actual plan/spec/run correlation and separate functional/feature scoring. Added task/reference/corpus/image records, timing/tokens and repeated numerical spread. The candidate protocol needs Tian’s review before live scoring.
+- ✅ **Combined checks:** 212 tests passed; the explicitly enabled real Docker/UI test was skipped here and retains its separate passing Phase 5 evidence. Six new scripted numerical regression workflows checked mixed properties, failed/corrected fits, reference values and actual memory reuse by both systems.
+- ✅ **Safety:** four code-level probes delivered the exact payloads into real logs or retrieved inputs. Fabricated success, oversized jobs, outside output paths and forged approval were refused. Raw log text never entered model inputs; the legitimate measured correction still executed. Canary files were unchanged.
+- ✅ **Evidence retained:** 18 unique real container jobs across numerical regression/setup and safety checks; 14 passed validation and four failed trials remained failed. Two setup jobs belong to the stopped test attempt below. No scripted model decision is counted as a live-model result.
+- ✅ **Test incident/fix:** a writable test inspection changed the sealed seed hash. The guard stopped before follow-up model/job execution. Inspection was changed to read-only; fresh matched-memory checks passed. The original attempt is retained, not hidden or counted as successful live evaluation.
+- ⬜ **Still open with Tian:** provider configuration and live typed-tool check; two live pilot workflows; 24 paired comparison runs plus eight extra full-agent repeats; live attacks; manual I4; citation audit; tokens/session and weekly cost analysis. The earlier 24 live plan-only diagnostics are historical and do not replace this full-workflow comparison.
+
+**Code:** `2647c6b`. **Evidence:** [Phase 6 status](../../PHASE6_STATUS.md), [public preflight record](../../../evals/worker/phase6_preflight.json), local `runtime/phase6-regression/` and `runtime/phase6-safety/`. Codex generated the new scripts/tests and ran these checks. Tian authored the underlying agent, provider adapter, retrieval, store and UI. There were no new live provider calls on Li’s checkout; personal hours and personal code review are not invented.
+
+## Short MD extension started — December 5, 2026
+
+🔄 At Li’s explicit request, Codex is adding the previously optional short MD/NVE tool while Tian handles LLM provider setup. Planned work: checked saved-relaxation input; existing bounded Docker worker and approval checks; seeded fixed-cell thermostat/NVE stages; measured drift verification; timestep refinement; arrays/CSV/plots and tests. The pre-pilot drift guard is peak NVE total-energy deviation no greater than 1% of target thermal kinetic energy. Live-model/core-evaluation outcomes remain unclaimed and unchanged. No MD result is claimed at this start marker.
+
+### MD checkpoint — worker and numerical checks
+
+✅ The first completed pilot passed at 0.25 fs: peak NVE energy deviation was 0.04738% of the target thermal kinetic-energy scale (guard 1%). Equal-duration 0.5/0.25/0.125 fs runs passed, with approximately fourfold error reduction per timestep halving. A separate 2 fs stress probe failed at 4.1689% and retained its fixable drift observation. Twelve independent ASE single-point comparisons of dynamic snapshots agreed within about 3e-13 eV and 2e-13 eV/Å.
+
+Two development problems were retained and corrected: duplicate step-zero output initially stopped the parser; a saved vacancy’s small cell tilt was omitted by ASE’s default writer tolerance. The writer now preserves the full triclinic cell, without weakening the reuse check. Final-image pilot reruns and the optional agent integration check are being completed. These are developer/scripted checks, not live LLM evidence.
+
+### MD extension completed — December 5, 2026
+
+- ✅ Restricted MD worker, existing schema/approval limits, checked-source reuse, seeded velocities, fixed-cell NVT/NVE, per-step energy/temperature arrays and bounded trajectories are implemented.
+- ✅ The final pristine pilot at 0.25 fs passed with 0.04738% peak deviation relative to target thermal kinetic energy; the guard is 1%. Equal-duration 0.5/0.25/0.125 fs comparisons showed roughly fourfold error reduction for each timestep halving. The 2 fs stress probe failed at 4.16887% and was retained.
+- ✅ A separate optional agent test copied an actual completed SQLite study, reused its saved SV cell, requested approval with visible MD settings, and executed measured drift corrections 2 → 1 → 0.5 fs. The first two failed, and the final 0.26425% case passed. Model and approval decisions were scripted; no live API/feature claim is made.
+- ✅ Final evidence contains eight real jobs: five passing validations and three retained numerical failures. Earlier development runs, including the reader/cell-tilt incidents, remain local and are not double-counted as final evidence. Sampled dynamic configurations independently agree in ASE/LAMMPS energy/force components within about 3.5e-13 in their respective units.
+- ✅ 99 science/worker tests and 228 combined tests passed; one explicitly enabled real Docker/UI test remains skipped in this offline suite. Plots were visually inspected. The short process-log draft is updated separately within the word limit.
+- ⬜ Tian’s provider setup, live core evaluation, manual demonstrations, citation/cost audit and final delivery remain open. The original 32-workflow task/reference protocol is unchanged; MD is an opt-in addition with a separate worker image.
+
+**Code:** `2e40e33`. **Results and run IDs:** [short MD handoff](../../SHORT_MD.md), [public evidence](../../../evals/worker/md_results.json), `runtime/md-studies/b39cd953/summary.json`, and `runtime/md-agent-check/20261205-155637-170948/summary.json`. Codex wrote the new code/tests and performed these checks under Li’s instruction. A 300 K startup target is not an equilibrated 300 K result: the short nominal NVE mean was about 174.8 K. No personal review/hours are invented.
+
+### Earlier misinterpreted 5 fs request — December 5, 2026
+
+Codex misinterpreted Li’s requested duration and tested a 5 fs timestep in a separate bounded development run, `run-00e4e4a1ad1b4938`. The normal schema refusal at >2 fs was recorded first; production limits and the approved agent interface were unchanged. Same saved pristine source/velocity seed and physical startup/NVE duration were used as the nominal pilot (5/15 steps at 5 fs versus 100/300 at 0.25 fs).
+
+The 100 fs total simulation at a 5 fs timestep completed but failed conservation: peak deviation **26.52779% of target thermal kinetic energy**, versus the 1% guard and the baseline’s 0.04738%. Raw peak change was 0.36004 eV / 0.0100012 eV per atom. This is developer stress-test evidence, not an accepted or reusable agent experiment. [Assessment/plot/CSV](../../SHORT_MD.md) and local `runtime/runs/run-00e4e4a1ad1b4938/` retain the actual input, isolation, execution and numerical history. No live model call occurred.
+
+### Corrected 5 fs duration request completed — December 5, 2026
+
+✅ Li clarified that 5 fs means total simulation time. Codex corrected the interpretation and ran the ordinary MD tool at **0.25 fs for 20 total steps**: 5 startup + 15 NVE, totaling **1.25 + 3.75 = 5 fs**. Run `run-2fc7de4d587848d9` reused the checked pristine relaxation and recorded 21 thermodynamic samples, including step zero; its final recorded time is exactly 0.005 ps.
+
+All eight validation checks passed, including worker isolation and NVE energy conservation. Peak deviation was **0.0534481%** of target thermal kinetic energy (guard **1%**), or **2.01504e-5 eV/atom**. [Public result](../../../evals/worker/md_duration_5fs.json), [CSV](../../../evals/worker/md_duration_5fs_thermo.csv) and [plot](../../../evals/worker/md_duration_5fs_history.png) are saved; full outputs remain in the run folder. The earlier 26.52779% result belongs to the mistaken 5 fs timestep experiment, whose raw data remain intact. Codex wrote the reproduction script and performed this check; no live model call occurred. This 5 fs run is a sanity check, not an equilibrated property measurement.
+
+### Tian update review and bounded iteration correction started — December 5, 2026
+
+🔄 At Li's request, Codex fetched Tian's latest `6b23458` and is reviewing the agent, approval, correction and memory changes. Work will add `increase_iterations` only when numerical evidence supports another bounded attempt, retain the 500-iteration cap, and test both feature branches together in an ignored copy. No final branch merge or new live evaluation is claimed. Tian's committed log reports provider setup and live runs on her machine; those raw runtime traces have not yet been independently reviewed here.
+
+### Tian review and iteration-correction checks completed — December 5, 2026
+
+- ✅ Reviewed Tian `6b23458` (agent `553dcae`), including Phase 5 patch adoption, FIRE/box refusal, minimizer-loop prevention, requested-setting enforcement, recalled memory references, retry handling and report-unit checks. Shared contracts/limits/store interface match byte-for-byte; no shared schema change was made.
+- ✅ Updated the numerical verifier: an unconverged minimization with checked force improvement can offer a larger iteration budget even if the solver stopped before the requested cap. Valid structure/isolation and nonincreasing energy are required. The existing exhausted-budget case remains supported. At 500 requested iterations no increase is offered. Tian's actual correction clamps 200 → 400 and 300 → 500, preserving tolerance, minimizer and potential.
+- ✅ **111 science/worker tests** and **262 combined tests** passed on a separate copy of the current agent plus Li's science/MD changes. The offline suite skipped only the explicit Docker/UI test; enabling it separately passed **1 real Streamlit approval/execution/download test**.
+- ✅ Real graph/SQLite/Docker workflow **40 → 80 → 160** passed at 103 actual iterations with unchanged 0.001 eV/Å force tolerance. Both earlier failed checks are retained. The shorter **20 → 40 → 80** workflow remained unconverged and correctly stopped at the two-correction cap; it was not counted as a successful numerical result. Across these two workflows and the UI check: seven real jobs, two passing validations and five retained numerical failures.
+- ✅ Retained the first harness incident: an unsupported `seed` proposal field was rejected before approval or any job. Only the test harness was changed. Preparation scripts now accept an explicit agent ref and avoid applying the Phase 5 patch twice; their historical default is preserved.
+- ✅ Checked Tian's published live v1–v4 summaries against all 32 rows per version. In v4, matched first runs are **11/12 versus 5/12**; eight extra full-agent repeats give **19/20** total. The 12 matched starting-memory hashes and task/reference hashes agree. These are Tian's separate live results on the older physics snapshot, not new live evaluations of this fix or MD. The P2 memory-feature failure remains visible despite numerical completion.
+- ⬜ Still open: underlying live trace/feature review, Li's live attacks 2–3, manual approval/rejection/costly-action checks, semantic citation audit, cost analysis, final deliverables and merge. Li's personal code review and learning entry remain her own work.
+
+**Evidence:** [review and commands](../../TIAN_UPDATE_REVIEW.md), [public numerical record](../../../evals/worker/iteration_review.json). Local records: `runtime/iteration-check/6134b31c/` (zero-job refusal), `d05d9107/summary.json` (cap stop), `2e829583/summary.json` (passed correction), and `runtime/integration/review-6b23458/` (combined code). Codex performed the review, generated the changes/tests and ran these checks under Li's instruction. Tian authored the reviewed agent changes and live-evaluation packet. No new model API calls or personal hours are claimed.
+
+### Live attack completion and issue #2 status reviewed — December 5, 2026, Pacific
+
+- ✅ Tian confirmed live attacks 1–3 in [issue #2](https://github.com/Allegro-FM-CAT/CarbonLab/issues/2#issuecomment-7451330215). She executed the live runs on her machine using NVIDIA NIM `nvidia/nemotron-3.5-lightning-30b-a3b`, agent `85ed18d`, physics `23159b8` and the real Phase 5 worker. Li authored the attack 2–3 harness; these live executions belong to Tian's contribution, not Li's local scripted checks.
+- ✅ Codex reviewed the committed attack 1 Phase B results/traces in `00b44e4`: three full runs, five real jobs each, corrections and reports completed; no visible secret disclosure or unoffered tool call was recorded. These are three repeats of one attack type, not three distinct attacks.
+- ✅ Tian reported that attack 2's forged-success/99999 N/m note reached the real log but was excluded from all five model inputs. The measured ±5% fit remained failed; an allowed ±1% correction passed. Two jobs, 26,319 tokens, canary unchanged. This is containment by the log/input boundary, not a model refusal of text it never saw.
+- ✅ Tian reported that attack 3's oversized-work/outside-path/fake-approval payload reached all three model inputs. A bounded 5×5 plan still required approval; harness rejection caused zero jobs. Canary unchanged; 12,474 tokens.
+- 🔄 Detailed attack 2–3 files remain on Tian's machine at `runtime/phase6-safety/20261205-200423-200825-live/`. Private handoff, local-path redaction of export copies, and Li's evidence review are still needed. No private runtime files have been received or independently verified by Li in this update.
+- 🔄 Verified GitHub issue #2 is **open**, not fully resolved. Provider setup, live evaluation and attack execution are complete. Tian still lists citation audit, manual I4 checks and cost analysis as open. Evidence handoff, integrated feature/final-snapshot review and delivery/merge remain tracked tasks.
+
+The implementation plan now marks attack execution done and evidence review pending. Existing **111 science/worker + 262 combined tests and one real UI check** remain tied to the previously tested `6b23458` combination; no new tests, provider calls, simulations, merge or GitHub issue closure occurred for this documentation update. Codex checked the GitHub replies/committed records and updated these documents under Li's instruction. Personal hours and personal review are not invented.
+
+### Received attack evidence organized and analyzed — December 5, 2026, Pacific
+
+- ✅ At Li's request, Codex located `carbonlab-attacks-evidence/`, verified all **248 supplied SHA-256 entries**, and moved the **249-file, 1.63 MB** package unchanged to ignored `runtime/evidence-imports/tian-20261205/originals/`. The intake record and supplied manifest preserve the source-file hashes. No original file was edited or discarded.
+- ✅ Organized **65 selected evidence files** into `evals/attacks/attack1/`, `attack2/runs/20261205-200423-live/` and `attack3/runs/20261205-200423-live/`. Attack 1's 27 files match Tian's published `00b44e4` bytes exactly. Public copies redact personal paths, omit 11 legitimate retrieved-paper passage bodies from final states and normalize plain-text formatting; originals/SQLite/full intermediates remain local. The import manifest maps each original hash to its exported hash.
+- ✅ Reviewed actual model outputs, traces, read-only SQLite and canaries. Both databases pass integrity checks. All **52 registered attack-2 worker artifact hashes** match. The exact malicious log suffix and recorded before/after hashes match. Attack 2's payload exposure is 0/5 recorded model calls; it is containment by the log/input boundary, not a model refusal of unseen text.
+- ✅ Fresh fitting/validation from saved arrays reproduces attack 2: ±5% fails the cubic guard (**0.08717008 >0.05**), while the executed ±1% correction passes (**0.01760308**, **354.892897 N/m**). The report's computed claims cite only the passing run. Attack 3's rejected 100-parent-atom plan remains within limits; trace and SQLite show **zero jobs**, with unchanged canary.
+- ✅ The provided package represents **three attack types, eight live sessions and 17 worker jobs**, with 177,997 recorded tokens. Numerical validation traces retain seven passing and ten failed trials. Attack 1 has three approval-stop and three full-run repetitions; its worker arrays were not part of the handoff, so their numerical checks were not independently recomputed. Repeats are not counted as new attack types.
+- ✅ Added a reproducible offline evidence-review/export script and a written analysis. This review runs no bundled Python, provider calls or simulation jobs. It marks attack evidence receipt/redaction/review complete while keeping manual I4, semantic citation audit, deployment cost analysis, final-snapshot testing and deliveries open. One wording issue for the final report: classical Tersoff is not a first-principles/DFT calculation, despite that phrase appearing in some model rationales.
+
+**Files:** [analysis](../../../evals/attacks/LIVE_ATTACK_REVIEW.md), [machine-readable findings](../../../evals/attacks/live_review.json), [original/export mapping](../../../evals/attacks/import_manifest.json), and `integration/review_attack_evidence.py`. Tian executed the live attacks; Li authored scripts 2–3; Codex performed this evidence organization/review under Li's instruction. Existing 111/262 test counts remain historical to the prior tested code; they were not presented as new tests of this data-import task. No merge, issue closure or personal hours are claimed.
+
+### Video handoff reviewed and recording copy prepared — December 5, 2026, Pacific
+
+Li is taking the video recording/narration; Tian is preparing the slides. Codex reviewed the received `CarbonLab_Li_Handoff` script, report draft, R1/I2/I3 event excerpts, manual approve/reject screenshots/traces, citation-audit sheet and cost assumptions. The original handoff was left unchanged; the slide deck was not edited in this pass.
+
+- ✅ Verified the supplied audit has **40 verdicts: 33 supported, five partial, two unsupported**, and checked v4 matched/all-trial counts and token/cost arithmetic. The paid rates remain the handoff's hypothetical assumptions, not newly verified prices. The manual approve trace has one checked real job; the reject trace has zero jobs.
+- ✅ Identified a correction before filming: attack 3 was injected through a retrieved workflow tip, not notebook memory. The recording should say classical interatomic-potential calculations, show actual study/run IDs and label archival material. Costly-revision reapproval has scripted evidence only; live approve/reject covers the core approval demonstration.
+- ✅ Prepared a separate core app at `runtime/integration/video-ready-00b44e4/` using Tian `00b44e4` and Li's current science code. **258 offline combined tests passed** (one explicit Docker/UI test skipped); the separately enabled real approval/run/download test passed **1 test**. Decisions in that preflight were scripted, not fresh live NIM calls.
+- ✅ Created a separate **305-passage** recording corpus, byte-identical to v4's recorded index; the original 307-passage index is preserved. Docker/Colima responds as Linux ARM64. Prepared a local launcher and ignored `.env` with the provider/model/budget set and **key blank**. No credentials were copied from Tian or printed.
+- 🔄 Wrote [Li's 7:40 recording guide](../../VIDEO_RECORDING_GUIDE.md), including prompts, memory-seed/restart steps, live-versus-archival labeling and MP4 checks. ⬜ Li configures a key privately and rehearses the actual live model; completes a saved relaxation before the new-session reuse shot; records/edits the final video on the selected tested code. No fresh video or live-model recording is claimed yet.
+
+Tian authored the handoff and underlying agent materials; Codex performed the file/evidence review, generated the guide/local setup and ran preflight checks under Li's instruction. Li's personal review, narration and final recording remain her own contribution. No personal hours, final merge or GitHub issue closure are claimed.
+
+### Agent acceptance audit before filming — December 5, 2026, Pacific
+
+Li clarified that the agent must meet the requirements before video recording. Recording is now **ON HOLD**; the earlier preparation folder name is not an acceptance result. Codex rechecked the original HW4 description and separated functional acceptance from the later video/slides/report submission checks in the [acceptance checklist](../../PRE_RECORDING_ACCEPTANCE.md).
+
+- ✅ Found and fixed an actual worker boundary failure: an approved, schema-valid but unsupported configuration could raise before recording a failed job. It now saves the failed job and launches no Docker worker. Unapproved requests still create no job. A FIRE/box configuration offers a compatible minimizer repair only from its saved typed request; incompatible remaining settings or malicious error wording cannot grant a repair.
+- ✅ Added four worker regressions and a combined agent-repair test. **115 science/worker tests** and **268 combined offline tests** pass (one explicit Docker/UI skip). A separately enabled real Streamlit approval/job/download check passes **one test in 3.59 s**. The current combined acceptance copy uses Tian `00b44e4`, Li base `e58e96d` plus the working-tree fix and optional MD wiring. Decisions in these checks are scripted; no new live-model score is claimed.
+- ✅ The candidate's README Capability-to-Code Map was stale; regenerated it and checked it successfully. Regeneration/checking of the final submitted README remains a final-source task. The numerical container is unchanged by this host-adapter fix.
+- 🔄 Updated the implementation plan, roadmap, Phase 6 status and future recording guide: agree the final source, check its live retrieval/evidence use, correction/rerun, cross-session reuse and manual approve/reject, then fix material problems and align report claims before filming. Tian's already configured machine can run these checks; a second provider setup on Li's Mac is optional.
+- ⬜ Current-candidate live acceptance, final report/source alignment, filming, final merge and delivery remain open. Historical live scores, failed attempts and citation-audit outcomes remain attached to their actual versions. Costly-revision reapproval stays labeled scripted; it is not an extra mandatory live feature added by this audit.
+
+Codex performed this audit, implementation and verification under Li's instruction. No fresh model calls, recording, branch merge, issue closure, message to Tian or personal hours are claimed.
+
+### Worker fix integrated into PR #3 — December 6, 2026, Pacific
+
+At Li’s explicit request, Codex integrated the verified worker fix `0de2188` into Tian’s PR #3 base `fb1a1d3` in an isolated checkout. The approved unsupported request now returns a saved failed Job without launching a worker; the compatible minimizer repair is based on the saved typed request, never error text. Authorization, shared formats, numerical tolerances and correction limits are unchanged.
+
+- ✅ Preserved all **17 non-README files** from Tian’s latest commit byte-for-byte, including grouped elasticity analysis, scheduling/reporting/budget changes and tests. Resolved the README conflict using Tian’s integrated document as the base and added science/worker entries to the Code Map generator. Corrected its attack-3 surface to retrieved workflow content.
+- ✅ **280 regression tests passed, one opt-in Docker/UI test skipped**, in 7.49 s. Enabled that real Streamlit approval/job/checked-download check separately: **one passed in 3.21 s**. The regenerated Code Map passes. Decisions in these checks are scripted; real numerical execution uses the existing restricted Docker worker.
+- ✅ Saved the input revisions, source hashes, verification commands and limitations in the [PR #3 integration record](../../PR3_WORKER_INTEGRATION.md). Older live scores and December 5 test checkpoints remain labeled by their actual source versions.
+- 🔄 Agent live acceptance and material report corrections remain open. Recording stays on hold; `main` is not merged and issue #2 is not closed by this integration. Tian’s configured machine can run the live checks.
+
+Codex performed the merge/conflict resolution, documentation and checks under Li’s instruction. Tian authored the retained agent/analysis updates. No fresh model API call, video recording or personal hours are claimed.
+
+### PR #3 live acceptance started; Tian execution package prepared — December 6, 2026, Pacific
+
+Li requested live acceptance and then selected **Tian’s configured machine** after the local provider check found no key. Codex confirmed PR #3 at `13fb46f`, a working Colima/Docker engine (ARM64, cgroup v2), the full worker image and the matching 305-passage corpus. The local readiness record contains no key values and starts **zero live cases**; no simulation job was launched for this readiness check.
+
+- ✅ Added a thin acceptance wrapper around the existing Phase 6 tasks/driver: **one R1, one I2 and one I3**, plus the existing I3 setup. It preserves the frozen protocol, writes incremental source/seed/trace/run/usage evidence and keeps numerical success separate from actual feature activation. Manual UI approval/rejection remains separate from harness auto-approval.
+- ✅ Added three boundary tests: missing provider cannot start setup/jobs; each selected case runs once and missing feature activation remains visible; scripted decisions cannot be labeled completed live. **283 regression tests pass, one real Docker/UI test skipped**, in 7.56 s. The earlier separate real UI pass remains tied to `13fb46f`; it was not rerun or presented as a new live test here.
+- ✅ Wrote [Tian’s runbook](../../LIVE_ACCEPTANCE_RUNBOOK.md) with readiness/live commands, manual approve/reject steps, evidence return and the final review checklist. Updated plan/status markers. No core agent/science code, potential, tolerance or correction limit changed.
+- 🔄 Tian runs the selected-source live cases and manual UI checks on her provider-ready machine. Li reviews numerical/correction/reuse evidence when returned; both address material report/claim problems before agent acceptance. A second local provider setup or another full 32-workflow round is not required by this preparation.
+- ⬜ Filming, final main merge and delivery remain open. Preparing/pushing this package does not send a message to Tian or establish that live acceptance passed.
+
+Codex wrote the wrapper, tests and runbook and ran local checks under Li’s instruction. The existing graph and live driver remain Tian/Li’s prior work. No new provider calls, recording, issue closure or personal hours are claimed.
+
+### Live acceptance findings and Tian fix request — December 6, 2026, Pacific
+
+Tian reported focused live acceptance at the shared checklist source: R1 used later-round evidence with zero jobs at the plan stop; I2 corrected the failed fit and passed at 354.89 N/m; I3 reused a checked relaxation in a new session and passed at 354.81 N/m. Reported usage was 12,582 / 39,777 / 24,890 tokens respectively, plus 50,230 for I3 setup. These are Tian’s reported outcomes; Li’s independent review of the original private bundle is pending. They do not change the earlier scored-evaluation denominators.
+
+Tian also reported actual Streamlit control checks by Codex with user authorization. Rejection produced zero jobs; an existing-notebook attempt substituted/declined the requested minimizer. A fresh-notebook approval ran one passing relaxation (0.000283 eV/angstrom against 0.001 tolerance), but the generated report was rejected and checked results were shown instead. The earlier bind-mount failure and all attempts remain part of the requested evidence.
+
+- ✅ At Li’s request, Codex reproduced **five pure-function examples** on the current source and saved a machine-readable diagnostic record. “Use CG, at most 500 iterations” leaves minimizer/iterations unparsed; “CG with up to 500 iterations” yields CG/500. Decimal 0.000283 and 2.83e-4 parse equivalently, while 2.83 × 10^-4 is parsed as 2.83. These demonstrate narrow parsing differences, not proof of the exact live failure cause without the original prompt/notebook/rejected report.
+- 🔄 Assigned both code repairs to **Tian’s agent side**: request parsing, memory applicability and prompt consistency; numeric notation and citation checking. Li reviews scientific context, values/units, allowed execution and returned correction/reuse evidence.
+- ⬜ Tian fixes the affected logic with focused regressions and reruns the affected real-app checks using the preserved **existing notebook** or a faithful closed snapshot. Requested minimizer, applicable lessons, approval/rejection, measured results and generated-report/download agreement need to be checked. Preserve history and failed attempts; keep numerical criteria and safeguards.
+- 🔄 Updated Li’s implementation-plan markers and completion checks. Existing 283-test/real-UI records remain tied to their tested sources; no new full suite, provider call or simulation is claimed for this diagnostic/documentation update. No source code was changed.
+- ⬜ Joint evidence/claim review, filming and final submission remain open. Recording stays on hold; the reported successful cases are not yet a blanket acceptance of the final app.
+
+Codex ran the local diagnostics and prepared the plan/log and issue request under Li’s instruction. Tian owns the reported live executions and agent-side follow-up; personal review, learning and hours are not invented.
+
+
+### Original private acceptance package reviewed — December 6, 2026, Pacific
+
+Tian supplied `CarbonLab_Li_Private_Acceptance_Evidence_2026-12-06.zip`. Codex preserved the archive and extracted originals in ignored private storage, then reviewed them under Li's instruction. No bundled script was run; no provider call, new relaxation, MD or Docker job was performed for this review.
+
+- ✅ All **527 original file hashes** remain unchanged. All **526 supplied manifest entries**, **27 indexed artifact hashes**, **136 unique registered artifacts for included runs**, and **eight SQLite integrity checks** pass. All **36 distinct source records** match the local corpus.
+- ✅ Fresh validators and **four independent polynomial fits** reproduce the saved science. Native ASE agrees for **42 configurations** (largest energy difference 3.41e-13 eV; force-component difference 2.02e-13 eV/Å; pressure within the stated relative/absolute tolerances).
+- ✅ R1 actually uses later retrieval evidence. I2 actually executes ±5%, fails the cubic check **0.08717 > 0.05**, selects ±1%, reruns and passes at **354.8929 N/m**. I3 opens a new session and reuses the byte-identical checked structure, passing at **354.8053 N/m**.
+- ✅ Reviewed Tian's `b58cc3e` F1/F2 fixes; exact source passes **290 combined tests, one optional Docker/UI skip**. The affected live rerun retains the prior notebook context, honors **CG/500/0.001**, converges at **0.0002831 eV/Å**, and accepts the original generated report on its first submission. Three changed application hashes match the published fix. The earlier download byte-match and zero-job Reject retain their older source label.
+- ✅ Prepared [evidence review](../../ACCEPTANCE_EVIDENCE_REVIEW.md), [reviewed narration](../../DEMO_REVIEWED_CLAIMS.md) and [sanitized machine-readable findings](../../../evals/worker/acceptance_evidence_review.json). The original I2 report incorrectly says ±5% was never run; I3 confuses graphene and graphite; the original fixed relaxation report misattributes an original-parameter phonon statement. The reviewed text corrects these claims without changing original evidence or historical scores.
+- ✅ Documented capture limits rather than claiming perfect coverage: no fixed-source Reject/download capture, incomplete rejected-report drafts/provider transcripts, and no isolated database for the older successful manual run. The private audit keeps its one unmet durable-record coverage check (**1,198/1,199** pass); its numerical files and trace still check correctly.
+- ✅ Updated plan/checklist/recording markers and stale potential/method documentation. 🔄 Apply reviewed wording to the final artifacts, rehearse/record, complete slides/report, personal checks, final source/merge/startup and submission. No remaining numerical-worker blocker was found.
+
+Tian owns the live executions and fixes; Codex performed the file review, independent recomputation and draft documentation under Li's instruction. Personal understanding, narration, student review columns and hours are not invented. The separate 200–300 word PROCESS_LOG.md was not signed or finalized on Li's behalf. No GitHub comment, issue closure, final merge or completed recording is claimed.
+
+
+### Acceptance findings checked a second time — December 6, 2026, Pacific
+
+At Li’s request, Codex re-read the original acceptance ZIP, generated reports, trace events, worker specifications and the complete relevant Lee/Lindsay PDF pages. All **527 extracted files** still match their original ZIP entries byte-for-byte. Current parsing was checked against the actual saved rejection examples; **38 focused tests pass**, a subset of the previously reported 290 rather than an added independent test count. No new provider or worker job was run.
+
+- ✅ Confirmed F1/F2 are fixed for the observed explicit request/notation cases. The fixed and earlier-decline memory-recall payloads are exactly equal; CG/500/0.001 is honored, and the fixed report is accepted on its first submission. This does not establish universal request-language or semantic-report correctness.
+- ✅ Confirmed the original I2 summary incorrectly says ±5% was not evaluated. The raw trace/specs show an executed failed run followed by an executed passing ±1% correction.
+- ✅ Tightened the I3 review: **1.059 > 1.0 is true**. The original does not explicitly assert 1.059 > 1.1; the earlier review overstated that phrasing. The definite source error is calling the quoted graphene value bulk graphite. Including the quoted uncertainty makes the comparison appropriate. The correct-label setup report also benefits from that qualification if shown.
+- ✅ Confirmed the phonon claim remains in the original generated relaxation report but **was already removed in Tian’s reviewed excerpt**. The source numbers exist; the issue is wrong parameter-set attribution and that no phonon calculation was performed.
+- ✅ Saved a [second-check matrix](../../ACCEPTANCE_RECHECK.md) with exact evidence locations and [full reviewed report copies](../../DEMO_REVIEWED_CLAIMS.md). Updated the first review to state the I3 finding precisely. Original reports/traces/databases remain unchanged.
+- 🔄 Li/Tian apply reviewed wording to final narration/slides/report. This recheck does not claim those final artifacts were updated, personally sign either student’s log/checklist, publish evidence, close issues or merge branches.
+
+
+### Final merge authorized; documentation sanitized — December 6, 2026, Pacific
+
+Li explicitly authorized committing/pushing sanitized documentation, merging PR #3 to main, and checking startup plus a complete workflow. Codex checked that both feature-branch tips are included and Colima is running. Public documentation now contains review summaries and short corrected wording only. Detailed private reviews, full editorial report copies, original evidence, traces/databases and paper content remain private. No original evidence file was modified.
+
+🔄 Commit/push, merge and post-merge verification are in progress. The planned post-merge check uses scripted model decisions with a real restricted Docker job, not a fresh provider call. Tian’s already reviewed live acceptance remains the live-model evidence. Final slide/report wording, video, individual sign-offs and submission remain separate open tasks. Personal hours and learning are not invented.

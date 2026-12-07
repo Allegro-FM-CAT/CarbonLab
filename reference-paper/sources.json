@@ -1,0 +1,56 @@
+{
+  "_note": "Paper registry for search. Metadata only: PDFs stay in reference-paper/pdfs/ (gitignored). 'file' is relative to reference-paper/pdfs/ and matches Li's source pack (carbon_sources.json, local_pdf) so both tools read the same files; the three original PDFs are byte-identical (same SHA-256). Our source_id values are kept because saved citations derive from them; 'aliases' maps Li's ids. Pages in citations are PDF pages (1-based).",
+  "sources": [
+    {
+      "source_id": "paper2agent",
+      "citation": "Miao et al., \"Reimagining research papers as interactive and reliable AI agents\", Nature (2026), doi:10.1038/s41586-026-11044-y",
+      "role": "related_work",
+      "file": "paper2agent.pdf"
+    },
+    {
+      "source_id": "matagent",
+      "citation": "Takahara, Mizoguchi, Liu, \"Accelerated Inorganic Materials Design with Generative AI Agents\", arXiv:2504.00741 (2025)",
+      "role": "related_work",
+      "file": "matagent.pdf"
+    },
+    {
+      "source_id": "lee2008",
+      "citation": "Lee, Wei, Kysar, Hone, \"Measurement of the Elastic Properties and Intrinsic Strength of Monolayer Graphene\", Science 321, 385 (2008), doi:10.1126/science.1157996",
+      "role": "reference_values",
+      "file": "lee2008_graphene.pdf",
+      "aliases": [
+        "lee2008_graphene"
+      ]
+    },
+    {
+      "source_id": "banhart2011",
+      "citation": "Banhart, Kotakoski, Krasheninnikov, \"Structural Defects in Graphene\", ACS Nano 5, 26 (2011), doi:10.1021/nn102598m",
+      "role": "reference_values",
+      "file": "banhart2011_defects.pdf",
+      "aliases": [
+        "banhart2011_defects"
+      ]
+    },
+    {
+      "source_id": "tersoff1988",
+      "citation": "Tersoff, \"Empirical Interatomic Potential for Carbon, with Applications to Amorphous Carbon\", Phys. Rev. Lett. 61, 2879 (1988), doi:10.1103/PhysRevLett.61.2879 (original Tersoff carbon model: background, NOT the selected parameters)",
+      "role": "background",
+      "file": "tersoff1988_carbon.pdf",
+      "aliases": [
+        "tersoff1988_carbon"
+      ]
+    },
+    {
+      "source_id": "lindsay2010_tersoff",
+      "citation": "Lindsay and Broido, \"Optimized Tersoff and Brenner empirical potential parameters for lattice dynamics and phonon thermal transport in carbon nanotubes and graphene\", Phys. Rev. B 81, 205441 (2010), doi:10.1103/PhysRevB.81.205441. Local file is the arXiv:1003.2236v1 manuscript: PDF pages differ from the journal edition. SELECTED potential (carbon-only parameters from the pinned BNC.tersoff; tool alias tersoff_c).",
+      "role": "potential",
+      "file": "lindsay2010_tersoff.pdf"
+    },
+    {
+      "source_id": "lindsay2010_erratum",
+      "citation": "Lindsay and Broido, Erratum, Phys. Rev. B 82, 209903 (2010), doi:10.1103/PhysRevB.82.209903. Corrects phonon-data reference numbers in Figs. 1-2; no revised potential parameters.",
+      "role": "documentation",
+      "file": "lindsay2010_erratum.pdf"
+    }
+  ]
+}

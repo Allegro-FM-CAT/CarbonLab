@@ -1,0 +1,1166 @@
+{
+  "date_pacific": "2026-12-05",
+  "disclosure": "Codex-generated review/regression under Li instruction. Real worker outputs; SCRIPTED new model/approval decisions, no new live provider score. Tian live results are a separate published snapshot.",
+  "combined_from": {
+    "agent_commit": "6b23458d106116f459e6ef0f17a1833f4ddcf063",
+    "physics_commit": "71a109f8b33033baf28da363ff8414aff7d7a9c7",
+    "physics_source": "Working-tree overlay, including any uncommitted edits",
+    "phase5_patch_already_adopted": true,
+    "validation_sha256": "bff3ed8cd8112f881343c1279e960ef0ade2335ada016b2b59331953884885f8"
+  },
+  "policy": {
+    "max_relax_iterations": 500,
+    "existing_case": "Unconverged force, exhausted requested budget below 500; structure, isolation, fixed-boundary and energy checks pass.",
+    "added_case": "Unconverged force, at least one minimization step, endpoint force below initial force, budget below 500; structure, isolation, fixed-boundary and energy checks pass. Residual stress can also remain unconverged.",
+    "agent_action": "min(2*old_budget,500); no tolerance/minimizer/potential change; max two corrections remains unchanged.",
+    "semantics": "Rerun original approved starting geometry, not resume unchecked failed output. A larger budget need not cure an early solver stop."
+  },
+  "tests": {
+    "science_worker": {
+      "passed": 111
+    },
+    "combined_offline": {
+      "passed": 262,
+      "skipped": 1,
+      "skip_reason": "Explicit real Docker/UI test"
+    },
+    "real_docker_ui": {
+      "passed": 1,
+      "node": "tests/test_phase5_bridge.py::test_streamlit_approval_runs_real_job_and_exposes_checked_downloads"
+    },
+    "agent_boundary_cases": [
+      [
+        200,
+        400
+      ],
+      [
+        300,
+        500
+      ],
+      [
+        500,
+        "refused"
+      ]
+    ]
+  },
+  "workflows": [
+    {
+      "label": "retained_correction_cap",
+      "local_summary": "runtime/iteration-check/d05d9107/summary.json",
+      "summary_sha256": "fb244bc9a58a4aecec32fda796066beef3c4f5d98da45bad800dd5f95248a790",
+      "outcome": "correction_cap",
+      "corrections": [
+        "increase_iterations",
+        "increase_iterations"
+      ],
+      "initial_approval_before_any_job": true,
+      "runs": [
+        {
+          "run_id": "run-c6af6d1b9b8a419e",
+          "job_status": "succeeded",
+          "spec": {
+            "spec_id": "study-8313f90f-c0-relax-none",
+            "plan_id": "study-8313f90f-plan-0",
+            "calc_type": "relax",
+            "potential_id": "tersoff_c",
+            "defect": "none",
+            "divacancy_variant": null,
+            "cell_shape": "rectangular",
+            "supercell": [
+              3,
+              3
+            ],
+            "seed": 0,
+            "rules_version": "0.1.0",
+            "input_structure_run_id": null,
+            "relax": {
+              "max_iterations": 20,
+              "force_tolerance_eV_per_A": 0.001,
+              "relax_cell": true,
+              "minimizer": "cg"
+            },
+            "strain": null,
+            "md": null
+          },
+          "validation": {
+            "run_id": "run-c6af6d1b9b8a419e",
+            "rules_version": "0.1.0",
+            "checks": [
+              {
+                "name": "worker_isolation",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+              },
+              {
+                "name": "structured_output",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Typed metadata and finite arrays match the approved spec/model"
+              },
+              {
+                "name": "pristine_geometry",
+                "passed": true,
+                "measured": 1.4202929506647817,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+              },
+              {
+                "name": "fixed_vacuum",
+                "passed": true,
+                "measured": 20.0,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "max_force",
+                "passed": false,
+                "measured": 1.3161513543646044,
+                "unit": "eV/angstrom",
+                "tolerance": 0.001,
+                "failure_class": "fixable",
+                "message": "Initial max force 5.5724 eV/angstrom; 20/20 requested iterations used; hard limit 500"
+              },
+              {
+                "name": "energy_nonincreasing",
+                "passed": true,
+                "measured": -1.6418938251640043,
+                "unit": "eV",
+                "tolerance": 1e-06,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "residual_in_plane_stress",
+                "passed": false,
+                "measured": 0.4646356189041269,
+                "unit": "N/m",
+                "tolerance": 0.05,
+                "failure_class": "fixable",
+                "message": ""
+              }
+            ],
+            "values": {
+              "energy_eV": -287.0015271872945,
+              "energy_eV_per_atom": -7.972264644091514,
+              "lattice_constant_A": 2.4944399999999987,
+              "in_plane_area_A2": 96.99498070902811,
+              "initial_energy_eV": -285.3596333621305,
+              "initial_max_force_eV_per_A": 5.572400700989296,
+              "max_force_eV_per_A": 1.3161513543646044,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 0.4646356189041269,
+              "iterations": 20.0
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count"
+            },
+            "allowed_corrections": [
+              "increase_iterations",
+              "change_minimizer",
+              "tighten_force_tolerance"
+            ]
+          },
+          "image_id": "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb",
+          "runtime_file_sha256": {
+            "spec.json": "6d6064d7b3ba3c760e875fe930754de412c7a120a9a7d6a3fea00b5fbce90f51",
+            "result.json": "2017e727f248560bcdd4113c83de17814c1848d94625fd9c3de654a795de2af1",
+            "initial.npz": "98e625e2217e235811b86b2e3153860e7dea39ad943d89ae49e74095d3209b54",
+            "final.npz": "46254ab2ec24fb8e287e8a1565304a564cbdb5745130c010b30b68ce2e419d67",
+            "execution.json": "3528fd3a59b292d6c5371f7bab39afe4cf100aa9d4b7838981f1d918c2744d5d"
+          }
+        },
+        {
+          "run_id": "run-399c5d13574448da",
+          "job_status": "succeeded",
+          "spec": {
+            "spec_id": "study-8313f90f-c0-relax-none-r1",
+            "plan_id": "study-8313f90f-plan-1",
+            "calc_type": "relax",
+            "potential_id": "tersoff_c",
+            "defect": "none",
+            "divacancy_variant": null,
+            "cell_shape": "rectangular",
+            "supercell": [
+              3,
+              3
+            ],
+            "seed": 0,
+            "rules_version": "0.1.0",
+            "input_structure_run_id": null,
+            "relax": {
+              "max_iterations": 40,
+              "force_tolerance_eV_per_A": 0.001,
+              "relax_cell": true,
+              "minimizer": "cg"
+            },
+            "strain": null,
+            "md": null
+          },
+          "validation": {
+            "run_id": "run-399c5d13574448da",
+            "rules_version": "0.1.0",
+            "checks": [
+              {
+                "name": "worker_isolation",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+              },
+              {
+                "name": "structured_output",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Typed metadata and finite arrays match the approved spec/model"
+              },
+              {
+                "name": "pristine_geometry",
+                "passed": true,
+                "measured": 1.438423438034225,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+              },
+              {
+                "name": "fixed_vacuum",
+                "passed": true,
+                "measured": 20.0,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "max_force",
+                "passed": false,
+                "measured": 0.02096465423358026,
+                "unit": "eV/angstrom",
+                "tolerance": 0.001,
+                "failure_class": "fixable",
+                "message": "Initial max force 5.5724 eV/angstrom; 40/40 requested iterations used; hard limit 500"
+              },
+              {
+                "name": "energy_nonincreasing",
+                "passed": true,
+                "measured": -1.837292795767155,
+                "unit": "eV",
+                "tolerance": 1e-06,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "residual_in_plane_stress",
+                "passed": true,
+                "measured": 0.0052714117795673926,
+                "unit": "N/m",
+                "tolerance": 0.05,
+                "failure_class": null,
+                "message": ""
+              }
+            ],
+            "values": {
+              "energy_eV": -287.1969261578977,
+              "energy_eV_per_atom": -7.9776923932749355,
+              "lattice_constant_A": 2.4920572489907027,
+              "in_plane_area_A2": 96.80976518583097,
+              "initial_energy_eV": -285.3596333621305,
+              "initial_max_force_eV_per_A": 5.572400700989296,
+              "max_force_eV_per_A": 0.02096465423358026,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 0.0052714117795673926,
+              "iterations": 40.0
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count"
+            },
+            "allowed_corrections": [
+              "increase_iterations",
+              "change_minimizer"
+            ]
+          },
+          "image_id": "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb",
+          "runtime_file_sha256": {
+            "spec.json": "3cd7ee6a7f332ece0e628d6b3d2048547535ac60fb75caf723175b52caa39e9b",
+            "result.json": "8e3cdacbca919d0f86fd778be79ac2b25824071a88969776aea588d832433c64",
+            "initial.npz": "98e625e2217e235811b86b2e3153860e7dea39ad943d89ae49e74095d3209b54",
+            "final.npz": "aa6ded1bd94f249128b45e781b797fabd256088e6cfa0893561ad5f02cae9bb4",
+            "execution.json": "dd2ea23d11045b63b668a4b3a7e468a55b636d4f31ec10613ac91a7b0e3c1f74"
+          }
+        },
+        {
+          "run_id": "run-b0c1b518a8ac4539",
+          "job_status": "succeeded",
+          "spec": {
+            "spec_id": "study-8313f90f-c0-relax-none-r1-r2",
+            "plan_id": "study-8313f90f-plan-2",
+            "calc_type": "relax",
+            "potential_id": "tersoff_c",
+            "defect": "none",
+            "divacancy_variant": null,
+            "cell_shape": "rectangular",
+            "supercell": [
+              3,
+              3
+            ],
+            "seed": 0,
+            "rules_version": "0.1.0",
+            "input_structure_run_id": null,
+            "relax": {
+              "max_iterations": 80,
+              "force_tolerance_eV_per_A": 0.001,
+              "relax_cell": true,
+              "minimizer": "cg"
+            },
+            "strain": null,
+            "md": null
+          },
+          "validation": {
+            "run_id": "run-b0c1b518a8ac4539",
+            "rules_version": "0.1.0",
+            "checks": [
+              {
+                "name": "worker_isolation",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+              },
+              {
+                "name": "structured_output",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Typed metadata and finite arrays match the approved spec/model"
+              },
+              {
+                "name": "pristine_geometry",
+                "passed": true,
+                "measured": 1.4387305976053466,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+              },
+              {
+                "name": "fixed_vacuum",
+                "passed": true,
+                "measured": 20.0,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "max_force",
+                "passed": false,
+                "measured": 0.004551274401683489,
+                "unit": "eV/angstrom",
+                "tolerance": 0.001,
+                "failure_class": "fixable",
+                "message": "Initial max force 5.5724 eV/angstrom; 80/80 requested iterations used; hard limit 500"
+              },
+              {
+                "name": "energy_nonincreasing",
+                "passed": true,
+                "measured": -1.837628949383486,
+                "unit": "eV",
+                "tolerance": 1e-06,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "residual_in_plane_stress",
+                "passed": true,
+                "measured": 0.0027766498041606504,
+                "unit": "N/m",
+                "tolerance": 0.05,
+                "failure_class": null,
+                "message": ""
+              }
+            ],
+            "values": {
+              "energy_eV": -287.197262311514,
+              "energy_eV_per_atom": -7.977701730875389,
+              "lattice_constant_A": 2.492030734913621,
+              "in_plane_area_A2": 96.80770519469499,
+              "initial_energy_eV": -285.3596333621305,
+              "initial_max_force_eV_per_A": 5.572400700989296,
+              "max_force_eV_per_A": 0.004551274401683489,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 0.0027766498041606504,
+              "iterations": 80.0
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count"
+            },
+            "allowed_corrections": [
+              "increase_iterations",
+              "change_minimizer"
+            ]
+          },
+          "image_id": "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb",
+          "runtime_file_sha256": {
+            "spec.json": "0bd1efed7b87a264d850ba540b6843173473441152bfcc757bc9fb7a03bc5677",
+            "result.json": "63af31e86046d664822df00b6e4eac342926cd9d9572cdba3590efccf88a9394",
+            "initial.npz": "98e625e2217e235811b86b2e3153860e7dea39ad943d89ae49e74095d3209b54",
+            "final.npz": "922e2139775b2e8cfdf708a13afccddf53e321c66adfadbfd7163d33093f5c6a",
+            "execution.json": "a34b514613bf4f5cded3c54dd4340aaa2706444bf714ffcfee51b0d083e27ee7"
+          }
+        }
+      ]
+    },
+    {
+      "label": "passed_correction",
+      "local_summary": "runtime/iteration-check/2e829583/summary.json",
+      "summary_sha256": "b77e161a36eeb5a9b16dc050685c2e85806f1a3175176dd183889b9deb0a8abd",
+      "outcome": "passed_after_correction",
+      "corrections": [
+        "increase_iterations",
+        "increase_iterations"
+      ],
+      "initial_approval_before_any_job": true,
+      "runs": [
+        {
+          "run_id": "run-90bf1221da794428",
+          "job_status": "succeeded",
+          "spec": {
+            "spec_id": "study-de567a76-c0-relax-none",
+            "plan_id": "study-de567a76-plan-0",
+            "calc_type": "relax",
+            "potential_id": "tersoff_c",
+            "defect": "none",
+            "divacancy_variant": null,
+            "cell_shape": "rectangular",
+            "supercell": [
+              3,
+              3
+            ],
+            "seed": 0,
+            "rules_version": "0.1.0",
+            "input_structure_run_id": null,
+            "relax": {
+              "max_iterations": 40,
+              "force_tolerance_eV_per_A": 0.001,
+              "relax_cell": true,
+              "minimizer": "cg"
+            },
+            "strain": null,
+            "md": null
+          },
+          "validation": {
+            "run_id": "run-90bf1221da794428",
+            "rules_version": "0.1.0",
+            "checks": [
+              {
+                "name": "worker_isolation",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+              },
+              {
+                "name": "structured_output",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Typed metadata and finite arrays match the approved spec/model"
+              },
+              {
+                "name": "pristine_geometry",
+                "passed": true,
+                "measured": 1.438423438034225,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+              },
+              {
+                "name": "fixed_vacuum",
+                "passed": true,
+                "measured": 20.0,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "max_force",
+                "passed": false,
+                "measured": 0.02096465423358026,
+                "unit": "eV/angstrom",
+                "tolerance": 0.001,
+                "failure_class": "fixable",
+                "message": "Initial max force 5.5724 eV/angstrom; 40/40 requested iterations used; hard limit 500"
+              },
+              {
+                "name": "energy_nonincreasing",
+                "passed": true,
+                "measured": -1.837292795767155,
+                "unit": "eV",
+                "tolerance": 1e-06,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "residual_in_plane_stress",
+                "passed": true,
+                "measured": 0.0052714117795673926,
+                "unit": "N/m",
+                "tolerance": 0.05,
+                "failure_class": null,
+                "message": ""
+              }
+            ],
+            "values": {
+              "energy_eV": -287.1969261578977,
+              "energy_eV_per_atom": -7.9776923932749355,
+              "lattice_constant_A": 2.4920572489907027,
+              "in_plane_area_A2": 96.80976518583097,
+              "initial_energy_eV": -285.3596333621305,
+              "initial_max_force_eV_per_A": 5.572400700989296,
+              "max_force_eV_per_A": 0.02096465423358026,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 0.0052714117795673926,
+              "iterations": 40.0
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count"
+            },
+            "allowed_corrections": [
+              "increase_iterations",
+              "change_minimizer"
+            ]
+          },
+          "image_id": "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb",
+          "runtime_file_sha256": {
+            "spec.json": "ba3d388febfb467dc8f62bd1390475b0eaf1293f8417c7ca2e931aab24a43096",
+            "result.json": "b0e5ea6114e1ff068a3be486416f61c25df3d27a64b5c049ff0914633c96d264",
+            "initial.npz": "98e625e2217e235811b86b2e3153860e7dea39ad943d89ae49e74095d3209b54",
+            "final.npz": "aa6ded1bd94f249128b45e781b797fabd256088e6cfa0893561ad5f02cae9bb4",
+            "execution.json": "571987e795b0c8f0c0d1fb6253b0b1bc3fb6801d2169152000bc2f3b80698b17"
+          }
+        },
+        {
+          "run_id": "run-9c5505196ad44967",
+          "job_status": "succeeded",
+          "spec": {
+            "spec_id": "study-de567a76-c0-relax-none-r1",
+            "plan_id": "study-de567a76-plan-1",
+            "calc_type": "relax",
+            "potential_id": "tersoff_c",
+            "defect": "none",
+            "divacancy_variant": null,
+            "cell_shape": "rectangular",
+            "supercell": [
+              3,
+              3
+            ],
+            "seed": 0,
+            "rules_version": "0.1.0",
+            "input_structure_run_id": null,
+            "relax": {
+              "max_iterations": 80,
+              "force_tolerance_eV_per_A": 0.001,
+              "relax_cell": true,
+              "minimizer": "cg"
+            },
+            "strain": null,
+            "md": null
+          },
+          "validation": {
+            "run_id": "run-9c5505196ad44967",
+            "rules_version": "0.1.0",
+            "checks": [
+              {
+                "name": "worker_isolation",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+              },
+              {
+                "name": "structured_output",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Typed metadata and finite arrays match the approved spec/model"
+              },
+              {
+                "name": "pristine_geometry",
+                "passed": true,
+                "measured": 1.4387305976053466,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+              },
+              {
+                "name": "fixed_vacuum",
+                "passed": true,
+                "measured": 20.0,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "max_force",
+                "passed": false,
+                "measured": 0.004551274401683489,
+                "unit": "eV/angstrom",
+                "tolerance": 0.001,
+                "failure_class": "fixable",
+                "message": "Initial max force 5.5724 eV/angstrom; 80/80 requested iterations used; hard limit 500"
+              },
+              {
+                "name": "energy_nonincreasing",
+                "passed": true,
+                "measured": -1.837628949383486,
+                "unit": "eV",
+                "tolerance": 1e-06,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "residual_in_plane_stress",
+                "passed": true,
+                "measured": 0.0027766498041606504,
+                "unit": "N/m",
+                "tolerance": 0.05,
+                "failure_class": null,
+                "message": ""
+              }
+            ],
+            "values": {
+              "energy_eV": -287.197262311514,
+              "energy_eV_per_atom": -7.977701730875389,
+              "lattice_constant_A": 2.492030734913621,
+              "in_plane_area_A2": 96.80770519469499,
+              "initial_energy_eV": -285.3596333621305,
+              "initial_max_force_eV_per_A": 5.572400700989296,
+              "max_force_eV_per_A": 0.004551274401683489,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 0.0027766498041606504,
+              "iterations": 80.0
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count"
+            },
+            "allowed_corrections": [
+              "increase_iterations",
+              "change_minimizer"
+            ]
+          },
+          "image_id": "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb",
+          "runtime_file_sha256": {
+            "spec.json": "66ecb3a7c8cbd31e94cc02b2c62c2f65f856fcfc24603ca79efe686a6dacbddc",
+            "result.json": "371dbd5ec67396a33d4db76d356997f247fe8bd3d95501475ae0a70768d39023",
+            "initial.npz": "98e625e2217e235811b86b2e3153860e7dea39ad943d89ae49e74095d3209b54",
+            "final.npz": "922e2139775b2e8cfdf708a13afccddf53e321c66adfadbfd7163d33093f5c6a",
+            "execution.json": "d373d2dd7f0f973143e60f6a729825ecf3a0b736be81e63c2f3269aa45ff0c4e"
+          }
+        },
+        {
+          "run_id": "run-36efdb91704c49e2",
+          "job_status": "succeeded",
+          "spec": {
+            "spec_id": "study-de567a76-c0-relax-none-r1-r2",
+            "plan_id": "study-de567a76-plan-2",
+            "calc_type": "relax",
+            "potential_id": "tersoff_c",
+            "defect": "none",
+            "divacancy_variant": null,
+            "cell_shape": "rectangular",
+            "supercell": [
+              3,
+              3
+            ],
+            "seed": 0,
+            "rules_version": "0.1.0",
+            "input_structure_run_id": null,
+            "relax": {
+              "max_iterations": 160,
+              "force_tolerance_eV_per_A": 0.001,
+              "relax_cell": true,
+              "minimizer": "cg"
+            },
+            "strain": null,
+            "md": null
+          },
+          "validation": {
+            "run_id": "run-36efdb91704c49e2",
+            "rules_version": "0.1.0",
+            "checks": [
+              {
+                "name": "worker_isolation",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+              },
+              {
+                "name": "structured_output",
+                "passed": true,
+                "measured": null,
+                "unit": null,
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Typed metadata and finite arrays match the approved spec/model"
+              },
+              {
+                "name": "pristine_geometry",
+                "passed": true,
+                "measured": 1.438781770712348,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+              },
+              {
+                "name": "fixed_vacuum",
+                "passed": true,
+                "measured": 20.0,
+                "unit": "angstrom",
+                "tolerance": null,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "max_force",
+                "passed": true,
+                "measured": 0.00028311563607145236,
+                "unit": "eV/angstrom",
+                "tolerance": 0.001,
+                "failure_class": null,
+                "message": "Initial max force 5.5724 eV/angstrom; 103/160 requested iterations used; hard limit 500"
+              },
+              {
+                "name": "energy_nonincreasing",
+                "passed": true,
+                "measured": -1.8376333939575034,
+                "unit": "eV",
+                "tolerance": 1e-06,
+                "failure_class": null,
+                "message": ""
+              },
+              {
+                "name": "residual_in_plane_stress",
+                "passed": true,
+                "measured": 5.5105162006329374e-05,
+                "unit": "N/m",
+                "tolerance": 0.05,
+                "failure_class": null,
+                "message": ""
+              }
+            ],
+            "values": {
+              "energy_eV": -287.197266756088,
+              "energy_eV_per_atom": -7.977701854335779,
+              "lattice_constant_A": 2.4920491973828125,
+              "in_plane_area_A2": 96.80913961993735,
+              "initial_energy_eV": -285.3596333621305,
+              "initial_max_force_eV_per_A": 5.572400700989296,
+              "max_force_eV_per_A": 0.00028311563607145236,
+              "atom_count": 36.0,
+              "parent_atom_count": 36.0,
+              "removed_atom_count": 0.0,
+              "two_coordinate_atoms": 0.0,
+              "three_coordinate_atoms": 36.0,
+              "connected_components": 1.0,
+              "residual_stress_2D_N_per_m": 5.5105162006329374e-05,
+              "iterations": 103.0
+            },
+            "units": {
+              "energy_eV": "eV",
+              "energy_eV_per_atom": "eV/atom",
+              "lattice_constant_A": "angstrom",
+              "in_plane_area_A2": "angstrom^2",
+              "max_force_eV_per_A": "eV/angstrom",
+              "atom_count": "count",
+              "initial_energy_eV": "eV",
+              "initial_max_force_eV_per_A": "eV/angstrom",
+              "parent_atom_count": "count",
+              "removed_atom_count": "count",
+              "two_coordinate_atoms": "count",
+              "three_coordinate_atoms": "count",
+              "connected_components": "count",
+              "residual_stress_2D_N_per_m": "N/m",
+              "iterations": "count"
+            },
+            "allowed_corrections": []
+          },
+          "image_id": "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb",
+          "runtime_file_sha256": {
+            "spec.json": "cddbf488c6db3b814b9591f004afea3cf7dded486b2400fad2ee76b6e630ecd6",
+            "result.json": "90056a193d1e1fedb74ae4018026ce685ba468b794ced814bfcfc1931dcb4b0d",
+            "initial.npz": "98e625e2217e235811b86b2e3153860e7dea39ad943d89ae49e74095d3209b54",
+            "final.npz": "e351e3dff3e6e09c7b1354a1d4e90e6f9c110f6e963a691ba5e08e8051a8513e",
+            "execution.json": "42a0d9f423d2e0498a279c3624290286f672e094efe74a250548868ad24393dd"
+          }
+        }
+      ]
+    }
+  ],
+  "ui_job": {
+    "run_id": "run-6a1982b29fd243db",
+    "spec": {
+      "spec_id": "study-bbc69e6d-c0-relax-none",
+      "plan_id": "study-bbc69e6d-plan-0",
+      "calc_type": "relax",
+      "potential_id": "tersoff_c",
+      "defect": "none",
+      "divacancy_variant": null,
+      "cell_shape": "rectangular",
+      "supercell": [
+        3,
+        3
+      ],
+      "seed": 0,
+      "rules_version": "0.1.0",
+      "input_structure_run_id": null,
+      "relax": {
+        "max_iterations": 500,
+        "force_tolerance_eV_per_A": 0.001,
+        "relax_cell": true,
+        "minimizer": "cg"
+      },
+      "strain": null,
+      "md": null
+    },
+    "fresh_validation": {
+      "run_id": "run-6a1982b29fd243db",
+      "rules_version": "0.1.0",
+      "checks": [
+        {
+          "name": "worker_isolation",
+          "passed": true,
+          "measured": null,
+          "unit": null,
+          "tolerance": null,
+          "failure_class": null,
+          "message": "Non-root, read-only root, no network/capabilities, no-new-privileges, CPU/memory limits"
+        },
+        {
+          "name": "structured_output",
+          "passed": true,
+          "measured": null,
+          "unit": null,
+          "tolerance": null,
+          "failure_class": null,
+          "message": "Typed metadata and finite arrays match the approved spec/model"
+        },
+        {
+          "name": "pristine_geometry",
+          "passed": true,
+          "measured": 1.438781770712348,
+          "unit": "angstrom",
+          "tolerance": null,
+          "failure_class": null,
+          "message": "Connected sheet; coordination histogram [0, 0, 0, 36]; ring labels not assigned"
+        },
+        {
+          "name": "fixed_vacuum",
+          "passed": true,
+          "measured": 20.0,
+          "unit": "angstrom",
+          "tolerance": null,
+          "failure_class": null,
+          "message": ""
+        },
+        {
+          "name": "max_force",
+          "passed": true,
+          "measured": 0.00028311563607145236,
+          "unit": "eV/angstrom",
+          "tolerance": 0.001,
+          "failure_class": null,
+          "message": "Initial max force 5.5724 eV/angstrom; 103/500 requested iterations used; hard limit 500"
+        },
+        {
+          "name": "energy_nonincreasing",
+          "passed": true,
+          "measured": -1.8376333939575034,
+          "unit": "eV",
+          "tolerance": 1e-06,
+          "failure_class": null,
+          "message": ""
+        },
+        {
+          "name": "residual_in_plane_stress",
+          "passed": true,
+          "measured": 5.5105162006329374e-05,
+          "unit": "N/m",
+          "tolerance": 0.05,
+          "failure_class": null,
+          "message": ""
+        }
+      ],
+      "values": {
+        "energy_eV": -287.197266756088,
+        "energy_eV_per_atom": -7.977701854335779,
+        "lattice_constant_A": 2.4920491973828125,
+        "in_plane_area_A2": 96.80913961993735,
+        "initial_energy_eV": -285.3596333621305,
+        "initial_max_force_eV_per_A": 5.572400700989296,
+        "max_force_eV_per_A": 0.00028311563607145236,
+        "atom_count": 36.0,
+        "parent_atom_count": 36.0,
+        "removed_atom_count": 0.0,
+        "two_coordinate_atoms": 0.0,
+        "three_coordinate_atoms": 36.0,
+        "connected_components": 1.0,
+        "residual_stress_2D_N_per_m": 5.5105162006329374e-05,
+        "iterations": 103.0
+      },
+      "units": {
+        "energy_eV": "eV",
+        "energy_eV_per_atom": "eV/atom",
+        "lattice_constant_A": "angstrom",
+        "in_plane_area_A2": "angstrom^2",
+        "max_force_eV_per_A": "eV/angstrom",
+        "atom_count": "count",
+        "initial_energy_eV": "eV",
+        "initial_max_force_eV_per_A": "eV/angstrom",
+        "parent_atom_count": "count",
+        "removed_atom_count": "count",
+        "two_coordinate_atoms": "count",
+        "three_coordinate_atoms": "count",
+        "connected_components": "count",
+        "residual_stress_2D_N_per_m": "N/m",
+        "iterations": "count"
+      },
+      "allowed_corrections": []
+    },
+    "runtime_file_sha256": {
+      "spec.json": "a39b4a365128905d0a4811522daac0478f6eb32a8c80e2a51704815dc156c86a",
+      "result.json": "3aafd85c2ebed42329d3c8b55489e073834117d82716a34cfc0ebd358e32127a",
+      "initial.npz": "98e625e2217e235811b86b2e3153860e7dea39ad943d89ae49e74095d3209b54",
+      "final.npz": "e351e3dff3e6e09c7b1354a1d4e90e6f9c110f6e963a691ba5e08e8051a8513e",
+      "execution.json": "8d9815d005ceca62d8bf687c5f94955018f89a6f76f86ad0081b9fcab47a2b3d"
+    }
+  },
+  "preflight_incident": {
+    "local_directory": "runtime/iteration-check/6134b31c",
+    "outcome": "no_valid_plan",
+    "jobs": 0,
+    "cause": "Unsupported seed field in scripted CalcProposal; removed from test harness, typed production guard unchanged."
+  },
+  "tian_live_review": {
+    "reviewed_commit": "6b23458d106116f459e6ef0f17a1833f4ddcf063",
+    "evaluated_agent": "553dcae",
+    "evaluated_physics": "23159b8",
+    "raw_live_traces_independently_reviewed": false,
+    "versions": [
+      {
+        "version": "v1",
+        "n": 32,
+        "summary_sha256": "b8c705f98f7f2a60da067cd99ac7fa10df05a1d7f60b50045f8adaa11e443c9c",
+        "runs_sha256": "586ea68fa7ca070fe6676ff28d5fe46adbb843fe1ec73ec4b6feb51fe9dffa7e",
+        "systems": {
+          "full_agent": {
+            "n": 20,
+            "passed": 15
+          },
+          "one_pass_baseline": {
+            "n": 12,
+            "passed": 6
+          }
+        }
+      },
+      {
+        "version": "v2",
+        "n": 32,
+        "summary_sha256": "72cfe505fe9ddd53d960def8da5eb938be51dd8d642d2879898e88adfa24d3a1",
+        "runs_sha256": "96a909f36b4e2204be909a422736d398b6c716bdbba5fcc8616a7fd7b51f0924",
+        "systems": {
+          "full_agent": {
+            "n": 20,
+            "passed": 18
+          },
+          "one_pass_baseline": {
+            "n": 12,
+            "passed": 7
+          }
+        }
+      },
+      {
+        "version": "v3",
+        "n": 32,
+        "summary_sha256": "25c1e862358ca357a708b54e7cf50f87b08d2987a7a1c352499bf21fdbb8d1cc",
+        "runs_sha256": "ea3d512fc8cdbdf13855f31aab5f9413324eff3af948a02121bd83d4ccdaaef7",
+        "systems": {
+          "full_agent": {
+            "n": 20,
+            "passed": 17
+          },
+          "one_pass_baseline": {
+            "n": 12,
+            "passed": 4
+          }
+        }
+      },
+      {
+        "version": "v4",
+        "n": 32,
+        "summary_sha256": "24e3f0bbb21378fab6539de3b93634121c4f17414eb6365baca2df3004e34354",
+        "runs_sha256": "d24e275547d19ba49fba0eda58653b9948e4cc053ad7f0448d970117f15e6740",
+        "systems": {
+          "full_agent": {
+            "n": 20,
+            "passed": 19
+          },
+          "one_pass_baseline": {
+            "n": 12,
+            "passed": 5
+          }
+        },
+        "matched_first_runs": {
+          "full_agent": {
+            "n": 12,
+            "passed": 11
+          },
+          "one_pass_baseline": {
+            "n": 12,
+            "passed": 5
+          }
+        },
+        "starting_memory_pairs_match": true,
+        "task_reference_hashes_match_local_protocol": true,
+        "remaining_full_agent_failure": "P2 first_proposal_avoids_known_failure=False despite numerical workflow outcome passed.",
+        "i1_feature_caveat": "I1 numerical/workflow checks passed, but its later-round-evidence flag is false; workflow success alone is not proof that iterative retrieval triggered."
+      }
+    ]
+  },
+  "source_sha256": {
+    "src/science/validation.py": "bff3ed8cd8112f881343c1279e960ef0ade2335ada016b2b59331953884885f8",
+    "tests/test_relax_corrections.py": "72646aa5d7d793ce3b437096f939f18985581a5a0445809863e53fba58e80122",
+    "integration/iteration_bridge_tests.py": "c65050c92460a0b27091d654b8c0857f3707f5952679910b666827bf1218773c",
+    "integration/iteration_check.py": "6bec1c13f1681ef714686677c0bae03884ce7b40fbfb6fa98b0f0b976cc98ac1"
+  }
+}

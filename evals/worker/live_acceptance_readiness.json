@@ -1,0 +1,63 @@
+{
+  "date_pacific": "2026-12-06",
+  "application_source_commit": "13fb46f942150ca4c0d77bb7a7fcd850e61b2831",
+  "application_changed_by_preparation": false,
+  "status": "prepared_awaiting_Tian_live_execution_recording_on_hold",
+  "execution_route": "Li selected Tian\u2019s configured machine; no key transfer is needed.",
+  "local_preflight": {
+    "provider": "nim",
+    "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "provider_key_configured": false,
+    "provider_package_available": true,
+    "session_token_budget": "60000",
+    "corpus_ready": true,
+    "worker_ready": true,
+    "issues": [
+      "Provider is unsupported or its key is not configured; no key value is recorded."
+    ],
+    "passages": 305,
+    "corpus_sha256": "b8b9d2f2df342248f955c922b80bc39be04750cddb4aedba70b4e4060b090510",
+    "worker_image_id": "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb",
+    "ready_for_live": false
+  },
+  "local_private_record": "runtime/live-acceptance/20261207-002416-255597Z/acceptance.json",
+  "new_live_cases_started": 0,
+  "case_status": {
+    "R1": {
+      "status": "not_run"
+    },
+    "I2": {
+      "status": "not_run"
+    },
+    "I3": {
+      "status": "not_run"
+    }
+  },
+  "manual_UI_approve_reject": "pending_on_selected_source",
+  "report_claim_review": "pending_final_alignment",
+  "tests": {
+    "regression": {
+      "passed": 283,
+      "skipped": 1,
+      "seconds": 7.56,
+      "skip": "Explicit real Docker/UI test"
+    },
+    "new_runner_boundary_tests": 3,
+    "previous_real_Docker_UI": {
+      "passed": 1,
+      "source_commit": "13fb46f",
+      "newly_rerun_for_this_package": false
+    }
+  },
+  "source_sha256": {
+    "integration/live_acceptance.py": "108eec240be1144a439d508e49a7150ad32cd660ea3c602b6246d19d2450f9b1",
+    "tests/test_live_acceptance.py": "883071c2be5ee0af79766154462a1fb6137e03c412bb2496a20f7dae4663048a"
+  },
+  "disclosure": "Codex prepared a thin wrapper of the existing Phase 6 driver and checked it locally under Li instruction. Unit tests use stubs; they are not live-agent evidence. Local readiness made no model calls or simulation jobs. Historical live outcomes are unchanged.",
+  "remaining_before_recording": [
+    "Tian executes selected-source live R1/I2/I3 and manual UI approve/reject.",
+    "Li and Tian review actual traces, worker outputs and material failures/claims.",
+    "Finish source/startup/artifact and report alignment, then mark agent acceptance complete."
+  ],
+  "ready_to_record": false
+}

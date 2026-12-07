@@ -1,0 +1,15 @@
+--- a/src/ui/services.py
++++ b/src/ui/services.py
+@@ -84 +84,5 @@
+-    run = StudyRun(question, store=store, tools=toolbox, decider=LLMDecider(llm),
++    decider = LLMDecider(llm)
++    if mode == "docker" and os.environ.get("CARBONLAB_ENABLE_MD") == "1":
++        from integration.md_decider import MDDecider
++        decider = MDDecider(llm)
++    run = StudyRun(question, store=store, tools=toolbox, decider=decider,
+@@ -114,0 +119,5 @@
++        if s["calc_type"] == "md":
++            md = s["md"]
++            rows[-1].update({"MD timestep (fs)": md["timestep_fs"], "MD target (K)": md["temperature_K"],
++                            "MD thermostat steps": md["thermostat_steps"], "MD NVE steps": md["nve_steps"],
++                            "MD seed": s["seed"]})

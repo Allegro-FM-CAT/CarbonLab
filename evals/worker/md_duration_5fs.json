@@ -1,0 +1,378 @@
+{
+  "interpretation": "5 fs total trajectory at 0.25 fs timestep",
+  "total_steps": 20,
+  "total_duration_fs": 5.0,
+  "thermostat_duration_fs": 1.25,
+  "nve_duration_fs": 3.75,
+  "approval": "Explicit corrected user request; CLI stand-in store, no live model",
+  "plan": {
+    "study_id": "duration-five-fs-3f7c6978",
+    "plan_id": "md-five-fs-3f7c6978",
+    "parent_plan_id": null,
+    "question": "User clarified: simulate 5 fs total, not a 5 fs timestep",
+    "specs": [
+      {
+        "spec_id": "md-five-fs-total",
+        "plan_id": "md-five-fs-3f7c6978",
+        "calc_type": "md",
+        "potential_id": "tersoff_c",
+        "defect": "none",
+        "divacancy_variant": null,
+        "cell_shape": "rectangular",
+        "supercell": [
+          3,
+          3
+        ],
+        "seed": 42,
+        "rules_version": "0.1.0",
+        "input_structure_run_id": "run-4fc9fdfc68bf470d",
+        "relax": null,
+        "strain": null,
+        "md": {
+          "timestep_fs": 0.25,
+          "temperature_K": 300.0,
+          "thermostat_steps": 5,
+          "nve_steps": 15
+        }
+      }
+    ],
+    "settings_provenance": {},
+    "evidence_ids": [],
+    "estimated_jobs": 1,
+    "estimated_minutes": 5.0,
+    "reason_for_change": null,
+    "status": "approved"
+  },
+  "job": {
+    "run_id": "run-2fc7de4d587848d9",
+    "plan_id": "md-five-fs-3f7c6978",
+    "spec_id": "md-five-fs-total",
+    "status": "succeeded",
+    "started_at": "2026-12-06T00:14:19.805402Z",
+    "finished_at": "2026-12-06T00:14:21.131806Z",
+    "wall_seconds": 1.3264198331162333,
+    "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-2fc7de4d587848d9",
+    "error": null
+  },
+  "validation": {
+    "run_id": "run-2fc7de4d587848d9",
+    "rules_version": "0.1.0",
+    "checks": [
+      {
+        "name": "md_structured_output",
+        "passed": true,
+        "measured": null,
+        "unit": null,
+        "tolerance": null,
+        "failure_class": null,
+        "message": "Finite arrays, approved steps/units, saved source and fixed cell"
+      },
+      {
+        "name": "worker_isolation",
+        "passed": true,
+        "measured": null,
+        "unit": null,
+        "tolerance": null,
+        "failure_class": null,
+        "message": "Same bounded non-root/offline/read-only-root worker"
+      },
+      {
+        "name": "md_energy_sum",
+        "passed": true,
+        "measured": null,
+        "unit": null,
+        "tolerance": null,
+        "failure_class": null,
+        "message": ""
+      },
+      {
+        "name": "md_kinetic_temperature",
+        "passed": true,
+        "measured": null,
+        "unit": null,
+        "tolerance": null,
+        "failure_class": null,
+        "message": ""
+      },
+      {
+        "name": "md_velocity_kinetic_consistency",
+        "passed": true,
+        "measured": null,
+        "unit": null,
+        "tolerance": null,
+        "failure_class": null,
+        "message": ""
+      },
+      {
+        "name": "md_initial_temperature",
+        "passed": true,
+        "measured": 300.0,
+        "unit": "K",
+        "tolerance": null,
+        "failure_class": null,
+        "message": "Seeded zero-COM initial velocities; target is not an equilibrium claim"
+      },
+      {
+        "name": "md_sampled_geometry",
+        "passed": true,
+        "measured": 1.3738290421736226,
+        "unit": "angstrom",
+        "tolerance": null,
+        "failure_class": null,
+        "message": "No sampled overlap or atom leaving the nonperiodic cell; no static force threshold"
+      },
+      {
+        "name": "nve_energy_drift",
+        "passed": true,
+        "measured": 0.0005344809022954316,
+        "unit": "fraction of target thermal kinetic energy",
+        "tolerance": 0.01,
+        "failure_class": null,
+        "message": "NVE segment only; peak absolute total-energy change, not normalized by cohesive energy"
+      }
+    ],
+    "values": {
+      "nve_start_time_ps": 0.00125,
+      "nve_duration_ps": 0.00375,
+      "nve_initial_total_energy_eV": -285.8398964627952,
+      "thermal_kinetic_scale_eV": 1.3572315225000002,
+      "nve_peak_energy_deviation_eV": 0.0007254143287696024,
+      "nve_peak_energy_deviation_eV_per_atom": 2.0150398021377845e-05,
+      "nve_endpoint_energy_change_eV_per_atom": 2.0150398021377845e-05,
+      "nve_fitted_drift_eV_per_atom_per_ps": 0.005759126552868864,
+      "nve_peak_fraction_thermal": 0.0005344809022954316,
+      "energy_eV": -286.36412090391264,
+      "atom_count": 36.0,
+      "md_target_temperature_K": 300.0,
+      "nve_mean_temperature_K": 196.35655878862207,
+      "nve_temperature_sd_K": 53.02575245578084,
+      "final_kinetic_energy_eV": 0.5249498554462136,
+      "final_total_energy_eV": -285.8391710484664,
+      "sampled_max_force_eV_per_A": 4.641468444343429,
+      "timestep_fs": 0.25
+    },
+    "units": {
+      "energy_eV": "eV",
+      "atom_count": "count",
+      "md_target_temperature_K": "K",
+      "nve_mean_temperature_K": "K",
+      "nve_temperature_sd_K": "K",
+      "final_kinetic_energy_eV": "eV",
+      "final_total_energy_eV": "eV",
+      "sampled_max_force_eV_per_A": "eV/angstrom",
+      "timestep_fs": "fs",
+      "nve_start_time_ps": "ps",
+      "nve_duration_ps": "ps",
+      "nve_initial_total_energy_eV": "eV",
+      "thermal_kinetic_scale_eV": "eV",
+      "nve_peak_energy_deviation_eV": "eV",
+      "nve_peak_energy_deviation_eV_per_atom": "eV/atom",
+      "nve_endpoint_energy_change_eV_per_atom": "eV/atom",
+      "nve_fitted_drift_eV_per_atom_per_ps": "eV/atom/ps",
+      "nve_peak_fraction_thermal": "dimensionless"
+    },
+    "allowed_corrections": []
+  },
+  "passed": true,
+  "artifacts": [
+    {
+      "artifact_id": "run-2fc7de4d587848d9:md_summary.json",
+      "run_id": "run-2fc7de4d587848d9",
+      "path": "md_summary.json",
+      "kind": "data",
+      "units": {
+        "energy": "eV",
+        "time": "ps",
+        "temperature": "K"
+      },
+      "check_status": "passed",
+      "sha256": "16c916a70d0ad5eaea3b7b425ee054d8dc95569ceca7b1f9022ae5edac4673a7"
+    },
+    {
+      "artifact_id": "run-2fc7de4d587848d9:md_thermo.csv",
+      "run_id": "run-2fc7de4d587848d9",
+      "path": "md_thermo.csv",
+      "kind": "data",
+      "units": {
+        "energy": "eV",
+        "time": "ps",
+        "temperature": "K"
+      },
+      "check_status": "passed",
+      "sha256": "cfddfbaab61c49d69eef3ff307903a333c335f1b5e99619188d55a060145e10e"
+    },
+    {
+      "artifact_id": "run-2fc7de4d587848d9:md_history.png",
+      "run_id": "run-2fc7de4d587848d9",
+      "path": "md_history.png",
+      "kind": "plot",
+      "units": {
+        "energy": "eV",
+        "time": "ps",
+        "temperature": "K"
+      },
+      "check_status": "passed",
+      "sha256": "4c6076c32003d5906e94b8381446289989d40f4e8ef082b130dd27d1000f6d7c"
+    }
+  ],
+  "recorded_final_time_fs": 5.0,
+  "history": {
+    "step": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "time_ps": [
+      0.0,
+      0.00025,
+      0.0005,
+      0.00075,
+      0.001,
+      0.00125,
+      0.0015,
+      0.00175,
+      0.002,
+      0.0022500000000000003,
+      0.0025,
+      0.00275,
+      0.003,
+      0.0032500000000000003,
+      0.0035,
+      0.00375,
+      0.004,
+      0.00425,
+      0.0045000000000000005,
+      0.00475,
+      0.005
+    ],
+    "temperature_K": [
+      300.0,
+      299.1543339241595,
+      296.6321101730045,
+      292.47760173810775,
+      286.7645719743167,
+      279.59483121172553,
+      271.0877505362264,
+      261.3983740953423,
+      250.6972323473119,
+      239.17179022866932,
+      227.02259613967584,
+      214.4591152576895,
+      201.69533536425718,
+      188.94524404285255,
+      176.4182847970547,
+      164.3149055756293,
+      152.8223156461772,
+      142.1105651397284,
+      132.3290555104956,
+      123.60357850557405,
+      116.0339662195431
+    ],
+    "potential_energy_eV": [
+      -287.1972670033108,
+      -287.1934372538176,
+      -287.1820131437663,
+      -287.16319297657276,
+      -287.1373073462113,
+      -287.1048128576239,
+      -287.0662835181029,
+      -287.0223995521862,
+      -286.9739334332675,
+      -286.92173436049933,
+      -286.8667108151105,
+      -286.8098116850794,
+      -286.7520063574475,
+      -286.69426422605335,
+      -286.63753410204953,
+      -286.5827240416281,
+      -286.5306821166887,
+      -286.4821786469627,
+      -286.4378903846722,
+      -286.3983870945445,
+      -286.36412090391264
+    ],
+    "kinetic_energy_eV": [
+      1.3572315225000002,
+      1.353405640314535,
+      1.3419948350416488,
+      1.3231994023472022,
+      1.2973530553992092,
+      1.264916394828736,
+      1.226429467971276,
+      1.1825937108414868,
+      1.1341806211509282,
+      1.0820383099703585,
+      1.027074079335183,
+      0.9702355717173231,
+      0.912490890325263,
+      0.8548081374713828,
+      0.7981348575731506,
+      0.7433778982128504,
+      0.6913842137881223,
+      0.6429231289597634,
+      0.5986705516049899,
+      0.5591955768052286,
+      0.5249498554462136
+    ],
+    "total_energy_eV": [
+      -285.8400354808108,
+      -285.8400316135031,
+      -285.84001830872467,
+      -285.83999357422556,
+      -285.8399542908121,
+      -285.8398964627952,
+      -285.83985405013163,
+      -285.8398058413447,
+      -285.8397528121166,
+      -285.83969605052897,
+      -285.8396367357753,
+      -285.8395761133621,
+      -285.8395154671222,
+      -285.839456088582,
+      -285.8393992444764,
+      -285.8393461434153,
+      -285.83929790290057,
+      -285.839255518003,
+      -285.8392198330672,
+      -285.83919151773927,
+      -285.8391710484664
+    ]
+  },
+  "scope": "Short numerical sanity check; 5 fs total including startup; no equilibration or equilibrium-property claim. CLI store, not live LLM evaluation.",
+  "runtime_file_sha256": {
+    "duration_5fs_summary.json": "d7e9bdbdc87ec65dbed964443562b3f1f6e974cb629e63bae49c907fa41c4c0f",
+    "md.npz": "bfa7b87277f7ccba60bedaa512a3932474cafdec8c06414baec7f65f146fc836",
+    "result.json": "f4935e7bd2889be8a5c6e13e9d8a1736499e8d0f2d5ec995af58a3f951ceb287",
+    "md_summary.json": "16c916a70d0ad5eaea3b7b425ee054d8dc95569ceca7b1f9022ae5edac4673a7",
+    "md_thermo.csv": "cfddfbaab61c49d69eef3ff307903a333c335f1b5e99619188d55a060145e10e",
+    "md_history.png": "4c6076c32003d5906e94b8381446289989d40f4e8ef082b130dd27d1000f6d7c"
+  },
+  "public_exports": {
+    "md_duration_5fs_thermo.csv": {
+      "sha256": "79459f3a87edc65dbf8160d2e80a0d368757300d1f598c18eb9d2c147172b34a",
+      "note": "Original numeric rows; LF line endings. Runtime CSV hash above applies to the untouched runtime original."
+    },
+    "md_duration_5fs_history.png": {
+      "sha256": "22190f63dfc53f540d309137f9efbe253cc96ee8ff7b7bce0854167ba6536a00",
+      "note": "Derived history plot with elapsed time in fs."
+    }
+  }
+}

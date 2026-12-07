@@ -32,6 +32,8 @@ class ExperimentStore(Protocol):
     def save_artifact(self, art: Artifact) -> None: ...
     def list_artifacts(self, run_id: str) -> list[Artifact]: ...
     def save_notebook_entry(self, entry: NotebookEntry) -> None: ...
+    def list_notebook_entries(self, study_id: Optional[str] = None) -> list[NotebookEntry]: ...
+    def get_evidence(self, evidence_id: str) -> Optional[Evidence]: ...
     def find_experiments(
         self, defect: Optional[Defect] = None, calc_type: Optional[CalcType] = None, passed_only: bool = True
     ) -> list[Job]: ...
@@ -77,6 +79,15 @@ class InMemoryStore:
 
     def save_notebook_entry(self, entry: NotebookEntry) -> None:
         self.notebook[entry.entry_id] = entry
+
+    def list_notebook_entries(self, study_id: Optional[str] = None) -> list[NotebookEntry]:
+        """Newest first, optionally for one study (same order as SQLiteStore)."""
+        entries = [e for e in self.notebook.values() if study_id is None or e.study_id == study_id]
+        order = {eid: i for i, eid in enumerate(self.notebook)}
+        return sorted(entries, key=lambda e: (e.created_at, order[e.entry_id]), reverse=True)
+
+    def get_evidence(self, evidence_id: str) -> Optional[Evidence]:
+        return self.evidence.get(evidence_id)
 
     def find_experiments(
         self, defect: Optional[Defect] = None, calc_type: Optional[CalcType] = None, passed_only: bool = True

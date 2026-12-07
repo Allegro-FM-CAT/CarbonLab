@@ -1,0 +1,68 @@
+{
+  "date_pacific": "2026-12-05",
+  "status": "agent_acceptance_pending_recording_on_hold",
+  "disclosure": "Codex audit and regression under Li instruction. No new live-provider calls or video recording. Historical live evaluation scores were not rerun or relabeled.",
+  "combined_from": {
+    "agent_commit": "00b44e4eaae5ecc112dc70d0ccb42b714593d545",
+    "physics_commit": "e58e96df76704f0a25878f9be8ce1a19ef2422c7",
+    "physics_source": "Working-tree overlay, including any uncommitted edits",
+    "phase5_patch_already_adopted": true,
+    "validation_sha256": "bff3ed8cd8112f881343c1279e960ef0ade2335ada016b2b59331953884885f8"
+  },
+  "source_files": {
+    "src/worker/job_tools.py": {
+      "sha256": "9abcbe8a465ac77a3f816d42a14b54e0c099a0be9bbbbda18c365e71e34ca9cf",
+      "candidate_path": "src/worker/job_tools.py",
+      "matches_candidate": true
+    },
+    "tests/test_worker.py": {
+      "sha256": "f42e36d59d10ae984bb50d36279036a8c2219ddee7c19755fd308eb0360a6dc3",
+      "candidate_path": "tests/test_worker.py",
+      "matches_candidate": true
+    },
+    "integration/iteration_bridge_tests.py": {
+      "sha256": "cd110804862b69db0dda6f44069ed97641381cc57df36a488921b051b0aa1dfc",
+      "candidate_path": "tests/test_iteration_bridge.py",
+      "matches_candidate": true
+    }
+  },
+  "tests": {
+    "science_worker": {
+      "passed": 115
+    },
+    "combined_offline_with_optional_md": {
+      "passed": 268,
+      "skipped": 1,
+      "skip_reason": "Explicit real Docker/UI integration test"
+    },
+    "real_docker_ui": {
+      "passed": 1,
+      "seconds": 3.59,
+      "node": "tests/test_phase5_bridge.py::test_streamlit_approval_runs_real_job_and_exposes_checked_downloads",
+      "model_and_approval_decisions": "scripted",
+      "numerical_execution": "real restricted Docker worker"
+    },
+    "candidate_code_map": {
+      "result": "passed_after_regeneration",
+      "readme_sha256": "de975023ab7c7ed7aceeeec32a4117355cd89e855ff315df03c591f08b812400"
+    }
+  },
+  "fixed": [
+    "Approved unsupported configuration creates a saved failed Job without launching the worker.",
+    "Unapproved requests still create no Job.",
+    "A minimizer repair is offered only when the saved typed configuration can be made supported; other incompatible settings and malicious error text cannot authorize it.",
+    "Candidate README Capability-to-Code Map regenerated and checked."
+  ],
+  "remaining_before_recording": [
+    "Jointly select source/configuration and verify representative live behavior of the four claimed advanced features, including actual manual approve/reject.",
+    "Resolve material failures or narrow affected claims and rerun affected checks.",
+    "Align final report with actual attack surfaces, evaluated versions, scientific limits, citation audit and cost assumptions.",
+    "Verify final startup, saved artifacts/persistence and final README map."
+  ],
+  "provider_owner": "Tian; her configured machine can run acceptance. A separate Li provider setup is optional.",
+  "not_additional_course_requirements": [
+    "No automatic rerun of every historical evaluation round for this narrow fix.",
+    "No mandatory new live costly-revision scenario; label existing scripted evidence.",
+    "No 100 percent task/citation score or public cloud endpoint requirement."
+  ]
+}

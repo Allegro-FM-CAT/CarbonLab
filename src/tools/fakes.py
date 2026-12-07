@@ -35,3 +35,37 @@ def validate_result(run_id: str, fail_first: bool = True) -> ValidationObservati
     data = _load(name)
     data["run_id"] = run_id
     return ValidationObservation.model_validate(data)
+
+
+class FakeToolbox:
+    """FAKE tools bundled for the agent graph (same methods as the real toolbox will have).
+
+    `validate_result` fails the strain-fit check on a strain_energy run whose window is wider than
+    `wide_window` (like the real anharmonic failure), at most `fail_times` times, then passes.
+    It must depend on the setting: a fake that failed any first run taught the memory a false
+    lesson ("0.01 failed") in a real-model test on 2026-12-05. Every result is EXAMPLE DATA.
+    """
+
+    is_fake = True
+    label = FAKE_LABEL
+
+    def __init__(self, fail_times: int = 1, wide_window: float = 0.02) -> None:
+        self.fail_times = fail_times
+        self.wide_window = wide_window
+        self.failed = 0
+        self.spec_by_run: dict[str, SimulationSpec] = {}
+
+    def search_evidence(self, query: str, study_id=None, top_k: int = 5) -> list[Evidence]:
+        return search_evidence(query, study_id, top_k)
+
+    def submit_job(self, spec: SimulationSpec) -> Job:
+        job = submit_job(spec)
+        self.spec_by_run[job.run_id] = spec
+        return job
+
+    def validate_result(self, run_id: str) -> ValidationObservation:
+        spec = self.spec_by_run.get(run_id)
+        too_wide = spec is not None and spec.strain is not None and spec.strain.max_strain_fraction > self.wide_window
+        fail = too_wide and self.failed < self.fail_times
+        self.failed += int(fail)
+        return validate_result(run_id, fail_first=fail)
