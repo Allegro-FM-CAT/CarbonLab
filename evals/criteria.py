@@ -1,7 +1,7 @@
-"""Success checks for evals/tasks.json (owner: Tian; Li owns the scientific reference checks).
+"""Success checks for evals/tasks.json.
 
 Each check reads one finished (or approval-stopped) study and returns True, False or None.
-None means "cannot be scored yet" (e.g. a hand reference value that Li has not frozen) and is
+None means "cannot be scored yet" (e.g. an unavailable independent reference value) and is
 reported as pending, never counted as a pass or a fail.
 """
 

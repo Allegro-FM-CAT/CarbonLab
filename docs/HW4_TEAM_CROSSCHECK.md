@@ -1,8 +1,8 @@
 # CarbonLab - HW4 team cross-check
 
-**Updated December 7, 2026, Pacific. Reviewers: Li and Tian. Recording status: implementation/evidence and assisted requirement review complete; Li's manual review, rehearsal and actual video remain open.**
+**Updated December 7, 2026, Pacific. Current status: implementation, evidence review, final video and source checks complete. Individual process logs and actual submission/access checks remain. Personal review columns are unchanged.**
 
-This is a standalone checklist to share with Tian. It covers HW4 requirements, grading and Papa's rules. The current assessments include Tian’s private original acceptance package and Codex-assisted scientific review under Li’s instruction. See the [evidence review](ACCEPTANCE_EVIDENCE_REVIEW.md) and [reviewed claims](DEMO_REVIEWED_CLAIMS.md). The reviewed report/cost appendix and 14-slide presentation are ready; the actual video, personal logs and submission checks remain unfinished. Personal review columns remain yours to fill.
+This is a standalone checklist to share with Tian. It covers HW4 requirements, grading and Papa's rules. The current assessments include Tian’s private original acceptance package and Codex-assisted scientific review under Li’s instruction. See the [evidence review](ACCEPTANCE_EVIDENCE_REVIEW.md) and [reviewed claims](DEMO_REVIEWED_CLAIMS.md). The reviewed report/cost appendix and 14-slide presentation are ready; the video is now reviewed; personal logs and submission checks remain unfinished. See the [final submission checklist](SUBMISSION_CHECKLIST.md). Personal review columns remain yours to fill.
 
 **How to use:** each person fills their own review column. Use **✅ checked**, **🔄 reviewing / action open**, **⬜ to check**, or **❓ evidence needed**. Record findings in Section 4 using the item number. The blank personal-review columns do not mean implementation is missing, and neither person's review has been completed on their behalf. These columns are a team coordination aid, not extra course requirements.
 
@@ -22,7 +22,7 @@ Read the original HW4 description alongside this checklist. Page numbers below a
 | Section 7, pages 9–10 | Each person's own contribution, AI disclosure, understanding and external-code attribution; no cross-team sharing | 03, 23–26 |
 | Section 8, pages 10–13 | All five rubric criteria and the evidence supporting each claim | All |
 
-**Current review limit:** no missing core implementation requirement was identified in this assisted review. That is not a grade guarantee or a completed submission. The final MP4 has not been produced, neither student's personal sign-off is inferred, and the exact Brightspace cutoff is still to be checked.
+**Current review limit:** no missing core implementation requirement was identified in this assisted review. That is not a grade guarantee or a completed submission. The final MP4 has been reviewed; Li reports the professor permits its 10:27.8 duration. Neither student's personal sign-off is inferred, and the exact Brightspace cutoff is still to be checked.
 
 ## 1. Requirement-by-requirement cross-check
 
@@ -47,7 +47,7 @@ Read the original HW4 description alongside this checklist. Page numbers below a
 | 17 | Report measured tokens/session and deployment cost/week; disclose reasonable estimates and assumptions | ✅ Reviewed report/cost appendix give token means, separate setup usage and explicit paid/electricity scenarios | Tian; Li checks compute assumptions | ⬜ | ⬜ |
 | 18 | Complete source and README explain setup, running and deployment; instructions match implemented behavior | ✅ Method notes corrected; both branches merged and startup/complete workflow checked | Both; Li handles method notes | ⬜ | ⬜ |
 | 19 | README Capability-to-Code Map covers features, guards, evaluation and deployment/persistence, with source locations/line numbers/functions | ✅ Source map checked on merged main; recheck after future source edits | Both | ⬜ | ⬜ |
-| 20 | One 5-10 minute MP4 or accessible hosted video: actual end-to-end app, all four claimed features and one real guardrail | ✅ Earlier A–E rehearsal reviewed with limitations; ✅ Local robustness fix passes 279 offline tests and one newer B retry reached approval; scientific interpretation limits remain; ⚠️ Li later approved B and the vacancy did not converge after a bounded correction; ⬜ final filming/review; ⬜ final silent, app-only MP4 | Li; Tian checks technical accuracy | ⬜ | ⬜ |
+| 20 | One 5-10 minute MP4 or accessible hosted video: actual end-to-end app, all four claimed features and one real guardrail | ✅ Final silent 10:27.8 video reviewed: all four features, completed jobs and rejection/zero-job guardrail visible. Li reports professor permission to exceed ten minutes. D uses an older compatible checked source; identities preserved. | Li; Tian checks technical accuracy | ⬜ | ⬜ |
 | 21 | One 10+ slide technical presentation covers architecture/design, capabilities/limits, safety, evaluation and future improvements | ✅ Received 14-slide deck reviewed/rendered; five topics covered. Final shared submission/access remains | Tian; Li checks science | ⬜ | ⬜ |
 | 22 | One final PDF/Markdown evaluation report includes metrics, three attacks, failures/mitigations and cost | ✅ Reviewed Markdown report and cost appendix published; quantitative/reference checks pass | Tian; joint review | ⬜ | ⬜ |
 | 23 | Each member submits a separate 200-300 word PROCESS_LOG.md with contribution, AI use, attribution, verification and learning | 🔄 Li's 253-word narrative is still a Dec 5 draft with old counts and pending personal review/learning; Tian's separate short log unverified here | Each person | ⬜ | ⬜ |
@@ -126,7 +126,7 @@ If newer evidence resolves an item, record it here and update the current status
 - [x] Observed F1/F2 fixed and affected live rerun reviewed; original failures retained.
 - [x] Received slide/report/script corrections reviewed; original reports remain unchanged.
 - [x] Merged-source startup and complete real-worker workflow pass; checked results/plots/downloads available.
-- [ ] Review the actual app-only recording and final artifacts for accurate claims/outcomes; keep the native trace readable and preserve report-rejection/checked-results distinctions.
+- [x] Review the actual app-only recording and final artifacts against saved traces; preserve accepted/rejected reports and actual source identities.
 - [x] Selected source, evidence versions and capture/report limitations are recorded.
 
 Evidence review is complete. Read/use the prepared corrected claims and rehearse the recording environment; final submission artifacts need not be finished before filming. This is assisted review, not an automatic personal student sign-off.
@@ -136,7 +136,7 @@ Evidence review is complete. Read/use the prepared corrected claims and rehearse
 **Final submission** - finish after/alongside the accepted agent; recording itself is not a prerequisite for beginning recording:
 
 - [x] Both branches merged; README/map and startup/workflow checked. Final submission still needs the agreed source snapshot.
-- [ ] Shared 5-10 minute MP4 or accessible hosted video showing all four claimed features and one guardrail.
+- [x] Shared MP4 reviewed: all four features and one guardrail; 10:27.8 under Li's reported professor duration permission.
 - [x] Reviewed 14-slide deck covers all five topics; retain the actual PPTX for shared submission.
 - [x] Reviewed Markdown evaluation report with metrics, attacks, failures and included cost appendix; publication/access verified on GitHub; issue #2 closed for the resolved evaluation scope.
 - [ ] Li's personal 200-300 word PROCESS_LOG.md, personally checked and submitted.

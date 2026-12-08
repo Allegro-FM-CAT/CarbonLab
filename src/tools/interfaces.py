@@ -1,8 +1,9 @@
-"""Agreed tool signatures (PLAN_FINAL.md Section 4).
+"""Tool signature declarations.
 
-These are the only actions the LLM can take. Each real implementation lives in its
-owner's folder; the agent (Tian) imports from here. Until Li's tools are ready, the agent
-uses src/tools/fakes.py, which returns clearly labeled example data.
+These declarations document the interface; call the implementations through Toolbox.
+PaperIndex provides retrieval, SQLiteStore provides persistence, and PhysicsJobTools
+provides restricted execution, validation and analysis. Fakes are confined to labeled
+test/development mode. The declaration bodies are not runtime implementations.
 """
 
 from __future__ import annotations
@@ -20,24 +21,24 @@ from src.contracts.schemas import (
 
 
 def search_evidence(query: str, study_id: Optional[str] = None, top_k: int = 5) -> list[Evidence]:
-    """Owner: Tian. Cited passages from reference-paper/, with source and page."""
+    """Cited passages from reference-paper/, with source and page."""
     raise NotImplementedError
 
 
 def find_experiments(question: str, study_id: Optional[str] = None) -> list[Job]:
-    """Owner: Tian (search) + Li (reuse checks). Earlier checked runs relevant to the question."""
+    """Earlier checked runs relevant to the question."""
     raise NotImplementedError
 
 
 def build_candidate(
     cell_shape: str, supercell: tuple[int, int], defect: Defect, divacancy_variant: Optional[int], seed: int
 ) -> Artifact:
-    """Owner: Li. Writes the structure file and an atom map of removed atoms."""
+    """Write the structure file and an atom map of removed atoms."""
     raise NotImplementedError
 
 
 def submit_job(spec: SimulationSpec) -> Job:
-    """Owner: Tian records/invokes, Li executes in the sandboxed worker.
+    """Record and execute a job through the restricted worker.
 
     Must only be called for a spec inside an APPROVED plan; the worker re-checks limits.
     """
@@ -45,12 +46,12 @@ def submit_job(spec: SimulationSpec) -> Job:
 
 
 def get_job(run_id: str) -> Job:
-    """Owner: Tian (database) + Li (status)."""
+    """Return the stored job and its current status."""
     raise NotImplementedError
 
 
 def validate_result(run_id: str) -> ValidationObservation:
-    """Owner: Li. Measured checks, failure class and the allowed corrections.
+    """Measured checks, failure class and the allowed corrections.
 
     Values come only from the run's output files, never from log text or the LLM.
     """
@@ -58,5 +59,5 @@ def validate_result(run_id: str) -> ValidationObservation:
 
 
 def analyze_result(run_ids: list[str]) -> list[Artifact]:
-    """Owner: Li; Tian adds the outputs to the report. Tables and plots from saved data."""
+    """Return checked tables and plots from saved numerical data."""
     raise NotImplementedError

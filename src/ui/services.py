@@ -1,10 +1,10 @@
-"""What the Streamlit app needs, without Streamlit (owner: Tian). Unit-testable.
+"""What the Streamlit app needs, without Streamlit. Unit-testable.
 
 - `new_study` wires the store, toolbox, LLM and tracer for one study.
 - `plan_rows`, `timeline_rows` turn graph data into plain rows for tables.
 
 Modes: fake_jobs keeps labeled example data in its separate database; docker connects
-Li's restricted worker to the same real SQLite store used by the graph. CARBONLAB_JOB_MODE
+the restricted worker to the same real SQLite store used by the graph. CARBONLAB_JOB_MODE
 selects the default. Real mode requires a prepared paper index and configured LLM provider.
 """
 

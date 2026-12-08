@@ -1,4 +1,4 @@
-"""Recall earlier work for a new study (long-term memory feature). Owner: Tian.
+"""Recall earlier work for a new study (long-term memory feature).
 
 Two kinds of memory are offered to the planner:
 - notebook entries from earlier sessions, ranked by word overlap with the question
@@ -184,7 +184,7 @@ class ReuseRejected(ValueError):
 def check_reuse(memory: MemoryContext, run_id: str, new: SimulationSpec) -> None:
     """A new calculation may start from an earlier relaxed structure only if it is the same system.
 
-    Basic identity checks (Tian); scientific reuse rules beyond these are Li's (PLAN_FINAL.md 4).
+    Check recalled identity here; the scientific reuse adapter also verifies saved files and results.
     """
     old = memory.run(run_id)
     if old is None:

@@ -86,7 +86,7 @@ def test_memory_survives_restart_and_shapes_the_follow_up(tmp_path):
     spec = req["plan"]["specs"][0]
     assert spec["input_structure_run_id"] == RELAX_RUN and spec["strain"]["max_strain_fraction"] == 0.01
 
-    final = run2.resume({"approved": True, "reviewer": "tian", "plan_id": req["plan"]["plan_id"]})
+    final = run2.resume({"approved": True, "reviewer": "test_reviewer", "plan_id": req["plan"]["plan_id"]})
     assert final["outcome"] == "passed"  # the remembered lesson avoided the failed window
     [entry] = store.list_notebook_entries("study-two")
     assert any(ENTRY in lesson and RELAX_RUN in lesson for lesson in entry.lessons)

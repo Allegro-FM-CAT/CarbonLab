@@ -2,6 +2,14 @@
 
 **Updated December 7, 2026, Pacific; publication completed December 6.** Tian supplied revised slides, evaluation report and recording script privately. Codex reviewed them under Li's instruction. Originals remain unchanged and private; only the reviewed report, aggregate cost appendix and public recording guide were included in the publication.
 
+## Current final-submission status — December 7
+
+The video is now recorded and reviewed: **10:27.8, 1080p, silent**. Li reports the professor permits more than ten minutes; the existing take is accepted without another recording. Its memory calculation used a compatible earlier checked structure, with the original source identity preserved. The correct reviewed 14-slide presentation and final Markdown evaluation report/cost appendix are ready. Final source checks pass **292 tests**, with one optional Docker/UI skip. Each person's own final 200–300-word process log and actual upload/access checks remain. Use the [final submission checklist](SUBMISSION_CHECKLIST.md).
+
+## Earlier dated checkpoints
+
+The entries below preserve the sequence of preparation and rehearsal. Statements that recording was unfinished describe those earlier checkpoints, not the current delivery status.
+
 ## Review completed
 
 - All **14 slides** rendered cleanly and cover the five required presentation topics; the architecture rationale is in slide 3's speaker notes.

@@ -1,4 +1,4 @@
-"""One JSON line per agent step under runtime/traces/ (owner: Tian).
+"""One JSON line per agent step under runtime/traces/.
 
 Each line: timestamp, session/study ids, step name, step data, cumulative LLM tokens, and
 whether the tools were FAKE. Used by the evaluation (tokens/session, decisions) and for

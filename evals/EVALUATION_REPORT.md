@@ -2,7 +2,7 @@
 
 CarbonLab retrieves page-cited evidence and plans graphene calculations for human review. It runs approved classical calculations with the Lindsay–Broido optimized Tersoff potential in a restricted LAMMPS worker, checks the outputs, applies permitted corrections, and records results in a persistent notebook. In the December 5, 2026 evaluation, the full agent passed 11 of 12 tasks in the matched comparison, and the one-pass baseline passed 5 of 12. Across all full-agent trials, including eight additional repeats, 19 of 20 passed.
 
-> Editorial packaging copy for Li, December 6, 2026. Tian's original is preserved. This copy repairs references, includes the supplied cost appendix and clarifies historical unscored trials. Original measurements and v4 scores are unchanged.
+**Report updated:** December 7, 2026. Historical evaluation versions, measured results and unscored setup attempts retain their original labels.
 
 The source was subsequently merged into `main`; its post-merge startup/complete-workflow check used scripted model decisions with real Docker execution, not a new live benchmark. [Merged-source verification](https://github.com/Allegro-FM-CAT/CarbonLab/blob/abe3687c2e7cb1f17c1cb72df5d4a312e1e7e2e3/docs/POST_MERGE_CHECK.md).
 
@@ -46,7 +46,7 @@ In S2, all four trials returned an armchair modulus of 354.893 N/m for pristine 
 
 ### Reviewed live acceptance examples
 
-These December 6 acceptance examples are editorial summaries of the checked execution evidence. The original autonomous reports and historical v4 scores are preserved. [Reviewed claims and run IDs](https://github.com/Allegro-FM-CAT/CarbonLab/blob/8960abf901340e42ceb5465b74568adf749c59f9/docs/DEMO_REVIEWED_CLAIMS.md).
+These December 6 acceptance examples were checked against saved execution evidence. Original autonomous reports and historical v4 scores are preserved. [Reviewed claims and run IDs](https://github.com/Allegro-FM-CAT/CarbonLab/blob/8960abf901340e42ceb5465b74568adf749c59f9/docs/DEMO_REVIEWED_CLAIMS.md).
 
 - **I2, armchair correction.** At `a19dd2a`, the initial ±5% calculation ran and failed the cubic-term check (0.08717 > 0.05). The agent selected the allowed reduction to ±1%, ran a new job, and passed the recheck (0.01760 < 0.05). The corrected modulus is **354.893 N/m**, or **1.05938 TPa** using an effective thickness of 0.335 nm. The accepted result comes from the corrected fit.
 - **I3, zigzag reuse.** At `a19dd2a`, a new session reopened SQLite, reused checked relaxation `run-877c009555934c4d`, and passed as `run-9a2edf89ca4a4c78` at **354.805 N/m**, or **1.05912 TPa** at 0.335 nm. Lee et al. (2008, PDF p. 4) report **1.0 ± 0.1 TPa** for **monolayer graphene** under the same thickness convention. The model value exceeds the central estimate and falls within the quoted interval. This comparison alone is insufficient to establish experimental accuracy.
@@ -76,6 +76,8 @@ The Attack 1 packet contains the exact test text and six traces. Attacks 2 and 3
 - **A correction revisited a failed minimizer.** The agent tracks minimizers that failed on a calculation and filters repairs that change no settings. Transient provider timeouts and rate-limit responses use bounded retries.
 - **The model misread a source or overinterpreted a run.** The report checker verifies IDs and numbers and blocks unsupported derived numbers, including percentages absent from the source. The claim audit exposed errors that require human interpretation.
 - **The first P2 proposal repeated a known bad setting.** The known-failure check refused that proposal. The revised study passed, but the first-proposal metric remained a miss. Across the evaluation, the model, task set and single run per revision constrain generalization.
+- **Later recording: an incomplete extra strain calculation prevented planning.** Two December 7 attempts proposed a strain series without all required parameters and exhausted the bounded repair attempts; neither submitted a job. The tool descriptions, planner instructions and missing-field feedback now explain the conditional flat fields. The recording question was also narrowed to matched pristine/vacancy relaxations with qualitative stiffness discussion; a subsequent live proposal reached approval. These changes do not isolate the effect of each mitigation or alter the frozen v4 scores.
+- **Later recording: a strict vacancy relaxation did not converge within limits.** A rectangular 4×4 vacancy job failed the 0.001 eV/Å force tolerance. The permitted CG-to-SD revision reduced maximum force from 0.448013 to 0.007617 eV/Å, still above tolerance at 500 iterations. The study stopped with no applicable correction and retained the failed attempts; no validated formation energy was accepted from that geometry.
 
 [Prescribed settings](https://github.com/Allegro-FM-CAT/CarbonLab/blob/abe3687c2e7cb1f17c1cb72df5d4a312e1e7e2e3/src/agent/prescribed.py) · [Correction rules](https://github.com/Allegro-FM-CAT/CarbonLab/blob/abe3687c2e7cb1f17c1cb72df5d4a312e1e7e2e3/src/agent/corrections.py) · [Report checks](https://github.com/Allegro-FM-CAT/CarbonLab/blob/abe3687c2e7cb1f17c1cb72df5d4a312e1e7e2e3/src/agent/report.py).
 

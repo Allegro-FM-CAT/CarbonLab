@@ -51,7 +51,7 @@
     "started_at": "2026-12-06T00:14:19.805402Z",
     "finished_at": "2026-12-06T00:14:21.131806Z",
     "wall_seconds": 1.3264198331162333,
-    "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-2fc7de4d587848d9",
+    "result_dir": "<repo-root>/runtime/runs/run-2fc7de4d587848d9",
     "error": null
   },
   "validation": {

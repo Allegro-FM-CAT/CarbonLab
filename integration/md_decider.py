@@ -1,4 +1,4 @@
-"""Opt-in MD planning adapter for Tian's existing graph; static planning is unchanged."""
+"""Opt-in MD planning adapter for the existing graph; static planning is unchanged."""
 
 import json
 import re

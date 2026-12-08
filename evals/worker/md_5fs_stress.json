@@ -57,7 +57,7 @@
       "--user",
       "501:20",
       "--mount",
-      "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-00e4e4a1ad1b4938,dst=/job",
+      "type=bind,src=<repo-root>/runtime/runs/run-00e4e4a1ad1b4938,dst=/job",
       "--workdir",
       "/job",
       "--entrypoint",

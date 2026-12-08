@@ -1,15 +1,10 @@
-"""LLM provider adapter with a per-session token counter (owner: Tian).
+"""LLM provider adapter with a per-session token counter.
 
-The provider is chosen by LLM_PROVIDER in .env (see .env.example). Only free tiers or
-local models are supported:
+The provider is chosen by LLM_PROVIDER in .env (see .env.example):
 
-- nim     NVIDIA NIM (build.nvidia.com free tier), via langchain-nvidia-ai-endpoints
-- gemini  Gemini free tier, via langchain-google-genai (install when first used)
+- nim     hosted NVIDIA NIM, via langchain-nvidia-ai-endpoints
+- gemini  hosted Gemini, via langchain-google-genai (install when first used)
 - ollama  local model, via langchain-ollama (install when first used)
-
-`openai_edu` is deliberately not implemented: ChatGPT Edu provides no OpenAI Platform API
-key, and "Sign in with ChatGPT" plan-billed inference is documented only for Plus/Pro
-users through a TypeScript SDK (checked 2026-12-05; see docs/ai_usage_tian.md).
 
 Keys are read from the environment / .env only; nothing here logs or stores them.
 """
@@ -44,8 +39,9 @@ DEFAULT_MODELS = {
 # with ~3,300 output tokens (2026-12-05). Thinking off was cheaper but produced 1x1 vacancy cells.
 DEFAULT_MAX_OUTPUT_TOKENS = 8192
 
-# Per-session token cap. PLAN_FINAL.md 6.2 started at 20,000; raised to 40,000 on 2026-12-05 (Tian's
-# decision) after the plan's comparison example measured 26,195 tokens. Override: LLM_SESSION_TOKEN_BUDGET.
+# Per-session token cap. PLAN_FINAL.md 6.2 started at 20,000; raised to 40,000 on
+# 2026-12-05 after the comparison example measured 26,195 tokens.
+# Override: LLM_SESSION_TOKEN_BUDGET.
 # Agent-side setting, not a shared contract limit.
 DEFAULT_SESSION_TOKEN_BUDGET = 40_000
 

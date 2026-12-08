@@ -1,10 +1,10 @@
-# Restricted worker (owner: Li)
+# Restricted numerical worker
 
 The current worker supports pristine/SV/two-DV energy/relaxation, formation analysis, small-strain Young’s modulus, checked saved-structure reuse and **short fixed-cell MD with NVE conservation checks**. MD starts from a checked saved relaxation. DV 0/1 remain candidate labels without assigned ring topology; variants 2–3 and MD tensile tests remain unsupported.
 
-**Current checkpoint (Dec 5):** 99 science/worker tests and 228 combined tests pass. [Short MD](../docs/SHORT_MD.md) records real timestep-refinement and failure/correction checks. [Phase 4](../docs/PHASE4_RESULTS.md), [Phase 3](../docs/PHASE3_RESULTS.md) and the [original H1](../docs/PHASE2_HANDOFF.md) remain historical measurement records. Numerical checks do not establish physical accuracy or equilibrium properties.
+**Historical December 5 checkpoint:** 99 science/worker tests and 228 combined tests passed. [Short MD](../docs/SHORT_MD.md) records real timestep-refinement and failure/correction checks. [Phase 4](../docs/PHASE4_RESULTS.md), [Phase 3](../docs/PHASE3_RESULTS.md) and the [original H1](../docs/PHASE2_HANDOFF.md) remain historical measurement records. Numerical checks do not establish physical accuracy or equilibrium properties.
 
-Li's Mac uses **Colima with Docker Engine**, context `colima-carbonlab`. After a persistent `com.docker.vmnetd` warning, Docker Desktop and its active helpers were removed. The standalone Homebrew CLI, build plugin and keychain helper work independently; Colima data and images were preserved. No macOS security protection was disabled.
+The tested Apple Silicon setup uses **Colima with Docker Engine**, context `colima-carbonlab`. Docker Desktop or another compatible Linux Docker runtime can also supply the engine; the worker enforces its own isolation checks.
 
 ## Build and run
 
@@ -20,9 +20,9 @@ The host needs the physics packages too: its validator uses ASE/SciPy and analys
 
 The worker requires a Linux Docker runtime exposing cgroup v2 CPU/memory limits. The entry point refuses execution if its isolation checks fail. The tested image uses Python 3.12.14, Debian Bookworm LAMMPS (29 Sep 2021, Update 2), and the pinned Python packages in `requirements-physics.txt` and `docker/requirements-worker.txt`. Host LAMMPS is not required for container jobs. The Debian LAMMPS package is not version-pinned; each run records the actual backend version and immutable local image ID. Rebuilding later can produce a different image.
 
-### Li's Mac: start the Colima runtime
+### Apple Silicon: start the Colima runtime
 
-Colima and the standalone CLI/plugins are already configured on Li's Mac. On another Apple Silicon Mac, install `colima`, `docker`, `docker-buildx` and `docker-credential-helper` with Homebrew. For Homebrew's build plugin, include `/opt/homebrew/lib/docker/cli-plugins` in the existing Docker config's `cliPluginsExtraDirs`; the standalone Mac credential helper is `osxkeychain`. Then, from the repository root:
+On Apple Silicon, install `colima`, `docker`, `docker-buildx` and `docker-credential-helper` with Homebrew. For Homebrew's build plugin, include `/opt/homebrew/lib/docker/cli-plugins` in the existing Docker config's `cliPluginsExtraDirs`; the standalone Mac credential helper is `osxkeychain`. Then, from the repository root:
 
 ```bash
 mkdir -p runtime/runs
@@ -64,7 +64,7 @@ Each run keeps initial/final structures, numeric NPZ arrays, typed metadata, the
 
 Initial structures are marked unchecked input artifacts. A final structure is marked passed only when the run's scientific and isolation checks pass. A process that completes but misses force/stress criteria is an executed job with a failed validation, so the agent can choose an allowed correction.
 
-## Tian's connection point
+## Controller integration
 
 Use the same store for the controller and job tools:
 
@@ -72,10 +72,11 @@ Use the same store for the controller and job tools:
 from src.worker.job_tools import PhysicsJobTools
 
 jobs = PhysicsJobTools(store)
-# On Tian's branch: toolbox = Toolbox(search=paper_index, jobs=jobs)
+# Connect this adapter to the same retrieval index and persistent store.
+# toolbox = Toolbox(search=paper_index, jobs=jobs)
 ```
 
-The object supplies `build_candidate(...)`, `submit_job(spec)`, `get_job(run_id)`, `validate_result(run_id)` and `analyze_result(run_ids)`. Analyze strain groups separately from formation groups. Formation analysis needs explicit matching pristine reference runs; elastic analysis uses each series' relaxed reference and saves 2D moduli, effective 3D values, point CSVs and fit/comparison plots. It checks saved-file hashes and per-series quality before publishing. Completed checked results remain analyzable after plan supersession; new submission still requires an approved matching plan. All jobs/checks/artifacts go through `ExperimentStore`. Tian's SQLite store can replace the stand-in; keep fake and real data separate.
+The object supplies `build_candidate(...)`, `submit_job(spec)`, `get_job(run_id)`, `validate_result(run_id)` and `analyze_result(run_ids)`. Analyze strain groups separately from formation groups. Formation analysis needs explicit matching pristine reference runs; elastic analysis uses each series' relaxed reference and saves 2D moduli, effective 3D values, point CSVs and fit/comparison plots. It checks saved-file hashes and per-series quality before publishing. Completed checked results remain analyzable after plan supersession; new submission still requires an approved matching plan. All jobs/checks/artifacts go through `ExperimentStore`. The real app uses SQLiteStore for both the graph and job adapter; keep fake and real data separate.
 
 Ordinary variable-cell relaxations start at 2.46 Å; fixed-cell jobs and strain-parent construction use the numerical reference minimum 2.49204894 Å. Reference relaxation uses seeded 0.02 Å coordinate perturbations. Strain points start independently from the stress-relaxed reference. These are implementation defaults, not paper settings. Cell height stays at 20 Å. It converts pressure to 2D stress but is never the physical thickness: only effective 3D moduli use 0.335 nm. Fixed-cell formation comparisons retain stress; strain runs require relaxed transverse/shear stress and a checked zero-stress reference.
 
@@ -87,4 +88,4 @@ The current image supports checked saved-relaxation reuse. The host stages only 
 
 The default full-capability image is now `carbonlab-worker:md1`. Use [SHORT_MD.md](../docs/SHORT_MD.md) for results, limits, the combined MD app and the `CARBONLAB_ENABLE_MD=1` opt-in. MD histories are analyzed separately from static energy/strain groups. Thermal force fluctuations and changing potential energy are expected; conservation uses total energy in NVE only.
 
-The Phase 6 candidate core-evaluation driver still resolves `carbonlab-worker:phase5` to its immutable image at startup. Keep that existing core image on Li’s Mac; do not retag the MD build as `phase5`. The MD extension leaves the 32-workflow core task/reference protocol unchanged.
+The Phase 6 candidate core-evaluation driver still resolves `carbonlab-worker:phase5` to its immutable image at startup. Keep that existing core-evaluation image available; do not retag the MD build as `phase5`. The MD extension leaves the 32-workflow core task/reference protocol unchanged.

@@ -1,4 +1,4 @@
-"""In a combined copy, import Li's locally extracted/cropped pages into Tian's search index.
+"""In a combined copy, import locally extracted/cropped pages into the shared search index.
 
 No PDF text is committed. Example: python integration/import_pages.py --pages /path/carbon_pages.jsonl
 """

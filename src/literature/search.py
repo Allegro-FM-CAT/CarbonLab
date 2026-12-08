@@ -1,4 +1,4 @@
-"""Keyword search over page-labeled paper passages (owner: Tian).
+"""Keyword search over page-labeled paper passages.
 
 BM25 implemented here (about 40 lines) instead of an embedding model: it is deterministic,
 free, runs offline, and its scores are easy to explain in the report. Numbers and units

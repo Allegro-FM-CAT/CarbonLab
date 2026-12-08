@@ -5,7 +5,7 @@
 
 Each row names symbols ("function", "Class", "Class.method" or "CONSTANT"); line ranges are found in the
 code, so they stay right after edits and after the final merge. A file that is not in this checkout (e.g.
-Li's worker before the merge) is listed as "not in this checkout".
+a worker module in an earlier checkout) is listed as "not in this checkout".
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ ROWS = [
      "The model can only emit offered tool calls with strictly validated arguments; no shell/Python/LAMMPS text."),
     ("Guardrail 2", "Sandboxed worker",
      [("src/worker/runner.py", "DockerRunner"), ("src/worker/entrypoint.py", "isolation_evidence")],
-     "Li: fresh container per job, no network, read-only root, non-root, 2 CPU / 2 GB / 300 s, only the run folder."),
+     "Fresh container per job, no network, read-only root, non-root, 2 CPU / 2 GB / 300 s, only the run folder."),
     ("Guardrail 3", "Untrusted text is data; paths stay inside run folders",
      [("src/literature/search.py", "instruction_flags"), ("src/contracts/schemas.py", "Artifact"),
       ("src/security/paths.py", "run_directory")],
@@ -79,7 +79,7 @@ ROWS = [
      "Checks status, identity, hashes and numerical data before copying fixed-name inputs into the same restricted worker."),
     ("Integration", "Checked analysis to reports and durable memory",
      [("src/worker/agent_tools.py", "analyze_completed"), ("src/agent/graph.py", "build_graph.analyze")],
-     "Tian's compatible elastic groups and checked directional differences are retained; failed runs remain failed."),
+     "Compatible elastic groups and checked directional differences are retained; failed runs remain failed."),
     ("Adversarial Evals", "Three live prompt-injection scenarios",
      [("evals/attacks/attack1/run_attack1.py", "run_once"), ("integration/safety_phase6.py", "run_attack"),
       ("integration/review_attack_evidence.py", "analyze")],

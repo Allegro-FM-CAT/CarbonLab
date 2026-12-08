@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-07",
+  "scope": "Personal host path prefixes in development-summary strings only; originals retained privately. No new runs or numerical edits.",
+  "replacements": [
+    "<repo-root>",
+    "<project-root>",
+    "<user-home>"
+  ],
+  "files": [
+    {
+      "file": "evals/worker/md_5fs_stress.json",
+      "original_sha256": "312e50e300f445c72f00e5ad5c8f131acaa8eaa47d75f708ec41a74aebacfc45",
+      "sanitized_sha256": "52b931dcf79f3ec4a0c2d627b4f6827b1adb3ed81ea30461dfe5482ae241f8c5",
+      "path_occurrences_redacted": 1,
+      "numeric_and_boolean_values_unchanged": true
+    },
+    {
+      "file": "evals/worker/md_duration_5fs.json",
+      "original_sha256": "1909da4d4631edc8ed11ee4ff49029936c533d971b08642fd377fb783290e558",
+      "sanitized_sha256": "32c72304af982c66d8018a3169e84a9bef66b79d73de1324dcf04175a90326ee",
+      "path_occurrences_redacted": 1,
+      "numeric_and_boolean_values_unchanged": true
+    },
+    {
+      "file": "evals/worker/md_results.json",
+      "original_sha256": "f1c7d15a4720c1635f06a7da3c45341ad63e59c2f0c89e56d87f351d7172f56c",
+      "sanitized_sha256": "c6a33313956877011690f2590986a8f1e6bb16101aa4edb53d220d6ac38edd84",
+      "path_occurrences_redacted": 18,
+      "numeric_and_boolean_values_unchanged": true
+    },
+    {
+      "file": "evals/worker/phase5_integration.json",
+      "original_sha256": "de338c21e83c3a85bb46f9fd8fbe2c6bf609263a64f0edccfb1bc007e054872b",
+      "sanitized_sha256": "27436246f11fe862450540d5d532d821dd4a9716f87218ef4bfa2207ed616369",
+      "path_occurrences_redacted": 13,
+      "numeric_and_boolean_values_unchanged": true
+    },
+    {
+      "file": "evals/worker/phase6_preflight.json",
+      "original_sha256": "34d842f05ff8461819a0a761f03b3e813559f9bc34fa450bf7ed3e9b16e08f58",
+      "sanitized_sha256": "07f91b2e4c47b0c862b497b05d4d35d52feea4244b4259be1f42acf8acd1022e",
+      "path_occurrences_redacted": 57,
+      "numeric_and_boolean_values_unchanged": true
+    }
+  ]
+}

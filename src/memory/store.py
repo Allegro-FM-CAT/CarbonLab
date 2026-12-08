@@ -1,8 +1,7 @@
-"""Database interface for durable memory (owner: Tian).
+"""Experiment-store protocol and non-durable test implementation.
 
-`ExperimentStore` is the agreed set of database functions. Tian implements the real
-SQLite version under `runtime/`; Li tests the simulation side against `InMemoryStore`
-and never writes to the database directly.
+SQLiteStore provides persistent storage under runtime/. InMemoryStore implements the
+same protocol for isolated tests and explicitly invoked numerical development harnesses.
 """
 
 from __future__ import annotations

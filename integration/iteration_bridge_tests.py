@@ -1,4 +1,4 @@
-"""Check Li's measured retry permission against Tian's actual correction implementation."""
+"""Check measured retry permissions against the agent correction implementation."""
 
 import pytest
 

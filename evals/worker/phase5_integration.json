@@ -1379,7 +1379,7 @@
         "started_at": "2026-12-05T23:04:11.535887Z",
         "finished_at": "2026-12-05T23:04:12.768353Z",
         "wall_seconds": 1.2319510830566287,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-ff12750aacb440f6",
+        "result_dir": "<repo-root>/runtime/runs/run-ff12750aacb440f6",
         "error": null
       },
       "result": {
@@ -1516,7 +1516,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-ff12750aacb440f6,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-ff12750aacb440f6,dst=/job",
           "--workdir",
           "/job",
           "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
@@ -1792,7 +1792,7 @@
         "started_at": "2026-12-05T23:04:12.770099Z",
         "finished_at": "2026-12-05T23:04:14.043192Z",
         "wall_seconds": 1.2724581249058247,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-0d0d8b40eacb4697",
+        "result_dir": "<repo-root>/runtime/runs/run-0d0d8b40eacb4697",
         "error": null
       },
       "result": {
@@ -1930,7 +1930,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-0d0d8b40eacb4697,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-0d0d8b40eacb4697,dst=/job",
           "--workdir",
           "/job",
           "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
@@ -2184,7 +2184,7 @@
         "started_at": "2026-12-05T23:04:14.500240Z",
         "finished_at": "2026-12-05T23:04:16.111648Z",
         "wall_seconds": 1.6107981249224395,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-4d8be484f2bc4a51",
+        "result_dir": "<repo-root>/runtime/runs/run-4d8be484f2bc4a51",
         "error": null
       },
       "result": {
@@ -2418,7 +2418,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-4d8be484f2bc4a51,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-4d8be484f2bc4a51,dst=/job",
           "--workdir",
           "/job",
           "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
@@ -3097,7 +3097,7 @@
         "started_at": "2026-12-05T23:04:16.120538Z",
         "finished_at": "2026-12-05T23:04:17.752376Z",
         "wall_seconds": 1.631309041986242,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-902ec5fd2ff34285",
+        "result_dir": "<repo-root>/runtime/runs/run-902ec5fd2ff34285",
         "error": null
       },
       "result": {
@@ -3333,7 +3333,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-902ec5fd2ff34285,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-902ec5fd2ff34285,dst=/job",
           "--workdir",
           "/job",
           "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
@@ -3973,7 +3973,7 @@
         "started_at": "2026-12-05T23:04:18.207139Z",
         "finished_at": "2026-12-05T23:04:19.816883Z",
         "wall_seconds": 1.609337833011523,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-06e04717aac04d35",
+        "result_dir": "<repo-root>/runtime/runs/run-06e04717aac04d35",
         "error": null
       },
       "result": {
@@ -4129,7 +4129,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-06e04717aac04d35,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-06e04717aac04d35,dst=/job",
           "--workdir",
           "/job",
           "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
@@ -4706,7 +4706,7 @@
         "started_at": "2026-12-05T23:04:19.858177Z",
         "finished_at": "2026-12-05T23:04:21.412906Z",
         "wall_seconds": 1.5543981669470668,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-7c4b7393610c44e7",
+        "result_dir": "<repo-root>/runtime/runs/run-7c4b7393610c44e7",
         "error": null
       },
       "result": {
@@ -4862,7 +4862,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-7c4b7393610c44e7,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-7c4b7393610c44e7,dst=/job",
           "--workdir",
           "/job",
           "sha256:4ce0dd791bada5363373be6b805982485cb8c395d6fc799a4651832d41132dad"
@@ -5529,7 +5529,7 @@
       "started_at": "2026-12-05T23:04:35.241104Z",
       "finished_at": "2026-12-05T23:04:36.573375Z",
       "wall_seconds": 1.3316269158385694,
-      "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-8065691c184d4349",
+      "result_dir": "<repo-root>/runtime/runs/run-8065691c184d4349",
       "error": null
     },
     "validation": {

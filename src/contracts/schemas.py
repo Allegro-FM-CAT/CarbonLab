@@ -1,11 +1,4 @@
-"""Shared formats between the agent side (Tian) and the simulation side (Li).
-
-See PLAN_FINAL.md Section 4. Changes to this file go in their own reviewed commit
-and are applied to both feature branches.
-
-Validation here is part of the guardrails: the LLM can only request calculations that
-pass these schemas, so it can never send raw LAMMPS, shell or Python text.
-"""
+"""Shared typed formats for the agent controller and simulation worker."""
 
 from __future__ import annotations
 

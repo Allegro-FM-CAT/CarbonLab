@@ -1,4 +1,4 @@
-"""Study plans (owner: Tian).
+"""Study plans.
 
 The LLM proposes a plan with the typed `propose_plan` tool (src/agent/tool_calls.py).
 `build_plan` turns that proposal into a `PlanRevision` in code and refuses it, with a message
@@ -35,7 +35,7 @@ MAX_PLAN_JOBS = 8
 # (PLAN_FINAL.md 1: start from 4x4 primitive = 32 atoms before removal). Seen in a real run: 1x1 cells.
 MIN_DEFECT_CELL_ATOMS = 32
 
-# Provisional per-calculation time estimates shown at approval; Li replaces them with measured times.
+# Approximate planning estimates; actual wall times are recorded on completed jobs.
 _MINUTES = {"relax": 0.5, "energy": 0.2, "strain_energy_per_point": 0.25}
 
 POTENTIAL_ID = sorted(limits.ALLOWED_POTENTIALS)[0]

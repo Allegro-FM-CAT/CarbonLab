@@ -1,4 +1,4 @@
-"""Evaluation harness: full agent vs. one-pass baseline on evals/tasks.json (owner: Tian).
+"""Evaluation harness: full agent vs. one-pass baseline on evals/tasks.json.
 
     python evals/run_eval.py --tools none [--tasks R1,R2,G1,G2] [--systems full_agent,one_pass_baseline] [--repeats N]
     python evals/run_eval.py --tools fake   # dry run of the harness on FAKE jobs -> runtime/eval-dryrun/ only

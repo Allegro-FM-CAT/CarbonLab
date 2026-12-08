@@ -1,6 +1,6 @@
-"""Combine tool implementations into the toolbox the agent graph uses (owner: shared).
+"""Combine tool implementations into the toolbox the agent graph uses.
 
-The original search/job/check operations are joined by Li's bounded candidate/status/
+The original search/job/check operations are joined by bounded candidate/status/
 analysis methods and checked downloads. The graph's optional analysis stage uses the same
 jobs and store. Any fake component keeps the complete toolbox labeled fake.
 """

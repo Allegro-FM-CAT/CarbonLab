@@ -1,4 +1,4 @@
-"""Paper registry and PDF ingest into page-labeled passages (owner: Tian).
+"""Paper registry and PDF ingest into page-labeled passages.
 
 - `reference-paper/sources.json` lists each paper (source_id, citation, role, file). It holds
   metadata only and is committed; PDFs stay in `reference-paper/pdfs/` (gitignored, public repo).
@@ -36,7 +36,7 @@ class Source(BaseModel):
     citation: str
     role: Literal["related_work", "reference_values", "method", "potential", "background", "documentation"]
     file: str
-    # Other ids for the same paper, e.g. Li's source pack (reference-paper/carbon_sources.json). Our ids are kept
+    # Other ids for the same paper, e.g. the carbon source registry (reference-paper/carbon_sources.json). Our ids are kept
     # because saved citations (evidence ids are derived from them) must keep resolving.
     aliases: list[str] = Field(default_factory=list)
 
@@ -69,7 +69,7 @@ def load_sources(path: Path = SOURCES_FILE) -> list[Source]:
 
 
 def resolve_source_id(any_id: str, sources: Optional[list[Source]] = None) -> Optional[str]:
-    """Our source_id for an id or alias (e.g. Li's "lee2008_graphene" -> "lee2008"); None if unknown."""
+    """Our source_id for an id or alias (e.g. "lee2008_graphene" -> "lee2008"); None if unknown."""
     for s in sources if sources is not None else load_sources():
         if any_id == s.source_id or any_id in s.aliases:
             return s.source_id

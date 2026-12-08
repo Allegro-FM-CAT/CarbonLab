@@ -1,4 +1,4 @@
-"""Analysis bridge for Tian's existing graph; it does not create another controller."""
+"""Connect checked numerical analysis to the shared agent workflow."""
 
 import hashlib
 import json

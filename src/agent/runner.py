@@ -1,4 +1,4 @@
-"""Drive one study through the agent graph (owner: Tian).
+"""Drive one study through the agent graph.
 
 `StudyRun.start()` runs until the first approval interrupt; `resume(decision)` continues.
 The Streamlit UI will call these two directly. `run_with_policy` loops them with an

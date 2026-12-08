@@ -1,6 +1,6 @@
-"""Phase 6 live evaluation driver for Tian's existing StudyRun graph.
+"""Phase 6 live evaluation driver for the existing StudyRun graph.
 
-Extends Tian's evals/run_eval.py (8b00db7): real job tools, closed/reopened SQLite,
+Extends evals/run_eval.py (8b00db7): real job tools, closed/reopened SQLite,
 matched starting memory, independent science references and incremental recording.
 No alternate agent controller is implemented. Defaults to live provider calls.
 """
@@ -184,7 +184,7 @@ def main():
     parser.add_argument("--systems", default="full_agent,one_pass_baseline")
     args = parser.parse_args()
     load_env()
-    # Fail before creating trial records if Tian's provider is not configured.
+    # Fail before creating trial records if the provider is not configured.
     readiness = LLMSession()
     # The approved MD addition is separate from the candidate core-evaluation protocol.
     image_id = DockerRunner(image="carbonlab-worker:phase5").resolve_image(docker_executable())

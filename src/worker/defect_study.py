@@ -1,4 +1,4 @@
-"""Six real, bounded Phase 3 jobs explicitly requested by Li; not the UI/agent demo."""
+"""Six bounded Phase 3 numerical development jobs; separate from the interactive app."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ def main() -> int:
     target = tools.runner.runtime_root / "defect-studies" / plan.study_id
     target.mkdir(parents=True, exist_ok=False)
     summary = {"created_at": datetime.now(timezone.utc).isoformat(),
-               "authorization": "Li explicitly requested Phase 3 in Codex; fixed six-job numerical pilot, not UI approval",
+               "authorization": "Operator-invoked six-job numerical pilot; not interactive UI approval",
                "controller_store": "InMemoryStore stand-in; real worker files persist on disk",
                "plan": plan.model_dump(mode="json"), "jobs": [], "validations": [], "analysis_artifacts": []}
     print(json.dumps({"plan": summary["plan"], "output": str(target)}, indent=2), flush=True)

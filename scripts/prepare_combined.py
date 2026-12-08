@@ -1,8 +1,8 @@
-"""Make a combined test copy: our agent branch (with Li's Phase 5 patch already adopted) + Li's science code.
+"""Make a combined test copy: agent workflow (with the Phase 5 bridge adopted) and numerical tools.
 
     python scripts/prepare_combined.py --physics ../carbonlab-physics --destination ../carbonlab-combined [--agent-ref HEAD]
 
-Same steps as Li's integration/prepare_phase5.py + prepare_phase6.py, except that the agent side is taken at
+Same steps as integration/prepare_phase5.py + prepare_phase6.py, except that the agent side is taken at
 --agent-ref (default HEAD) and the Phase 5 patch is NOT re-applied: since 8830744 it is part of our branch
 (checked below). Neither branch nor main is changed; an existing destination is refused.
 """
@@ -43,7 +43,7 @@ def main() -> int:
         if (physics / rel).read_bytes() != (dest / rel).read_bytes():
             raise SystemExit(f"{rel} differs between the branches; sync it before combining")
     if "def analyze(state: AgentState)" not in (dest / "src/agent/graph.py").read_text():
-        raise SystemExit("Li's Phase 5 patch is not in this agent ref; use Li's integration/prepare_phase6.py instead")
+        raise SystemExit("The Phase 5 bridge is absent from this agent ref; use integration/prepare_phase6.py instead")
 
     for folder in LI_FOLDERS:
         shutil.copytree(physics / folder, dest / folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))

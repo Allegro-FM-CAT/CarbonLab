@@ -1,4 +1,4 @@
-"""Typed tool definitions the LLM may call, and strict parsing of its tool calls (owner: Tian).
+"""Typed tool definitions the LLM may call, and strict parsing of its tool calls.
 
 Guardrail: the LLM never produces shell, Python or LAMMPS text. It can only emit a tool
 call whose name is in `TOOL_ARGS` and whose arguments validate against that tool's

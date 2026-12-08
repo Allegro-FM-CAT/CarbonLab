@@ -1,4 +1,4 @@
-"""LLM decisions inside the agent graph (owner: Tian).
+"""LLM decisions inside the agent graph.
 
 The LLM makes two kinds of decisions, each only through a typed tool call:
 - after a retrieval round: `search_evidence` (a targeted follow-up query) or `evidence_sufficient`

@@ -92,7 +92,7 @@ def test_real_phase5_trace_correction_regression():
     """Committed measured evidence, not a newly invented successful trial."""
     evidence = Path(__file__).resolve().parents[1] / "evals/worker/phase5_integration.json"
     if not evidence.is_file():
-        # prepare_phase5 doesn't copy historical evidence; locate Li's original checkout.
+        # prepare_phase5 doesn't copy historical evidence; locate the original numerical checkout.
         evidence = Path(__file__).resolve().parents[4] / "evals/worker/phase5_integration.json"
     if not evidence.is_file():
         import pytest

@@ -1,8 +1,7 @@
-"""Enforced limits shared by the agent (Tian) and the simulation worker (Li).
+"""Enforced calculation and workflow limits.
 
-PROVISIONAL starting values from PLAN_FINAL.md Section 6.2. Li confirms them in the
-Dec 5-6 pilots; freeze them before evaluation and publish the final values in the README.
-Both the schemas (src/contracts/schemas.py) and the worker must enforce these.
+The request schemas, agent planner and restricted worker use these same bounds.
+Potential file identity and SHA-256 are recorded in potentials/provenance.json.
 """
 
 # Per-calculation limits
@@ -20,7 +19,7 @@ MAX_WALL_SECONDS = 300
 MAX_RETRIEVAL_ROUNDS = 3    # per planning stage
 MAX_CORRECTIONS = 2         # per study
 
-# Only these potentials may be requested. Li fills in the exact file name and hash.
+# Allowed model identifiers; exact file identity is checked by src/science/potential.py.
 ALLOWED_POTENTIALS = {"tersoff_c"}
 
 # Atoms per unit cell, used to check MAX_ATOMS before anything runs.

@@ -1,4 +1,4 @@
-"""The CarbonLab agent loop as a LangGraph graph (owner: Tian).
+"""The CarbonLab agent loop as a LangGraph graph.
 
 retrieve (iterative, LLM decides) -> plan -> request_approval -> await_approval [interrupt]
   -> submit -> validate -> (all passed) analyze -> write_report -> finalize

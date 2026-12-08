@@ -1,7 +1,7 @@
 """Run the user-authorized Phase 2 pilot through the actual restricted worker.
 
 Run: python -m src.worker.pilot
-The user requested this one-job pilot in Codex. This is not the Streamlit HITL demo.
+This explicitly invoked one-job development pilot does not exercise Streamlit approval.
 InMemoryStore is only the controller test stand-in; actual result files persist in runtime/.
 """
 
@@ -27,13 +27,13 @@ def main() -> int:
                         settings_provenance={"potential_id": "default", "relax": "default"})
     store = InMemoryStore()
     store.save_plan(plan)
-    print(json.dumps({"authorization": "User explicitly requested Phase 2 setup and this pilot in Codex",
+    print(json.dumps({"authorization": "Operator-invoked Phase 2 numerical development pilot",
                       "plan": plan.model_dump(mode="json")}, indent=2), flush=True)
     tools = PhysicsJobTools(store)
     job = tools.submit_job(spec)
     observation = tools.validate_result(job.run_id)
     summary = {"created_at": datetime.now(timezone.utc).isoformat(),
-               "approval_source": "Explicit user request in Codex, not a Streamlit approval demonstration",
+               "approval_source": "Explicit command-line invocation; not an interactive approval demonstration",
                "controller_store": "InMemoryStore stand-in; scientific outputs are real persisted files",
                "plan": plan.model_dump(mode="json"), "job": job.model_dump(mode="json"),
                "validation": observation.model_dump(mode="json"), "passed": observation.passed,

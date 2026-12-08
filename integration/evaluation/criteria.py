@@ -1,4 +1,4 @@
-"""Li's real-worker/science criteria, extending Tian's evaluation registry.
+"""Real-worker and scientific criteria extending the evaluation registry.
 
 Feature activation is reported separately from functional success for a fair one-pass
 comparison. Run identity is joined through plan/spec/submission events, never guessed

@@ -1,4 +1,4 @@
-"""Durable SQLite implementation of `ExperimentStore` (owner: Tian).
+"""Durable SQLite implementation of `ExperimentStore`.
 
 This is the storage behind the long-term memory feature: completed experiments survive
 closing the app and are found again in a later session.

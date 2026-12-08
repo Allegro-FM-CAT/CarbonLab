@@ -1,4 +1,4 @@
-"""Final cited report, checked in code (owner: Tian).
+"""Final cited report, checked in code.
 
 The model writes the report with the typed `write_report` tool. `check_report` refuses it,
 with a message the model sees on retry, unless every claim:
@@ -57,7 +57,7 @@ class RunFacts:
     def numbers(self) -> set[float]:
         nums = set(self.values.values()) | _numbers_in(str(self.spec))
         if any("TPa" in u for u in self.units.values()) or any("3D" in k for k in self.values):
-            # Effective 3D moduli use the fixed 0.335 nm thickness convention (Li's analysis); a claim citing
+            # Effective 3D moduli use the fixed 0.335 nm thickness convention; a claim citing
             # the run may state it. Found in the live pilot: a correct claim was refused for "0.335 nm".
             nums |= {THICKNESS_NM, THICKNESS_NM * 10}
         return nums

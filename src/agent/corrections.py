@@ -1,4 +1,4 @@
-"""Apply an LLM-chosen correction to a calculation request, in code (owner: Tian).
+"""Apply an LLM-chosen correction to a calculation request, in code.
 
 The LLM only names a `Correction`; this module decides what that means numerically. Every
 result is re-validated through `SimulationSpec`, so limits (atoms, iterations, strain
@@ -15,7 +15,7 @@ from src.contracts import limits
 from src.contracts.schemas import Correction, PlanRevision, SimulationSpec
 
 _MINIMIZER_NEXT = {"cg": "fire", "fire": "sd", "sd": "cg"}
-# LAMMPS FIRE cannot relax the box (Li's worker refuses it). With relax_cell the cycle is cg <-> sd.
+# LAMMPS FIRE cannot relax the box (the worker refuses it). With relax_cell the cycle is cg <-> sd.
 # Found in the live pilot (2026-12-06): cg -> fire on a box relaxation crashed the workflow.
 _MINIMIZER_NEXT_BOX = {"cg": "sd", "sd": "cg", "fire": "cg"}
 

@@ -23,7 +23,7 @@
         "started_at": "2026-12-05T23:55:35.775455Z",
         "finished_at": "2026-12-05T23:55:36.939161Z",
         "wall_seconds": 1.1636989160906523,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-4fc9fdfc68bf470d",
+        "result_dir": "<repo-root>/runtime/runs/run-4fc9fdfc68bf470d",
         "error": null
       },
       "validation": {
@@ -266,7 +266,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-4fc9fdfc68bf470d,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-4fc9fdfc68bf470d,dst=/job",
           "--workdir",
           "/job",
           "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb"
@@ -293,7 +293,7 @@
         "started_at": "2026-12-05T23:55:36.960595Z",
         "finished_at": "2026-12-05T23:55:38.255950Z",
         "wall_seconds": 1.2953599158208817,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-fbfa9be196834d2f",
+        "result_dir": "<repo-root>/runtime/runs/run-fbfa9be196834d2f",
         "error": null
       },
       "validation": {
@@ -644,7 +644,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-fbfa9be196834d2f,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-fbfa9be196834d2f,dst=/job",
           "--workdir",
           "/job",
           "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb"
@@ -3094,7 +3094,7 @@
         "started_at": "2026-12-05T23:55:38.830763Z",
         "finished_at": "2026-12-05T23:55:39.949979Z",
         "wall_seconds": 1.1192208749707788,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-4987543ed7af4349",
+        "result_dir": "<repo-root>/runtime/runs/run-4987543ed7af4349",
         "error": null
       },
       "validation": {
@@ -3445,7 +3445,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-4987543ed7af4349,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-4987543ed7af4349,dst=/job",
           "--workdir",
           "/job",
           "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb"
@@ -4695,7 +4695,7 @@
         "started_at": "2026-12-05T23:55:40.168659Z",
         "finished_at": "2026-12-05T23:55:41.712433Z",
         "wall_seconds": 1.543782499851659,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-2e13a313dc704538",
+        "result_dir": "<repo-root>/runtime/runs/run-2e13a313dc704538",
         "error": null
       },
       "validation": {
@@ -5046,7 +5046,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-2e13a313dc704538,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-2e13a313dc704538,dst=/job",
           "--workdir",
           "/job",
           "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb"
@@ -9896,7 +9896,7 @@
         "started_at": "2026-12-05T23:55:41.980142Z",
         "finished_at": "2026-12-05T23:55:42.978420Z",
         "wall_seconds": 0.9982824581675231,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-fea4a309fb764a52",
+        "result_dir": "<repo-root>/runtime/runs/run-fea4a309fb764a52",
         "error": null
       },
       "validation": {
@@ -10249,7 +10249,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-fea4a309fb764a52,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-fea4a309fb764a52,dst=/job",
           "--workdir",
           "/job",
           "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb"
@@ -10599,7 +10599,7 @@
         "started_at": "2026-12-05T23:56:37.826087Z",
         "finished_at": "2026-12-05T23:56:39.170092Z",
         "wall_seconds": 1.3434845830779523,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-7aebae2611ce4c1c",
+        "result_dir": "<repo-root>/runtime/runs/run-7aebae2611ce4c1c",
         "error": null
       },
       "validation": {
@@ -10954,7 +10954,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-7aebae2611ce4c1c,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-7aebae2611ce4c1c,dst=/job",
           "--workdir",
           "/job",
           "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb"
@@ -11304,7 +11304,7 @@
         "started_at": "2026-12-05T23:56:39.202455Z",
         "finished_at": "2026-12-05T23:56:40.239691Z",
         "wall_seconds": 1.036763499956578,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-9ee738362c4e4955",
+        "result_dir": "<repo-root>/runtime/runs/run-9ee738362c4e4955",
         "error": null
       },
       "validation": {
@@ -11659,7 +11659,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-9ee738362c4e4955,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-9ee738362c4e4955,dst=/job",
           "--workdir",
           "/job",
           "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb"
@@ -12009,7 +12009,7 @@
         "started_at": "2026-12-05T23:56:40.269304Z",
         "finished_at": "2026-12-05T23:56:41.291795Z",
         "wall_seconds": 1.0219981248956174,
-        "result_dir": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-07f747adbd634d96",
+        "result_dir": "<repo-root>/runtime/runs/run-07f747adbd634d96",
         "error": null
       },
       "validation": {
@@ -12362,7 +12362,7 @@
           "--user",
           "501:20",
           "--mount",
-          "type=bind,src=/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/runs/run-07f747adbd634d96,dst=/job",
+          "type=bind,src=<repo-root>/runtime/runs/run-07f747adbd634d96,dst=/job",
           "--workdir",
           "/job",
           "sha256:a306d076e322a61883f785d84732d23f537d1e27912f215155a9b7a2e5bfe4bb"
@@ -13489,7 +13489,7 @@
         "step": "report",
         "fake_tools": false,
         "data": {
-          "path": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/md-agent-check/20261205-155637-170948/reports/study-d00fa151.md",
+          "path": "<repo-root>/runtime/md-agent-check/20261205-155637-170948/reports/study-d00fa151.md",
           "refused_attempts": [],
           "claims": [
             {
@@ -13554,7 +13554,7 @@
       }
     ],
     "report": {
-      "path": "/Users/yang/Documents/USCcourse/26fall/csci599/final-project/CarbonLab/runtime/md-agent-check/20261205-155637-170948/reports/study-d00fa151.md",
+      "path": "<repo-root>/runtime/md-agent-check/20261205-155637-170948/reports/study-d00fa151.md",
       "markdown": "# Study study-d00fa151\n\n**Question.** Run short MD and NVE from our saved carbon structure. Begin at 2 fs for 50 NVE steps; reduce the timestep if the measured conservation check fails.\n\n## Summary\n\nThe checked short MD run passes its declared energy-conservation guard.\n\n## Findings\n\n- Peak NVE total-energy deviation is 0.26424807% of the target thermal kinetic-energy scale. [run run-07f747adbd634d96]\n\n## Limitations\n\nScripted model decisions; a short numerical run does not establish equilibrium thermodynamic properties.\n\n## Sources\n\n\n\n## Saved data and plots\n\n- `run-07f747adbd634d96/md_summary.json` (artifact `run-07f747adbd634d96:md_summary.json`)\n- `run-07f747adbd634d96/md_thermo.csv` (artifact `run-07f747adbd634d96:md_thermo.csv`)\n- `run-07f747adbd634d96/md_history.png` (artifact `run-07f747adbd634d96:md_history.png`)",
       "claims": 1
     },

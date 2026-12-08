@@ -111,7 +111,7 @@ def test_pending_reference_and_decision():
 
 
 def test_rejection_reaches_report_without_worker_code(monkeypatch, tmp_path):
-    """Regression: after Li's analysis step was added, a rejected plan crashed importing worker code."""
+    """Regression: after numerical analysis was integrated, a rejected plan crashed importing worker code."""
     _scripted(monkeypatch, [SUFFICIENT, R2_PLAN])
     r = harness.run_one(TASKS["R2"], "full_agent", 0, "none", _index(), tmp_path)
     assert r["error"] is None and r["outcome"] == "rejected"

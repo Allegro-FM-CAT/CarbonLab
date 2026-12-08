@@ -1,4 +1,4 @@
-"""Claim-by-claim citation audit for final reports (owner: Tian).
+"""Claim-by-claim citation audit for final reports.
 
 The report checker (src/agent/report.py) only proves that each claim cites real sources and that its
 numbers appear in them. Whether a claim is *supported* (read correctly, right context) needs a person.

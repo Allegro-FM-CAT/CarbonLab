@@ -1,5 +1,5 @@
-# Li's numerical development dependencies, tested with Python 3.12 on Dec 5, 2026.
-# Install alongside requirements.txt; worker image pins are finalized after its pilot.
+# Pinned numerical dependencies shared by host validation/analysis and the worker.
+# Tested with Python 3.12; install alongside requirements.txt on the host.
 ase==3.30.0
 numpy==2.5.5
 scipy==1.18.1

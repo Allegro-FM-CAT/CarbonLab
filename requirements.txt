@@ -1,19 +1,18 @@
-# Shared starting dependencies. Pin exact versions once the Dec 5-6 pilots pass.
-pydantic>=2.6
-pytest>=8
+# Tested host dependencies for Python 3.12.
+pydantic==2.14.4
+pytest==9.2.0
 
-# Agent side (Tian). Versions tested on 2026-12-05; pin exactly before evaluation.
-langgraph>=1.2.25
-langchain-core>=1.9.1
-langchain-nvidia-ai-endpoints>=1.5.0   # LLM_PROVIDER=nim (default)
-python-dotenv>=1.2.4
-pypdf>=7.2.0                          # paper text extraction (src/literature)
-# langchain-google-genai              # only for LLM_PROVIDER=gemini
-# langchain-ollama                    # only for LLM_PROVIDER=ollama
-streamlit>=1.68.0                     # src/ui/app.py
+# Agent workflow, hosted NVIDIA inference, retrieval and UI.
+langgraph==1.2.25
+langchain-core==1.9.2
+langchain-nvidia-ai-endpoints==1.5.0
+python-dotenv==1.2.4
+pypdf==7.3.0
+streamlit==1.68.0
 
-# Simulation side (Li) - uncomment when first used; LAMMPS itself goes in the worker image
-# ase
-# numpy
-# scipy
-# matplotlib
+# Optional provider adapters: install only for the selected provider.
+# langchain-google-genai
+# langchain-ollama
+
+# Host scientific validation/analysis: also install requirements-physics.txt.
+# LAMMPS itself runs inside the restricted worker image.

@@ -1,6 +1,6 @@
 """Make an isolated combined test copy; neither feature branch nor main is merged.
 
-Run from Li's checkout: python integration/prepare_phase5.py
+Run from the numerical-tools checkout: python integration/prepare_phase5.py
 Then install that copy's requirements.txt and requirements-physics.txt in a test venv.
 """
 
@@ -57,9 +57,9 @@ def main():
                       validation_sha256=hashlib.sha256((ROOT / "src/science/validation.py").read_bytes()).hexdigest())
     (destination / "COMBINED_FROM.json").write_text(json.dumps(provenance, indent=2) + "\n")
     print(f"Combined copy: {destination}")
-    print(f"Tian base: {agent_commit}; Li source: {ROOT}")
+    print(f"Agent base: {agent_commit}; numerical source: {ROOT}")
     print(f"Phase 5 patch already adopted: {adopted}")
-    print("Set CARBONLAB_RUNTIME_DIR to Li's original runtime for the Colima runs mount.")
+    print("Set CARBONLAB_RUNTIME_DIR to the original numerical runtime for the Colima runs mount.")
     print("Live UI: CARBONLAB_JOB_MODE=docker, configured LLM provider, and a prepared paper index.")
 
 

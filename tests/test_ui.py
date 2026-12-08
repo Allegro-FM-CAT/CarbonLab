@@ -55,11 +55,11 @@ def test_approve_runs_the_reviewed_plan(scripted):
     study = at.session_state["study"]
     assert study.store.find_experiments(passed_only=False) == []  # nothing ran yet
 
-    at.text_input[0].input("tian")
+    at.text_input[0].input("test_reviewer")
     _button(at, "Approve and run").click().run()
     assert not at.exception
     assert any("passed_after_correction" in s.value for s in at.success)
-    [appr] = [r["data"] for r in study.run.tracer.read() if r["step"] == "approval" and r["data"]["reviewer"] == "tian"]
+    [appr] = [r["data"] for r in study.run.tracer.read() if r["step"] == "approval" and r["data"]["reviewer"] == "test_reviewer"]
     assert appr["approved"] and appr["reviewed_plan_id"] == appr["plan_id"]
     assert len(study.store.find_experiments()) == 1
     assert any(m.value == "### Checked results" for m in at.markdown)
@@ -68,7 +68,7 @@ def test_approve_runs_the_reviewed_plan(scripted):
 def test_reject_runs_nothing(scripted):
     at = _start(AppTest.from_file(APP, default_timeout=30))
     study = at.session_state["study"]
-    at.text_input[0].input("tian")
+    at.text_input[0].input("test_reviewer")
     at.text_input[1].input("too many calculations")
     _button(at, "Reject").click().run()
     assert not at.exception

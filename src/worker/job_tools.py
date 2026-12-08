@@ -1,4 +1,4 @@
-"""Li's real job-tools object for Tian's Toolbox(search=..., jobs=...)."""
+"""Real numerical tools for Toolbox(search=..., jobs=...)."""
 
 from __future__ import annotations
 

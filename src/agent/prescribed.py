@@ -1,4 +1,4 @@
-"""Settings that the user's request prescribes, read by code (owner: Tian).
+"""Settings that the user's request prescribes, read by code.
 
 Found in the live pilot (2026-12-06): the I1 request said "rectangular 3x3 parent cells … force tolerance
 0.001 eV/angstrom", and the agent planned 4x4 cells at 0.01 eV/Å. Requested settings must be honored, so

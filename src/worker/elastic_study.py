@@ -24,13 +24,13 @@ def main() -> int:
                 relax={"max_iterations":500, "force_tolerance_eV_per_A":0.0001 if sensitive else 0.001, "relax_cell":True,"minimizer":"cg"},
                 strain={"direction":direction,"points":7,"max_strain_fraction":0.0025 if sensitive else 0.01}))
     plan = PlanRevision(study_id="elastic-study-"+tag,plan_id=plan_id,
-        question="Li's requested Phase 4 small-strain Young's moduli: pristine/SV/two DV candidates, both parent axes",
+        question="Phase 4 small-strain Young's moduli: pristine/SV/two DV candidates, both parent axes",
         specs=specs,estimated_jobs=len(specs),estimated_minutes=40,status="approved",
         settings_provenance={"potential_id":"default","relax":"default","strain":"default"})
     store=InMemoryStore(); store.save_plan(plan); tools=PhysicsJobTools(store)
     target=tools.runner.runtime_root/'elastic-studies'/plan.study_id; target.mkdir(parents=True,exist_ok=False)
     summary={"created_at":datetime.now(timezone.utc).isoformat(),
-        "authorization":"Li explicitly requested Phase 4 development in Codex; operator-invoked numerical pilot, not UI approval",
+        "authorization":"Operator-invoked Phase 4 numerical pilot; not interactive UI approval",
         "controller_store":"InMemoryStore stand-in; numerical outputs are real persisted files",
         "plan":plan.model_dump(mode="json"),"jobs":[],"validations":[],"analysis_artifacts":[]}
     def save(): (target/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')

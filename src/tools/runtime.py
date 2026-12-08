@@ -1,4 +1,4 @@
-"""Where runtime data lives (database, paper index, traces). Owner: shared.
+"""Where runtime data lives (database, paper index, traces).
 
 `CARBONLAB_RUNTIME_DIR` (default "runtime") is resolved against the repository root when it is
 relative, so the app finds the same files whatever folder it is started from. (Found when the
